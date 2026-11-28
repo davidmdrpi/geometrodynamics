@@ -11,7 +11,7 @@ from .inner_horizon_flux import DELTA, background, events, reference
 OUT = Path(__file__).resolve().parents[1]/'runs/20261127_inner_horizon_flux/coupled.json'
 
 
-def coupled(step, epsilon, delta=DELTA, end_fraction=.9999):
+def coupled(step, epsilon, delta=DELTA, end_fraction=.9999, audit_rejections=False):
     ref=reference(.01)
     a,b,c=ref['squared_horizons']
     q,mu,kb=ref['charge'],ref['mu'],ref['kappa'][1]
@@ -112,6 +112,22 @@ def coupled(step, epsilon, delta=DELTA, end_fraction=.9999):
                     theta_minus=3*lapse*(am+y[6])/r)
     previous=record(0.,state[:,mid],[a[mid] for a in geom],0.,0.)
     turns=[]
+    audit={}
+    def rejection(stage, values, flags, indices, radii):
+        if not audit_rejections or np.all(flags):
+            return
+        bad=np.flatnonzero(~flags)
+        for tag,i in (('first',bad[0]),('earliest_center',bad[np.argmin(abs(indices[bad]-mid))])):
+            col=indices[i]
+            x=(col-mid)*step
+            arrival=k*step+abs(x)
+            if tag in audit and (tag=='first' or audit[tag]['center_label']<=arrival):
+                continue
+            y=values[:,i]
+            audit[tag]=dict(stage=stage,t=k*step,x=x,u=k*step-x,v=k*step+x,
+                            center_label=arrival,r=radii[i]+y[0],delta_sigma=y[1],
+                            derivative_step=step*max(abs(y[3]),abs(y[4])),
+                            finite=bool(np.isfinite(y).all()))
     for k in range(1,extent+1):
         # Never propagate invalid parents. Disconnected components may be
         # discarded while the entire past cone of the observer stays valid.
@@ -134,11 +150,13 @@ def coupled(step, epsilon, delta=DELTA, end_fraction=.9999):
             return (np.isfinite(y).all(axis=0)&(gg[0]+y[0]>.05)&(abs(y[1])<8)
                     &(step*np.maximum(abs(y[3]),abs(y[4]))<.08))
         keep=resolved(pred)
+        rejection("predictor",pred,keep,ids,gg[0])
         ids,gg,anchor,old,pred=(ids[keep],[g[keep] for g in gg],anchor[:,keep],
                                 old[:,keep],pred[:,keep])
         pp,nn,adj=rhs(pred,gg)
         updated=anchor+step*(old+np.vstack(((pp+nn)/2,adj)))/2
         keep=resolved(updated)
+        rejection("corrector",updated,keep,ids,gg[0])
         valid=np.zeros(len(pu),dtype=bool)
         valid[ids[keep]]=True
         if not valid[mid]:
@@ -165,7 +183,7 @@ def coupled(step, epsilon, delta=DELTA, end_fraction=.9999):
             samples.append({key:old+w*(curr[key]-old) for key,old in previous.items()})
             ksample+=1
         previous,lapse0,rate0=curr,lapse,rate
-    return dict(step=step,epsilon=epsilon,delta=delta,end_fraction=end_fraction,
+    return dict(**({"rejections":audit} if audit_rejections else {}),step=step,epsilon=epsilon,delta=delta,end_fraction=end_fraction,
                 stop='optical_limit' if k==extent and valid[mid] else 'valid_stencil_limit',
                 end=previous,samples=samples,turns=turns)
 
