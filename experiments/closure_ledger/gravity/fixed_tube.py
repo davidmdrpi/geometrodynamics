@@ -58,7 +58,7 @@ class FixedTube:
         r,w=self.r,self.w
         F=self.model.F(r,mass)
         G2=w*w+F
-        if min(G2)<=0:
+        if np.min(G2)<=0:
             raise ArithmeticError('areal spacelike chart failure')
         G=np.sqrt(G2)
         X,Y=G*P/r**3,G*phi
@@ -105,7 +105,7 @@ class FixedTube:
         trace,ray_rhs=self.ray_values(y,geom,ray)
         return np.vstack([grad,mt]),ray_rhs,trace
 
-    def evolve(self,end,spacing=.08):
+    def evolve(self,end,spacing=.08,observer=None):
         y=self.initial.copy()
         r0=self.corner
         w=self.shift(r0)
@@ -120,6 +120,8 @@ class FixedTube:
         speeds=np.empty((len(times),stop))
         G,N,*_=self.base_geom
         speeds[0]=(N*(self.w+G))[:stop]
+        if observer is not None:
+            observer(0.,y,self.base_geom)
         for index,(p,q) in enumerate(zip(times,times[1:]),1):
             steps=int(np.ceil((q-p)/self.dt))
             dt=(q-p)/steps
@@ -131,6 +133,8 @@ class FixedTube:
                 y+=dt*(a+2*b+2*c+d)/6
                 ray+=dt*(ar+2*br+2*cr+dr)/6
             geom=self.geometry(y)
+            if observer is not None:
+                observer(q,y,geom)
             G,N,*_=geom
             speeds[index]=(N*(self.w+G))[:stop]
             trace.append([q,*self.ray_values(y,geom,ray)[0]])
