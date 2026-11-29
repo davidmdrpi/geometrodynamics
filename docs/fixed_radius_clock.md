@@ -57,6 +57,17 @@ In the overlap the finest fixed-radius calculation gives warm $U=-0.00435453$ at
 
 The radius and flux on the original outgoing shell ray remain useful over their verified interval. The fixed sphere advances the interior to 99% of each reference clock while keeping the same initial shell. Both centers are contracting there. The runs end at finite tube times 165 and 880 (finest terminal center clocks 1.51149 and 1.54782); neither reaches the reference turning event. No critical amplitude, loaded sign change, or inner-horizon extension follows from these data.
 
+## Loaded velocity correction at the 99% clock
+
+Ledger label: `EXPLORATORY_FIXED_CLOCK_HANDOFF`, following #378's registered comparison. The vacuum contributes most of the contraction. Subtract its exact radial velocity at the same proper time to isolate the matter signal.
+
+| Geometry | Exact vacuum velocity | Loaded minus vacuum, 384 / 768 / 1536 cells | #375 leading order |
+|---|---:|---:|---:|
+| Warm | −5.4595891e−4 | +5.309 / +5.743 / +5.790 × 10⁻⁶ | Cold geometry only |
+| Cold | −1.0121255e−4 | +4.391 / +6.936 / +7.911 × 10⁻⁷ | +8.03 × 10⁻⁷ |
+
+The finest cold correction is 1.5% below #375's prediction. Shifting the sphere moves the 768-cell correction by 7%. The refinement and sphere checks support roughly 10% precision on this small cold correction in this archive. The 3.23% last-grid difference in the center mass is a separate observable. The sign of the full velocity alone is a weak test of backreaction here.
+
 ## Replay
 
 ~~~sh
