@@ -79,7 +79,7 @@ def upwind(f, du):
     return deriv
 
 
-def exterior(model, cells, end, cone=None):
+def exterior(model, cells, end, cone=None, peak_nodes=False):
     u = np.linspace(-model.edge,model.cut,cells+1)
     du = u[1]-u[0]
     h,slope = height(model,u)
@@ -138,6 +138,11 @@ def exterior(model, cells, end, cone=None):
     residual = (np.gradient(hv,u,edge_order=2)+2*k*nu*curvature+zeta*theta/r**3)/model.scale
     inward = m[0]+simpson(model.F(r,m)*zeta**2/(3*nu),x=u)
     sl = slice(2,-2)
-    return dict(label=cone,undivided_max=float(max(abs(residual[sl]))),
+    result = dict(label=cone,undivided_max=float(max(abs(residual[sl]))),
                 divided_max=float(max(abs(residual[sl]/nu[sl]))),
                 inward_mass=inward,ray_mass=m[-1])
+    if peak_nodes:
+        for name,values in [('undivided_peak',residual),('divided_peak',residual/nu)]:
+            i=2+int(np.argmax(abs(values[sl])))
+            result[name]=dict(index=i,r=r[i],nu=nu[i],undivided=residual[i],divided=residual[i]/nu[i])
+    return result
