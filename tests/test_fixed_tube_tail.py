@@ -44,4 +44,9 @@ class FixedSphereTailTests(unittest.TestCase):
         self.assertAlmostEqual(late['beta'], .8)
         self.assertAlmostEqual(late['r2'], 1.)
         self.assertEqual(late['zero_crossings'], 0)
-        self.assertEqual(fit(trace, 0., 100., .05)['zero_crossings'], 1)
+        crossed = fit(trace, 0., 100., .05)
+        self.assertEqual(crossed['zero_crossings'], 1)
+        self.assertIsNone(crossed['beta'])
+        for value in (0., np.nan):
+            trace[-2, 1] = value
+            self.assertIsNone(fit(trace, 90., 100., .05)['alpha'])

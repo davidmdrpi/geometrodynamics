@@ -21,10 +21,14 @@ def sphere(gap, cells):
 def fit(trace, start, end, kappa):
     take = (trace[:, 0] >= start) & (trace[:, 0] <= end)
     v, signal = trace[take, :2].T
-    nonzero = signal != 0.
-    v, signal = v[nonzero], signal[nonzero]
     if len(v) < 3:
-        raise ValueError('insufficient nonzero samples in fit window')
+        raise ValueError('insufficient samples in fit window')
+    signed = signal[np.isfinite(signal) & (signal != 0.)]
+    crossings = int(np.count_nonzero(np.diff(np.signbit(signed))))
+    if crossings or len(signed) != len(signal):
+        return dict(start=start, end=end, alpha=None, beta=None, r2=None,
+                    samples=len(signal), zero_crossings=crossings, log_rmse=None,
+                    intercept=None, status='invalid_signed_window')
     logamp = np.log(abs(signal))
     slope, intercept = np.polyfit(v, logamp, 1)
     residual = logamp - (intercept + slope * v)

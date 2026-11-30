@@ -26,10 +26,12 @@ def plot():
             # original checkpoint time; intervals with sign changes are omitted.
             x=np.linspace(.45*cap,v[-1],160)
             slopes=[fit(tr,t-.10*cap,t,k) for t in x]
-            lower.plot(x,[s['beta'] if not s['zero_crossings'] else np.nan for s in slopes],
+            lower.plot(x,[s['beta'] if s['beta'] is not None else np.nan for s in slopes],
                        color=line.get_color(),lw=1.4)
         for window, style, label in ((fine['fits'][2], '-.', 'Fit to checkpoint'),
                                       (fine['fits'][-1], '--', 'Fit after checkpoint')):
+            if window['alpha'] is None:
+                continue
             points = np.array([window['start'], window['end']])
             ax.plot(points, window['intercept'] - window['alpha'] * points,
                     color='black', linestyle=style, lw=1.7, label=label)
