@@ -13,12 +13,12 @@ def smoothstep(x):
 
 
 class FixedTube:
-    def __init__(self, gap, epsilon, cells, tube_fraction=.18):
+    def __init__(self, gap, epsilon, cells, tube_fraction=.18, inner_fraction=.002):
         self.model = m = Patch(epsilon,gap)
         self.a,self.b,self.c = a,b,c = np.sqrt([m.a,m.b,m.c])
         self.R = np.sqrt(m.b+tube_fraction*m.width)
         self.inner_w = 2.5*np.sqrt(-m.F(np.sqrt((m.a+m.b)/2),0.))
-        rmin = a+.002*(b-a)
+        rmin = a+inner_fraction*(b-a)
         rmax = c+.005
         x = np.linspace(0.,1.,cells+1)
         stretch = 5.
