@@ -14,8 +14,13 @@ from .subgap_neck import exact_clock
 WINDOWS = ((.50, .65), (.65, .80), (.80, 1.), (.70, 1.), (.90, 1.))
 
 
+def load_trace(kind, gap, cells):
+    path = OUT / f'{kind}_{gap}_{cells}.csv.gz'
+    return np.loadtxt(path if path.exists() else path.with_suffix(''), delimiter=',')
+
+
 def sphere(gap, cells):
-    return np.loadtxt(OUT / f'sphere_{gap}_{cells}.csv.gz', delimiter=',')
+    return load_trace('sphere', gap, cells)
 
 
 def fit(trace, start, end, kappa):
@@ -42,7 +47,7 @@ def fit(trace, start, end, kappa):
 
 def replay(spec):
     gap, cells, stride = spec
-    ray = np.loadtxt(OUT / f'ray_{gap}_{cells}.csv.gz', delimiter=',')
+    ray = load_trace('ray', gap, cells)
     segment = ray[::stride]
     if segment[-1, 0] < ray[-1, 0]:
         segment = np.vstack([segment, ray[-1]])

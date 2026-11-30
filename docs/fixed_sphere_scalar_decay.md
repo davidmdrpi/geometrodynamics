@@ -79,3 +79,5 @@ python -m experiments.closure_ledger.gravity.fixed_tube_tail_analysis --workers 
 MPLBACKEND=Agg python -m experiments.closure_ledger.gravity.plot_fixed_tube_tail
 python -m unittest discover -s tests -p 'test_fixed_tube*.py'
 ~~~
+
+The archive contains all five fixed-sphere series and their five corresponding outgoing-ray traces. They are numeric CSV tables, with gzip compression on some files. The replay reader accepts both formats. The plain-text versions retain every original sample and round-trip to identical binary64 values.
