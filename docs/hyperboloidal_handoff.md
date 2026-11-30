@@ -26,7 +26,7 @@ Associate a point on the extraction ray to each center clock using the same inco
 | Preparation | Center clocks | Spacelike-feed increment | Characteristic increment | Relative difference | Final signed velocity | Final center mass gain |
 |---|---:|---:|---:|---:|---:|---:|
 | Warm | 0.75 to 1.4000 | 3.114728e−8 | 3.114740e−8 | 0.000391% | −0.0043546 | 6.0615e−7 |
-| Cold | 0.780512 to 1.1200 | 3.214737e−9 | 3.214746e−9 | 0.000270% | −0.00249727 | 2.6819e−8 |
+| Cold | 0.780512 to 1.1200 | 3.214737e−9 | 3.214746e−9 | 0.000270% | −0.00249727 | 2.682e−8 |
 
 The warm #376 comparison velocity was −0.00435454. Cold #377 gave approximately −0.002497258. At 192 cells moving both initial extraction labels 20% inward changes the matched velocity by 3.82e−8 warm and 5.11e−9 cold. The maximum signed-velocity errors against the exact vacuum orbit at the three requested clocks were 2.94e−7 and 3.53e−8 respectively. The endpoint and quadrature mass increments agree within 4e−11 relative on both finest runs. Their shared field data make the separate characteristic calculation the more stringent comparison.
 
@@ -41,7 +41,7 @@ For $H=\log\Omega^2$ evaluate the unused $H_{uv}$ equation by interpolating $H_v
 | 192 | 0.1157 | 0.03923 | 0.1513 | 360.2 |
 | 384 | 0.02957 | 0.01018 | 0.03902 | 50.91 |
 
-The last velocity refinements give approximately second-order convergence. In the #377 review, removing the $1/\nu$ conversion also removed the apparent residual increase at 1.13. Its $p=8$ stop was a requested label cutoff. This distinction applies especially strongly to the exploratory run here. At $p=8.25$ the cold undivided maxima are 0.0644, 0.0132 and 0.00189 on 96, 192 and 384 cells. The finest divided maximum is 9.83e6. At that label the center is still contracting at about −0.0024485, with $\tau\simeq1.13185$. Increasing the label to 8.5 advances the finest clock only to 1.13194. The horizon-penetrating electrovac collar and the finite interior domain are distinct. These data give no continuation across a zero of the interior ingoing expansion and no sign at the cold vacuum turnaround clock 1.561023.
+The table gives raw 384-cell velocities. Second-order Richardson extrapolation gives −0.00435454 warm and −0.00249726 cold, consistent with the characteristic solvers in #376 and #377. Across those solvers the cold center mass is 2.682×10⁻⁸ at the precision supported by the roughly 5×10⁻¹² absolute spread. At 192 cells the vacuum undivided residuals are 0.118 warm and 0.217 cold, comparable to the loaded residuals. This diagnostic includes the error from discretizing the background. In the #377 review, removing the $1/\nu$ conversion also removed the apparent residual increase at 1.13. Its $p=8$ stop was a requested label cutoff. This distinction applies especially strongly to the exploratory run here. At $p=8.25$ the cold undivided maxima are 0.0644, 0.0132 and 0.00189 on 96, 192 and 384 cells. The finest divided maximum is 9.83e6. At that label the center is still contracting at about −0.0024485, with $\tau\simeq1.13185$. Increasing the label to 8.5 advances the finest clock only to 1.13194. The horizon-penetrating electrovac collar and the finite interior domain are distinct. These data give no continuation across a zero of the interior ingoing expansion and no sign at the cold vacuum turnaround clock 1.561023.
 
 ## Reproduction
 
