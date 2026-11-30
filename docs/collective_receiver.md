@@ -1,6 +1,8 @@
 # What does an antipodal return deliver to a passive receiver?
 
-A matched receiver takes the full redshifted energy of the incident mode, shared equally among its mouths. The antipodal pullback changes which pulse area achieves matching. Complete capture also occurs with an identity pullback at a different area. The incident action remains continuous throughout the experiment.
+**Ledger verdict: CONFIRMED for the registered rotating-frame linear checks.** The barrier experiment uses an ideal sequential handoff.
+
+In this model a matched receiver takes the full redshifted energy of the incident mode, shared equally among its mouths. The antipodal pullback changes which pulse area achieves matching. Complete capture also occurs with an identity pullback at a different area. The incident action remains continuous throughout the experiment.
 
 [Pre-run protocol](collective_receiver_protocol.md) · [Solver](../experiments/closure_ledger/antipodal_network/collective_receiver.py) · [Linear results, 864 cases](../experiments/closure_ledger/runs/20261130_collective_receiver/linear.csv) · [Barrier results, 36 cases](../experiments/closure_ledger/runs/20261130_collective_receiver/barriers.csv)
 
@@ -20,6 +22,8 @@ Here $s$ is the source with $|s|^2=J$, $o$ is the free escape port, and $c$ is t
 ## Receiver work
 
 In the rotating frame the contact is a Hermitian coupling of the field to each of N identical oscillators. During a pulse of unit rescaled duration the per-mouth strength is $2g_i\sin^2(\pi s')$. Neighbors have a conservative ring coupling proportional to the periodic discrete Laplacian. Equal illumination excites the uniform mode, on which that Laplacian vanishes. The solver evolves all N mouths, integrates the rate of change of the receiver Hamiltonian during the pulse, and compares it with the final stored energy including the ring term. The pulse turns off before readout. The initial receiver is empty. Switching does zero net work in this symmetric resonant solution, where the interaction expectation vanishes. Individual coupling strengths and the seam reflectivity are effective inputs.
+
+The number-conserving rotating-frame Hamiltonian is an input. At $k=8$ the original contact takes only two carrier cycles. For area $2\pi/3$ its peak collective coupling reaches one third of the carrier frequency. Keeping the counter-rotating position–position terms allows phase-dependent action changes and work by the switching agent. Exact capture and source-to-receiver action equality in this report apply to the specified rotating-frame model. The full-coupling comparison in the follow-up varies the contact duration at fixed area.
 
 Let θ be the area seen by the uniform mode. An independent rotating-mode solution gives $c=\cos\theta$ and the captured fraction
 
