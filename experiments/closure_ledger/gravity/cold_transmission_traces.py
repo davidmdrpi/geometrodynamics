@@ -29,6 +29,17 @@ def export(path, cells):
         np.savetxt(path/f'late_{label}_{cells}.csv', late, fmt='%.17g', delimiter=',', header=header)
 
 
+def export_fine_transport(path):
+    with np.load(path/'cone_3072_0.005_1.npz') as cone:
+        columns = ['v_R', 'p', 'dv_dp', 'ray_flux', 'center_flux', 'tau', 'U', 'mass']
+        late = (cone['v_R'] >= 799) & (cone['v_R'] <= 1382)
+        values = np.column_stack([cone[name][late] for name in columns])
+        squares = np.column_stack([cone[name][late]**2 for name in ('ray', 'center')])
+    np.savetxt(path/'late_transport_3072.csv', np.column_stack((values, squares)), fmt='%.17g',
+               delimiter=',', header=','.join(columns+['ray_partial_squared', 'center_partial_squared']))
+
+
 if __name__ == '__main__':
     for cells in (768, 1536, 3072):
         export(OUT/'extended', cells)
+    export_fine_transport(OUT/'extended')
