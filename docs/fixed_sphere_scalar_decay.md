@@ -50,6 +50,8 @@ At matched ray spacing 0.32, the successive changes in center mass are 3.231% an
 
 At the cold checkpoint, exact electrovac $U=-1.0121254652e-04$. The loaded correction at common spacing changes by 1.44% on the last exterior refinement. The finest interior replay gives +8.02287e-07, against the leading-order #375 prediction of +8.027e−7. The center is still contracting. Finite-grid differences measure sensitivity and do not bound the full continuum error.
 
+Using the three archived values at common spacing 0.32, the ratio of successive center-mass differences is 15.9587. A single-power Richardson estimate gives $2.6821800\times10^{-8}$, compared with the directly computed $2.6818177\times10^{-8}$ on the fine grid. The analogous ratio for the velocity correction is 8.4126 and gives $+8.04257\times10^{-7}$. The mass extrapolation uses the actual archived differences. It corrects the $2.68185\times10^{-8}$ extrapolation quoted in review. Three resolutions cannot independently certify the assumed single power.
+
 The maximum exterior mass-constraint defect on the final cold slice falls from about $1.00\times10^{-10}$ in the parent 1,536-cell run to $6.59\times10^{-12}$ at 3,072 cells.
 
 ## What the exponent can decide
