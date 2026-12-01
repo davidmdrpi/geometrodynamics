@@ -68,18 +68,58 @@ assembly behaves the same way.
   energy through the free port, which is the energy-accounting counterpart of the
   postselection.
 
-**Least action (S2) is deterministic, and it follows the hidden-port coupling rather
-than the Born weights.** D held in 133 of 150 cells. Its 17 failures share one cause:
-the arm that is cheapest to drive through the hidden port wins.
+**Least action (S2) follows the hidden-port coupling rather than the Born weights, and
+in 35 cells no least-action history exists** (corrected after #385; see the next
+section). D held in 133 of 150 cells. Its 17 failures share one cause: the arm that is
+cheapest to drive through the hidden port has the lower infimum.
 * **At χ = 0 and π/2, z = 3, J = 1** (all four configurations), the source alone leaves
   the illuminated arm just below the barrier (1.993 < 2), and w cannot reach that arm.
-  The minimal-action history therefore records in the arm the source never reaches,
-  where p_Born = 0, powered entirely by |w|² ≈ 1.0–1.34.
+  * Every admitted history records in the arm the source never reaches, where
+    p_Born = 0.
+  * The required action |w|² has an infimum of 1.0–1.33, which **no admitted history
+    attains**.
 * **In the unequal (4,36) assembly** the 36-mouth arm absorbs hidden-port energy more
-  efficiently. Least action picks it at χ = π/12 and π/6, where p_Born = 0.93 and 0.75
-  favour the other arm. Near balance it picks the 4-mouth arm, where p_Born = 0.498.
+  efficiently. It has the lower infimum at χ = π/12 and π/6, where p_Born = 0.93 and
+  0.75 favour the other arm. Near balance the 4-mouth arm is cheaper to leave firing,
+  with p_Born = 0.498. These four cells are genuine, attained minima.
 
-In every cell S2 gives frequencies of 0 or 1.
+Wherever S2 selects at all, it gives frequencies of 0 or 1.
+
+## Correction after #385: the strict threshold leaves no least-action history in 35 cells
+
+#385 proves in Lean, for #384's decoupled zero-angle endpoint, that the actions of
+exactly-one-record histories form the open ray (B/g, ∞). The infimum B/g exists, and no
+admitted history attains it.
+* **The endpoint value.** For (36,36) antipodal at χ = 0, z = 3, J = 1, I reproduce
+  B/g = 1.334493398459485. #384's archived 1.3349148 is the first firing grid point, an
+  upper bound 4.2×10⁻⁴ above it.
+* **The other cells.** I classified every cell post hoc
+  (`two_time_selection_attainment.py`, archived as `attainment.json`). The method
+  minimizes |w|² over the closure of each arm's admitted set, E_a ≥ B and E_other ≤ B,
+  and asks which constraint binds. This is a numerical classification, not a proof
+  beyond #385's endpoint.
+
+  | source alone gives | cells | least action |
+  |---|---|---|
+  | a single record | 96 | w = 0, attained |
+  | no record | 35 | **not attained**: the strict firing constraint E_a > B binds, as at #385's endpoint |
+  | a double | 37 | attained: the suppressed arm sits at E = B, which the strict rule treats as silent |
+
+* **The grid values are upper bounds** on the infima in every cell.
+* **The ranking of arms by infimum** matches #384's grid selection in all 54 untied
+  cells. The ties are equal-arm cells at χ = π/4.
+* **Gate D's 17 mismatches** split into 13 cells with no least-action history and 4
+  with an attained minimum.
+
+**What this changes.**
+* As a rule that selects one history, least action is **ill-posed in every cell where
+  the source alone gives no record**. Admitted histories approach the infimum from
+  above, but none is least.
+* The registered arm comparison, which arm has the smaller infimum, is unaffected.
+* The N failure is the same phenomenon in numerical form. The first firing grid point
+  approaches an unattained, or tightly bounded, infimum from above, so a relative
+  tolerance on it was the wrong check.
+* None of this changes the registered verdict, gate H or the measure-weighted results.
 
 ## What it means
 
