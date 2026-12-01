@@ -260,7 +260,7 @@ theorem actions_eq_Ioi {left gain barrier : ℝ} (hl : left ≤ barrier)
   constructor
   · rintro ⟨w, h, rfl⟩
     rcases h with h | h
-    · exact (hl.not_gt h.1).elim
+    · exact ((not_lt_of_ge hl) h.1).elim
     · exact (div_lt_iff₀ hg).2 (by simpa [mul_comm] using h.2)
   · intro hj
     change barrier / gain < j at hj
@@ -268,7 +268,7 @@ theorem actions_eq_Ioi {left gain barrier : ℝ} (hl : left ≤ barrier)
     have hw : ‖(Real.sqrt j : ℂ)‖ ^ 2 = j := by
       simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg j),
         Real.sq_sqrt hj0]
-    refine ⟨(Real.sqrt j : ℂ), Or.inr ⟨hl.not_gt, ?_⟩, hw⟩
+    refine ⟨(Real.sqrt j : ℂ), Or.inr ⟨(not_lt_of_ge hl), ?_⟩, hw⟩
     rw [hw, mul_comm gain]
     exact (div_lt_iff₀ hg).1 hj
 
