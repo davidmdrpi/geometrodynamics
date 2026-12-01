@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Two-time single-record selection on #382's splitter (pre-registered at
+  `4aa166e`; `docs/two_time_selection.md`): **UNRESOLVED_NUMERICALLY** under the
+  registered rules. Gate N failed only on 3 tiny least-action magnitudes (2.6%
+  against 1%); probabilities are stable to 2.5e-4 and no selection changes.
+  - Measure-weighted selection over a hidden orthogonal-port input fails the Born
+    gate for every prior and sigma2 (best maximum deviation 0.25 against 0.02). It
+    gives a step at small priors and flat frequencies at large ones.
+  - Admitted records are often powered by the hidden port: 100% at a balanced split.
+  - Least action follows hidden-port coupling, not Born weights (the registered
+    prediction D fails in 17 of 150 cells).
+  - After #385's Lean result (post hoc): with strict pointers, no least-action
+    history exists in the 35 cells where the source alone gives no record. The
+    infimum is unattained. 13 of D's 17 mismatches are such cells.
 - Two classical throats and the tensor product (note, not pre-registered;
   `docs/two_throat_nogo.md`; corrected after review). On S³_A × S³_B with
   intensity-only setting loads:
