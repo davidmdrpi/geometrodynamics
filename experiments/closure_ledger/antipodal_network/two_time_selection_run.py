@@ -162,9 +162,16 @@ def markdown(rep):
     return "\n".join(L)
 
 
+def plain(x):
+    """JSON fallback for numpy scalars (the first run failed here, before writing any output)."""
+    if isinstance(x, np.generic):
+        return x.item()
+    raise TypeError(type(x))
+
+
 def main():
     rep = run()
-    (OUT/"probe.json").write_text(json.dumps(rep, indent=1)+"\n")
+    (OUT/"probe.json").write_text(json.dumps(rep, indent=1, default=plain)+"\n")
     (OUT/"probe.md").write_text(markdown(rep))
     print(markdown(rep))
 
