@@ -91,3 +91,12 @@ low-frequency one. It does not change the branch decision.
 * An E₀-recovering mechanism, if BAM has one, would have to come from energy exchange
   with dynamical throats or absorbers. That is not tested here, and it would then have
   to face the cosmological constraints (FIRAS, T(z)) directly.
+
+**The receiver end, added after the verdict.** #381 and #382 take up the receiver half
+of the question, with passive mouth assemblies on a single sewn harmonic. Their answer
+agrees with this one.
+* A matched receiver takes J·ω_obs, the redshifted energy. In #381's z = 3 budget the
+  emitter supplies 8, the receiver gains 2 and the background does −6.
+* With full (non-rotating-frame) coupling over a two-cycle contact, the action changes
+  by about ±10%, from switching work. That is far from the factor 1 + z that recovering
+  E₀ would need.
