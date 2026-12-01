@@ -241,6 +241,64 @@ theorem exchanged_history_witness (θ : ℝ) :
   obtain ⟨h,r,l⟩ := closed_history_witness θ
   exact ⟨fun z hz => (lift_visits z hz).symm ▸ (h z hz).2, r, l⟩
 
+namespace HiddenPort
+
+/-- A decoupled splitter endpoint: the left energy is fixed and the right
+energy is proportional to the hidden input's action. Both clicks are strict. -/
+def single (left gain barrier : ℝ) (w : ℂ) : Prop :=
+  (barrier < left ∧ ¬ barrier < gain * ‖w‖ ^ 2) ∨
+  (¬ barrier < left ∧ barrier < gain * ‖w‖ ^ 2)
+
+/-- Image in action space of the admitted complex input histories. -/
+def actions (left gain barrier : ℝ) : Set ℝ :=
+  {j | ∃ w : ℂ, single left gain barrier w ∧ ‖w‖ ^ 2 = j}
+
+theorem actions_eq_Ioi {left gain barrier : ℝ} (hl : left ≤ barrier)
+    (hg : 0 < gain) (hb : 0 ≤ barrier) :
+    actions left gain barrier = Ioi (barrier / gain) := by
+  ext j
+  constructor
+  · rintro ⟨w, h, rfl⟩
+    rcases h with h | h
+    · exact (hl.not_gt h.1).elim
+    · exact (div_lt_iff₀ hg).2 (by simpa [mul_comm] using h.2)
+  · intro hj
+    change barrier / gain < j at hj
+    have hj0 : 0 ≤ j := (div_nonneg hb hg.le).trans hj.le
+    have hw : ‖(Real.sqrt j : ℂ)‖ ^ 2 = j := by
+      simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg j),
+        Real.sq_sqrt hj0]
+    refine ⟨(Real.sqrt j : ℂ), Or.inr ⟨hl.not_gt, ?_⟩, hw⟩
+    rw [hw, mul_comm gain]
+    exact (div_lt_iff₀ hg).1 hj
+
+/-- The strict threshold gives a sharp lower bound and no least admitted action. -/
+theorem strict_endpoint {left gain barrier : ℝ} (hl : left ≤ barrier)
+    (hg : 0 < gain) (hb : 0 ≤ barrier) :
+    IsGLB (actions left gain barrier) (barrier / gain) ∧
+    ¬ ∃ j, IsLeast (actions left gain barrier) j := by
+  rw [actions_eq_Ioi hl hg hb]
+  set c := barrier / gain
+  constructor
+  · constructor
+    · intro j hj
+      exact le_of_lt hj
+    · intro b hbound
+      by_contra! hlt
+      have hm : (c+b)/2 ∈ Ioi c := by change c < (c+b)/2; linarith
+      have hle : b ≤ (c+b)/2 := hbound hm
+      linarith
+  · rintro ⟨j, hj, hbound⟩
+    change c < j at hj
+    have hm : (c+j)/2 ∈ Ioi c := by change c < (c+j)/2; linarith
+    have hle : j ≤ (c+j)/2 := hbound hm
+    linarith
+
+end HiddenPort
+
+#print axioms HiddenPort.actions_eq_Ioi
+#print axioms HiddenPort.strict_endpoint
+
 #print axioms exchanged_history_witness
 #print axioms ae_fixed_of_operational
 #print axioms phaseOnly_twice
