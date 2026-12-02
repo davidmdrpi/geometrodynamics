@@ -74,6 +74,8 @@ class CharacteristicLine:
         u = q_end[:, :1]+cumulative_trapezoid(left-right, distance, axis=1, initial=0.)
         v = left+right
         def project(field):
+            if modes == 0:
+                return np.empty((len(field), 0))
             return simpson(field[:, None, :]*self.phi[None, :modes, :], x=self.x, axis=-1)
         final = np.column_stack((project(u/LENGTH), project(v)))
         if record:

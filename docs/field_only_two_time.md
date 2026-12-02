@@ -31,6 +31,8 @@ The positive precursor occurs with, and also without, the spatial flip. The reta
 
 For exact identity the global angles obey $q_+(\eta)=q_-(2\pi-\eta)$, so the required early velocity is $-\dot q_+(\eta)$. We compared this with $\dot q_-(2\pi-\eta)$ for $3.62\leq\eta\leq3.92$ (partner times approximately 2.363 to 2.663). A perfect waveform has gain +1 and relative RMS error zero. A quiet partner has gain 0 and relative RMS error 1. The independent characteristic calculation gives **−0.125 and 1.225**. Thus fitting the two field cuts reduced the peak positional residual but made the velocity mismatch in this particular window larger than the silent-partner benchmark.
 
+**Registered ledger status: UNRESOLVED_NUMERICALLY.** The characteristic refinement below is a post hoc check.
+
 ## Resolution and physical accounting
 
 Over more than twenty line transits, dispersion of the spatial grid matters for the field selected by the two cuts. The registered primary distances on 64, 128 and 256 cells were 0.000583973, 0.000352385 and 0.000317235 rad. The last change, $3.52\times10^{-5}$ rad, exceeds the $10^{-6}$ refinement trigger. Numerical closure of the four projections alone would give a misleading impression of accuracy.
@@ -41,9 +43,11 @@ At finest characteristic resolution the largest pre-turnaround A− speed is 0.0
 
 The selected initial data already carry **$3.09\times10^{-6}$ of field energy per unit mouth mass and $-1.227\times10^{-4}$ of signed momentum**, against a later applied impulse of $+4.637\times10^{-4}$. Both mouths start at rest. The boundary condition selects an incoming internal history with a momentum bias. Given those initial data, ordinary forward evolution produces the precursor. This experiment provides no independent preparation mechanism for that history.
 
-At unit impedance the time-boundary model roughly halves the retarded positional error. The narrower physical requirement is equality of the two total endpoint forces at reflected times: differentiating the velocity relation in canonical momenta gives $\dot p_+(\eta)=\dot p_-(2\pi-\eta)$. How a throat or a dynamical exterior source could supply this relation remains open.
+The pairing-specific signed gain is −0.125 against the required +1. The initial negative line momentum offsets part of the applied impulse, so a smaller maximum displacement alone cannot establish improved pairing. The narrower physical requirement is equality of the two total endpoint forces at reflected times: differentiating the velocity relation in canonical momenta gives $\dot p_+(\eta)=\dot p_-(2\pi-\eta)$. How a throat or a dynamical exterior source could supply this relation remains open.
 
 ## Replay
+
+The original same-environment replay was byte-identical. The review reproduced the CSV exactly on NumPy 2.5.3 and SciPy 1.18.1, with last-digit changes in the JSON diagnostics.
 
 From the root of this branch, make #386's original tracker importable:
 
