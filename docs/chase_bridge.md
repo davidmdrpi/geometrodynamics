@@ -19,7 +19,7 @@ $$
 \psi_T(t,r)=\frac{F(t-T-r)-F(t-T+r)}{\sin r},\qquad
 \psi_T(t,0)=-2F'(t-T).
 $$
-Use $F(s)=\sin^4(\pi s/0.14)$ on $0<s<0.14$ and zero elsewhere. This expression and its periodic images give a free closed-sphere solution. Within each sampled neighborhood and time window, the displayed image suffices. The earlier antipodal launch of the chase begins at $\eta=2.7+0.8-\pi>0$. The prescribed E pulse is one radian from the chase center. Its outgoing part is the only E image reaching the probes. The incoming chase is independent initial data, and the probe does not derive its amplitude from a future absorber.
+Use $F(s)=\sin^4(\pi s/0.14)$ on $0<s<0.14$ and zero elsewhere. This expression and its periodic images give a free closed-sphere solution. Within each sampled neighborhood and time window, the displayed image suffices. The earlier antipodal launch of the chase begins at $\eta=2.7+0.8-\pi\simeq0.3584$, before the sampled #386 tracker interval begins at $\pi/6$. The dust scale factor there is about 0.0635, so the physical energy of a freely propagating conformal flash is roughly 16 times its energy at $a=1$. The prescribed E pulse is one radian from the chase center. Its outgoing part is the only E image reaching the probes. The incoming chase is independent initial data, and the probe does not derive its amplitude from a future absorber.
 
 A thin spherical mouth of angular radius $b=0.08$ acts on the angular mean velocity $D$ on its surface. For the matched load $j=2D$, and the outgoing radial field obeys $u_{tt}-u_{rr}=-\sin b\,j(t)\delta(r-b)$. Before a second exterior wrap, direct retarded integration at the shell gives
 $$
@@ -44,6 +44,8 @@ For E alone, integrate through $t=3.1$ in the forward cap with direction cosine 
 This is a finite-radius scalar flux comparison. The forward cap deficit includes angular redistribution. The lossless reflector has the deeper shadow in this configuration. Attributing the shadow solely to absorption would assign energy to a terminal receiving none.
 
 All eight registered checks passed in the seven configurations. The largest full-sphere energy residual was below $1.84\times10^{-8}$ of one flash energy. The largest change in the registered integrated outputs under joint time/angular refinement was $4.08\times10^{-5}$. The figure is drawn from the 0.01-spaced archive samples; the reported integrals use the full 0.0005 grid.
+
+The JSON and CSV reproduce byte-for-byte in the reviewed replay. The archived SVG was rendered with Matplotlib 3.10.8 and its paths vary with the rendering version.
 
 The line models an initially empty, one-way, matched transfer to a future terminal. Its delay, lack of reflection and coupling are inputs. Here E contacts M after turnaround, so identifying that future terminal with the #386 time-reflected image of the contact would even give the wrong time ordering. The #386 tangent reversal was a control on prescribed trajectories. A recoil test would need freely moving mouths, directional stress and local four-momentum balance at both vertices. This calculation supplies no evidence for passage through the inner horizon studied in #380.
 
