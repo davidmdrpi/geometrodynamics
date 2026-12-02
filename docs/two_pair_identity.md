@@ -14,7 +14,7 @@ $$
 ds^2=a^2(-d\eta^2+d\Omega_3^2),\qquad a=1-\cos\eta,\qquad t=\eta-\sin\eta .
 $$
 
-The universe turns around at $\eta=\pi$. The run starts at $\pi/6$ and ends at $11\pi/6$, avoiding the singular endpoints of this dust background. We choose the involution $J(\eta,X,q)=(2\pi-\eta,-X,-q)$. Reflection preserves the scale factor. Antipodal inversion preserves the round metric. Thus J is an isometry, and applying it twice returns the original event and orientation tag. On the cover A+, A−, B+, B− have separate trajectories. The quotient interprets the two lifts of each pair as a single history. Charge conjugation and the choice of J are inputs.
+The universe turns around at $\eta=\pi$. The run starts at $\pi/6$ and ends at $11\pi/6$, avoiding the singular endpoints of this dust background. We choose the involution $J(\eta,X,q)=(2\pi-\eta,-X,-q)$. Reflection preserves the scale factor. Antipodal inversion preserves the round metric. Thus J is an isometry, and applying it twice returns the original event and orientation tag. On the cover A+, A−, B+, B− have separate trajectories. The quotient interprets the two lifts of each pair as a single history. J acts freely since no point of the unit sphere satisfies X = −X. The quotient is smooth and reverses time orientation around the identified loop. Charge conjugation and the choice of J are inputs.
 
 For conserved momentum per unit rest mass $P$, the comoving observer measures speed $v=P/\sqrt{a^2+P^2}$. On the unit three-sphere in four embedding coordinates the evolution is
 
@@ -34,7 +34,7 @@ At each slice the tracker receives the four positions and orientation signs. It 
 | Largest generic error if compared at the same time | 2.94510 rad |
 | Largest reflected-time error after reversing only B−'s tangent | 2.94510 rad |
 
-In the broken control the nearest assignment still returns the original names on all slices. Its absolute residual rejects that pairing. A tracker reporting only the nearest name would have missed this failure.
+The last two rows coincide by construction. For the reversed B− tangent, the reflected-time distance equals the same-time distance of the correctly paired B trajectory. In the broken control the nearest assignment still returns the original names on all slices. Its absolute residual rejects that pairing. A tracker reporting only the nearest name would have missed this failure.
 
 ## Which mouth lies at the first null focus?
 
@@ -47,9 +47,11 @@ For generic moving data, each of the two positive mouths illuminates its own neg
 | A+ at π/3 | 4π/3 | B− | 0.41336 rad | 1/3 |
 | B+ at 2π/3 | 5π/3 | A− | 0.61740 rad | 3 |
 
-Both crossed arrivals lie within $4\times10^{-12}$ rad of the indicated mouth. The two ratios follow from $\omega_r/\omega_e=a_e/a_r$ for comoving measurements. They are reciprocal because J reverses the scale-factor history. A particular moving mouth's frequency also depends on the ray direction through Doppler factors. The crossed geometry was chosen as a positive control. These worldlines and null rays establish incidence only. They supply no absorption probability, mouth recoil, energy exchange or traversable-throat solution.
+Both crossed arrivals lie within $4\times10^{-12}$ rad of the indicated mouth. The two ratios follow from $\omega_r/\omega_e=a_e/a_r$ for comoving measurements. They are reciprocal because J reverses the scale-factor history. The conformal scalar field test in [#383](https://github.com/davidmdrpi/geometrodynamics/pull/383) measures the corresponding comoving energy ratios. A particular moving mouth's frequency also depends on the ray direction through Doppler factors. The crossed geometry was chosen as a positive control. These worldlines and null rays establish incidence only. They supply no absorption probability, mouth recoil, energy exchange or traversable-throat solution.
 
 ## Reproduce
+
+The JSON and two CSV files reproduce byte-for-byte in the reviewed replay. The archived SVG was rendered with Matplotlib 3.10.8 and its paths vary with the rendering version.
 
 [Pre-run protocol](two_pair_identity_protocol.md) · [Inputs and diagnostics](../experiments/closure_ledger/runs/20261202_two_pair_identity/summary.json) · [Every flash and both candidate distances](../experiments/closure_ledger/runs/20261202_two_pair_identity/flashes.csv) · [Worldline samples](../experiments/closure_ledger/runs/20261202_two_pair_identity/worldlines.csv)
 
