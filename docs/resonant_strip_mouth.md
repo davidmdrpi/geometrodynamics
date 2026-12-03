@@ -1,6 +1,6 @@
 # Can a contracting mouth radiate and recoil through one field interaction?
 
-**Yes for the beginning of the release. The registered full-kick gate fails.** B's loaded oscillator transfers 10% of its action at conformal time 4.91052, with angular impulse −0.002497. In the primary run there is no release switch and the two propagation directions have equal coupling weights. By the time #391 would have emitted its full packet, B has lost 13.47% of its action and acquired −0.003365 impulse. That is 99.93% of the momentum expected for this released share in the intended direction. The target for the *whole* event was −0.025.
+**The reciprocal moving mouth releases action with the intended impulse per share. The first-90%-depletion full-kick criterion has incompatible source-only targets in this spectral band.** B's loaded oscillator transfers 10% of its action at conformal time 4.91052, with angular impulse −0.002497. In the primary run there is no release switch and the two propagation directions have equal coupling weights. By the time #391 would have emitted its full packet, B has lost 13.47% of its action and acquired −0.003365 impulse. That is 99.93% of the momentum expected for this released share in the intended direction. The target for the *whole* event was −0.025.
 
 ![Released action, angular field sectors and B impulse](../experiments/closure_ledger/runs/20261203_resonant_strip_mouth/exchange.svg)
 
@@ -47,6 +47,14 @@ At the old emission time, the positive angular modes carry 13.462% of initial ac
 | $g=48$ | 99.995% | First reaches 90% at 5.59152 with impulse −0.008193 |
 
 Even the stronger coupling misses the joint gate: −0.008193 gives only 32.8% of the required −0.025 at first 90% depletion, and the mouth positions have already crossed. None of the registered physical runs supplies a full directed #391 emission. Motion and contraction do yield a temporarily directional release from a reciprocal aperture. Deriving the loaded internal state, spectrum and port coupling from geometry, retaining the selected direction long enough, and recovering a timely reflection/catch are still open.
+
+## Gate accounting and reunion convention
+
+With A disabled, total angular momentum gives $\Delta p_B=-\sum j|f_{nj}|^2$. At exactly 90% source depletion, the largest possible field momentum is $0.9(1048/1024)K=0.921094K$. The registered source criterion requires at least $0.95K$. A first-90% crossing cannot meet that source-only criterion even with all emitted action at the largest positive wavenumber. In the coupled two-mouth calculation the conserved quantity bounds the sum $\Delta p_A+\Delta p_B$; any claim about B alone must also account for A's impulse.
+
+The meaningful source measurements are impulse per released share and simultaneous release and recoil by a specified deadline. The stronger-coupling run's measured impulse at first 90% is only $0.3277K$, so the observed directional shortfall is substantial even within this bound. The [independent source test in #394](discharge_reflection.md) checks the joint deadline criterion and finds a transient pass at supplied coupling 96.
+
+The primary table above uses the evolved coupled-run reunion at 5.23863975. #394 samples the archived #391 reunion at 5.23598776. Those distinct deadlines explain the small difference between the reported 27.44% and 27.42% depletion.
 
 ## Numerical checks
 

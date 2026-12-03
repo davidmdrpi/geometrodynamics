@@ -1,6 +1,6 @@
 # Where B's emitted field meets A
 
-In the four-transverse-mode scalar strip, the strong source discharges at the right place and time to put a field maximum at the edge of A's angular aperture. Most of the action moves too slowly in angle to overtake A. The primary moving load collects **7.168%** of the initial action by positional reunion. The pre-registered 90% gate fails for both source couplings.
+**At the strong-source emission deadline, 81.89% of B's initial action occupies transverse modes slower than A. Only the ground band can feed the overtaking load at the three reported events.** The field maximum lies at the edge of A's angular aperture. The primary moving load collects **7.168%** of the initial action by positional reunion. The pre-registered 90% gate fails for both source couplings.
 
 ![Strong-source spacetime profile](../experiments/closure_ledger/runs/20261203_emitted_packet_profile/g96_profile.svg)
 
@@ -20,6 +20,35 @@ B's optical center passes A at 4.914254. Primary collection peaks at 4.915138 at
 
 The position peak lies at the angular edge to within the grid resolution. The finite window covers only the outer quarter of the strip. At emission the overtaking field by itself has 2.603% of the initial action in that window. Projected and unprojected window densities include different interference terms and need not be ordered. The peak offsets and window overlaps use event snapshots within one time step. The collected fractions use interpolation to the deadlines and, in the loaded run, its own reunion at 5.235563.
 
+## Structural restriction and cumulative supply
+
+The modal group speeds at $j=1024$ are 1, 0.8523, 0.6317 and 0.4774 for $n=0,1,2,3$. A's emission speed is 0.8921. Across the entire retained positive band, $1000\le j\le1048$, the excited modes are excluded at emission, reflection and reunion. Increasing the load rate or width leaves that instantaneous exclusion intact. A port that preferentially excites the ground mode would directly address this bottleneck. Reducing the strip thickness at fixed $j$ further slows the excited modes, while also changing their source detuning.
+
+The review proposed treating the transparent 17.518% ground-mode occupation at emission as a rate-independent cumulative collection ceiling. That occupation does not establish such a bound. The projector changes with A's speed and B remains coupled. At turnaround A moves at 0.6189, so some excited modes are initially admitted. All retained $n=2$ modes cease overtaking by 3.615768 and all $n=1$ modes by 4.767582.
+
+For an instantaneous selector $P$, let $N_P=f^\dagger P f/I_0$, let $C$ denote collected action divided by $I_0$, and let $\dot f_B$ denote the source interaction. The exact differential accounting away from selector jumps is
+$$
+\frac{d}{d\eta}(N_P+C)
+=\frac{2\operatorname{Re}(f^\dagger P\dot f_B)}{I_0}
++\frac{f^\dagger\dot P f}{I_0}.
+$$
+At a discrete selector change, the corresponding finite jump replaces the last term. The identity follows because free propagation commutes with $P$ and the loss generator is $-\kappa PMP/2$. A cumulative bound must use source transfer integrated over time, with the selector changes included. Loss changes the source evolution through the field. The primary loaded run already has $N_P+C=17.576\%$ at emission, compared with the transparent occupation 17.518%. The rate-128 control gives 17.752%. These sums include earlier collection and cannot be identified with a fixed emitted pulse share.
+
+Thus the registered 90% collection test fails for the runs and controls reported here. The excited-band exclusion at the three deadlines is structural. A universal 90% exclusion over arbitrary rates and widths has not been established.
+
+## Reunion conventions
+
+| Name used here | Conformal time | Dynamics |
+| --- | ---: | --- |
+| Archived reunion | 5.23598776 | #391 prescribed event sequence, also used by #394 and #395 |
+| Coupled primary reunion | 5.23863975 | #393, both mouth oscillators active at coupling 24 |
+| Transparent reunion, coupling 24 | 5.23863964 | #396, B active and free A |
+| Transparent reunion, coupling 96 | 5.23556995 | #396, B active and free A |
+| Loaded reunion, coupling 24 | 5.23864065 | #396, primary load |
+| Loaded reunion, coupling 96 | 5.23556293 | #396, primary load |
+
+Each row of the receiver-controls table uses that run's own evolved reunion. The `archive_reunion` JSON field instead samples the fixed #391 deadline. B's excitation changes its mass and recoil, and the load can alter that excitation through the field.
+
 ## Receiver controls
 
 | Source or load | Collected by nominal reflection | Collected by evolved reunion |
@@ -33,7 +62,7 @@ The position peak lies at the angular edge to within the grid resolution. The fi
 | Prepared ground-mode packet, B off | 76.850% | 85.979% |
 | Empty source and strip | 0% | 0% |
 
-The strong primary first reaches 1% at 4.910399. Neither primary reaches 10%. Admitting positive modes that A can overtake substantially increases collection. That change tests the receiver's direction of incidence. Even the intentionally focused calibration pulse falls short of 90% at this rate and aperture. Its 85.979% finite-load collection and #395's 60.302% free point crossing are distinct observables. A 90% failure for B alone would be inconclusive about the best possible collector.
+The strong primary first reaches 1% at 4.910399. Neither primary reaches 10%. Admitting positive modes that A can overtake substantially increases collection. That change tests the receiver's direction of incidence. Absorption of a positive-$j$ mode transfers positive canonical momentum from either side. For the subsequent same-transverse-channel elastic reflection, however, the rest-frame incident momentum is proportional to $j-v_A\Omega$. A slower mode meets A's leading face and has negative rest-frame momentum. Reversal gives A a negative impulse, opposite #391's required positive reflection kick. This explains the overtaking selector and prevents treating the 52.326% absorption result as the desired reflection-and-catch event. Transverse mode conversion or inelastic scattering requires its own energy and momentum calculation. Even the intentionally focused calibration pulse falls short of 90% at this rate and aperture. Its 85.979% finite-load collection and #395's 60.302% free point crossing are distinct observables. A 90% failure for B alone would be inconclusive about the best possible collector.
 
 ## Model and verification
 

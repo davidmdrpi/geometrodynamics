@@ -2,6 +2,8 @@
 
 The short return is the limiting leg of [#391](https://github.com/davidmdrpi/geometrodynamics/pull/391). A finite flat handle readily gives reciprocal sub-$\pi$ flights, with a calculable angular momentum at each mouth. Its primary return requires conformal normal length $L\leq0.0012713$ to retain 99% of the original angular momentum per unit energy at the archived spatial endpoints. A warped handle can carry the full ratio at both mouths on one direct passage. A single stationary direct branch with that ratio still cannot reproduce the two different archived flight times.
 
+**Registered replacement criterion: FAILED.** At full axial projection a finite static handle in the axisymmetric optical class tested here cannot reproduce #391's direct, monotone flights. Its transit time is fixed by the radial profile and |b|, whereas #391's sliding ports on a one-dimensional arm give two unequal flight times. Angular motion of ports at fixed radial ends is already included in the finite-strip test. Changing the radial endpoints, optical geometry, or branch would change the test. Even at the smallest positive length tested, L = 0.001, the primary return takes 0.008978 instead of 0.008922 (about 0.63% longer at fixed spatial destinations).
+
 ## The metric and the measured quantity
 
 Take the effective metric on a handle to be
