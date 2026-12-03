@@ -52,7 +52,7 @@ Even the stronger coupling misses the joint gate: −0.008193 gives only 32.8% o
 
 With A disabled, total angular momentum gives $\Delta p_B=-\sum j|f_{nj}|^2$. At exactly 90% source depletion, the largest possible field momentum is $0.9(1048/1024)K=0.921094K$. The registered source criterion requires at least $0.95K$. A first-90% crossing cannot meet that source-only criterion even with all emitted action at the largest positive wavenumber. In the coupled two-mouth calculation the conserved quantity bounds the sum $\Delta p_A+\Delta p_B$; any claim about B alone must also account for A's impulse.
 
-The meaningful source measurements are impulse per released share and simultaneous release and recoil by a specified deadline. The stronger-coupling run's measured impulse at first 90% is only $0.3277K$, so the observed directional shortfall is substantial even within this bound. The [independent source test in #394](discharge_reflection.md) checks the joint deadline criterion and finds a transient pass at supplied coupling 96.
+The meaningful source measurements are impulse per released share and simultaneous release and recoil by a specified deadline. The stronger-coupling run's measured impulse at first 90% is only $0.3277K$, so the observed directional shortfall is substantial even within this bound. The [independent source test in #394](https://github.com/davidmdrpi/geometrodynamics/pull/394) checks the joint deadline criterion and finds a transient pass at supplied coupling 96.
 
 The primary table above uses the evolved coupled-run reunion at 5.23863975. #394 samples the archived #391 reunion at 5.23598776. Those distinct deadlines explain the small difference between the reported 27.44% and 27.42% depletion.
 
