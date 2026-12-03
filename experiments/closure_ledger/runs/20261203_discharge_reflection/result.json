@@ -1,0 +1,600 @@
+{
+  "source": {
+    "g12_16384": {
+      "deadlines": {
+        "emission": {
+          "released": 0.03138089604300326,
+          "positive": 0.031358577587464194,
+          "negative": 2.2318454027253164e-05,
+          "B_impulse": -0.0007838739170694572,
+          "peak_released": 0.03138089604300326,
+          "joint_hit": false
+        },
+        "reflection": {
+          "released": 0.0473920835425616,
+          "positive": 0.04736607985911981,
+          "negative": 2.6003681924940227e-05,
+          "B_impulse": -0.0011841876108566731,
+          "peak_released": 0.0473920835425616,
+          "joint_hit": false
+        },
+        "reunion": {
+          "released": 0.08680204324485882,
+          "positive": 0.08531962925788597,
+          "negative": 0.0014824139852076255,
+          "B_impulse": -0.0020961260568598482,
+          "peak_released": 0.10021946864264053,
+          "joint_hit": false
+        }
+      },
+      "first_joint_eta": null,
+      "first90": null,
+      "impulse_at_90": null,
+      "directed_fraction_at_90": null,
+      "action_error": 2.131905763036457e-12,
+      "p_error": 1.7174136350746823e-14
+    },
+    "g24_16384": {
+      "deadlines": {
+        "emission": {
+          "released": 0.13474761662729012,
+          "positive": 0.13466490639373424,
+          "negative": 8.271023230060841e-05,
+          "B_impulse": -0.0033662887382232966,
+          "peak_released": 0.13474761662729012,
+          "joint_hit": false
+        },
+        "reflection": {
+          "released": 0.20086107102163425,
+          "positive": 0.20077283903797558,
+          "negative": 8.823198239693197e-05,
+          "B_impulse": -0.005019555100019722,
+          "peak_released": 0.20086107102163425,
+          "joint_hit": false
+        },
+        "reunion": {
+          "released": 0.27418184245496624,
+          "positive": 0.27003546554317737,
+          "negative": 0.004146376910372982,
+          "B_impulse": -0.006649487661553399,
+          "peak_released": 0.3204920799529245,
+          "joint_hit": false
+        }
+      },
+      "first_joint_eta": null,
+      "first90": null,
+      "impulse_at_90": null,
+      "directed_fraction_at_90": null,
+      "action_error": 1.6101009414626333e-12,
+      "p_error": 1.143096034494917e-14
+    },
+    "g24_32768": {
+      "deadlines": {
+        "emission": {
+          "released": 0.13475032324574898,
+          "positive": 0.1346663846537675,
+          "negative": 8.393858923795851e-05,
+          "B_impulse": -0.0033662947513534197,
+          "peak_released": 0.13475032324574898,
+          "joint_hit": false
+        },
+        "reflection": {
+          "released": 0.2008656879238673,
+          "positive": 0.2007751458407887,
+          "negative": 9.054208032165044e-05,
+          "B_impulse": -0.005019555413498443,
+          "peak_released": 0.2008656879238673,
+          "joint_hit": false
+        },
+        "reunion": {
+          "released": 0.2741846111314243,
+          "positive": 0.27003642326406596,
+          "negative": 0.004148187864257258,
+          "B_impulse": -0.006649466287021698,
+          "peak_released": 0.320497439858748,
+          "joint_hit": false
+        }
+      },
+      "first_joint_eta": null,
+      "first90": null,
+      "impulse_at_90": null,
+      "directed_fraction_at_90": null,
+      "action_error": 3.5602076842167207e-12,
+      "p_error": 1.5152905727366703e-14
+    },
+    "g48_16384": {
+      "deadlines": {
+        "emission": {
+          "released": 0.5745164907149359,
+          "positive": 0.5743092164201591,
+          "negative": 0.00020727429650153103,
+          "B_impulse": -0.014358363232809897,
+          "peak_released": 0.5745164907149359,
+          "joint_hit": false
+        },
+        "reflection": {
+          "released": 0.5538254796297691,
+          "positive": 0.5536111651902788,
+          "negative": 0.00021431444121832916,
+          "B_impulse": -0.013838018722866177,
+          "peak_released": 0.5963286944557826,
+          "joint_hit": false
+        },
+        "reunion": {
+          "released": 0.6233032767540553,
+          "positive": 0.6137737225222443,
+          "negative": 0.009529554233674912,
+          "B_impulse": -0.015119683172006404,
+          "peak_released": 0.7192312634323668,
+          "joint_hit": false
+        }
+      },
+      "first_joint_eta": null,
+      "first90": 5.591514836627644,
+      "impulse_at_90": -0.008193758998869352,
+      "directed_fraction_at_90": 0.3641670666164156,
+      "action_error": 1.9945156637390937e-12,
+      "p_error": 8.065596801554165e-15
+    },
+    "g72_16384": {
+      "deadlines": {
+        "emission": {
+          "released": 0.7674595654476702,
+          "positive": 0.7672155378483195,
+          "negative": 0.0002440275998550817,
+          "B_impulse": -0.019182681146666415,
+          "peak_released": 0.8322405764283656,
+          "joint_hit": false
+        },
+        "reflection": {
+          "released": 0.918620869087348,
+          "positive": 0.9185150342899672,
+          "negative": 0.00010583479788589084,
+          "B_impulse": -0.022971444978991593,
+          "peak_released": 0.918620869087348,
+          "joint_hit": false
+        },
+        "reunion": {
+          "released": 0.8348570118203658,
+          "positive": 0.8227543339070746,
+          "negative": 0.012102677913828156,
+          "B_impulse": -0.020297008090202517,
+          "peak_released": 0.9290436385245098,
+          "joint_hit": false
+        }
+      },
+      "first_joint_eta": null,
+      "first90": 4.923528454164515,
+      "impulse_at_90": -0.022504461747314283,
+      "directed_fraction_at_90": 1.0001982998806347,
+      "action_error": 5.744016373654404e-13,
+      "p_error": 1.421779360910591e-14
+    },
+    "g72_32768": {
+      "deadlines": {
+        "emission": {
+          "released": 0.7674149603931789,
+          "positive": 0.7671647713099662,
+          "negative": 0.00025018908553435743,
+          "B_impulse": -0.019181256319903393,
+          "peak_released": 0.8322437975840764,
+          "joint_hit": false
+        },
+        "reflection": {
+          "released": 0.9186161223151614,
+          "positive": 0.9185044847955752,
+          "negative": 0.00011163752190961743,
+          "B_impulse": -0.022971039390725437,
+          "peak_released": 0.9186161223151614,
+          "joint_hit": false
+        },
+        "reunion": {
+          "released": 0.8348576808921144,
+          "positive": 0.8227471465991685,
+          "negative": 0.012110534295337318,
+          "B_impulse": -0.020296639196301355,
+          "peak_released": 0.9290573804890249,
+          "joint_hit": false
+        }
+      },
+      "first_joint_eta": null,
+      "first90": 4.923529991043881,
+      "impulse_at_90": -0.022504248565460804,
+      "directed_fraction_at_90": 1.0001888251315911,
+      "action_error": 2.43235986907564e-12,
+      "p_error": 1.2330414467243145e-14
+    },
+    "g96_16384": {
+      "deadlines": {
+        "emission": {
+          "released": 0.9941764854273819,
+          "positive": 0.9941045092131061,
+          "negative": 7.19762137802508e-05,
+          "B_impulse": -0.024866620209051143,
+          "peak_released": 0.9941764854273819,
+          "joint_hit": true
+        },
+        "reflection": {
+          "released": 0.8722661718580418,
+          "positive": 0.8719506081155626,
+          "negative": 0.0003155637419839802,
+          "B_impulse": -0.021811499629329573,
+          "peak_released": 0.9945338082394776,
+          "joint_hit": true
+        },
+        "reunion": {
+          "released": 0.940065140776391,
+          "positive": 0.9328473794498512,
+          "negative": 0.007217761326049147,
+          "B_impulse": -0.0231923881084108,
+          "peak_released": 0.9945338082394776,
+          "joint_hit": true
+        }
+      },
+      "first_joint_eta": 4.894165703749138,
+      "first90": 4.891635775356,
+      "impulse_at_90": -0.02250103911946271,
+      "directed_fraction_at_90": 1.0000461830872316,
+      "action_error": 4.965472477636013e-13,
+      "p_error": 2.4077961846558082e-14
+    },
+    "g96_32768": {
+      "deadlines": {
+        "emission": {
+          "released": 0.9941847369674887,
+          "positive": 0.9940970637009763,
+          "negative": 8.767326386023544e-05,
+          "B_impulse": -0.024866043922367985,
+          "peak_released": 0.9941847369674887,
+          "joint_hit": true
+        },
+        "reflection": {
+          "released": 0.8722604387701062,
+          "positive": 0.8719198279940247,
+          "negative": 0.00034061077342792173,
+          "B_impulse": -0.021810100493077883,
+          "peak_released": 0.9945350575836465,
+          "joint_hit": true
+        },
+        "reunion": {
+          "released": 0.9400886956124294,
+          "positive": 0.9328351065272605,
+          "negative": 0.007253589082479476,
+          "B_impulse": -0.02319119988657583,
+          "peak_released": 0.9945350575836465,
+          "joint_hit": true
+        }
+      },
+      "first_joint_eta": 4.894085808916436,
+      "first90": 4.8916381435962055,
+      "impulse_at_90": -0.02249978761536406,
+      "directed_fraction_at_90": 0.999990560682847,
+      "action_error": 2.7049196216211158e-12,
+      "p_error": 2.2860185966422364e-14
+    }
+  },
+  "mirror": {
+    "off_16384": {
+      "steps": 16384,
+      "ideal_return_p": 0.0013766433723685467,
+      "ideal_index": 56.38731253221567,
+      "incident_action": 2.44140625e-05,
+      "incident_p": 0.025,
+      "proper_frequency": 5783.205121019714,
+      "drive_at_focus": 108.40485492447169,
+      "conformal_oscillator_at_focus": 2043.9125103138,
+      "reflection": {
+        "R": 0.0,
+        "P_return": 0.0,
+        "A_impulse": 0.0,
+        "stored": 0.0,
+        "soft_n0": 0.0,
+        "return_energy": 0.0,
+        "action_error": 1.0869083411080283e-13,
+        "p_error": 2.7092260605355722e-15
+      },
+      "reunion": {
+        "R": 0.0,
+        "P_return": -0.0,
+        "A_impulse": 0.0,
+        "stored": 0.0,
+        "soft_n0": 0.0,
+        "return_energy": 0.0,
+        "action_error": 1.2756462552943049e-13,
+        "p_error": 3.174543961037557e-15
+      },
+      "peak": {
+        "R": 0.0,
+        "P_return": -0.0,
+        "A_impulse": 0.0,
+        "stored": 0.0,
+        "soft_n0": 0.0,
+        "return_energy": 0.0,
+        "action_error": 2.220446049250313e-16,
+        "p_error": 3.469446951953614e-18
+      },
+      "peak_eta": 3.141592653589793,
+      "peak_stored": 0.0,
+      "action_error": 1.2756462552943049e-13,
+      "p_error": 3.1814828549414642e-15,
+      "first_joint": null,
+      "separated_backward_at_reunion": 0.0
+    },
+    "original_16384": {
+      "steps": 16384,
+      "ideal_return_p": 0.0013766433723685467,
+      "ideal_index": 56.38731253221567,
+      "incident_action": 2.44140625e-05,
+      "incident_p": 0.025,
+      "proper_frequency": 5783.205121019714,
+      "drive_at_focus": 108.40485492447169,
+      "conformal_oscillator_at_focus": 2043.9125103138,
+      "reflection": {
+        "R": 2.5730615751096944e-09,
+        "P_return": 6.431721353762277e-11,
+        "A_impulse": -1.3275114641066004e-06,
+        "stored": 3.020564030950213e-05,
+        "soft_n0": 0.0,
+        "return_energy": 7.307557118192576e-11,
+        "action_error": 1.0200312739087904e-13,
+        "p_error": 8.878792017069002e-15
+      },
+      "reunion": {
+        "R": 1.0984255924809482e-08,
+        "P_return": 2.745903084081117e-10,
+        "A_impulse": 2.700655187259926e-06,
+        "stored": 0.00016545970504796713,
+        "soft_n0": 0.0,
+        "return_energy": 3.0965390641325186e-10,
+        "action_error": 1.2012613126444194e-13,
+        "p_error": 4.180683577104105e-15
+      },
+      "peak": {
+        "R": 1.0984255924809482e-08,
+        "P_return": 2.745903084081117e-10,
+        "A_impulse": 2.700655187259926e-06,
+        "stored": 0.00016545970504796713,
+        "soft_n0": 0.0,
+        "return_energy": 3.0965390641325186e-10,
+        "action_error": 1.2012613126444194e-13,
+        "p_error": 4.180683577104105e-15
+      },
+      "peak_eta": 5.235987755982989,
+      "peak_stored": 0.00016545970504796713,
+      "action_error": 1.2012613126444194e-13,
+      "p_error": 1.1886325257393082e-14,
+      "first_joint": null,
+      "separated_backward_at_reunion": 1.122305291109092e-10
+    },
+    "original_32768": {
+      "steps": 32768,
+      "ideal_return_p": 0.0013766433723685467,
+      "ideal_index": 56.38731253221567,
+      "incident_action": 2.44140625e-05,
+      "incident_p": 0.025,
+      "proper_frequency": 5783.205121019714,
+      "drive_at_focus": 108.40485492447169,
+      "conformal_oscillator_at_focus": 2043.9125103138,
+      "reflection": {
+        "R": 2.612656091319078e-09,
+        "P_return": 6.530650328227826e-11,
+        "A_impulse": -1.3821410080942984e-06,
+        "stored": 3.0422220618907875e-05,
+        "soft_n0": 0.0,
+        "return_energy": 7.427172701033159e-11,
+        "action_error": 5.520028878436278e-13,
+        "p_error": 8.372646248906569e-16
+      },
+      "reunion": {
+        "R": 1.1062150473363593e-08,
+        "P_return": 2.765376691344399e-10,
+        "A_impulse": 2.647651233145254e-06,
+        "stored": 0.00016570399158413098,
+        "soft_n0": 0.0,
+        "return_energy": 3.119208257270143e-10,
+        "action_error": 6.474820679613913e-13,
+        "p_error": 1.2736339760621718e-14
+      },
+      "peak": {
+        "R": 1.1062150473363593e-08,
+        "P_return": 2.765376691344399e-10,
+        "A_impulse": 2.647651233145254e-06,
+        "stored": 0.00016570399158413098,
+        "soft_n0": 0.0,
+        "return_energy": 3.119208257270143e-10,
+        "action_error": 6.474820679613913e-13,
+        "p_error": 1.2736339760621718e-14
+      },
+      "peak_eta": 5.235987755982989,
+      "peak_stored": 0.00016570399158413098,
+      "action_error": 6.477041125663163e-13,
+      "p_error": 1.2736339760621718e-14,
+      "first_joint": null,
+      "separated_backward_at_reunion": 1.3288074177481002e-10
+    },
+    "low_band_16384": {
+      "steps": 16384,
+      "ideal_return_p": 0.0013766433723685467,
+      "ideal_index": 56.38731253221567,
+      "incident_action": 2.44140625e-05,
+      "incident_p": 0.025,
+      "proper_frequency": 5783.205121019714,
+      "drive_at_focus": 108.40485492447169,
+      "conformal_oscillator_at_focus": 2043.9125103138,
+      "reflection": {
+        "R": 1.999429001387954e-05,
+        "P_return": 2.9107620725988018e-08,
+        "A_impulse": -7.937958894180264e-07,
+        "stored": 3.0049960906942198e-05,
+        "soft_n0": 1.9978190957722776e-05,
+        "return_energy": 2.9318225115158984e-08,
+        "action_error": 1.0906345387644963e-13,
+        "p_error": 4.850417354990158e-15
+      },
+      "reunion": {
+        "R": 0.00010604777404560495,
+        "P_return": 1.4161663019038518e-07,
+        "A_impulse": 5.7101618429200585e-06,
+        "stored": 0.00016558583602265534,
+        "soft_n0": 0.00010597681866686432,
+        "return_energy": 1.425454948897516e-07,
+        "action_error": 1.2867484855405564e-13,
+        "p_error": 3.049643870767227e-15
+      },
+      "peak": {
+        "R": 0.00012280862203919993,
+        "P_return": 1.636205285542358e-07,
+        "A_impulse": 3.1116408494291647e-06,
+        "stored": 7.043310623103244e-05,
+        "soft_n0": 0.00012277587189860032,
+        "return_energy": 1.6404732275235276e-07,
+        "action_error": 1.2045919817182948e-13,
+        "p_error": 4.7427339833205906e-15
+      },
+      "peak_eta": 5.091537898457091,
+      "peak_stored": 0.00016558583602265534,
+      "action_error": 1.2878587085651816e-13,
+      "p_error": 1.4124118541403163e-14,
+      "first_joint": null,
+      "separated_backward_at_reunion": 9.335700802969711e-05
+    },
+    "tuned_16384": {
+      "steps": 16384,
+      "ideal_return_p": 0.0013766433723685467,
+      "ideal_index": 56.38731253221567,
+      "incident_action": 2.44140625e-05,
+      "incident_p": 0.025,
+      "proper_frequency": 306.729132963892,
+      "drive_at_focus": 108.40485492447169,
+      "conformal_oscillator_at_focus": 108.40485492447169,
+      "reflection": {
+        "R": 1.1082105818453334e-05,
+        "P_return": 2.770365279743244e-07,
+        "A_impulse": 0.003891581726020321,
+        "stored": 0.1523696952160156,
+        "soft_n0": 0.0,
+        "return_energy": 3.1193064656230793e-07,
+        "action_error": 1.6987730705373538e-13,
+        "p_error": 1.5228877332454866e-14
+      },
+      "reunion": {
+        "R": 1.1220720506507609e-05,
+        "P_return": 2.8050214897285425e-07,
+        "A_impulse": 0.004404206441549263,
+        "stored": 0.17424483952066772,
+        "soft_n0": 0.0,
+        "return_energy": 3.162243811286274e-07,
+        "action_error": 2.3425705819590803e-13,
+        "p_error": 1.5563939026463913e-14
+      },
+      "peak": {
+        "R": 1.3535289171373334e-05,
+        "P_return": 3.3836280927120014e-07,
+        "A_impulse": 0.004923139728494563,
+        "stored": 0.19734128313960153,
+        "soft_n0": 0.0,
+        "return_energy": 3.8121118802877083e-07,
+        "action_error": 1.9872992140790302e-13,
+        "p_error": 1.551189732218461e-14
+      },
+      "peak_eta": 5.059963460573112,
+      "peak_stored": 0.198051782644344,
+      "action_error": 2.3425705819590803e-13,
+      "p_error": 1.847827446610495e-14,
+      "first_joint": null,
+      "separated_backward_at_reunion": 1.8254619110740037e-10
+    },
+    "both_16384": {
+      "steps": 16384,
+      "ideal_return_p": 0.0013766433723685467,
+      "ideal_index": 56.38731253221567,
+      "incident_action": 2.44140625e-05,
+      "incident_p": 0.025,
+      "proper_frequency": 306.729132963892,
+      "drive_at_focus": 108.40485492447169,
+      "conformal_oscillator_at_focus": 108.40485492447169,
+      "reflection": {
+        "R": 0.09513483636223304,
+        "P_return": 0.00013823875012564403,
+        "A_impulse": 0.0036377588469559304,
+        "stored": 0.03969632964826024,
+        "soft_n0": 0.09511521245853873,
+        "return_energy": 0.00013849657533169924,
+        "action_error": 9.103828801926284e-15,
+        "p_error": 7.292604117576149e-15
+      },
+      "reunion": {
+        "R": 0.13874982157280644,
+        "P_return": 0.00018775799826230028,
+        "A_impulse": 0.003754905310519696,
+        "stored": 0.0015530225017078196,
+        "soft_n0": 0.1387493126580974,
+        "return_energy": 0.00018776456875538747,
+        "action_error": 0.0,
+        "p_error": 1.870031907102998e-14
+      },
+      "peak": {
+        "R": 0.16097531346549065,
+        "P_return": 0.00021611381357420888,
+        "A_impulse": 0.00760345625907588,
+        "stored": 0.12906780937303286,
+        "soft_n0": 0.16091572393032333,
+        "return_energy": 0.00021689684945731152,
+        "action_error": 4.884981308350689e-15,
+        "p_error": 1.4713924523235278e-14
+      },
+      "peak_eta": 5.07670941750753,
+      "peak_stored": 0.1290735524795493,
+      "action_error": 4.674038933671909e-14,
+      "p_error": 1.9557272468162523e-14,
+      "first_joint": null,
+      "separated_backward_at_reunion": 0.13323822386727044
+    },
+    "both_32768": {
+      "steps": 32768,
+      "ideal_return_p": 0.0013766433723685467,
+      "ideal_index": 56.38731253221567,
+      "incident_action": 2.44140625e-05,
+      "incident_p": 0.025,
+      "proper_frequency": 306.729132963892,
+      "drive_at_focus": 108.40485492447169,
+      "conformal_oscillator_at_focus": 108.40485492447169,
+      "reflection": {
+        "R": 0.09513943649706605,
+        "P_return": 0.0001382458609948322,
+        "A_impulse": 0.003637924898374421,
+        "stored": 0.039698230490161225,
+        "soft_n0": 0.09511977514113222,
+        "return_energy": 0.00013850402220153262,
+        "action_error": 6.714628852932947e-13,
+        "p_error": 1.1710295137611735e-14
+      },
+      "reunion": {
+        "R": 0.1387540309777196,
+        "P_return": 0.0001877641189192958,
+        "A_impulse": 0.0037550217670472286,
+        "stored": 0.0015525989894939309,
+        "soft_n0": 0.13875352092875293,
+        "return_energy": 0.00018777069846861725,
+        "action_error": 7.607248164731573e-13,
+        "p_error": 1.2833484275276419e-14
+      },
+      "peak": {
+        "R": 0.1609789527830882,
+        "P_return": 0.00021612084431591266,
+        "A_impulse": 0.007603506065866572,
+        "stored": 0.1290657416958197,
+        "soft_n0": 0.16091924336527,
+        "return_energy": 0.0002169049440729183,
+        "action_error": 7.109868249699502e-13,
+        "p_error": 9.870576578308032e-15
+      },
+      "peak_eta": 5.07670941750753,
+      "peak_stored": 0.12907148354132233,
+      "action_error": 7.609468610780823e-13,
+      "p_error": 3.107236690169657e-14,
+      "first_joint": null,
+      "separated_backward_at_reunion": 0.13324272834603898
+    }
+  }
+}
