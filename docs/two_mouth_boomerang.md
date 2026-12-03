@@ -2,6 +2,10 @@
 
 A two-mouth history with nonzero kicks, reflections, catches and reunion exists in this effective optical model. Its primary run starts at a single event at $\eta=\pi/3$ and reunites at the exterior antipode at $5\pi/3$. Both contracting kicks and their event times are obtained by forward flight and local collision kinematics. The source channel, shortcut optics, internal transition and expanding launch state have been specified. This is a sufficient construction for a selected history. It leaves open the selection of that state by a single geometric field action.
 
+The bare-exterior time bound below and the existence of admissible expanding shoots in three geometries are the substantive results. Once the shoot reaches a J-symmetric midpoint, the conjugate port rules, time-reversible collisions and reciprocal resonance make the J image a solution on contraction. Uniqueness on the specified event branch then fixes the contracting history. The numerical coincidences check this covariance.
+
+The primary cycle uses mouth rest masses 1, 0.859171 (A just after the split, B after the final catch) and 0.858808 (the lower level). The largest optical impulse, 0.026377, is 1.65% of the split momentum 1.602308. Separation and reunion are predominantly ballistic.
+
 ![Signed exterior worldlines and packet momentum](../experiments/closure_ledger/runs/20261202_two_mouth_boomerang/cycle.svg)
 
 The upper panel unwraps one exterior great circle. Its final coordinates $+\pi$ and $-\pi$ are the same point. The lower panel gives the signed momentum on the active optical channel. There are two conjugate packet excursions on the cover, separated by an interval without a traveling packet. Absorption at A on expansion and later emission at B on contraction are distinct local events.
