@@ -1,6 +1,8 @@
 # Source discharge and receiver reflection on the finite strip
 
-**B can meet the source target transiently. The original A fails an independent full-input reflection test.** With A disconnected and $g_B=96$, B has released 99.42% of its initial action at #391's emission event and its impulse is −0.024866 (target −0.025). With B removed and the *entire* incident action supplied to A, #393's original A puts only $1.11\times10^{-8}$ of it into backward modes by reunion. The second figure uses a different, deliberately prepared initial condition. Multiplying these results would not predict the coupled cycle.
+**B can meet the source target transiently. #393's original aperture excludes #391's elastic return.** With A disconnected and $g_B=96$, B has released 99.42% of its initial action at #391's emission event and its impulse is −0.024866 (target −0.025). With B removed and the *entire* incident action supplied to A, #393's original A puts only $1.11\times10^{-8}$ of it into backward modes by reunion. The second figure uses a different, deliberately prepared initial condition. Multiplying these results would not predict the coupled cycle.
+
+**Source gate: transient pass at supplied coupling 96. Receiver gate: 13.88% reversed with supplied frequency matching and a soft band, below the 90% requirement.** At first 90% release the isolated source's original bandwidth excludes a 95%-of-full kick. For the receiver the elastic outgoing momentum lies outside the original aperture. These spectral restrictions precede any dynamical test. In the modified receiver the impulse +0.003755 is close to the reversed share times the ideal full impulse (0.13875 × 0.026377 ≈ 0.00366).
 
 ## B alone: the deadline and the denominator
 
