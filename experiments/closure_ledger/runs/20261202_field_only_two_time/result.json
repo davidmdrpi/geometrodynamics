@@ -1,0 +1,485 @@
+{
+  "64": {
+    "retarded": {
+      "coeff": [],
+      "final_moments": [],
+      "singular_values": [],
+      "nonlinear_corrections": 0,
+      "field_error": 0.0,
+      "initial_energy": 0.0,
+      "initial_momentum": 0.0,
+      "external_impulse": 0.00046368262074481236,
+      "momentum_error": 2.1412992906588713e-17,
+      "mirror_rad": 0.0006308286334381116,
+      "assignments": 241,
+      "peak_early_minus": 0.0,
+      "early_minus_excursion": 0.0,
+      "signed_gain": 0.0,
+      "relative_rms": 1.0,
+      "final_angles": [
+        0.0006308286334381115,
+        0.0005659796928755311
+      ]
+    },
+    "even": {
+      "coeff": [
+        0.0015573174256887509,
+        -0.00014906884688255877
+      ],
+      "final_moments": [
+        0.0015573174257013976,
+        0.00014906884685525728
+      ],
+      "singular_values": [
+        1.713854699227854,
+        0.429122553083413
+      ],
+      "nonlinear_corrections": 1,
+      "field_error": 2.7301484640737672e-14,
+      "initial_energy": 1.735299881655646e-05,
+      "initial_momentum": -2.123496465363738e-05,
+      "external_impulse": 0.00046368262074481236,
+      "momentum_error": 2.233456475320139e-17,
+      "mirror_rad": 0.0005848203243750395,
+      "assignments": 241,
+      "peak_early_minus": 0.004014085696154729,
+      "early_minus_excursion": 0.0002139706185473532,
+      "signed_gain": -0.2665930445801622,
+      "relative_rms": 1.6188286873489635,
+      "final_angles": [
+        0.0005848203243750396,
+        0.0005199724650097197
+      ]
+    },
+    "reflected": {
+      "coeff": [
+        0.0015573174345162553,
+        1.6665273322377955e-05,
+        -0.0001490688415970225,
+        -0.00013762108249816129
+      ],
+      "final_moments": [
+        0.0015573174345289262,
+        -1.6665273322928747e-05,
+        0.00014906884156979137,
+        -0.0001376210825009014
+      ],
+      "singular_values": [
+        1.7526279112588699,
+        1.7138546992278543,
+        0.5318183282151223,
+        0.42912255308341307
+      ],
+      "nonlinear_corrections": 1,
+      "field_error": 2.7231119919743363e-14,
+      "initial_energy": 1.736165067753578e-05,
+      "initial_momentum": -2.123496390070893e-05,
+      "external_impulse": 0.00046368262074481236,
+      "momentum_error": 2.710505431213761e-17,
+      "mirror_rad": 0.0005839733664182339,
+      "assignments": 241,
+      "peak_early_minus": 0.00397280618476872,
+      "early_minus_excursion": 0.00021175977053972795,
+      "signed_gain": -0.2513440508811827,
+      "relative_rms": 1.6062462688840122,
+      "final_angles": [
+        0.0005839733664182339,
+        0.0005208194279549975
+      ]
+    },
+    "no_spatial_flip": {
+      "coeff": [
+        0.0015573174107752358,
+        -2.022037233412744e-05,
+        -0.00014906885583664404,
+        9.975804772439592e-05
+      ],
+      "final_moments": [
+        0.0015573174107879292,
+        -2.0220372334390204e-05,
+        0.00014906885580925195,
+        -9.975804772563412e-05
+      ],
+      "singular_values": [
+        1.752627911258871,
+        1.7138546992278543,
+        0.5318183282151231,
+        0.42912255308341307
+      ],
+      "nonlinear_corrections": 1,
+      "field_error": 2.7392096837303148e-14,
+      "initial_energy": 1.7363493785166835e-05,
+      "initial_momentum": -2.1234965929153276e-05,
+      "external_impulse": 0.00046368262074481236,
+      "momentum_error": 1.431146867680866e-17,
+      "mirror_rad": 0.000585623986994343,
+      "assignments": 241,
+      "peak_early_minus": 0.004041476953703355,
+      "early_minus_excursion": 0.00021551014859682425,
+      "signed_gain": -0.27969737868973227,
+      "relative_rms": 1.6289733893721408,
+      "final_angles": [
+        0.0005856239869943429,
+        0.000519168787177482
+      ]
+    },
+    "zero_drive": {
+      "coeff": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_moments": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "singular_values": [
+        1.7526279112588699,
+        1.7138546992278543,
+        0.5318183282151223,
+        0.42912255308341307
+      ],
+      "nonlinear_corrections": 0,
+      "field_error": 0.0,
+      "initial_energy": 0.0,
+      "initial_momentum": 0.0,
+      "external_impulse": 0.0,
+      "momentum_error": 0.0,
+      "mirror_rad": 0.0,
+      "assignments": 241,
+      "peak_early_minus": 0.0,
+      "early_minus_excursion": 0.0,
+      "signed_gain": null,
+      "relative_rms": null,
+      "final_angles": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "128": {
+    "retarded": {
+      "coeff": [],
+      "final_moments": [],
+      "singular_values": [],
+      "nonlinear_corrections": 0,
+      "field_error": 0.0,
+      "initial_energy": 0.0,
+      "initial_momentum": 0.0,
+      "external_impulse": 0.0004636826206421162,
+      "momentum_error": 2.873135757086587e-17,
+      "mirror_rad": 0.0006308244329453036,
+      "assignments": 241,
+      "peak_early_minus": 0.0,
+      "early_minus_excursion": 0.0,
+      "signed_gain": 0.0,
+      "relative_rms": 1.0,
+      "final_angles": [
+        0.0006308244329453036,
+        0.0005659673935819484
+      ]
+    },
+    "even": {
+      "coeff": [
+        0.0007851491723022065,
+        -0.000746123272804656
+      ],
+      "final_moments": [
+        0.0007851491723022061,
+        0.0007461232728045045
+      ],
+      "singular_values": [
+        1.5812690863366652,
+        0.922321629780011
+      ],
+      "nonlinear_corrections": 1,
+      "field_error": 1.5157146371347352e-16,
+      "initial_energy": 4.490782808590078e-06,
+      "initial_momentum": -0.00010628579784846288,
+      "external_impulse": 0.0004636826206421162,
+      "momentum_error": 3.539920093165172e-17,
+      "mirror_rad": 0.0003534300244219819,
+      "assignments": 241,
+      "peak_early_minus": 0.0018511112789935781,
+      "early_minus_excursion": 9.928254033029285e-05,
+      "signed_gain": -0.20053438322689895,
+      "relative_rms": 1.3185220893776592,
+      "final_angles": [
+        0.0003534300244219819,
+        0.00028857324015606943
+      ]
+    },
+    "reflected": {
+      "coeff": [
+        0.0007851491825782582,
+        1.9518767683556967e-05,
+        -0.0007461232644902255,
+        -0.0002462794811293268
+      ],
+      "final_moments": [
+        0.0007851491825782819,
+        -1.951876768357748e-05,
+        0.0007461232644901132,
+        -0.0002462794811295497
+      ],
+      "singular_values": [
+        1.787549733703138,
+        1.5812690863366654,
+        0.9223216297800109,
+        0.40520201527567695
+      ],
+      "nonlinear_corrections": 1,
+      "field_error": 2.229119666630197e-16,
+      "initial_energy": 4.5070232153032965e-06,
+      "initial_momentum": -0.00010628579666406628,
+      "external_impulse": 0.0004636826206421162,
+      "momentum_error": 3.312237636943216e-17,
+      "mirror_rad": 0.00035238545748282634,
+      "assignments": 241,
+      "peak_early_minus": 0.0017822292686550266,
+      "early_minus_excursion": 0.00010107479693758568,
+      "signed_gain": -0.17765695611128657,
+      "relative_rms": 1.3051026771710548,
+      "final_angles": [
+        0.00035238545748282634,
+        0.0002896178194231345
+      ]
+    },
+    "no_spatial_flip": {
+      "coeff": [
+        0.0007851491621846632,
+        -2.7689758574004506e-05,
+        -0.0007461232805311316,
+        5.633822136494868e-05
+      ],
+      "final_moments": [
+        0.0007851491621847194,
+        -2.768975857397592e-05,
+        0.0007461232805309366,
+        -5.6338221364303266e-05
+      ],
+      "singular_values": [
+        1.7875497337031387,
+        1.5812690863366652,
+        0.9223216297800112,
+        0.40520201527567723
+      ],
+      "nonlinear_corrections": 1,
+      "field_error": 6.454120007534647e-16,
+      "initial_energy": 4.508604773361746e-06,
+      "initial_momentum": -0.00010628579894910489,
+      "external_impulse": 0.0004636826206421162,
+      "momentum_error": 3.01950305037213e-17,
+      "mirror_rad": 0.0003539836845032615,
+      "assignments": 241,
+      "peak_early_minus": 0.0018557908601579147,
+      "early_minus_excursion": 9.916451904358254e-05,
+      "signed_gain": -0.21347975937479452,
+      "relative_rms": 1.328353260500935,
+      "final_angles": [
+        0.00035398368450326157,
+        0.00028801956286092056
+      ]
+    },
+    "zero_drive": {
+      "coeff": [
+        -0.0,
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "final_moments": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "singular_values": [
+        1.787549733703138,
+        1.5812690863366654,
+        0.9223216297800109,
+        0.40520201527567695
+      ],
+      "nonlinear_corrections": 0,
+      "field_error": 0.0,
+      "initial_energy": 0.0,
+      "initial_momentum": 0.0,
+      "external_impulse": 0.0,
+      "momentum_error": 0.0,
+      "mirror_rad": 0.0,
+      "assignments": 241,
+      "peak_early_minus": 0.0,
+      "early_minus_excursion": 0.0,
+      "signed_gain": null,
+      "relative_rms": null,
+      "final_angles": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "256": {
+    "retarded": {
+      "coeff": [],
+      "final_moments": [],
+      "singular_values": [],
+      "nonlinear_corrections": 0,
+      "field_error": 0.0,
+      "initial_energy": 0.0,
+      "initial_momentum": 0.0,
+      "external_impulse": 0.0004636826217642891,
+      "momentum_error": 6.949735925632083e-17,
+      "mirror_rad": 0.0006308228300640442,
+      "assignments": 241,
+      "peak_early_minus": 0.0,
+      "early_minus_excursion": 0.0,
+      "signed_gain": 0.0,
+      "relative_rms": 1.0,
+      "final_angles": [
+        0.0006308228300640442,
+        0.000565964319180783
+      ]
+    },
+    "even": {
+      "coeff": [
+        0.0006741730048064308,
+        -0.0008357626888393277
+      ],
+      "final_moments": [
+        0.0006741730048064486,
+        0.0008357626888393472
+      ],
+      "singular_values": [
+        1.5971721031331696,
+        1.0685171420843762
+      ],
+      "nonlinear_corrections": 1,
+      "field_error": 1.951563910473908e-17,
+      "initial_energy": 3.349052349762454e-06,
+      "initial_momentum": -0.0001190549972544835,
+      "external_impulse": 0.0004636826217642891,
+      "momentum_error": 7.697835424647081e-17,
+      "mirror_rad": 0.0003185480961630426,
+      "assignments": 241,
+      "peak_early_minus": 0.0015409653758944027,
+      "early_minus_excursion": 0.00012256611698064919,
+      "signed_gain": -0.16651779147521684,
+      "relative_rms": 1.2577985653878223,
+      "final_angles": [
+        0.0003185480961630425,
+        0.0002536897709096594
+      ]
+    },
+    "reflected": {
+      "coeff": [
+        0.0006741730165937665,
+        2.2753815634618243e-05,
+        -0.0008357626785594943,
+        -0.0003263324830768374
+      ],
+      "final_moments": [
+        0.0006741730165937295,
+        -2.2753815634628682e-05,
+        0.0008357626785595073,
+        -0.00032633248307701473
+      ],
+      "singular_values": [
+        2.7702584453512014,
+        1.5971721031331698,
+        1.0685171420843762,
+        0.2253044444067609
+      ],
+      "nonlinear_corrections": 1,
+      "field_error": 1.7732126531000425e-16,
+      "initial_energy": 3.3741436641717978e-06,
+      "initial_momentum": -0.00011905499579011382,
+      "external_impulse": 0.0004636826217642891,
+      "momentum_error": 6.342582709040201e-17,
+      "mirror_rad": 0.0003172347531050034,
+      "assignments": 241,
+      "peak_early_minus": 0.0014510605701927096,
+      "early_minus_excursion": 0.00012497686306825174,
+      "signed_gain": -0.13857770611206965,
+      "relative_rms": 1.2431094884478457,
+      "final_angles": [
+        0.0003172347531050034,
+        0.00025500313031671826
+      ]
+    },
+    "no_spatial_flip": {
+      "coeff": [
+        0.0006741729942705111,
+        -3.1944826872456306e-05,
+        -0.0008357626972592604,
+        2.4228950422634127e-05
+      ],
+      "final_moments": [
+        0.0006741729942705302,
+        -3.1944826872420934e-05,
+        0.0008357626972591819,
+        -2.422895042195575e-05
+      ],
+      "singular_values": [
+        2.7702584453512036,
+        1.5971721031331698,
+        1.0685171420843762,
+        0.2253044444067616
+      ],
+      "nonlinear_corrections": 1,
+      "field_error": 6.783785230606021e-16,
+      "initial_energy": 3.372343524189688e-06,
+      "initial_momentum": -0.00011905499845390899,
+      "external_impulse": 0.0004636826217642891,
+      "momentum_error": 7.231628490478315e-17,
+      "mirror_rad": 0.0003190454791308457,
+      "assignments": 241,
+      "peak_early_minus": 0.001530625968936548,
+      "early_minus_excursion": 0.00012276872607693836,
+      "signed_gain": -0.17909794761267506,
+      "relative_rms": 1.2685022323545714,
+      "final_angles": [
+        0.0003190454791308457,
+        0.00025319236904350155
+      ]
+    },
+    "zero_drive": {
+      "coeff": [
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "final_moments": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "singular_values": [
+        2.7702584453512014,
+        1.5971721031331698,
+        1.0685171420843762,
+        0.2253044444067609
+      ],
+      "nonlinear_corrections": 0,
+      "field_error": 0.0,
+      "initial_energy": 0.0,
+      "initial_momentum": 0.0,
+      "external_impulse": 0.0,
+      "momentum_error": 0.0,
+      "mirror_rad": 0.0,
+      "assignments": 241,
+      "peak_early_minus": 0.0,
+      "early_minus_excursion": 0.0,
+      "signed_gain": null,
+      "relative_rms": null,
+      "final_angles": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}
