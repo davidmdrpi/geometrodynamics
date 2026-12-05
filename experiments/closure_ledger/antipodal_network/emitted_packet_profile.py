@@ -46,14 +46,14 @@ def profile(f, phase, bins):
 
 
 def propagate(steps, g, rate, width=.08, lower=.75, lab=False, prepared=False,
-              empty=False, maps=False):
+              empty=False, maps=False, spectrum=None, ground_observer=None):
     old,q,p = strip.primary_inputs()
     p0 = p.copy()
     K = old["K"]
     I = K/strip.J0
     mg = old["launch"][2]
     proper = (1-mg)/I
-    j,omega,weights = strip.spectrum()
+    j,omega,weights = strip.spectrum() if spectrum is None else spectrum
     plus = j>0
     jp = j[plus]
     w = weights[1]
@@ -90,6 +90,8 @@ def propagate(steps, g, rate, width=.08, lower=.75, lab=False, prepared=False,
         v = p[0]/strip.cycle.H(time[i],p[0],1.)
         ph = np.exp(1j*jp*q[0])
         pf = f[:,plus]*ph/np.sqrt(I)
+        if ground_observer is not None:
+            ground_observer(time[i], v, pf[0])
         forward = pf*(speeds>v)
         occ = abs(pf)**2
         history[i,:8] = [abs(b)**2/I,np.vdot(f,f).real/I,occ.sum(),
