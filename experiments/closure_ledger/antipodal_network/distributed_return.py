@@ -26,7 +26,7 @@ def reflector(j,w,width):
     return values[keep],np.ascontiguousarray(vectors[:,keep].T,dtype=complex)
 
 
-def evolve(row,steps=16384,width=.08,strength=384,catch=192):
+def evolve(row,steps=16384,width=.08,strength=384,catch=192, *, aperture=None):
     t_ref=row["closure"]["times"][4]
     t_end=row["closure"]["reunion"]
     exp=cycle.expansion(row["launch"],row["d"],row["birth"])
@@ -48,7 +48,14 @@ def evolve(row,steps=16384,width=.08,strength=384,catch=192):
     soft_line=soft_center*(hs+pre.p)/(cycle.scale(t_end)**2*pre.m)
     b,c=complex(np.sqrt(I)),0j
     field=np.zeros(len(j),complex)
-    values,U=reflector(j,np.r_[wh,ws]/np.sqrt(2),width)
+    factory = reflector if aperture is None else aperture
+    values,U=factory(j,np.r_[wh,ws]/np.sqrt(2),width)
+    # A non-even spatial density can have complex eigenvectors.
+    adjoint = U.T if aperture is None else np.ascontiguousarray(U.conj().T)
+    soft_back = slice(len(jh), len(jh)+len(js)//2)
+    supplied = 0.
+    soft_forward = slice(soft_back.stop, None)
+    emitted = 0.
     dt=(t_end-np.pi)/steps
     rot=np.expm1(-.5j*dt*strength*values)
     drift=np.exp(-1j*abs(j)*dt)
@@ -58,26 +65,40 @@ def evolve(row,steps=16384,width=.08,strength=384,catch=192):
     b_phase=np.exp(1j*j*q[1])
 
     def reflect():
+        nonlocal supplied
         if strength:
             local=a_phase*field
-            change=U.T@(rot*(U@local))
+            change=adjoint@(rot*(U@local))
             # Translation symmetry gives the exact integrated canonical force.
-            p[0]-=j@(2*np.real(local.conj()*change)+abs(change)**2)
+            delta = 2*np.real(local.conj()*change)+abs(change)**2
+            p[0] -= j@delta
+            if aperture is not None:
+                supplied += delta[soft_back].sum()/I
             field[:]+=a_phase.conj()*change
 
     catch_kick=0.
     def ports():
-        nonlocal b,c,catch_kick
+        nonlocal b,c,catch_kick,emitted
         b,k1=strip.port_step(b,field[hard],b_phase[hard],wh,jwh,angles[0])
+        if aperture is not None:
+            before = field[soft_forward].copy()
         c,k2=strip.port_step(c,field[soft],b_phase[soft],ws,jws,angles[1])
+        if aperture is not None:
+            after = field[soft_forward]
+            emitted += np.vdot(after-before, after+before).real/I
         catch_kick+=k2
         p[1]+=k1+k2
 
     names=("separation","A_kick","catch_kick","stored","backward","forward_soft","B_source","B_total_kick")
+    if aperture is not None:
+        names += ("A_net_backward", "B_net_backward", "B_net_forward")
     def obs():
-        return np.array([q[0]-q[1]-row["d"],p[0]-initial[0],catch_kick,abs(c)**2/I,
+        result = np.array([q[0]-q[1]-row["d"],p[0]-initial[0],catch_kick,abs(c)**2/I,
                          np.sum(abs(field[soft][js<0])**2)/I,np.sum(abs(field[soft][js>0])**2)/I,
                          abs(b)**2/I,p[1]-initial[1]])
+        if aperture is not None:
+            result = np.r_[result, supplied, result[4]-supplied, emitted]
+        return result
     last=obs()
     peak=0.
     max_return=0.
@@ -85,6 +106,7 @@ def evolve(row,steps=16384,width=.08,strength=384,catch=192):
     work=0.
     e0=np.hypot(p,2.).sum()
     ref=None
+    exit_sample = None
     def snapshot(x,t):
         return dict(eta=t,**dict(zip(names,x)))
     for i in range(1,int((np.pi-1e-5)/dt)+1):
@@ -117,6 +139,12 @@ def evolve(row,steps=16384,width=.08,strength=384,catch=192):
                                 abs((p-initial).sum()+j@occ),abs(energy-e0-work)])
         if t-dt<t_ref<=t:
             ref=snapshot(last+(now-last)*(1-(t-t_ref)/dt),t_ref)
+        if aperture is not None and exit_sample is None:
+            # When the optical center of B leaves the nominal support of A.
+            boundary = 2*np.pi-row["d"]+width
+            if last[0] < boundary <= now[0]:
+                f = (boundary-last[0])/(now[0]-last[0])
+                exit_sample = snapshot(last+f*(now-last), t-dt+dt*f)
         if now[0]>=2*np.pi:
             frac=(2*np.pi-last[0])/(now[0]-last[0])
             end=snapshot(last+frac*(now-last),t-dt+dt*frac)
@@ -127,11 +155,14 @@ def evolve(row,steps=16384,width=.08,strength=384,catch=192):
     else:
         raise ValueError("No reunion before crunch")
     h=row["launch"][1]
-    return dict(steps=steps,width=width,strength=strength,catch_g=catch,catch_line=soft_line,
+    result = dict(steps=steps,width=width,strength=strength,catch_g=catch,catch_line=soft_line,
                 rank=len(values),reflection=ref,reunion=end,peak_catch=max(peak,end["stored"]),
                 peak_backward=max(max_return,end["backward"]),errors=err.tolist(),
                 joint=bool(end["stored"]>=.9 and abs(end["catch_kick"]+h)<=.05*h
                            and abs(end["A_kick"]-K-h)<=.05*(K+h)))
+    if aperture is not None:
+        result["exit"] = exit_sample
+    return result
 
 
 def run():
