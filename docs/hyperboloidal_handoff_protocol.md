@@ -1,0 +1,5 @@
+# Spacelike exterior feed from the standing shell
+
+Use the #373 time-symmetric shell at epsilon 0.005. First test the warm geometry at center proper time 1.4000 against #376. Carry the two null traces into an independent interior characteristic replay. Evolve the matter region on spacelike slices, joined to cosmological-horizon-penetrating spacelike slices in the exact outer electrovac domain. An external tail is not part of the data.
+
+Compare the integrated transmitted mass between matched center proper times, the null mass paths, signed velocity, both divided and undivided exterior lapse residuals, and sensitivity to a shift of the extraction rays. Report observed refinement and use only supported digits. Include an electrovac geodesic control. Once the warm feed reproduces the trajectory and integrated mass, repeat at cold time 1.12 against #377. Identify the last checked clock and limits of inference. This is a handoff and convergence test; any bounce requires resolved signed velocities on both sides.
