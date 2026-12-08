@@ -1,0 +1,564 @@
+{
+  "prepared": {
+    "8": {
+      "fraction": 0.6030232840109291,
+      "current": 0.6030232840109299,
+      "error": 7.771561172376096e-16,
+      "swept_angle": 0.5270814806707196
+    },
+    "40": {
+      "fraction": 0.9048755520401275,
+      "current": 0.9048755520401299,
+      "error": 2.4424906541753444e-15,
+      "swept_angle": 0.5270814806707196
+    }
+  },
+  "runs": {
+    "original_k0": {
+      "steps": 16384,
+      "width": 8,
+      "modulation": null,
+      "rate": 0,
+      "extent": 3,
+      "balance_error": 1.2583267761101524e-12,
+      "min_R": 0.9889857971968263,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.994176485427301,
+        "ground": 0.17516303607976924,
+        "excited_positive": 0.8189414731349831,
+        "kick_B": -0.02486662020907668,
+        "collected": 0.0,
+        "integrated_current": 0.001405136934899331,
+        "conditional_R": 0.9895313089552942
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.8722661718573896,
+        "ground": 0.11831970470390388,
+        "excited_positive": 0.7536309034125684,
+        "kick_B": -0.021811499629332383,
+        "collected": 0.0,
+        "integrated_current": 0.002006559787642005,
+        "conditional_R": 0.9895289239773606
+      },
+      "reunion": {
+        "eta": 5.2355704006299275,
+        "release": 0.9401411007696867,
+        "ground": 0.11666555108898533,
+        "excited_positive": 0.8162288446243247,
+        "kick_B": -0.02319287597397195,
+        "collected": 0.0,
+        "integrated_current": 0.01145516865912165,
+        "conditional_R": 0.9894660336631205
+      }
+    },
+    "original_k32": {
+      "steps": 16384,
+      "width": 8,
+      "modulation": null,
+      "rate": 32,
+      "extent": 3,
+      "balance_error": 1.2887468869848817e-12,
+      "min_R": 0.9889857971968263,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.9936016484574088,
+        "ground": 0.16188044403779722,
+        "excited_positive": 0.8177807424710308,
+        "kick_B": -0.02485228949918414,
+        "collected": 0.013866988922638449,
+        "integrated_current": 0.0013023034792601933,
+        "conditional_R": 0.9895315376837717
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.8767832550484352,
+        "ground": 0.10369605733282736,
+        "excited_positive": 0.7533631559437381,
+        "kick_B": -0.021924688498889084,
+        "collected": 0.01941673964796836,
+        "integrated_current": 0.0018063864120271783,
+        "conditional_R": 0.9895297257799576
+      },
+      "reunion": {
+        "eta": 5.2355633807044155,
+        "release": 0.9418264173304123,
+        "ground": 0.04932414788421358,
+        "excited_positive": 0.8138155595930452,
+        "kick_B": -0.023244419084622492,
+        "collected": 0.07167484681973078,
+        "integrated_current": 0.005031220816590998,
+        "conditional_R": 0.9894848553414416
+      }
+    },
+    "uniform8_k0": {
+      "steps": 16384,
+      "width": 8,
+      "modulation": 0.0,
+      "rate": 0,
+      "extent": 3,
+      "balance_error": 1.376232461325344e-12,
+      "min_R": 0.9889857971968263,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.18364608241817237,
+        "ground": 0.18266480784854588,
+        "excited_positive": 0.0,
+        "kick_B": -0.004545176633329064,
+        "collected": 0.0,
+        "integrated_current": 0.0018501497728666285,
+        "conditional_R": 0.9895146540697333
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.33689005267518,
+        "ground": 0.33603047086264193,
+        "excited_positive": 0.0,
+        "kick_B": -0.00838585711504884,
+        "collected": 0.0,
+        "integrated_current": 0.002914102062057162,
+        "conditional_R": 0.9895121891711622
+      },
+      "reunion": {
+        "eta": 5.236899007374901,
+        "release": 0.8257235215137242,
+        "ground": 0.8242283500828289,
+        "excited_positive": 0.0,
+        "kick_B": -0.02069195988437264,
+        "collected": 0.0,
+        "integrated_current": 0.06894182755549452,
+        "conditional_R": 0.9893924303173657
+      }
+    },
+    "uniform8_k32": {
+      "steps": 16384,
+      "width": 8,
+      "modulation": 0.0,
+      "rate": 32,
+      "extent": 3,
+      "balance_error": 1.3389289676979388e-12,
+      "min_R": 0.9889857971968263,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.20711062484796117,
+        "ground": 0.18667532913120635,
+        "excited_positive": 9.80049115182807e-10,
+        "kick_B": -0.0051333427793313425,
+        "collected": 0.019477981956556083,
+        "integrated_current": 0.0018615359367722397,
+        "conditional_R": 0.989514439136827
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.37861268065372,
+        "ground": 0.34682975303393604,
+        "excited_positive": 9.800491151828061e-10,
+        "kick_B": -0.009431520011640512,
+        "collected": 0.03096449696962014,
+        "integrated_current": 0.002946549419761171,
+        "conditional_R": 0.9895125236766553
+      },
+      "reunion": {
+        "eta": 5.23685602399859,
+        "release": 0.8344716900220167,
+        "ground": 0.35263557172932847,
+        "excited_positive": 9.800491151827796e-10,
+        "kick_B": -0.020881926882095787,
+        "collected": 0.48036318170418546,
+        "integrated_current": 0.03298301752603411,
+        "conditional_R": 0.9893936831953324
+      }
+    },
+    "uniform40_k0": {
+      "steps": 16384,
+      "width": 40,
+      "modulation": 0.0,
+      "rate": 0,
+      "extent": 3,
+      "balance_error": 1.3278267374516872e-12,
+      "min_R": 0.9866372335260739,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.2486432057333966,
+        "ground": 0.24770661592772253,
+        "excited_positive": 0.0,
+        "kick_B": -0.006285107317007982,
+        "collected": 0.0,
+        "integrated_current": 0.004349635793372754,
+        "conditional_R": 0.9890844547158617
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.49349326880604993,
+        "ground": 0.4927900985001615,
+        "excited_positive": 0.0,
+        "kick_B": -0.012544315183006865,
+        "collected": 0.0,
+        "integrated_current": 0.01176445511764028,
+        "conditional_R": 0.9890630071877908
+      },
+      "reunion": {
+        "eta": 5.236770975914166,
+        "release": 0.8428716171969095,
+        "ground": 0.8414830498226298,
+        "excited_positive": 0.0,
+        "kick_B": -0.021435908496580065,
+        "collected": 0.0,
+        "integrated_current": 0.3954120379878044,
+        "conditional_R": 0.9890420767402069
+      }
+    },
+    "uniform40_k32": {
+      "steps": 16384,
+      "width": 40,
+      "modulation": 0.0,
+      "rate": 32,
+      "extent": 3,
+      "balance_error": 1.3953282973488967e-12,
+      "min_R": 0.9866372335260739,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.28680951671550836,
+        "ground": 0.25270344553062485,
+        "excited_positive": 2.4427194308811983e-10,
+        "kick_B": -0.0072531057494845605,
+        "collected": 0.033207197077193815,
+        "integrated_current": 0.004337770149850007,
+        "conditional_R": 0.9890932628000665
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.5564158803539172,
+        "ground": 0.4968817637634996,
+        "excited_positive": 2.4427194308811946e-10,
+        "kick_B": -0.014135547974687699,
+        "collected": 0.058902081917266556,
+        "integrated_current": 0.011832262328099972,
+        "conditional_R": 0.9890848508649955
+      },
+      "reunion": {
+        "eta": 5.236729770484471,
+        "release": 0.8501124344579983,
+        "ground": 0.06636880388193296,
+        "excited_positive": 2.44271943088108e-10,
+        "kick_B": -0.021583069567550836,
+        "collected": 0.782414651922622,
+        "integrated_current": 0.16792633116938877,
+        "conditional_R": 0.9890677022803054
+      }
+    },
+    "perturbed8_k0": {
+      "steps": 16384,
+      "width": 8,
+      "modulation": 0.2,
+      "rate": 0,
+      "extent": 3,
+      "balance_error": 1.3453682612407647e-12,
+      "min_R": 0.9889857971968263,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.2340633948565155,
+        "ground": 0.1878722833848047,
+        "excited_positive": 0.04525269461948499,
+        "kick_B": -0.005808757085383071,
+        "collected": 0.0,
+        "integrated_current": 0.0018383127412370899,
+        "conditional_R": 0.989514516994872
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.44386386843713166,
+        "ground": 0.3653748938984171,
+        "excited_positive": 0.07773773439777484,
+        "kick_B": -0.01106719078477413,
+        "collected": 0.0,
+        "integrated_current": 0.0029657304811611333,
+        "conditional_R": 0.9895123761631881
+      },
+      "reunion": {
+        "eta": 5.236849153842086,
+        "release": 0.8314781125525876,
+        "ground": 0.756055213491781,
+        "excited_positive": 0.07390097441853613,
+        "kick_B": -0.0208246639467692,
+        "collected": 0.0,
+        "integrated_current": 0.06416188911122735,
+        "conditional_R": 0.9893929257868318
+      }
+    },
+    "perturbed8_k32": {
+      "steps": 16384,
+      "width": 8,
+      "modulation": 0.2,
+      "rate": 32,
+      "extent": 3,
+      "balance_error": 1.3704593015972932e-12,
+      "min_R": 0.9889857971968263,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.258467133926755,
+        "ground": 0.19184606730941353,
+        "excited_positive": 0.046361353045772775,
+        "kick_B": -0.006420454614499383,
+        "collected": 0.01934618654989674,
+        "integrated_current": 0.0018490151827693748,
+        "conditional_R": 0.989514306190017
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.4847218550796226,
+        "ground": 0.3748197267115968,
+        "excited_positive": 0.0777205741668892,
+        "kick_B": -0.012091190176830005,
+        "collected": 0.03147242834466278,
+        "integrated_current": 0.002994044476962155,
+        "conditional_R": 0.9895127307971738
+      },
+      "reunion": {
+        "eta": 5.2368101845227395,
+        "release": 0.8393172811430104,
+        "ground": 0.32154917132469313,
+        "excited_positive": 0.07184046213227134,
+        "kick_B": -0.020995566897205394,
+        "collected": 0.44445568810165675,
+        "integrated_current": 0.030657170876193122,
+        "conditional_R": 0.9893965063005877
+      }
+    },
+    "perturbed40_k0": {
+      "steps": 16384,
+      "width": 40,
+      "modulation": 0.2,
+      "rate": 0,
+      "extent": 3,
+      "balance_error": 1.3276046928467622e-12,
+      "min_R": 0.9866372335260739,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.31231534062809274,
+        "ground": 0.25929773487179864,
+        "excited_positive": 0.052140941064177444,
+        "kick_B": -0.007904688245081063,
+        "collected": 0.0,
+        "integrated_current": 0.0043761310924543325,
+        "conditional_R": 0.9890857923820225
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.6011552938896537,
+        "ground": 0.5294386426923445,
+        "excited_positive": 0.07113416782308657,
+        "kick_B": -0.015265577408568813,
+        "collected": 0.0,
+        "integrated_current": 0.012232756639016462,
+        "conditional_R": 0.9890809861554231
+      },
+      "reunion": {
+        "eta": 5.2367186985053,
+        "release": 0.849666492957307,
+        "ground": 0.7803071368191403,
+        "excited_positive": 0.0680081129578237,
+        "kick_B": -0.02157344829295827,
+        "collected": 0.0,
+        "integrated_current": 0.3603526792870252,
+        "conditional_R": 0.9890584418892076
+      }
+    },
+    "perturbed40_k32": {
+      "steps": 16384,
+      "width": 40,
+      "modulation": 0.2,
+      "rate": 32,
+      "extent": 3,
+      "balance_error": 1.3300471835009375e-12,
+      "min_R": 0.9866372335260739,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.35011466179749096,
+        "ground": 0.26328826469717154,
+        "excited_positive": 0.05263156171689921,
+        "kick_B": -0.008862227047023026,
+        "collected": 0.03335654401452471,
+        "integrated_current": 0.004353021217061331,
+        "conditional_R": 0.9890956622304508
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.6547390550506367,
+        "ground": 0.5246715644229892,
+        "excited_positive": 0.06907350795381041,
+        "kick_B": -0.016616369100987426,
+        "collected": 0.060474970842103314,
+        "integrated_current": 0.01219698732765547,
+        "conditional_R": 0.989103878817048
+      },
+      "reunion": {
+        "eta": 5.236682881588574,
+        "release": 0.8560796619954594,
+        "ground": 0.0608528129232661,
+        "excited_positive": 0.06539316568726007,
+        "kick_B": -0.021704132610675084,
+        "collected": 0.7285361265030308,
+        "integrated_current": 0.15607011768515394,
+        "conditional_R": 0.9890831829191489
+      }
+    },
+    "fine_k0": {
+      "steps": 32768,
+      "width": 40,
+      "modulation": 0.0,
+      "rate": 0,
+      "extent": 3,
+      "balance_error": 4.504396855509185e-12,
+      "min_R": 0.9866372335260739,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.24862601555299524,
+        "ground": 0.24766494504492687,
+        "excited_positive": 0.0,
+        "kick_B": -0.00628341916432461,
+        "collected": 0.0,
+        "integrated_current": 0.004349118122024663,
+        "conditional_R": 0.9890845127846829
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.493404190762219,
+        "ground": 0.49268000867572026,
+        "excited_positive": 0.0,
+        "kick_B": -0.012540979793761505,
+        "collected": 0.0,
+        "integrated_current": 0.011762352425190584,
+        "conditional_R": 0.9890630149427326
+      },
+      "reunion": {
+        "eta": 5.2367704876168,
+        "release": 0.8428782222397655,
+        "ground": 0.8414736312984533,
+        "excited_positive": 0.0,
+        "kick_B": -0.021435267332881775,
+        "collected": 0.0,
+        "integrated_current": 0.39540496762161353,
+        "conditional_R": 0.9890420775695193
+      }
+    },
+    "extended_k0": {
+      "steps": 16384,
+      "width": 40,
+      "modulation": 0.0,
+      "rate": 0,
+      "extent": 4,
+      "balance_error": 1.339817146117639e-12,
+      "min_R": 0.9855761037128059,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.24870816354131675,
+        "ground": 0.24777163588864706,
+        "excited_positive": 0.0,
+        "kick_B": -0.00628689627968369,
+        "collected": 0.0,
+        "integrated_current": 0.004312995081686227,
+        "conditional_R": 0.989083924098355
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.49359899766796533,
+        "ground": 0.4928959446889417,
+        "excited_positive": 0.0,
+        "kick_B": -0.012547156286050118,
+        "collected": 0.0,
+        "integrated_current": 0.011749912258714398,
+        "conditional_R": 0.9890627221130086
+      },
+      "reunion": {
+        "eta": 5.236770891701602,
+        "release": 0.8428889407385453,
+        "ground": 0.8415005188673181,
+        "excited_positive": 0.0,
+        "kick_B": -0.021436438362576745,
+        "collected": 0.0,
+        "integrated_current": 0.39443732809325727,
+        "conditional_R": 0.9890419745428236
+      }
+    },
+    "fine_k32": {
+      "steps": 32768,
+      "width": 40,
+      "modulation": 0.0,
+      "rate": 32,
+      "extent": 3,
+      "balance_error": 4.568345701727594e-12,
+      "min_R": 0.9866372335260739,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.2867799980632634,
+        "ground": 0.2526583635731742,
+        "excited_positive": 2.443327937807658e-10,
+        "kick_B": -0.007251133388762188,
+        "collected": 0.03319881478871212,
+        "integrated_current": 0.004337221473339941,
+        "conditional_R": 0.9890933148830852
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.5563149540409633,
+        "ground": 0.4967751256236289,
+        "excited_positive": 2.443327937807646e-10,
+        "kick_B": -0.014131962479324335,
+        "collected": 0.05888764527171475,
+        "integrated_current": 0.011830137794355372,
+        "conditional_R": 0.9890848501652916
+      },
+      "reunion": {
+        "eta": 5.236729287387235,
+        "release": 0.8501177420370021,
+        "ground": 0.06638505989633149,
+        "excited_positive": 2.443327937807238e-10,
+        "kick_B": -0.0215824012892202,
+        "collected": 0.7823877766789339,
+        "integrated_current": 0.16791991782195004,
+        "conditional_R": 0.9890678055579235
+      }
+    },
+    "extended_k32": {
+      "steps": 16384,
+      "width": 40,
+      "modulation": 0.0,
+      "rate": 32,
+      "extent": 4,
+      "balance_error": 1.3347101202043632e-12,
+      "min_R": 0.9855761037128059,
+      "emission": {
+        "eta": 4.915810762579439,
+        "release": 0.2868739481609436,
+        "ground": 0.25275843497017547,
+        "excited_positive": 1.5866296466058802e-07,
+        "kick_B": -0.007254877686607469,
+        "collected": 0.033216543245387045,
+        "integrated_current": 0.004302006783086867,
+        "conditional_R": 0.9890928497358864
+      },
+      "reflection": {
+        "eta": 4.9247326682391055,
+        "release": 0.556511037216566,
+        "ground": 0.49696099457095266,
+        "excited_positive": 1.5866296466058728e-07,
+        "kick_B": -0.014138103040786117,
+        "collected": 0.058917958597290106,
+        "integrated_current": 0.011811679354238073,
+        "conditional_R": 0.9890846682482036
+      },
+      "reunion": {
+        "eta": 5.236729693790603,
+        "release": 0.8501287060571026,
+        "ground": 0.06639696081228141,
+        "excited_positive": 1.5866296466055986e-07,
+        "kick_B": -0.021583570505471245,
+        "collected": 0.7824027407731411,
+        "integrated_current": 0.16748281087428632,
+        "conditional_R": 0.9890672392645222
+      }
+    }
+  }
+}
