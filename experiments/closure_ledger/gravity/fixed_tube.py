@@ -13,12 +13,12 @@ def smoothstep(x):
 
 
 class FixedTube:
-    def __init__(self, gap, epsilon, cells, tube_fraction=.18):
+    def __init__(self, gap, epsilon, cells, tube_fraction=.18, inner_fraction=.002):
         self.model = m = Patch(epsilon,gap)
         self.a,self.b,self.c = a,b,c = np.sqrt([m.a,m.b,m.c])
         self.R = np.sqrt(m.b+tube_fraction*m.width)
         self.inner_w = 2.5*np.sqrt(-m.F(np.sqrt((m.a+m.b)/2),0.))
-        rmin = a+.002*(b-a)
+        rmin = a+inner_fraction*(b-a)
         rmax = c+.005
         x = np.linspace(0.,1.,cells+1)
         stretch = 5.
@@ -58,7 +58,7 @@ class FixedTube:
         r,w=self.r,self.w
         F=self.model.F(r,mass)
         G2=w*w+F
-        if min(G2)<=0:
+        if np.min(G2)<=0:
             raise ArithmeticError('areal spacelike chart failure')
         G=np.sqrt(G2)
         X,Y=G*P/r**3,G*phi
@@ -105,7 +105,7 @@ class FixedTube:
         trace,ray_rhs=self.ray_values(y,geom,ray)
         return np.vstack([grad,mt]),ray_rhs,trace
 
-    def evolve(self,end,spacing=.08):
+    def evolve(self,end,spacing=.08,observer=None):
         y=self.initial.copy()
         r0=self.corner
         w=self.shift(r0)
@@ -120,6 +120,8 @@ class FixedTube:
         speeds=np.empty((len(times),stop))
         G,N,*_=self.base_geom
         speeds[0]=(N*(self.w+G))[:stop]
+        if observer is not None:
+            observer(0.,y,self.base_geom)
         for index,(p,q) in enumerate(zip(times,times[1:]),1):
             steps=int(np.ceil((q-p)/self.dt))
             dt=(q-p)/steps
@@ -131,6 +133,8 @@ class FixedTube:
                 y+=dt*(a+2*b+2*c+d)/6
                 ray+=dt*(ar+2*br+2*cr+dr)/6
             geom=self.geometry(y)
+            if observer is not None:
+                observer(q,y,geom)
             G,N,*_=geom
             speeds[index]=(N*(self.w+G))[:stop]
             trace.append([q,*self.ray_values(y,geom,ray)[0]])

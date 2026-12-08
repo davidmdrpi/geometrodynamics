@@ -1,0 +1,130 @@
+{
+  "cells": 1536,
+  "load": 0.0,
+  "stride": 1,
+  "terminal_tau": 1.5606941273823185,
+  "terminal_v_R": 1382.800155483584,
+  "kappa": [
+    0.006484829731569355,
+    0.006356178096938448,
+    0.2458655514803872
+  ],
+  "events": [
+    {
+      "fraction": 0.99,
+      "reached": true,
+      "tau": 1.5454130579098915,
+      "p": 843.6599072836744,
+      "v_R": 787.6510309252938,
+      "r": 0.6292860989371435,
+      "U": -0.00010121200634327518,
+      "Uvac": -0.00010121254652333857,
+      "delta_U": 5.401800633859054e-10,
+      "U_acc": -0.00010121183596070575,
+      "mass": 0.0,
+      "radial_mass": 0.0,
+      "integrated_mass": 0.0,
+      "center_mass_flux": 0.0
+    },
+    {
+      "fraction": 0.995,
+      "reached": true,
+      "tau": 1.5532181743639817,
+      "p": 951.1551099449324,
+      "v_R": 894.5499309559618,
+      "r": 0.6292855064214231,
+      "U": -5.061218377316873e-05,
+      "Uvac": -5.061270665853523e-05,
+      "delta_U": 5.228853665019883e-10,
+      "U_acc": -5.061199598246258e-05,
+      "mass": 0.0,
+      "radial_mass": 0.0,
+      "integrated_mass": 0.0,
+      "center_mass_flux": 0.0
+    },
+    {
+      "fraction": 0.999,
+      "reached": true,
+      "tau": 1.559462267527254,
+      "p": 1199.8439824668862,
+      "v_R": 1142.7418181248781,
+      "r": 0.629285316802395,
+      "U": -1.0122444462619753e-05,
+      "Uvac": -1.0122953093539254e-05,
+      "delta_U": 5.086309195004302e-10,
+      "U_acc": -1.0122242366684003e-05,
+      "mass": 0.0,
+      "radial_mass": 0.0,
+      "integrated_mass": 0.0,
+      "center_mass_flux": 0.0
+    }
+  ],
+  "rates": {
+    "sphere": [
+      {
+        "start": 880,
+        "end": 1000,
+        "status": "invalid_signed_window"
+      },
+      {
+        "start": 1000,
+        "end": 1120,
+        "status": "invalid_signed_window"
+      },
+      {
+        "start": 1120,
+        "end": 1240,
+        "status": "invalid_signed_window"
+      },
+      {
+        "start": 1240,
+        "end": 1360,
+        "status": "invalid_signed_window"
+      }
+    ],
+    "ray": [
+      {
+        "start": 880,
+        "end": 1000,
+        "status": "invalid_signed_window"
+      },
+      {
+        "start": 1000,
+        "end": 1120,
+        "status": "invalid_signed_window"
+      },
+      {
+        "start": 1120,
+        "end": 1240,
+        "status": "invalid_signed_window"
+      },
+      {
+        "start": 1240,
+        "end": 1360,
+        "status": "invalid_signed_window"
+      }
+    ],
+    "center": [
+      {
+        "start": 880,
+        "end": 1000,
+        "status": "invalid_signed_window"
+      },
+      {
+        "start": 1000,
+        "end": 1120,
+        "status": "invalid_signed_window"
+      },
+      {
+        "start": 1120,
+        "end": 1240,
+        "status": "invalid_signed_window"
+      },
+      {
+        "start": 1240,
+        "end": 1360,
+        "status": "invalid_signed_window"
+      }
+    ]
+  }
+}
