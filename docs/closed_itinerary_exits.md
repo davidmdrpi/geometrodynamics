@@ -1,6 +1,10 @@
 # Two exact impulsive cycles and a failed field return
 
-**The timing obstruction can be removed.** At encounter speed 0.802 the original birth epoch, original Ellis radius and g=192 admit a closed impulsive itinerary with room for the ideal 10–90% exchange time. The two time roots and this timing inequality have an interval certificate. The stationary scattering calculation is numerical. In a separate conservative field evolution B's source empties almost completely, yet the catcher holds only **0.000194%** at reunion.
+**Registered cycles: none passes both screens.** The shifted cycle keeps the original birth but its direct window (0.000643) is shorter than the ideal exchange time at g=192 (0.00483). The slower cycles at v = 0.4, 0.5 and 0.6 have room for the exchange but fail the fixed-radius Ellis transmission screen (minimum 10–27%), and their edge-estimated radius intervals are empty.
+
+**Exploratory, after the planned cases:** at encounter speed 0.802 the original birth epoch, original Ellis radius and g=192 admit a closed impulsive itinerary with room for the *ideal* 10–90% exchange time. This is a necessary timing condition, not a demonstrated emission or interception. The margins are thin (window 0.005004 against 0.004830; minimum transmission 90.217% against 90%), and speeds 0.800 and 0.804 each fail one screen. The two time roots and the timing inequality have an interval certificate; the stationary scattering screen is numerical only.
+
+**Field return: FAILED.** In a separate conservative field evolution B's source empties almost completely, yet the catcher holds only **0.000194%** at reunion. With the registered uniform angular aperture, averaging suppresses the hard-to-soft conversion element by about 90 times; at half speed the point-port control stores 1.584% at reunion against 0.006747% for the distributed port.
 
 [Protocol](closed_itinerary_exits_protocol.md) · [Archive](../experiments/closure_ledger/runs/20261205_itinerary_exits/) · [Integer interval checker](../experiments/closure_ledger/antipodal_network/certify_itineraries.py)
 
@@ -41,6 +45,8 @@ The forward event solver independently finds all six vertices, first reunion and
 | Slower | 0.8 | 3.19687 | 0.5 | 2.960 | 0.128456 | 98.602% | 11.185% |
 | Slower | 0.8 | 2.26365 | 0.6 | 3.918 | 0.058042 | 98.227% | 26.932% |
 | Exploratory | π/3 | 1.30573 | 0.802 | 9.054 | 0.005004 | 98.814% | 90.217% |
+
+The 0.802 row comes from the post-registration scan. Its root times and timing inequality are certified below; its R and T columns are numerical screens with a 0.217-point transmission margin.
 
 The pre-kick interval begins at simultaneous port alignment or turnaround, whichever is later. At half speed d exceeds π and alignment already holds at turnaround. The offset differs from the actual null leg duration. The slow cases change the birth epoch and initial parent energy. Only the shifted case keeps the original birth and the specified catch shift.
 
@@ -96,7 +102,7 @@ Equal norm goes to hard and soft bands, each with both signs. Amplitude widths a
 | Half speed, point A | 1.221% | 3.952% | 1.584% | 0.002471 | −0.000171 |
 | 0.802, refined | 0.000267% | 0.005160% | 0.000194% | 0.000512 | −1.68 × 10⁻⁷ |
 
-All miss the joint gate of ≥90% stored and impulses within 5% of +(K+k) and −k. At 0.802 the targets are +0.027709 and −0.002709. Only 2.09 × 10⁻⁹ of initial action remains in B's source by reunion. Peak backward soft occupation is 0.02357%. The bottleneck persists even after discharge. Removing A eliminates the soft signal. Disabling B's catcher leaves backward occupation but zero storage. The finite mode projection allows tails and re-emission, so occupation is no measure of cumulative one-way flux.
+All miss the joint gate of ≥90% stored and impulses within 5% of +(K+k) and −k. The distributed cases fail with a uniform angular aperture whose averaging suppresses the conversion element by about 90 times; the point-A control shows how much of the shortfall that averaging accounts for. At 0.802 the targets are +0.027709 and −0.002709. Only 2.09 × 10⁻⁹ of initial action remains in B's source by reunion. Peak backward soft occupation is 0.02357%. The bottleneck persists even after discharge. Removing A eliminates the soft signal. Disabling B's catcher leaves backward occupation but zero storage. The finite mode projection allows tails and re-emission, so occupation is no measure of cumulative one-way flux.
 
 The angular average suppresses the direct +1024 to −111 matrix element by a factor at most 1/(1135 × 0.08) ≈ 0.0111 relative to the point port. A phase-matched angular profile would test this specific suppression. The conservative strip interaction differs from the stationary Ellis potential and the irreversible #398 load. No moving Ellis solution, general impossibility result or self-generated closed field orbit follows.
 
