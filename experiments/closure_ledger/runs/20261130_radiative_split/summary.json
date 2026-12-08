@@ -1,0 +1,44 @@
+{
+  "full_cells": 18,
+  "radiative_cells": 210,
+  "readouts": 900,
+  "open32_max_fraction_error": 0.0002462963335762014,
+  "switch_work_error": 2.7567747873336217e-12,
+  "energy_balance_error": 1.9984014443252818e-15,
+  "pure_radiation_load": 0.0,
+  "share_error": 3.3306690738754696e-16,
+  "exchange_error": 2.220446049250313e-16,
+  "refinement_error": 1.9589507793682515e-10,
+  "time_control": {
+    "max_output_error": 4.2914338749255876e-11,
+    "stored_at_stop": 6.484710959124385e-18
+  },
+  "peaks": {
+    "open": [
+      12,
+      0.9965488111038552
+    ],
+    "identity": [
+      4,
+      0.9965488111038552
+    ],
+    "antipodal": [
+      36,
+      0.996548811103855
+    ]
+  },
+  "registered_numerical_checks": {
+    "long_contact": true,
+    "long_packet_matching": true,
+    "radiation_balance": true,
+    "partition_and_exchange": true,
+    "refinement": true,
+    "time_domain": true
+  },
+  "record_counts": {
+    "miss": 267,
+    "single": 444,
+    "double": 189
+  },
+  "all_rows_exclusive": false
+}
