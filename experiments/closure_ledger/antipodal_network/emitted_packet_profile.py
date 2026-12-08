@@ -46,13 +46,16 @@ def profile(f, phase, bins):
 
 
 def propagate(steps, g, rate, width=.08, lower=.75, lab=False, prepared=False,
-              empty=False, maps=False, spectrum=None, ground_observer=None):
-    old,q,p = strip.primary_inputs()
+              empty=False, maps=False, spectrum=None, ground_observer=None,
+              case="primary", source_line=None):
+    old,q,p = strip.primary_inputs(case)
     p0 = p.copy()
     K = old["K"]
     I = K/strip.J0
     mg = old["launch"][2]
-    proper = (1-mg)/I
+    proper = (1-mg)/I if source_line is None else source_line
+    if source_line is not None:
+        mg = 1-I*proper
     j,omega,weights = strip.spectrum() if spectrum is None else spectrum
     plus = j>0
     jp = j[plus]

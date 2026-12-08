@@ -23,8 +23,8 @@ def spectrum(radius=24, highest_n=3):
     return j,omega,np.array([weights*(-1.)**n[:,None],weights])
 
 
-def primary_inputs():
-    old = json.loads((cycle.OUT/"result.json").read_text())["primary"]
+def primary_inputs(case="primary"):
+    old = json.loads((cycle.OUT/"result.json").read_text())[case]
     turn = cycle.expansion(old["launch"],old["d"])[-1].at(START)
     return old, np.array([turn.a.x+old["d"],turn.b.x]), np.array([turn.a.p,turn.b.p])
 
