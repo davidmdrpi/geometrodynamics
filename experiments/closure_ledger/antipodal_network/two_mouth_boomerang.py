@@ -96,13 +96,13 @@ def trip(launch, emitter, offset, until, allow_unfinished=False):
     return reflected, caught
 
 
-def expansion(params, d):
+def expansion(params, d, birth=START):
     P, k, m = params
-    a = Mouth(START, 0., P-k, m)
-    b = Mouth(START, 0., -P, 1.)
+    a = Mouth(birth, 0., P-k, m)
+    b = Mouth(birth, 0., -P, 1.)
     post = State(a,b,k)
-    initial_h = H(START,a.p,m)+k
-    parent_level = np.sqrt((initial_h-P)*(initial_h+P))/scale(START)
+    initial_h = H(birth,a.p,m)+k
+    parent_level = np.sqrt((initial_h-P)*(initial_h+P))/scale(birth)
     pre = vertex(post,0,P,parent_level,0.)
     reflect, catch = trip(post,0,d,PI)
     return [pre,post,reflect,catch]
@@ -145,6 +145,8 @@ def first_reunion(history):
 
 
 def assess(history):
+    birth = history[0].a.t
+    end = 2*PI-birth
     events = history[1:]
     times = [s.a.t for s in events]
     reunion = first_reunion(history)
@@ -156,7 +158,7 @@ def assess(history):
         kicks.append([new.a.p-old.a.p,new.b.p-old.b.p])
         errors.append(max(abs(new.four()-old.four()))/scale(new.a.t))
     rows = []
-    for t in np.linspace(START,END,603)[1:-1]:
+    for t in np.linspace(birth,end,603)[1:-1]:
         s = state_at(history,t)
         reflected = state_at(history,2*PI-t)
         velocity = s.a.p/H(t,s.a.p,s.a.m)
@@ -170,8 +172,8 @@ def assess(history):
     active.extend(abs(s.p/H(new.a.t,s.p,s.m)) for old,new in zip(history,history[1:])
                   for s in (old.a,old.b))
     diag = dict(times=times, impulses=kicks,
-                completed_vertices=len(events), reunion_time_error=reunion-END,
-                reunion_mass_difference=joined.four()[0]/scale(reunion)-before.four()[0]/scale(START),
+                completed_vertices=len(events), reunion_time_error=reunion-end,
+                reunion_mass_difference=joined.four()[0]/scale(reunion)-before.four()[0]/scale(birth),
                 vertex_error=max(errors), max_total_p=max(abs(s.four()[1]) for s in history),
                 max_mouth_speed=max(active), min_outward_a_p=min(sampled_p[::2]),
                 max_inward_b_p=max(sampled_p[1::2]), reunion=reunion,
@@ -179,7 +181,7 @@ def assess(history):
                 max_pair_angle=float(abs(data[:,5]).max()),
                 gain=float(data[:,3]@(-data[:,4])/(data[:,3]@data[:,3])),
                 velocity_mismatch=float(abs(data[:,3]+data[:,4]).max()),
-                initial_parent_mass=before.four()[0]/scale(START),
+                initial_parent_mass=before.four()[0]/scale(birth),
                 unresolved_ray_at_reunion=abs(joined.k))
     if len(events)==6:
         # Catch and fusion are distinct location tests; detuned mouths may pass through.
