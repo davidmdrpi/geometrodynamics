@@ -1,0 +1,56 @@
+{
+  "sphere": [
+    {
+      "start": 880,
+      "end": 1240,
+      "passed": true,
+      "drift": 0.013986358479758154,
+      "grid_difference": 1.2276221942775223e-05,
+      "efolds": 2.327273652540223
+    },
+    {
+      "start": 1000,
+      "end": 1360,
+      "passed": true,
+      "drift": 0.006471670012255126,
+      "grid_difference": 1.2276221942775223e-05,
+      "efolds": 2.3147932158815787
+    }
+  ],
+  "ray": [
+    {
+      "start": 880,
+      "end": 1240,
+      "passed": false,
+      "drift": 0.27167404189568867,
+      "grid_difference": 0.2867416345920829,
+      "efolds": 2.1855607129457253
+    },
+    {
+      "start": 1000,
+      "end": 1360,
+      "passed": false,
+      "drift": 3.544252699981726,
+      "grid_difference": 0.3180575913243675,
+      "efolds": 1.5825437937731983
+    }
+  ],
+  "center": [
+    {
+      "start": 880,
+      "end": 1240,
+      "passed": false,
+      "drift": 0.09740299005998887,
+      "grid_difference": 0.12407128813010215,
+      "efolds": 2.2627435812416756
+    },
+    {
+      "start": 1000,
+      "end": 1360,
+      "passed": false,
+      "drift": 0.6673422070291102,
+      "grid_difference": 0.16292139520846805,
+      "efolds": 1.9558909557463104
+    }
+  ]
+}

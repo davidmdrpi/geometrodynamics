@@ -47,5 +47,11 @@ jobs:
         env:
           OPENBLAS_NUM_THREADS: "1"
         run: pytest -q tests/test_r3_nonlinear_budget.py
+      - name: Verify BAM foundations saved archives (source may evolve)
+        run: python scripts/verify_bam_foundations_release.py
       - name: Run test suite
         run: pytest -q
+      - name: Verify reduced MTY packet experiment
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: pytest -q tests/test_mty_packet.py

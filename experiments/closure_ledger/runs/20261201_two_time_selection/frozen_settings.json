@@ -1,0 +1,393 @@
+{
+ "configs": [
+  [
+   [
+    36,
+    36
+   ],
+   "antipodal"
+  ],
+  [
+   [
+    12,
+    12
+   ],
+   "open"
+  ],
+  [
+   [
+    4,
+    4
+   ],
+   "identity"
+  ],
+  [
+   [
+    4,
+    36
+   ],
+   "antipodal"
+  ]
+ ],
+ "angles_over_pi": [
+  0,
+  0.08333333333333333,
+  0.16666666666666666,
+  0.25,
+  0.3333333333333333,
+  0.4166666666666667,
+  0.5
+ ],
+ "duration": 2048,
+ "redshifts": [
+  0,
+  3
+ ],
+ "actions": [
+  1,
+  2,
+  4
+ ],
+ "priors": [
+  "gaussian",
+  "ring"
+ ],
+ "sigma2": [
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  1,
+  2,
+  4
+ ],
+ "grid": {
+  "nphase": 8192,
+  "nradial": 2000,
+  "check_nphase": 16384,
+  "check_nradial": 4000,
+  "least_rmax_factor": 3.0,
+  "least_nr": 3000,
+  "least_nphase": 2048,
+  "check_least_nr": 6000,
+  "check_least_nphase": 4096
+ },
+ "tolerances": {
+  "born": 0.02,
+  "min_acceptance": 0.05,
+  "validation": 1e-12,
+  "numerics_probability": 0.002,
+  "numerics_least_action": 0.01
+ },
+ "barrier": 2.0,
+ "born": [
+  {
+   "pair": [
+    36,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0,
+   "left_share": 0.9965488111038562,
+   "right_share": 0.0,
+   "p_born": 1.0
+  },
+  {
+   "pair": [
+    36,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.08333333333333333,
+   "left_share": 0.9297926988154878,
+   "right_share": 0.06675611228836839,
+   "p_born": 0.9330127018922193
+  },
+  {
+   "pair": [
+    36,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.16666666666666666,
+   "left_share": 0.7474116083278923,
+   "right_share": 0.24913720277596393,
+   "p_born": 0.7500000000000001
+  },
+  {
+   "pair": [
+    36,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.25,
+   "left_share": 0.4982744055519281,
+   "right_share": 0.4982744055519279,
+   "p_born": 0.5000000000000001
+  },
+  {
+   "pair": [
+    36,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.3333333333333333,
+   "left_share": 0.2491372027759641,
+   "right_share": 0.7474116083278921,
+   "p_born": 0.25000000000000006
+  },
+  {
+   "pair": [
+    36,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.4166666666666667,
+   "left_share": 0.06675611228836839,
+   "right_share": 0.9297926988154878,
+   "p_born": 0.06698729810778065
+  },
+  {
+   "pair": [
+    36,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.5,
+   "left_share": 3.7364595708826296e-33,
+   "right_share": 0.9965488111038562,
+   "p_born": 3.749399456654644e-33
+  },
+  {
+   "pair": [
+    12,
+    12
+   ],
+   "boundary": "open",
+   "angle_over_pi": 0,
+   "left_share": 0.9965488111038562,
+   "right_share": 0.0,
+   "p_born": 1.0
+  },
+  {
+   "pair": [
+    12,
+    12
+   ],
+   "boundary": "open",
+   "angle_over_pi": 0.08333333333333333,
+   "left_share": 0.929792698815488,
+   "right_share": 0.0667561122883684,
+   "p_born": 0.9330127018922193
+  },
+  {
+   "pair": [
+    12,
+    12
+   ],
+   "boundary": "open",
+   "angle_over_pi": 0.16666666666666666,
+   "left_share": 0.7474116083278923,
+   "right_share": 0.249137202775964,
+   "p_born": 0.7500000000000001
+  },
+  {
+   "pair": [
+    12,
+    12
+   ],
+   "boundary": "open",
+   "angle_over_pi": 0.25,
+   "left_share": 0.4982744055519282,
+   "right_share": 0.498274405551928,
+   "p_born": 0.5000000000000001
+  },
+  {
+   "pair": [
+    12,
+    12
+   ],
+   "boundary": "open",
+   "angle_over_pi": 0.3333333333333333,
+   "left_share": 0.24913720277596416,
+   "right_share": 0.747411608327892,
+   "p_born": 0.2500000000000001
+  },
+  {
+   "pair": [
+    12,
+    12
+   ],
+   "boundary": "open",
+   "angle_over_pi": 0.4166666666666667,
+   "left_share": 0.0667561122883684,
+   "right_share": 0.929792698815488,
+   "p_born": 0.06698729810778063
+  },
+  {
+   "pair": [
+    12,
+    12
+   ],
+   "boundary": "open",
+   "angle_over_pi": 0.5,
+   "left_share": 3.73645957088263e-33,
+   "right_share": 0.9965488111038562,
+   "p_born": 3.749399456654645e-33
+  },
+  {
+   "pair": [
+    4,
+    4
+   ],
+   "boundary": "identity",
+   "angle_over_pi": 0,
+   "left_share": 0.9965488111038562,
+   "right_share": 0.0,
+   "p_born": 1.0
+  },
+  {
+   "pair": [
+    4,
+    4
+   ],
+   "boundary": "identity",
+   "angle_over_pi": 0.08333333333333333,
+   "left_share": 0.9297926988154879,
+   "right_share": 0.0667561122883684,
+   "p_born": 0.9330127018922193
+  },
+  {
+   "pair": [
+    4,
+    4
+   ],
+   "boundary": "identity",
+   "angle_over_pi": 0.16666666666666666,
+   "left_share": 0.7474116083278923,
+   "right_share": 0.249137202775964,
+   "p_born": 0.7500000000000001
+  },
+  {
+   "pair": [
+    4,
+    4
+   ],
+   "boundary": "identity",
+   "angle_over_pi": 0.25,
+   "left_share": 0.4982744055519282,
+   "right_share": 0.4982744055519281,
+   "p_born": 0.5000000000000001
+  },
+  {
+   "pair": [
+    4,
+    4
+   ],
+   "boundary": "identity",
+   "angle_over_pi": 0.3333333333333333,
+   "left_share": 0.24913720277596416,
+   "right_share": 0.7474116083278922,
+   "p_born": 0.25000000000000006
+  },
+  {
+   "pair": [
+    4,
+    4
+   ],
+   "boundary": "identity",
+   "angle_over_pi": 0.4166666666666667,
+   "left_share": 0.0667561122883684,
+   "right_share": 0.9297926988154879,
+   "p_born": 0.06698729810778065
+  },
+  {
+   "pair": [
+    4,
+    4
+   ],
+   "boundary": "identity",
+   "angle_over_pi": 0.5,
+   "left_share": 3.73645957088263e-33,
+   "right_share": 0.9965488111038562,
+   "p_born": 3.749399456654645e-33
+  },
+  {
+   "pair": [
+    4,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0,
+   "left_share": 0.3560595208199526,
+   "right_share": 0.0,
+   "p_born": 1.0
+  },
+  {
+   "pair": [
+    4,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.08333333333333333,
+   "left_share": 0.3507658548564488,
+   "right_share": 0.0253554865892293,
+   "p_born": 0.9325869505522559
+  },
+  {
+   "pair": [
+    4,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.16666666666666666,
+   "left_share": 0.32973243550763437,
+   "right_share": 0.11066000281556462,
+   "p_born": 0.7487241078958933
+  },
+  {
+   "pair": [
+    4,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.25,
+   "left_share": 0.27825896200932654,
+   "right_share": 0.2801562016949347,
+   "p_born": 0.49830122836115087
+  },
+  {
+   "pair": [
+    4,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.3333333333333333,
+   "left_share": 0.18175649022715634,
+   "right_share": 0.5489884521306388,
+   "p_born": 0.24872767458466072
+  },
+  {
+   "pair": [
+    4,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.4166666666666667,
+   "left_share": 0.06075200928464181,
+   "right_share": 0.8519390883673599,
+   "p_born": 0.06656360453271983
+  },
+  {
+   "pair": [
+    4,
+    36
+   ],
+   "boundary": "antipodal",
+   "angle_over_pi": 0.5,
+   "left_share": 3.711138682365807e-33,
+   "right_share": 0.9965488111038562,
+   "p_born": 3.723990878334456e-33
+  }
+ ]
+}
