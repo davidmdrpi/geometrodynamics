@@ -1,0 +1,13 @@
+{
+  "linear_cases": 864,
+  "barrier_cases": 36,
+  "max_errors": {
+    "fit_error": 3.057554209817681e-13,
+    "frequency_error": 1.4810375148499588e-13,
+    "assembly_error": 3.668176873361517e-13,
+    "share_error": 1.3877787807816515e-16,
+    "action_error": 3.0619951019161817e-13,
+    "seam_error": 1.812986607347358e-16,
+    "energy_error": 2.8377300509419e-13
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "proper_low": 306.72913296389237,
+  "conformal_encounter": 108.4048549244718,
+  "proper_high": 5783.205121019714,
+  "focus": 4.9247326682391055,
+  "scan": [
+    {
+      "radius": 0.003946242377989341,
+      "low_reflected": 0.09663118887909003,
+      "lowest_high_T": 0.9999999999999993,
+      "central_high_T": 1.0000000000000004,
+      "high_storage": 0.999999999985842,
+      "low_storage": 0.00010050259226814794,
+      "joint": false,
+      "conditional_return_p": 0.00013480296923528326,
+      "conditional_kick": 0.002550207035721903,
+      "low_loaded_reflected": 0.09875676098013861,
+      "bare_flux_error": 6.661338147750939e-16,
+      "loaded_flux_error": 1.3322676295501878e-15,
+      "grid_change": 1.3544170229293218e-05
+    },
+    {
+      "radius": 0.0019731211889946706,
+      "low_reflected": 0.6985562412656647,
+      "lowest_high_T": 0.9999999999999996,
+      "central_high_T": 1.0000000000000004,
+      "high_storage": 0.9999999995412476,
+      "low_storage": 3.4067594324288884e-05,
+      "joint": false,
+      "conditional_return_p": 0.0009659286257707461,
+      "conditional_kick": 0.01842927044144989,
+      "low_loaded_reflected": 0.6945053099117408,
+      "bare_flux_error": 6.661338147750939e-16,
+      "loaded_flux_error": 1.1102230246251565e-15,
+      "grid_change": 1.5425928368006936e-06
+    },
+    {
+      "radius": 0.0009865605944973353,
+      "low_reflected": 0.9482184136855378,
+      "lowest_high_T": 0.9999999976780443,
+      "central_high_T": 0.9999999992701623,
+      "high_storage": 1.000028699432648,
+      "low_storage": 5.692974525411996e-06,
+      "joint": false,
+      "conditional_return_p": 0.0013063515096079469,
+      "conditional_kick": 0.025011715072511397,
+      "low_loaded_reflected": 0.948949282399133,
+      "bare_flux_error": 5.551115123125783e-16,
+      "loaded_flux_error": 1.3322676295501878e-15,
+      "grid_change": 1.4216786518028712e-06
+    },
+    {
+      "radius": 0.0004932802972486676,
+      "low_reflected": 0.98953013519765,
+      "lowest_high_T": 0.9998426009886423,
+      "central_high_T": 0.9999132796859654,
+      "high_storage": 1.0187552437637888,
+      "low_storage": 1.1452207701915684e-06,
+      "joint": true,
+      "conditional_return_p": 0.0013624396428652552,
+      "conditional_kick": 0.026100675561968427,
+      "low_loaded_reflected": 0.9897304669575376,
+      "bare_flux_error": 6.661338147750939e-16,
+      "loaded_flux_error": 8.881784197001252e-16,
+      "grid_change": 2.959937532853729e-07
+    },
+    {
+      "radius": 0.0002466401486243338,
+      "low_reflected": 0.9975858929731198,
+      "lowest_high_T": 0.9479424949676466,
+      "central_high_T": 0.9617808733183271,
+      "high_storage": 0.6842376463604691,
+      "low_storage": 2.724003750383245e-07,
+      "joint": true,
+      "conditional_return_p": 0.0013733687245245244,
+      "conditional_kick": 0.02631301224562104,
+      "low_loaded_reflected": 0.9975573002635459,
+      "bare_flux_error": 5.551115123125783e-16,
+      "loaded_flux_error": 8.881784197001252e-16,
+      "grid_change": 9.75575050177896e-06
+    },
+    {
+      "radius": 0.0001233200743121669,
+      "low_reflected": 0.9994128045554748,
+      "lowest_high_T": 0.39397032889987527,
+      "central_high_T": 0.4415158755482113,
+      "high_storage": 0.2877227529335078,
+      "low_storage": 6.68139473974648e-08,
+      "joint": false,
+      "conditional_return_p": 0.0013758468857829511,
+      "conditional_kick": 0.026361166094390934,
+      "low_loaded_reflected": 0.9994008588944671,
+      "bare_flux_error": 6.661338147750939e-16,
+      "loaded_flux_error": 1.3322676295501878e-15,
+      "grid_change": 6.9738979555644676e-06
+    }
+  ],
+  "independent_amplitude_error": 5.333119006998942e-06,
+  "free_error": 1.0796834214629175e-14,
+  "low_energy_ratio": 1.001202414039699,
+  "focus_incident": {
+    "fraction": 0.49999700034389566,
+    "current": 0.4999970003438938,
+    "error": 1.8318679906315083e-15,
+    "swept_angle": 0.5038984654241725
+  },
+  "reunion_incident": {
+    "fraction": 0.6030232840109273,
+    "current": 0.6030232840109278,
+    "error": 4.440892098500626e-16,
+    "swept_angle": 0.52708148067072
+  }
+}
