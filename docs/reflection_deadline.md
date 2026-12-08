@@ -1,5 +1,7 @@
 # How much of the emission reaches the reflection event?
 
+**The archived cycles leave B a direct-emission window of only 0.00033–0.00069 conformal time.** The latest direct ray to A's reflection event leaves at #391's archived emission, and the earliest leaves at optical alignment; on the primary cycle the window is 0.0005343. A passive normalized port exchanges no faster than |dD/dη| ≤ 2g√(D(1−D)), so fitting even the central 10–90% discharge into these windows needs g ≥ 2807, 1736 and 1336 (short, primary, long). A transform-limited Gaussian band of amplitude width 40–80 has an intensity width of 0.018–0.009, 13 to 54 times these windows. This source class therefore cannot feed the archived cycles at any tested coupling.
+
 Of 27 transparent-source runs across the three #391 cycles, the largest incident ground action by the archived reflection is **5.148%** on refinement. In the corresponding separate finite-aperture evolution, A has drained **27.760%** by reflection and **71.630%** by evolved reunion. The source is uniform in depth, so slow transverse emission has already been removed. The two tested receiver readouts miss their 90% deadline. The fixed Ellis barrier still has 98.89% low-band reflectance weighted by the actual instantaneous positive spectrum in the best transparent run.
 
 ## 1. Source clock and ray geometry
@@ -34,7 +36,7 @@ The long cycle gives the largest point fraction at width 40, g=384 and the line 
 
 The instantaneous proper carrier is j/(H_A+p_A). At width 80 the largest retained j is 1264. The proper upper wing lies between 377 and 382 across the three cycles, well below 1/b ≈ 2027. Even there the weakest component reflects only 98.30–98.35%, below the previous 98.66% benchmark. All three still pass the 95% low reflection and 90% high transmission criteria at b=0.00049328. The loss of the 98.66% margin does not require reaching the barrier peak.
 
-For the original proper internal line of A in each geometry, the ratio of that line to the incident carrier falls from 22.18 (short) through 18.85 (primary) to 16.73 (long). As a post-scan edge check, the dimensionless Ellis transmission crosses 0.05 near ωb=0.29832 and 0.90 near 1.20219. Applying these thresholds to the upper low-frequency wing and the lower high-frequency edge at width 80 gives approximate radius intervals [0.000185,0.000783], [0.000219,0.000788], and [0.000248,0.000791], respectively. These are numerical threshold estimates for this potential and these bands. The same fixed radius stays inside all three intervals.
+For the original proper internal line of A in each geometry, the ratio of that line to the incident carrier falls from 22.18 (short) through 18.85 (primary) to 16.73 (long). As a post-scan edge check (post hoc, not registered), the dimensionless Ellis transmission crosses 0.05 near ωb=0.29832 and 0.90 near 1.20219. Applying these thresholds to the upper low-frequency wing and the lower high-frequency edge at width 80 gives approximate radius intervals [0.000185,0.000783], [0.000219,0.000788], and [0.000248,0.000791], respectively. These are numerical threshold estimates for this potential and these bands. The same fixed radius stays inside all three intervals.
 
 ## Numerical scope
 
