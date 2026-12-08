@@ -1,0 +1,425 @@
+{
+  "inputs": {
+    "generic": [
+      {
+        "pair": "A",
+        "charge": 1,
+        "momentum": 0.4,
+        "position_at_turn": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pair": "A",
+        "charge": -1,
+        "momentum": 0.4,
+        "position_at_turn": [
+          -1.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pair": "B",
+        "charge": 1,
+        "momentum": 0.7,
+        "position_at_turn": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          0.7071067811865475,
+          0.0,
+          0.7071067811865475
+        ]
+      },
+      {
+        "pair": "B",
+        "charge": -1,
+        "momentum": 0.7,
+        "position_at_turn": [
+          -0.0,
+          -0.0,
+          -1.0,
+          -0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          0.7071067811865475,
+          0.0,
+          0.7071067811865475
+        ]
+      }
+    ],
+    "rotated": [
+      {
+        "pair": "B",
+        "charge": -1,
+        "momentum": 0.7,
+        "position_at_turn": [
+          0.0,
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "unit_tangent_at_turn": [
+          -0.7071067811865475,
+          0.0,
+          0.7071067811865475,
+          0.0
+        ]
+      },
+      {
+        "pair": "A",
+        "charge": 1,
+        "momentum": 0.4,
+        "position_at_turn": [
+          -0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "unit_tangent_at_turn": [
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "pair": "A",
+        "charge": -1,
+        "momentum": 0.4,
+        "position_at_turn": [
+          0.0,
+          -1.0,
+          -0.0,
+          -0.0
+        ],
+        "unit_tangent_at_turn": [
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "pair": "B",
+        "charge": 1,
+        "momentum": 0.7,
+        "position_at_turn": [
+          -0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "unit_tangent_at_turn": [
+          -0.7071067811865475,
+          0.0,
+          0.7071067811865475,
+          0.0
+        ]
+      }
+    ],
+    "comoving": [
+      {
+        "pair": "A",
+        "charge": 1,
+        "momentum": 0.0,
+        "position_at_turn": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pair": "A",
+        "charge": -1,
+        "momentum": 0.0,
+        "position_at_turn": [
+          -1.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pair": "B",
+        "charge": 1,
+        "momentum": 0.0,
+        "position_at_turn": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          0.7071067811865475,
+          0.0,
+          0.7071067811865475
+        ]
+      },
+      {
+        "pair": "B",
+        "charge": -1,
+        "momentum": 0.0,
+        "position_at_turn": [
+          -0.0,
+          -0.0,
+          -1.0,
+          -0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          0.7071067811865475,
+          0.0,
+          0.7071067811865475
+        ]
+      }
+    ],
+    "broken": [
+      {
+        "pair": "A",
+        "charge": 1,
+        "momentum": 0.4,
+        "position_at_turn": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pair": "A",
+        "charge": -1,
+        "momentum": 0.4,
+        "position_at_turn": [
+          -1.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pair": "B",
+        "charge": 1,
+        "momentum": 0.7,
+        "position_at_turn": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          0.7071067811865475,
+          0.0,
+          0.7071067811865475
+        ]
+      },
+      {
+        "pair": "B",
+        "charge": -1,
+        "momentum": 0.7,
+        "position_at_turn": [
+          -0.0,
+          -0.0,
+          -1.0,
+          -0.0
+        ],
+        "unit_tangent_at_turn": [
+          -0.0,
+          -0.7071067811865475,
+          -0.0,
+          -0.7071067811865475
+        ]
+      }
+    ],
+    "crossed": [
+      {
+        "pair": "A",
+        "charge": 1,
+        "momentum": 0.4,
+        "position_at_turn": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pair": "A",
+        "charge": -1,
+        "momentum": 0.4,
+        "position_at_turn": [
+          -1.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pair": "B",
+        "charge": 1,
+        "momentum": 0.7,
+        "position_at_turn": [
+          0.8828631113612431,
+          -0.3709257330704599,
+          0.28803962773147573,
+          0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.04942844291697868,
+          0.6833173558661791,
+          0.7284464429200382,
+          0.0
+        ]
+      },
+      {
+        "pair": "B",
+        "charge": -1,
+        "momentum": 0.7,
+        "position_at_turn": [
+          -0.8828631113612431,
+          0.3709257330704599,
+          -0.28803962773147573,
+          -0.0
+        ],
+        "unit_tangent_at_turn": [
+          0.04942844291697868,
+          0.6833173558661791,
+          0.7284464429200382,
+          0.0
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "geodesics": true,
+    "identification": true,
+    "controls": true,
+    "rotation": true,
+    "refinement": true,
+    "null_propagation": true,
+    "stationary": true,
+    "mirror_emission": true,
+    "cross_pair": true
+  },
+  "diagnostics": {
+    "generic": {
+      "correct_assignments": 241,
+      "minimum_assignment_gap": 1.7594126243918808,
+      "mirror_position": 1.9979832617921125e-11,
+      "mirror_tangent": 1.9979680385620394e-11,
+      "same_slice": 2.945102841745761,
+      "proper_time_error": 3.1086244689504383e-12,
+      "max_constraint": 1.943645244750769e-11,
+      "analytic_position": 2.073628044430071e-11
+    },
+    "rotated": {
+      "correct_assignments": 241,
+      "minimum_assignment_gap": 1.7594126243918806,
+      "mirror_position": 1.9979832617921125e-11,
+      "mirror_tangent": 1.9979680385620394e-11,
+      "same_slice": 2.945102841745761,
+      "proper_time_error": 3.1086244689504383e-12,
+      "max_constraint": 1.943645244750769e-11,
+      "analytic_position": 2.073628044430071e-11
+    },
+    "comoving": {
+      "correct_assignments": 241,
+      "minimum_assignment_gap": 2.8284271247461903,
+      "mirror_position": 0.0,
+      "mirror_tangent": 0.0,
+      "same_slice": 0.0,
+      "proper_time_error": 3.742517407090418e-11,
+      "max_constraint": 1.1102230246251565e-16,
+      "analytic_position": 0.0
+    },
+    "broken": {
+      "correct_assignments": 241,
+      "minimum_assignment_gap": 0.6854900294243811,
+      "mirror_position": 2.94510284174514,
+      "mirror_tangent": 2.0000000000026628,
+      "same_slice": 2.115268721533321,
+      "proper_time_error": 3.1086244689504383e-12,
+      "max_constraint": 1.943645244750769e-11,
+      "analytic_position": 2.073628044430071e-11
+    },
+    "crossed": {
+      "correct_assignments": 241,
+      "minimum_assignment_gap": 0.8207309019271584,
+      "mirror_position": 2.0241131338433173e-11,
+      "mirror_tangent": 2.0241089995924586e-11,
+      "same_slice": 2.945102841745155,
+      "proper_time_error": 3.1086244689504383e-12,
+      "max_constraint": 1.999111987061042e-11,
+      "analytic_position": 2.0035051237863384e-11
+    }
+  },
+  "refined_errors": {
+    "generic": 1.964115510360266e-11,
+    "rotated": 1.964115510360266e-11,
+    "comoving": 0.0,
+    "broken": 5.101252753547669e-12,
+    "crossed": 1.9802569504548307e-11
+  },
+  "rotation_error": 8.704148513061227e-14
+}

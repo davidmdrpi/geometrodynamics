@@ -15,6 +15,17 @@
   - After #385's Lean result (post hoc): with strict pointers, no least-action
     history exists in the 35 cells where the source alone gives no record. The
     infimum is unattained. 13 of D's 17 mismatches are such cells.
+- Antipodal redshift test (pre-registered at `efbb5c1`; `docs/antipodal_redshift.md`):
+  **CONFIRMED, the redshift branch.** A zonal scalar test field on a closed expanding
+  S³ or S⁴ (a = 1 − cos η), refocused at the antipode π after emission, delivers the
+  emitted energy times a_e/a_a.
+  - The conformal field obeys this exactly, to 5×10⁻¹³.
+  - The minimally coupled field obeys it to within 2.7%, conserving the adiabatic
+    action to 4×10⁻⁴.
+  - Emission at 2π/3 arrives blueshifted ×3. Mirror-time emission (π/2 → 3π/2)
+    returns the full energy.
+  - Low-frequency packets break adiabaticity by up to 35% in action, but stay far from
+    any recovery of E₀.
 - Two classical throats and the tensor product (note, not pre-registered;
   `docs/two_throat_nogo.md`; corrected after review). On S³_A × S³_B with
   intensity-only setting loads:

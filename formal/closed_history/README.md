@@ -42,6 +42,14 @@ The toy specifies the conserved two-mode budget, the one-pass exchange, the mixe
 
 This is a consistency result for records assigned to complete histories. Energy transfer to a detector, latching, persistence over repeated circuits, and the boundary-value selection of histories for the apparatus in #364 are separate physical problems. There is no inference here of multi-setting Bell correlations or of a general failure of classical dynamics.
 
+## Strict pointer threshold at the hidden-port endpoint
+
+In [#384's splitter](https://github.com/davidmdrpi/geometrodynamics/blob/f999289ccda96a8711ed740d7c56fa8a9f699a57/experiments/closure_ledger/antipodal_network/two_time_selection.py), a pointer fires when its energy exceeds its effective barrier. At the zero-angle decoupled endpoint, write the energies as a constant $L$ and $g|w|^2$, with complex hidden amplitude $w$, gain $g>0$ and effective barrier $B\geq0$. Suppose $L\leq B$, including equality. The Lean predicate `HiddenPort.single` uses strict crossings for both pointers, as in #384. The older two-rank model above assigns its ties differently.
+
+`HiddenPort.actions_eq_Ioi` proves that the set of actions of exactly-one-record histories is the entire open ray $(B/g,\infty)$. Every larger action $j$ is realized by the complex input $w=\sqrt j$. `HiddenPort.strict_endpoint` proves that $B/g$ is the greatest lower bound and that the set has no least element. For any admitted $j$, the midpoint between $B/g$ and $j$ is a smaller admitted action.
+
+For #384's $(36,36)$ antipodal case at $\chi=0$, $z=3$, $J=1$, the numerical inputs give $L\approx1.99310$, $B=2(1+10^{-9})$ and $B/g\approx1.33449339846$. Its first accepted radial grid point is an upper bound on that infimum. Refining the grid cannot turn the boundary point into a firing history. The theorem treats the energy laws and signs as hypotheses. The numerical coefficients, coupled interior angles and prior-weighted probabilities are outside its scope.
+
 ## Reproduce
 
 The dedicated PR check uses Lean 4.19.0 and mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b. From a checkout of mathlib at that commit, with this repository in a sibling directory named geometrodynamics, run

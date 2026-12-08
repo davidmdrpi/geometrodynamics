@@ -1,0 +1,292 @@
+{
+  "unlinked": [
+    {
+      "dt": 0.001,
+      "angular_nodes": 40,
+      "impedance": 0.0,
+      "mirror_rad": 0.0015867211307742967,
+      "same_slice_rad": 0.0015867211307742967,
+      "assignments": 241,
+      "final_angle": [
+        0.0015867211307742965,
+        0.0
+      ],
+      "final_endpoint_momentum": [
+        0.0004636826235119099,
+        0.0
+      ],
+      "traction_impulse": [
+        0.0,
+        0.0
+      ],
+      "line_momentum": 0.0,
+      "exterior_impulse": 0.00046368262351190973,
+      "line_energy": 0.0,
+      "applied_work": 5.977430337162095e-08,
+      "background_work": 7.426235582087765e-07,
+      "remote_before_arrival": 0.0,
+      "max_momentum_error": 8.673617379884035e-19,
+      "max_energy_error": 4.509082526821898e-12
+    },
+    {
+      "dt": 0.0005,
+      "angular_nodes": 80,
+      "impedance": 0.0,
+      "mirror_rad": 0.0015867198035016065,
+      "same_slice_rad": 0.0015867198035016065,
+      "assignments": 241,
+      "final_angle": [
+        0.0015867198035016067,
+        0.0
+      ],
+      "final_endpoint_momentum": [
+        0.00046368262415826667,
+        0.0
+      ],
+      "traction_impulse": [
+        0.0,
+        0.0
+      ],
+      "line_momentum": 0.0,
+      "exterior_impulse": 0.00046368262415826667,
+      "line_energy": 0.0,
+      "applied_work": 5.977431503347165e-08,
+      "background_work": 7.42620739861223e-07,
+      "remote_before_arrival": 0.0,
+      "max_momentum_error": 7.047314121155779e-19,
+      "max_energy_error": 1.1272922499914756e-12
+    }
+  ],
+  "soft": [
+    {
+      "dt": 0.001,
+      "angular_nodes": 40,
+      "impedance": 0.25,
+      "mirror_rad": 0.000790268562599739,
+      "same_slice_rad": 0.00029902881309841847,
+      "assignments": 241,
+      "final_angle": [
+        0.0006700766013687437,
+        0.000790268562599739
+      ],
+      "final_endpoint_momentum": [
+        7.87606402781237e-05,
+        0.00030323906235219466
+      ],
+      "traction_impulse": [
+        -0.0003849220285097177,
+        0.00030323892985634345
+      ],
+      "line_momentum": 8.168309865337441e-05,
+      "exterior_impulse": 0.00046368262351190973,
+      "line_energy": 7.089525703063148e-08,
+      "applied_work": 5.911291407847694e-08,
+      "background_work": 3.781098122884595e-07,
+      "remote_before_arrival": 0.0,
+      "max_momentum_error": 1.7729808723596086e-10,
+      "max_energy_error": 4.483814948537923e-12
+    },
+    {
+      "dt": 0.0005,
+      "angular_nodes": 80,
+      "impedance": 0.25,
+      "mirror_rad": 0.0007902679732375053,
+      "same_slice_rad": 0.0002990289056105992,
+      "assignments": 241,
+      "final_angle": [
+        0.0006700762669515919,
+        0.0007902679732375055
+      ],
+      "final_endpoint_momentum": [
+        7.876032904910263e-05,
+        0.0003032393659330662
+      ],
+      "traction_impulse": [
+        -0.0003849223064280412,
+        0.00030323933280909464
+      ],
+      "line_momentum": 8.168297361894521e-05,
+      "exterior_impulse": 0.00046368262415826667,
+      "line_energy": 7.089426856326217e-08,
+      "applied_work": 5.911293601503864e-08,
+      "background_work": 3.7810897897346435e-07,
+      "remote_before_arrival": 0.0,
+      "max_momentum_error": 4.442535168945952e-11,
+      "max_energy_error": 1.1209752814361244e-12
+    }
+  ],
+  "unit": [
+    {
+      "dt": 0.001,
+      "angular_nodes": 40,
+      "impedance": 1.0,
+      "mirror_rad": 0.0006308223485700271,
+      "same_slice_rad": 0.00017403401052620108,
+      "assignments": 241,
+      "final_angle": [
+        0.0006308223485700272,
+        0.0005659638335536164
+      ],
+      "final_endpoint_momentum": [
+        0.00020839354503673254,
+        2.57718205400622e-05
+      ],
+      "traction_impulse": [
+        -0.0002552892320197327,
+        2.5771752018324733e-05
+      ],
+      "line_momentum": 0.0002295174800014086,
+      "exterior_impulse": 0.00046368262351190973,
+      "line_energy": 1.4205297110700063e-07,
+      "applied_work": 5.7207397737326426e-08,
+      "background_work": 2.4939899595882605e-07,
+      "remote_before_arrival": 0.0,
+      "max_momentum_error": 3.645836491050509e-10,
+      "max_energy_error": 4.4089521552449295e-12
+    },
+    {
+      "dt": 0.0005,
+      "angular_nodes": 80,
+      "impedance": 1.0,
+      "mirror_rad": 0.0006308222864453161,
+      "same_slice_rad": 0.0001740344691828929,
+      "assignments": 241,
+      "final_angle": [
+        0.0006308222864453161,
+        0.0005659634211933574
+      ],
+      "final_endpoint_momentum": [
+        0.00020839356666866254,
+        2.577093669883803e-05
+      ],
+      "traction_impulse": [
+        -0.0002552890958780297,
+        2.5770919569417217e-05
+      ],
+      "line_momentum": 0.00022951817630861499,
+      "exterior_impulse": 0.00046368262415826667,
+      "line_energy": 1.4205304156408156e-07,
+      "applied_work": 5.720744973689251e-08,
+      "background_work": 2.49399089872687e-07,
+      "remote_before_arrival": 0.0,
+      "max_momentum_error": 9.114679228928481e-11,
+      "max_energy_error": 1.1022593479593747e-12
+    }
+  ],
+  "stiff": [
+    {
+      "dt": 0.001,
+      "angular_nodes": 40,
+      "impedance": 4.0,
+      "mirror_rad": 0.00039922739436067887,
+      "same_slice_rad": 8.252988595682488e-05,
+      "assignments": 241,
+      "final_angle": [
+        0.00034202179289082117,
+        0.0003992273943606789
+      ],
+      "final_endpoint_momentum": [
+        0.00010620419910011377,
+        1.5359442933500045e-05
+      ],
+      "traction_impulse": [
+        -0.0003574800690498616,
+        1.536030812319547e-05
+      ],
+      "line_momentum": 0.0003421197609266665,
+      "exterior_impulse": 0.00046368262351190973,
+      "line_energy": 1.0361961161684096e-07,
+      "applied_work": 5.0634546184995864e-08,
+      "background_work": 9.596252937592595e-08,
+      "remote_before_arrival": 0.0,
+      "max_momentum_error": 1.6087904002688377e-09,
+      "max_energy_error": 4.123113906059092e-12
+    },
+    {
+      "dt": 0.0005,
+      "angular_nodes": 80,
+      "impedance": 4.0,
+      "mirror_rad": 0.0003992278642970223,
+      "same_slice_rad": 8.2531525891068e-05,
+      "assignments": 241,
+      "final_angle": [
+        0.0003420213554445978,
+        0.0003992278642970223
+      ],
+      "final_endpoint_momentum": [
+        0.00010621036680245405,
+        1.535887463491384e-05
+      ],
+      "traction_impulse": [
+        -0.0003574726684916287,
+        1.53590909463244e-05
+      ],
+      "line_momentum": 0.0003421135775453055,
+      "exterior_impulse": 0.00046368262415826667,
+      "line_energy": 1.036169139678236e-07,
+      "applied_work": 5.063470875740452e-08,
+      "background_work": 9.596294876065592e-08,
+      "remote_before_arrival": 0.0,
+      "max_momentum_error": 4.0226022854491714e-10,
+      "max_energy_error": 1.0309871329866184e-12
+    }
+  ],
+  "no_flash": [
+    {
+      "dt": 0.001,
+      "angular_nodes": 40,
+      "impedance": 1.0,
+      "mirror_rad": 0.0,
+      "same_slice_rad": 0.0,
+      "assignments": 241,
+      "final_angle": [
+        0.0,
+        0.0
+      ],
+      "final_endpoint_momentum": [
+        0.0,
+        0.0
+      ],
+      "traction_impulse": [
+        0.0,
+        0.0
+      ],
+      "line_momentum": 0.0,
+      "exterior_impulse": 0.0,
+      "line_energy": 0.0,
+      "applied_work": 0.0,
+      "background_work": 0.0,
+      "remote_before_arrival": 0.0,
+      "max_momentum_error": 0.0,
+      "max_energy_error": 0.0
+    },
+    {
+      "dt": 0.0005,
+      "angular_nodes": 80,
+      "impedance": 1.0,
+      "mirror_rad": 0.0,
+      "same_slice_rad": 0.0,
+      "assignments": 241,
+      "final_angle": [
+        0.0,
+        0.0
+      ],
+      "final_endpoint_momentum": [
+        0.0,
+        0.0
+      ],
+      "traction_impulse": [
+        0.0,
+        0.0
+      ],
+      "line_momentum": 0.0,
+      "exterior_impulse": 0.0,
+      "line_energy": 0.0,
+      "applied_work": 0.0,
+      "background_work": 0.0,
+      "remote_before_arrival": 0.0,
+      "max_momentum_error": 0.0,
+      "max_energy_error": 0.0
+    }
+  ]
+}
