@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Two Alice handle resonances](docs/handle_receiver.md) (#406). With all
+  four optical profiles above 93% concentration, the two normal modes hold
+  49.14% and 46.94% of initial action at 0.802. Coupled checks and short
+  retention pass at 0.796 and 0.808 and fail at 0.812. The backward field
+  overlaps the ports and the result depends on the assumed rim coupling.
+
 - [Coherent return with two receiver modes](docs/reciprocal_storage.md)
   (#406). With extended angular profiles the coupled model stores 97.73%
   of its initial action at reunion and meets both #402 impulse tolerances.
