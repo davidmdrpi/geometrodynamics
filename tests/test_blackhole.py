@@ -3,8 +3,8 @@ Tests for the black-hole condensate model.
 
 Validates six claims:
   1. Entropy matching: S_BH = S_throat to within throat-granularity error
-  2. Singularity avoidance: Kretschner scalar finite everywhere for l > 0
-  3. Geodesic completeness: radial geodesics bounce (never reach r = 0)
+  2. Singularity avoidance: Kretschmann scalar finite for l > 0, exact limits
+  3. Geodesic outcomes: observed endpoints, not a completeness verdict
   4. Charge from topology: neutral condensate has Q ≈ 0 for large N
   5. First law: dM ≈ T dS for uncharged Schwarzschild perturbations
   6. Schwarzschild recovery: Hayward → Schwarzschild as l → 0
@@ -36,6 +36,7 @@ from geometrodynamics.blackhole.interior import (
     hawking_temperature,
     kretschner_hayward,
     integrate_radial_geodesic,
+    GEODESIC_OUTCOMES,
 )
 from geometrodynamics.blackhole.entropy import (
     compute_entropy_balance,
@@ -106,8 +107,15 @@ class TestSingularityAvoidance:
         """Schwarzschild (l=0): K → ∞ as r → 0."""
         r = np.array([0.01])
         K = kretschner_hayward(r, M=1.0, l=0.0)
-        # For Schwarzschild, K = 48M²/r⁶ at leading order
         assert K[0] > 1e6, "Schwarzschild K should diverge near r=0"
+        assert kretschner_hayward(0.0, M=1.0, l=0.0) == np.inf
+
+    def test_kretschner_schwarzschild_exact(self):
+        """Schwarzschild (l=0): K r⁶/M² = 48 exactly, at any radius and mass."""
+        for M in (1.0, 2.5):
+            r = np.array([0.5, 3.0, 10.0, 300.0]) * M
+            K = kretschner_hayward(r, M=M, l=0.0)
+            np.testing.assert_allclose(K * r ** 6 / M ** 2, 48.0, rtol=1e-12)
 
     def test_kretschner_hayward_finite(self):
         """Hayward (l > 0): K(0) = 24/l⁴, finite."""
@@ -115,55 +123,104 @@ class TestSingularityAvoidance:
         r = np.array([0.0, 0.001, 0.01, 0.1, 1.0, 5.0])
         K = kretschner_hayward(r, M=1.0, l=l)
         assert np.all(np.isfinite(K)), f"Kretschner not finite: {K}"
-        # K(0) should equal 24/l⁴
         expected_K0 = 24.0 / l ** 4
-        assert abs(K[0] - expected_K0) / expected_K0 < 1e-6, (
+        assert abs(K[0] - expected_K0) / expected_K0 < 1e-12, (
             f"K(0) = {K[0]:.2f}, expected {expected_K0:.2f}"
         )
 
+    def test_kretschner_hayward_continuous_at_center(self):
+        """K l⁴ → 24 continuously as r → 0, with no special-cased branch."""
+        for M, l in ((1.0, 0.3), (5.0, 1.0)):
+            r = np.array([1e-3, 1e-4, 1e-5, 1e-6]) * l
+            ratio = kretschner_hayward(r, M, l) * l ** 4
+            assert np.all(np.diff(np.abs(ratio - 24.0)) <= 0)
+            assert abs(ratio[-1] - 24.0) < 1e-6
+
+    def test_kretschner_matches_independent_contraction(self):
+        """Closed form matches K = f''² + 4(f'/r)² + 4((1-f)/r²)² by differences."""
+        M, l = 1.3, 0.4
+        for r in (0.37, 1.1, 2.9):
+            h = 1e-4 * r
+            f = lambda x: float(f_hayward(x, M, l))
+            fp = (f(r + h) - f(r - h)) / (2 * h)
+            fpp = (f(r + h) - 2 * f(r) + f(r - h)) / h ** 2
+            K = fpp ** 2 + 4 * (fp / r) ** 2 + 4 * ((1 - f(r)) / r ** 2) ** 2
+            assert abs(kretschner_hayward(r, M, l) / K - 1) < 1e-6
+
+    def test_kretschner_scalar_and_vector_agree(self):
+        """Scalar input returns a float equal to the vectorized value."""
+        r = np.array([0.0, 0.2, 3.0])
+        vec = kretschner_hayward(r, 1.0, 0.3)
+        for ri, ki in zip(r, vec):
+            k = kretschner_hayward(float(ri), 1.0, 0.3)
+            assert isinstance(k, float)
+            assert k == ki
+
     def test_kretschner_approaches_schwarzschild_at_large_r(self):
-        """Far from the core, Hayward K ≈ Schwarzschild K = 48M²/r⁶."""
+        """Far from the core, Hayward K → Schwarzschild K = 48M²/r⁶."""
         M = 1.0
         l = 0.01
         r = np.array([10.0, 20.0, 50.0])
-        K_hay = kretschner_hayward(r, M, l)
-        K_sch = 48.0 * M ** 2 / r ** 6  # leading Schwarzschild term
-        # Not exact because our Kretschner uses a simplified formula,
-        # but should be same order of magnitude
-        for kh, ks in zip(K_hay, K_sch):
-            assert kh > 0, "Kretschner should be positive"
+        ratio = kretschner_hayward(r, M, l) / (48.0 * M ** 2 / r ** 6)
+        np.testing.assert_allclose(ratio, 1.0, rtol=1e-4)
+        assert np.all(np.diff(np.abs(ratio - 1.0)) < 0)
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# 3.  GEODESIC COMPLETENESS
+# 3.  GEODESIC OUTCOMES
 # ════════════════════════════════════════════════════════════════════════════
 
-class TestGeodesicCompleteness:
-    """Radial geodesics must bounce in the Hayward interior (l > 0)."""
+class TestGeodesicOutcomes:
+    """The integrator reports observed outcomes, not a completeness verdict."""
 
-    def test_schwarzschild_geodesic_incomplete(self):
-        """Schwarzschild: infalling geodesic reaches r ≈ 0."""
+    def test_outcome_vocabulary(self):
+        geo = integrate_radial_geodesic(M=1.0, l=0.3, r_start=3.0, tau_max=1.0)
+        assert geo.outcome in GEODESIC_OUTCOMES
+        assert not hasattr(geo, "is_complete")
+
+    def test_schwarzschild_infall_reaches_center(self):
+        """Schwarzschild: the infaller reaches r ≈ 0 with no turning point."""
         geo = integrate_radial_geodesic(M=1.0, l=0.0, r_start=3.0, tau_max=20.0)
-        assert not geo.is_complete, (
-            f"Schwarzschild geodesic should be incomplete, r_min = {geo.r_min:.6e}"
-        )
+        assert geo.outcome in ("floor_reached", "integration_failed")
+        assert geo.r_min < 1e-6
+        assert np.all(np.diff(geo.r) <= 0)
 
-    def test_hayward_geodesic_complete(self):
-        """Hayward: infalling geodesic decelerates asymptotically — never singular."""
+    def test_short_stop_is_a_time_limit(self):
+        """A short run far from the hole is a time limit, not a verdict."""
+        geo = integrate_radial_geodesic(M=1.0, l=0.0, r_start=300.0, tau_max=1.0)
+        assert geo.outcome == "time_limit"
+        assert geo.r_min > 299.0
+
+    def test_hayward_marginal_infall_slows_toward_center(self):
+        """Hayward, E=1: near the center dr/dτ ≈ -r/l, a decelerating approach."""
         l = 0.3
         geo = integrate_radial_geodesic(M=1.0, l=l, r_start=3.0, tau_max=50.0)
-        assert geo.is_complete, (
-            f"Hayward geodesic should be complete, r_min = {geo.r_min:.6e}"
-        )
+        assert geo.first_integral_residual < 1e-10
+        i = int(np.argmin(np.abs(geo.r - 1e-3 * l)))
+        rdot = np.gradient(geo.r, geo.tau)[i]
+        assert abs(rdot / (-geo.r[i] / l) - 1) < 1e-2
 
-    def test_geodesic_completeness_across_scales(self):
-        """Geodesic completeness holds for several (M, l) combinations."""
-        cases = [(1.0, 0.3), (5.0, 1.0), (10.0, 2.0)]
-        for M, l in cases:
-            geo = integrate_radial_geodesic(M=M, l=l, r_start=3 * M, tau_max=80.0)
-            assert geo.is_complete, (
-                f"Incomplete geodesic for M={M}, l={l}: r_min = {geo.r_min:.6e}"
-            )
+    def test_hayward_center_crossed_with_speed(self):
+        """Hayward, E>1: the regular center is reached with |dr/dτ| = √(E²-1)."""
+        E = 1.2
+        geo = integrate_radial_geodesic(M=1.0, l=0.3, r_start=3.0, tau_max=5.0, E=E)
+        assert geo.outcome == "floor_reached"
+        speed = abs(np.gradient(geo.r, geo.tau)[-2])
+        assert abs(speed - np.sqrt(E ** 2 - 1)) < 1e-3
+        assert np.isfinite(kretschner_hayward(geo.r_min, 1.0, 0.3))
+
+    def test_angular_momentum_first_integral(self):
+        """With L ≠ 0 the default velocity and radial force keep the first integral."""
+        geo = integrate_radial_geodesic(M=1.0, l=0.0, r_start=10.0, tau_max=200.0,
+                                        E=0.97, L=3.9)
+        assert geo.outcome == "turning_point"
+        assert geo.first_integral_residual < 1e-10
+
+    def test_inconsistent_initial_data_rejected(self):
+        with pytest.raises(ValueError):
+            integrate_radial_geodesic(M=1.0, l=0.0, r_start=10.0, dr_start=-0.5, E=1.0)
+        with pytest.raises(ValueError):
+            integrate_radial_geodesic(M=1.0, l=0.0, r_start=10.0, E=0.5)
 
 
 # ════════════════════════════════════════════════════════════════════════════

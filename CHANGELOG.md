@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- Audit corrections (11 December 2026 audit):
+  - `kretschner_hayward` used angular coefficients of 2 instead of 4 and gave
+    K r⁶ = 32 M² for Schwarzschild. It now evaluates the closed form
+    `f''² + 4(f'/r)² + 4((1−f)/r²)²` analytically. Schwarzschild returns
+    48 M²/r⁶, the Hayward value tends continuously to 24/l⁴, and scalar input
+    returns a float instead of raising.
+  - `integrate_radial_geodesic` no longer reports `is_complete`. That flag
+    flipped with the stop time. The integrator now reports an observed
+    `outcome` (turning point, floor reached, time limit, solver failure) and the
+    first-integral residual. With L ≠ 0, the default velocity and radial force
+    now include the `(1 + L²/r²)` factor, and inconsistent initial data raise
+    `ValueError`.
+  - The README no longer says the pair probe makes `2 m_e c²` the lowest stable
+    configuration. Twice its energy minimum is `(3α/2) m_e c²`.
+    `tests/test_pair_threshold_consistency.py` records the gap and leaves the
+    historical probe unchanged.
+
 - [Launch phase from expansion](docs/launch_phase.md) (#406). The real
   network leaves only 14.96% of current action in the hard mode at
   turnaround. The conditional impulsive phase also fails on contraction.
