@@ -165,9 +165,11 @@ no UV divergence); `cohesive_tension_derivation_probe` derives
 power-counting); `brane_tension_tuning_probe` sharpens the bulk-gravity
 relation to the **exact** RS fine-tuning `λ_crit = √(6|Λ₅|)/κ₅²`
 (dimensionless factor √6, the flat / static-throat condition); and
-`pair_production_threshold_probe` makes `2 m_e c²` the lowest stable
-configuration (one Hopf charge per throat → C-conjugate
-throat–antithroat pair).
+`pair_production_threshold_probe` asserts `2 m_e c²` as the pair threshold
+(one Hopf charge per throat → C-conjugate throat–antithroat pair). That
+threshold is inserted electron-pair kinematics, not derived: twice the
+implemented energy minimum is `(3α/2) m_e c² ≈ 0.0056 MeV`, not `1.022 MeV`
+(see the validation table below).
 
 **Scaffold status:** four of five mismatch terms (B1, B2, B3, B5) closed;
 B4 audited as irreducible-by-dimensional-necessity. Full ledger:
@@ -266,7 +268,7 @@ to sub-percent and the six-quark mass ladder to ~1.6%.
 | de Sitter EOS from Einstein eqs | **Conditional stress identity** | `p_r=-rho` for the supplied metric ansatz; full de Sitter isotropy is a core limit, not a dynamical matter law. |
 | SEC violation for regularity | **Energy-condition diagnostic** | SEC violation is measured for the chosen core; the Penrose trapped-surface theorem uses null convergence and global hypotheses, not SEC alone. |
 | Singularity avoidance (Hayward core) | **Conditional static construction** | K(0) = 24/l⁴ for the assumed core model; bounded curvature alone does not prove complete nonsingular event evolution. See the antipodal regularity specification. |
-| Geodesic completeness | **Modeled** | Hayward infaller decelerates; heuristic completeness criterion |
+| Geodesic completeness | **Not established** | `integrate_radial_geodesic` reports observed outcomes (turning point, floor reached, time limit, solver failure) with the first-integral residual. A regular center can be crossed with nonzero speed, and none of these outcomes proves completeness without a separate extension argument. |
 | BH entropy from throat counting | **Consistent** | S_throat matches S_BH by construction (N set from area law) |
 | Charge without charge (BH) | **Modeled** | Net Q from orientation sum, Q/N → 0 for large M |
 | First law dM = T dS | **Checked** | Residual < 5%, Schwarzschild limit only |
@@ -1099,7 +1101,7 @@ lepton/QCD sector arc:
 
 | arc | PRs | summary |
 |---|---|---|
-| **Throat as anchor** | #55–#58 | `R_MID` recast as finite-self-energy equilibrium (#55), cohesive `B·R²` = brane tension (#56), bulk-gravity tuning factor √6 (#57), pair-threshold `2 m_e c²` (#58). |
+| **Throat as anchor** | #55–#58 | `R_MID` recast as finite-self-energy equilibrium (#55), cohesive `B·R²` = brane tension (#56), bulk-gravity tuning factor √6 (#57), pair-threshold `2 m_e c²` asserted, not derived from the energy minimum (#58; see the validation table). |
 | **Throat = relativistic spin-½ particle** | #59–#62 | Moving throat dispersion `E²−(pc)²=(mc²)²` (#59), Hopf-holonomy Wigner rotation (#60), `g = 2` from Pauli/SU(2) + Hopf monopole (#61), one-loop `a = α/2π` reconstructed (#62). |
 | **C, CPT, throat Dirac spinor** | #63–#66 | `C` = inner/outer swap `c₁ → −c₁` (#63), CPT on throat histories (#64), explicit `Θ = γ⁰γ¹γ²γ³ = −iγ⁵` on throat spinor (#65), throat 4-spinor from `S_BAM` SUSY factorization (#66). |
 | **Even-k absence → QCD shell** | #67–#69 | Even-`k` absence = spin-statistics selection rule (#67), higher excitations transition into QCD shell channel (#68), shell ↔ QCD structural match (#69). |
@@ -6120,9 +6122,10 @@ horizons = find_horizons(bh.mass, l)
 print(f"\nCore scale l = {l:.4f}")
 print(f"Horizons: {['%.4f' % h for h in horizons]}")
 
-# Geodesic completeness: infalling worldline decelerates, never hits r=0
+# Infall through the core: report the observed outcome, not completeness
 geo = integrate_radial_geodesic(M=bh.mass, l=l, r_start=3*bh.mass, tau_max=100)
-print(f"Geodesic complete: {geo.is_complete}  (r_min = {geo.r_min:.2e})")
+print(f"Geodesic outcome: {geo.outcome}  (r_min = {geo.r_min:.2e}, "
+      f"first-integral residual = {geo.first_integral_residual:.1e})")
 ```
 
 ## Lineage

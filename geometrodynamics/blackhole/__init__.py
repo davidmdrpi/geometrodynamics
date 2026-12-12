@@ -30,6 +30,7 @@ from geometrodynamics.blackhole.interior import (
     hawking_temperature,
     kretschner_hayward,
     integrate_radial_geodesic,
+    GEODESIC_OUTCOMES,
     tortoise_hayward,
     RadialGeodesic,
 )
@@ -81,6 +82,7 @@ __all__ = [
     "hawking_temperature",
     "kretschner_hayward",
     "integrate_radial_geodesic",
+    "GEODESIC_OUTCOMES",
     "tortoise_hayward",
     "RadialGeodesic",
     # entropy

@@ -172,145 +172,172 @@ def hawking_temperature(M: float, l: float) -> float:
 # ── Kretschner scalar (curvature invariant) ──────────────────────────────────
 
 def kretschner_hayward(r: float | np.ndarray, M: float, l: float) -> float | np.ndarray:
-    """Kretschner scalar K = R_{abcd} R^{abcd} for the Hayward metric.
+    """Kretschmann scalar K = R_{abcd} R^{abcd} for the Hayward metric.
 
-    Key property: K is finite everywhere, including r = 0.
-    For Schwarzschild (l=0): K = 48 M²/r⁶ → ∞ at r = 0.
-    For Hayward (l>0): K(0) = 24/(l⁴) — finite.
+    For ds² = -f dt² + dr²/f + r² dΩ² the contraction is
+
+        K = (f'')² + 4 (f'/r)² + 4 ((1 - f)/r²)².
+
+    All three terms are evaluated from closed-form derivatives of
+    f = 1 - 2M r²/D with D = r³ + 2M l², written so that they stay finite at
+    r = 0 when l > 0:
+
+        (1 - f)/r² = 2M/D,
+        f'/r       = -2M (4M l² - r³)/D²,
+        f''        = -2M [(4M l² - 4r³) D - 6r² (4M l² r - r⁴)]/D³.
+
+    Limits: Schwarzschild (l = 0) gives K = 48 M²/r⁶; Hayward (l > 0) is
+    continuous at the center with K(0) = 24/l⁴.  Scalar input returns a float.
     """
+    scalar = np.ndim(r) == 0
     r = np.asarray(r, dtype=float)
-    # Numerical computation via finite differences of the metric
-    eps = max(float(np.min(np.abs(r[r > 0]))) * 1e-4, 1e-10) if np.any(r > 0) else 1e-10
-
-    def _f(x):
-        return f_hayward(x, M, l)
-
-    def _fp(x):
-        return float(df_hayward_dr(x, M, l))
-
-    def _fpp(x):
-        return float((_fp(x + eps) - _fp(x - eps)) / (2 * eps))
-
-    result = np.zeros_like(r, dtype=float)
-    for i, ri in enumerate(np.atleast_1d(r)):
-        if ri < eps:
-            # Analytic limit: K(0) = 24/l⁴ for Hayward
-            if l > 0:
-                result[i] = 24.0 / l ** 4
-            else:
-                result[i] = np.inf
-        else:
-            fi = float(_f(ri))
-            fpi = _fp(ri)
-            fppi = _fpp(ri)
-            # Kretschner for spherically symmetric metric:
-            # K = (f'')² + 2(f'/r)² + 2((1-f)/r²)²   (simplified form)
-            # Full expression for ds² = -f dt² + dr²/f + r² dΩ²
-            term1 = fppi ** 2
-            term2 = 2.0 * (fpi / ri) ** 2
-            term3 = 2.0 * ((1.0 - fi) / ri ** 2) ** 2
-            result[i] = term1 + term2 + term3
-
-    if result.ndim == 0:
-        return float(result)
-    return result
+    ml2 = 2.0 * M * l ** 2
+    D = r ** 3 + ml2
+    with np.errstate(divide="ignore", invalid="ignore"):
+        shape = 2.0 * M / D
+        slope = -2.0 * M * (2.0 * ml2 - r ** 3) / D ** 2
+        curv = -2.0 * M * ((2.0 * ml2 - 4.0 * r ** 3) * D
+                           - 6.0 * r ** 2 * (2.0 * ml2 * r - r ** 4)) / D ** 3
+        K = curv ** 2 + 4.0 * slope ** 2 + 4.0 * shape ** 2
+    K = np.where(D > 0, K, np.inf)
+    if scalar:
+        return float(K)
+    return K
 
 
 # ── Radial geodesics ─────────────────────────────────────────────────────────
 
+GEODESIC_OUTCOMES = ("turning_point", "floor_reached", "time_limit", "integration_failed")
+
+
 @dataclass
 class RadialGeodesic:
-    """Result of integrating a radial geodesic through the interior."""
+    """Result of integrating a timelike geodesic through the interior.
+
+    ``outcome`` records what the integration observed. It is not a statement
+    about geodesic completeness, which needs a separate extension argument:
+
+    * ``"turning_point"`` – dr/dτ changed sign from negative to non-negative;
+    * ``"floor_reached"`` – r reached the numerical floor near r = 0.  This
+      happens both at the Schwarzschild singularity and when a geodesic
+      crosses a regular center with nonzero speed (for example Hayward with
+      E > 1);
+    * ``"time_limit"`` – τ reached ``tau_max`` with neither event;
+    * ``"integration_failed"`` – the solver stopped early.
+    """
     tau: np.ndarray        # proper time
     r: np.ndarray          # radial coordinate
     t: np.ndarray          # coordinate time (may diverge at horizon)
-    is_complete: bool      # True if geodesic reaches r > 0 everywhere
+    outcome: str           # one of GEODESIC_OUTCOMES
     r_min: float           # minimum radius reached
+    first_integral_residual: float  # max |ṙ² - E² + f(1 + L²/r²)| along the path
 
 
 def integrate_radial_geodesic(
     M: float,
     l: float,
     r_start: float,
-    dr_start: float = -1.0,
+    dr_start: float | None = None,
     tau_max: float = 50.0,
     E: float = 1.0,
     L: float = 0.0,
 ) -> RadialGeodesic:
-    """Integrate a radial timelike geodesic in the Hayward spacetime.
+    """Integrate a timelike geodesic in the Hayward spacetime.
 
-    Uses proper time τ as the affine parameter.  For l = 0 (Schwarzschild),
-    infalling geodesics hit r = 0 in finite proper time.  For l > 0
-    (Hayward/wormhole core), geodesics bounce at r ~ l and the spacetime
-    is geodesically complete.
+    Uses proper time τ as the affine parameter and the first integral
 
-    Completeness is detected by checking whether the radial velocity
-    changes sign (bounce) before r reaches a singularity floor.
+        (dr/dτ)² = E² - f(r) (1 + L²/r²),
+
+    whose radial equation is
+
+        d²r/dτ² = -½ f'(r) (1 + L²/r²) + f(r) L²/r³.
+
+    The integration stops at a turning point, at the numerical floor near
+    r = 0, at ``tau_max`` or on solver failure, and reports which happened in
+    ``outcome``.  None of these outcomes by itself proves or disproves
+    geodesic completeness.
 
     Parameters
     ----------
     r_start : float
-        Initial radial coordinate (should be > r_H for infall).
-    dr_start : float
-        Initial dr/dτ (negative for infall).
+        Initial radial coordinate.
+    dr_start : float, optional
+        Initial dr/dτ.  Defaults to the infalling root of the first integral.
+        A supplied value must satisfy the first integral.
     E : float
         Conserved energy per unit mass.
     L : float
-        Conserved angular momentum (0 for radial).
+        Conserved angular momentum per unit mass (0 for radial motion).
+
+    Raises
+    ------
+    ValueError
+        If no timelike geodesic with this E and L exists at ``r_start``, or
+        ``dr_start`` is inconsistent with the first integral.
     """
-    # Clamp floor to prevent division by zero while preserving dynamics
     R_FLOOR = 1e-10
+
+    def potential(r):
+        return float(f_hayward(r, M, l)) * (1.0 + L ** 2 / r ** 2)
+
+    rdot_sq = E ** 2 - potential(r_start)
+    if rdot_sq < 0:
+        raise ValueError(
+            f"No timelike geodesic with E={E}, L={L} at r={r_start}: "
+            f"E² - f(1 + L²/r²) = {rdot_sq:.3e} < 0"
+        )
+    if dr_start is None:
+        dr_start = -np.sqrt(rdot_sq)
+    elif abs(dr_start ** 2 - rdot_sq) > 1e-9 * max(1.0, E ** 2):
+        raise ValueError(
+            f"dr_start={dr_start} violates the first integral: "
+            f"(dr/dτ)² should be {rdot_sq:.12g}"
+        )
 
     def rhs(tau, y):
         r, rdot = y
         r_eff = max(r, R_FLOOR)
         fp = float(df_hayward_dr(r_eff, M, l))
-        rddot = -0.5 * fp
+        rddot = -0.5 * fp * (1.0 + L ** 2 / r_eff ** 2)
         if L != 0.0:
-            f = float(f_hayward(r_eff, M, l))
-            rddot += L ** 2 * f / r_eff ** 3
-        # If we hit the floor, stop infall
-        if r <= R_FLOOR and rdot < 0:
-            return [0.0, 0.0]
+            rddot += L ** 2 * float(f_hayward(r_eff, M, l)) / r_eff ** 3
         return [rdot, rddot]
 
-    # Set initial dr/dτ from energy conservation
-    f0 = float(f_hayward(r_start, M, l))
-    if dr_start == -1.0 and E ** 2 > f0:
-        dr_start = -np.sqrt(E ** 2 - f0)
+    def floor(tau, y):
+        return y[0] - R_FLOOR
+    floor.terminal = True
+    floor.direction = -1
 
-    y0 = [r_start, dr_start]
+    def turning(tau, y):
+        return y[1]
+    turning.terminal = True
+    turning.direction = 1
+
     sol = solve_ivp(
-        rhs, [0, tau_max], y0,
+        rhs, [0, tau_max], [r_start, dr_start],
         method="RK45",
         max_step=0.005,
-        dense_output=True,
+        events=[floor, turning],
         rtol=1e-10, atol=1e-13,
     )
+
+    if sol.status == 1 and sol.t_events[0].size:
+        outcome = "floor_reached"
+    elif sol.status == 1 and sol.t_events[1].size:
+        outcome = "turning_point"
+    elif sol.status == 0:
+        outcome = "time_limit"
+    else:
+        outcome = "integration_failed"
 
     r_arr = sol.y[0]
     rdot_arr = sol.y[1]
     r_min = float(np.min(r_arr))
-
-    # Completeness criterion based on velocity at minimum radius.
-    #
-    # Schwarzschild (l=0): near r=0, f→-∞ so (dr/dτ)²→+∞.
-    #   The geodesic crashes into the singularity with large |rdot|.
-    #
-    # Hayward (l>0): near r=0, f→1=E² so (dr/dτ)²→0.
-    #   The geodesic asymptotically approaches r=0 with rdot→0,
-    #   never actually reaching it (takes infinite proper time).
-    #
-    # Detection: at the point of smallest r, check if rdot is
-    # still large (singular crash) or has decayed to ~0 (bounce/asymptote).
-    i_min = int(np.argmin(r_arr))
-    rdot_at_min = abs(rdot_arr[i_min])
-
-    # For E=1 infall, the Schwarzschild singularity velocity scales
-    # as |rdot| ~ √(2M/r) → large.  The Hayward asymptote gives
-    # |rdot| ~ r/l → tiny.  Threshold: if |rdot| < 0.1 at r_min,
-    # the geodesic is decelerating to a stop (complete).
-    is_complete = rdot_at_min < 0.1
+    r_safe = np.maximum(r_arr, R_FLOOR)
+    residual = float(np.max(np.abs(
+        rdot_arr ** 2 - E ** 2
+        + f_hayward(r_safe, M, l) * (1.0 + L ** 2 / r_safe ** 2)
+    )))
 
     # Reconstruct coordinate time by post-integration quadrature
     t_arr = np.zeros_like(sol.t)
@@ -327,8 +354,9 @@ def integrate_radial_geodesic(
         tau=sol.t,
         r=r_arr,
         t=t_arr,
-        is_complete=is_complete,
+        outcome=outcome,
         r_min=r_min,
+        first_integral_residual=residual,
     )
 
 
