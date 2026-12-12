@@ -8,7 +8,17 @@ from scipy.integrate import solve_ivp
 from .reciprocal_storage import OUT, Design, I, cycle, orbit, wave
 
 
-def reference(row, des=None, rtol=2e-12, *, normal_modes=False, rim=None):
+def reference(
+    row,
+    des=None,
+    rtol=2e-12,
+    *,
+    normal_modes=False,
+    rim=None,
+    real_network=False,
+    expanding=False,
+    source_phase=0.0,
+):
     if des is None:
         des = Design()
     # Different ordering, explicit signed channel sums and analytic forces.
@@ -40,12 +50,27 @@ def reference(row, des=None, rtol=2e-12, *, normal_modes=False, rim=None):
     _, k, m0 = row["launch"]
     L = (1 - m0) / I
     a, b, d = des.bright, des.store, des.mix
-    init = cycle.expansion(row["launch"], row["d"], row["birth"])[-1].at(np.pi)
+    if (real_network or expanding) and (rim is None or not rim.real_force):
+        raise ValueError("real rim required")
+    history = cycle.expansion(row["launch"], row["d"], row["birth"])
+    init = (
+        history[-1].at(np.pi)
+        if not expanding
+        else cycle.State(history[0].b, history[0].a, 0.0)
+    )
+    # Opposite Fourier index, in this implementation's independent ordering.
+    opposite = np.roll(np.arange(len(j)), len(j) // 2)
     if rim is not None and normal_modes:
         raise ValueError("rim state already uses the normal basis")
     start = 7 if rim is None else 5 + len(rim.g)
     y0 = np.zeros(start + len(j), complex)
-    y0[:5] = [init.a.x - init.b.x, init.a.p, init.b.p, 0, 1]
+    y0[:5] = [init.a.x - init.b.x, init.a.p, init.b.p, 0, np.exp(1j * source_phase)]
+    if expanding:
+        fractions = np.linalg.solve(
+            [[1.0, 1.0], rim.omega[:2]], [1.0, (init.b.m - m0) / I]
+        )
+        y0[5:7] = np.sqrt(fractions) * y0[4]
+        y0[4] = 0
 
     def flow(t, y):
         sep, pa, pb = y[:3].real
@@ -69,15 +94,17 @@ def reference(row, des=None, rtol=2e-12, *, normal_modes=False, rim=None):
         rate = scale**2 * m / H
         phase = np.exp(1j * j * (sep + row["d"]))
         local = phase * F
+        displacement = local + local[opposite].conj() if real_network else local
         action = 0
         for u, v in channels:
-            r, s = u @ local, v @ local
+            r, s = u @ displacement, v @ displacement
             action += u * (des.hard_shift * r + des.convert * s) + v * (
                 des.convert * r + des.soft_shift * s
             )
         # -dH/dq for each translated port, in physical momentum units.
         a_force = 2 * I * np.vdot(action, j * local).imag
-        h_force = 2 * I * source * (h.conjugate() * (hard @ (j * F))).imag
+        emit = h + h.conjugate() if real_network else h
+        h_force = 2 * I * source * (emit.conjugate() * (hard @ (j * F))).imag
         c_force = 2 * I * (to_field.conjugate() * (soft @ (j * F))).imag
         dy = np.empty_like(y)
         dy[:4] = [
@@ -86,7 +113,9 @@ def reference(row, des=None, rtol=2e-12, *, normal_modes=False, rim=None):
             h_force + c_force,
             c_force,
         ]
-        dy[4] = -1j * (rate * L * h + source * (hard @ F))
+        dy[4] = -1j * (
+            rate * L * h + source * (hard @ (F + F.conj() if real_network else F))
+        )
         if rim is None:
             dy[5] = -1j * (rate * (a * c + d * z) + catch * (soft @ F))
             dy[6] = -1j * rate * (b * z + d * c)
@@ -98,7 +127,7 @@ def reference(row, des=None, rtol=2e-12, *, normal_modes=False, rim=None):
         dy[start:] = -1j * (
             (abs(j) - j * pb / H) * F
             + action * phase.conj()
-            + source * h * hard
+            + source * emit * hard
             + to_field * soft
         )
         return dy
@@ -110,16 +139,27 @@ def reference(row, des=None, rtol=2e-12, *, normal_modes=False, rim=None):
     reunion.direction = 1
     sol = solve_ivp(
         flow,
-        (np.pi, 5.5),
+        (row["birth"], np.pi) if expanding else (np.pi, 5.5),
         y0,
         method="DOP853",
-        events=reunion,
+        events=None if expanding else reunion,
         rtol=rtol,
         atol=rtol * 1e-3,
     )
-    if sol.status != 1:
+    if sol.status != (0 if expanding else 1):
         raise RuntimeError(sol.message)
     y = sol.y[:, -1]
+    if expanding:
+        return {
+            "hard_phase": np.angle(y[4]),
+            "hard": abs(y[4]) ** 2,
+            "soft": np.linalg.norm(y[5:start]) ** 2,
+            "field": np.linalg.norm(y[start:]) ** 2,
+            "separation": -y[0].real,
+            "p_A": y[2].real,
+            "p_B": y[1].real,
+            "rtol": rtol,
+        }
     values = {
         "eta": sol.t[-1],
         "stored": float(np.vdot(y[5:start], y[5:start]).real),

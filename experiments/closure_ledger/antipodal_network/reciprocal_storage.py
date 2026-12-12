@@ -145,8 +145,16 @@ def evolve(
     sample=None,
     rim=None,
     source_phase=0.0,
+    real_converter=False,
+    real_source=False,
+    expanding=False,
+    field_sample=None,
 ):
     """Exact interaction substeps and midpoint dust drift with opposite kicks."""
+    if (expanding or real_converter or real_source) and (
+        rim is None or not rim.real_force
+    ):
+        raise ValueError("expansion and real network require the real rim")
     j, A, B, cut = basis(design)
     A = A.astype(complex)
     B = B.astype(complex)
@@ -164,7 +172,9 @@ def evolve(
         lam = rim.omega
         catch = np.linalg.norm(rim.g)
         direction = rim.g / catch
-    start = cycle.expansion(row["launch"], row["d"], row["birth"])[-1].at(np.pi)
+    history = cycle.expansion(row["launch"], row["d"], row["birth"])
+    start = history[-1].at(np.pi)
+    t0 = np.pi
     qa, qb = start.a.x + row["d"], start.b.x
     pa, pb = start.a.p, start.b.p
     _, k, mg = row["launch"]
@@ -172,7 +182,22 @@ def evolve(
     f = np.zeros(len(j), complex)
     x = np.zeros(1 + len(lam), complex)  # hard source followed by receiver coordinates
     x[0] = np.exp(1j * source_phase)
-    dt = (row["closure"]["reunion"] - np.pi) / steps
+    if expanding:
+        # a denotes the converter and b the active oscillator bank.
+        # These roles are played by physical B and A respectively on expansion.
+        pre = history[0]
+        start = cycle.State(pre.b, pre.a, 0.0)
+        t0 = pre.a.t
+        qa, qb = pre.b.x + row["d"], pre.a.x
+        pa, pb = pre.b.p, pre.a.p
+        upper = ((pre.a.m - mg) / I - lam[0]) / (lam[1] - lam[0])
+        if not 0 <= upper <= 1:
+            raise ValueError("precursor mass outside the fundamental doublet")
+        x[1:3] = x[0] * np.sqrt([1 - upper, upper])
+        x[0] = 0
+        dt = (np.pi - t0) / steps
+    else:
+        dt = (row["closure"]["reunion"] - np.pi) / steps
     free = np.exp(-1j * abs(j) * dt)
     eig, U = np.linalg.eigh(R)
     rot = (U * np.expm1(-0.5j * dt * eig)) @ U.T
@@ -180,7 +205,11 @@ def evolve(
     sn = -1j * np.sin(coupling * dt / 2)
     cm = -2 * np.sin(coupling * dt / 4) ** 2
     kick = work = 0.0
-    e0 = np.hypot(pa, 2) + np.hypot(pb, 2)
+    e0 = (
+        cycle.H(t0, pa, 1.0) + cycle.H(t0, pb, start.b.m)
+        if expanding
+        else np.hypot(pa, 2) + np.hypot(pb, 2)
+    )
     err = np.zeros(3)
 
     def mass():
@@ -202,6 +231,9 @@ def evolve(
                 # H/I = 4 g Re(c) Re(b). Both real parts stay fixed for dt/2.
                 field_step[1] = -1j * dt * catch * pair[1].real
                 port_step[1] = -1j * dt * catch * u[1].real
+            if real_source:
+                field_step[0] = -1j * dt * design.source * pair[0].real
+                port_step[0] = -1j * dt * design.source * u[0].real
             delta = BT @ field_step
             x[0] += port_step[0]
             x[1:] += direction * port_step[1]
@@ -214,7 +246,11 @@ def evolve(
         nonlocal pa
         local = phase_a * f
         u = A @ local
-        u[ar] = rot @ u[ar]
+        if real_converter:
+            y = u[ar]
+            u[ar] = (-0.5j * dt) * (R @ (y + y[:, ::-1].conj()))
+        else:
+            u[ar] = rot @ u[ar]
         delta = AT @ u
         f[:] += phase_a.conj() * delta
         pa -= I * (j @ (2 * (local.conj() * delta).real + abs(delta) ** 2))
@@ -227,6 +263,10 @@ def evolve(
         interact = np.vdot(y, R @ y).real + 2 * np.vdot(ports, drive).real
         if rim is not None and rim.real_force:
             interact += 2 * (ports[1] * drive[1]).real
+        if real_source:
+            interact += 2 * (ports[0] * drive[0]).real
+        if real_converter:
+            interact += np.vdot(y, R @ y[:, ::-1].conj()).real
         a = cycle.scale(t)
         E = np.hypot(pa, a) + np.hypot(pb, a * mass()) + I * (abs(j) @ occ + interact)
         err[:] = np.maximum(
@@ -281,15 +321,17 @@ def evolve(
 
     phase_a = np.exp(1j * j * qa)
     phase_b = np.exp(1j * j * qb)
-    last = obs(np.pi)
+    last = obs(t0)
     if trace is not None:
         trace.append(last)
     reunion = None
     crossings = {}
     low = 1.0
     peak = 0.0
-    for i in range(1, int((np.pi - 1e-6) / dt)):
-        t = np.pi + i * dt
+    share_min = 1.0
+    stop_index = steps + 1 if expanding else int((np.pi - 1e-6) / dt)
+    for i in range(1, stop_index):
+        t = t0 + i * dt
         at_b()
         at_a()
         ma = mass()
@@ -312,6 +354,25 @@ def evolve(
         phase_b = np.exp(1j * j * qb)
         at_a()
         at_b()
+        if expanding:
+            if i % 16 == 0 or i == steps:
+                inspect(t)
+            if i == steps:
+                return {
+                    "steps": steps,
+                    "birth_upper": upper,
+                    "mass": mass(),
+                    "x_A": qb,
+                    "x_B": qa - row["d"],
+                    "p_A": pb,
+                    "p_B": pa,
+                    "hard_phase": np.angle(x[0]),
+                    "hard": abs(x[0]) ** 2,
+                    "soft": np.vdot(x[1:], x[1:]).real,
+                    "field": np.vdot(f, f).real,
+                    "errors": err.tolist(),
+                }
+            continue
         now = obs(t)
         if sample is not None and i % max(1, steps // 2048) == 0:
             sample(
@@ -344,7 +405,10 @@ def evolve(
                 (2 * np.pi - last["separation"])
                 / (now["separation"] - last["separation"])
             )
+            if field_sample is not None:
+                field_sample(t, pa, phase_a * f)
             low = reunion["stored"]
+            share_min = low / reunion.get("action", 1.0)
             peak = max(peak, low)
             inspect(t)
         if reunion is None:
@@ -352,13 +416,17 @@ def evolve(
         else:
             stop = reunion["eta"] + dwell
             if t >= stop:
+                if field_sample is not None:
+                    field_sample(t, pa, phase_a * f)
                 end = between((stop - last["eta"]) / dt)
                 low = min(low, end["stored"])
+                share_min = min(share_min, end["stored"] / end.get("action", 1.0))
                 inspect(t)
                 if trace is not None:
                     trace.append(end)
                 break
             low = min(low, now["stored"])
+            share_min = min(share_min, now["stored"] / now.get("action", 1.0))
         last = now
     else:
         raise ValueError("missing reunion or dwell")
@@ -381,6 +449,15 @@ def evolve(
         reunion=reunion,
         after=end,
         dwell_min=low,
+        **(
+            {}
+            if rim is None
+            else {
+                "share_min": share_min,
+                "real_source": real_source,
+                "real_converter": real_converter,
+            }
+        ),
         peak=peak,
         crossings=crossings,
         errors=err.tolist(),
