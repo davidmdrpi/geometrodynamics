@@ -114,7 +114,12 @@ def solve(kind, strength, floating, seed, n=8):
     result = minimize(objective,initial,jac=True,method="L-BFGS-B",
                       options=dict(ftol=1e-15,gtol=1e-9,maxiter=3000,maxcor=25))
     if not result.success:
-        raise RuntimeError(result.message)
+        # L-BFGS-B reports ABNORMAL when its line search cannot lower an action
+        # already at its rounding floor. Whether that happens before the ftol
+        # test fires depends on the platform's floating point, so accept it when
+        # the projected gradient is small.
+        if not ("ABNORMAL" in result.message and np.max(np.abs(result.jac)) <= 1e-5):
+            raise RuntimeError(result.message)
     _,nodes = unpack(result.x)
     a,b = nodes[0],nodes[n//2]
     return dict(action=float(result.fun), u=float(rank(a)), v=float(rank(b)),
