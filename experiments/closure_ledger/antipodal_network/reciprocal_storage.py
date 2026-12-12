@@ -1,6 +1,6 @@
 """Two reciprocal Bragg channels and a proper-time receiver on the #402 orbit.
 
-Amplitudes have unit total squared norm. Physical field action is I times
+Exchange-only amplitudes have unit total squared norm. Physical field action is I times
 that norm. Mechanical momenta have the original #400 units.
 """
 
@@ -112,6 +112,28 @@ def gate(snapshot):
     )
 
 
+@dataclass(frozen=True)
+class Rim:
+    """Normal-mode frequencies and couplings replacing the entire soft receiver."""
+
+    omega: np.ndarray
+    g: np.ndarray
+    real_force: bool = False
+
+    def __post_init__(self):
+        if (
+            np.iscomplexobj(self.omega)
+            or self.omega.ndim != 1
+            or self.g.shape != self.omega.shape
+            or len(self.g) < 2
+            or not np.all(np.isfinite(self.omega) & (self.omega > 0))
+            or not np.all(np.isfinite(self.g))
+            or np.iscomplexobj(self.g)
+            or np.linalg.norm(self.g) == 0
+        ):
+            raise ValueError("invalid real rim spectrum")
+
+
 def evolve(
     row,
     design=Design(),
@@ -121,6 +143,8 @@ def evolve(
     *,
     receiver=None,
     sample=None,
+    rim=None,
+    source_phase=0.0,
 ):
     """Exact interaction substeps and midpoint dust drift with opposite kicks."""
     j, A, B, cut = basis(design)
@@ -130,21 +154,29 @@ def evolve(
     # Columns collect the two time-reversed channels.
     ar = np.array([[0, 1], [3, 2]])
     R = design.reflector()
-    M = design.receiver() if receiver is None else receiver
+    if rim is None:
+        M = design.receiver() if receiver is None else receiver
+        lam, V = np.linalg.eigh(M)
+        catch = design.catch
+    else:
+        if receiver is not None:
+            raise ValueError("supply only one receiver")
+        lam = rim.omega
+        catch = np.linalg.norm(rim.g)
+        direction = rim.g / catch
     start = cycle.expansion(row["launch"], row["d"], row["birth"])[-1].at(np.pi)
     qa, qb = start.a.x + row["d"], start.b.x
     pa, pb = start.a.p, start.b.p
     _, k, mg = row["launch"]
     hard = (1 - mg) / I
     f = np.zeros(len(j), complex)
-    x = np.zeros(1 + len(M), complex)  # hard source, soft bright, internal modes
-    x[0] = 1
+    x = np.zeros(1 + len(lam), complex)  # hard source followed by receiver coordinates
+    x[0] = np.exp(1j * source_phase)
     dt = (row["closure"]["reunion"] - np.pi) / steps
     free = np.exp(-1j * abs(j) * dt)
-    lam, V = np.linalg.eigh(M)
     eig, U = np.linalg.eigh(R)
     rot = (U * np.expm1(-0.5j * dt * eig)) @ U.T
-    coupling = np.array([design.source, design.catch])
+    coupling = np.array([design.source, catch])
     sn = -1j * np.sin(coupling * dt / 2)
     cm = -2 * np.sin(coupling * dt / 4) ** 2
     kick = work = 0.0
@@ -152,14 +184,27 @@ def evolve(
     err = np.zeros(3)
 
     def mass():
-        return mg + I * (hard * abs(x[0]) ** 2 + np.vdot(x[1:], M @ x[1:]).real)
+        soft = M @ x[1:] if rim is None else lam * x[1:]
+        return mg + I * (hard * abs(x[0]) ** 2 + np.vdot(x[1:], soft).real)
 
     def at_b():
         nonlocal pb, kick
         local = phase_b * f
         u = B @ local
-        delta = BT @ (cm * u + sn * x[:2])
-        x[:2] += cm * x[:2] + sn * u
+        if rim is None:
+            delta = BT @ (cm * u + sn * x[:2])
+            x[:2] += cm * x[:2] + sn * u
+        else:
+            pair = np.array([x[0], direction @ x[1:]])
+            field_step = cm * u + sn * pair
+            port_step = cm * pair + sn * u
+            if rim.real_force:
+                # H/I = 4 g Re(c) Re(b). Both real parts stay fixed for dt/2.
+                field_step[1] = -1j * dt * catch * pair[1].real
+                port_step[1] = -1j * dt * catch * u[1].real
+            delta = BT @ field_step
+            x[0] += port_step[0]
+            x[1:] += direction * port_step[1]
         f[:] += phase_b.conj() * delta
         momentum = j * (2 * (local.conj() * delta).real + abs(delta) ** 2)
         pb -= I * momentum.sum()
@@ -177,10 +222,11 @@ def evolve(
     def inspect(t):
         occ = abs(f) ** 2
         y = (A @ (phase_a * f))[ar]
-        interact = (
-            np.vdot(y, R @ y).real
-            + 2 * np.vdot(x[:2], coupling * (B @ (phase_b * f))).real
-        )
+        ports = x[:2] if rim is None else np.array([x[0], direction @ x[1:]])
+        drive = coupling * (B @ (phase_b * f))
+        interact = np.vdot(y, R @ y).real + 2 * np.vdot(ports, drive).real
+        if rim is not None and rim.real_force:
+            interact += 2 * (ports[1] * drive[1]).real
         a = cycle.scale(t)
         E = np.hypot(pa, a) + np.hypot(pb, a * mass()) + I * (abs(j) @ occ + interact)
         err[:] = np.maximum(
@@ -199,7 +245,20 @@ def evolve(
     def obs(t):
         bright = abs(x[1]) ** 2
         dark = abs(x[2]) ** 2 if len(x) == 3 else np.vdot(x[2:], x[2:]).real
+        extra = {}
+        if rim is not None:
+            bright = abs(direction @ x[1:]) ** 2
+            total = np.vdot(x[1:], x[1:]).real
+            dark = total - bright
+            low, high = abs(x[1:3]) ** 2
+            extra = {
+                "low": low,
+                "high": high,
+                "overtones": total - low - high,
+                "action": abs(x[0]) ** 2 + total + np.vdot(f, f).real,
+            }
         return {
+            **extra,
             "eta": t,
             "separation": qa - qb - row["d"],
             "source": abs(x[0]) ** 2,
@@ -245,14 +304,23 @@ def evolve(
         f *= free
         tau = dt * a * a * ma / H
         x[0] *= np.exp(-1j * hard * tau)
-        x[1:] += V @ (np.expm1(-1j * lam * tau) * (V.T @ x[1:]))
+        if rim is None:
+            x[1:] += V @ (np.expm1(-1j * lam * tau) * (V.T @ x[1:]))
+        else:
+            x[1:] *= np.exp(-1j * lam * tau)
         phase_a = np.exp(1j * j * qa)
         phase_b = np.exp(1j * j * qb)
         at_a()
         at_b()
         now = obs(t)
         if sample is not None and i % max(1, steps // 2048) == 0:
-            sample(now, qa, qb, f[cut + (len(j) - cut) // 2 :], V.T @ x[1:])
+            sample(
+                now,
+                qa,
+                qb,
+                f[cut + (len(j) - cut) // 2 :],
+                V.T @ x[1:] if rim is None else x[1:].copy(),
+            )
         if i % 16 == 0:
             inspect(t)
         if trace is not None and i % max(1, steps // 1024) == 0:
@@ -297,7 +365,19 @@ def evolve(
     return dict(
         steps=steps,
         design=asdict(design),
+        **({} if not source_phase else {"source_phase": source_phase}),
         **({} if receiver is None else {"receiver_override": M.tolist()}),
+        **(
+            {}
+            if rim is None
+            else {
+                "rim": {
+                    "omega": lam.tolist(),
+                    "g": rim.g.tolist(),
+                    "real_force": rim.real_force,
+                }
+            }
+        ),
         reunion=reunion,
         after=end,
         dwell_min=low,

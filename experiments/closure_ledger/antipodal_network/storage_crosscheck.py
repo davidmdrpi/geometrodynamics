@@ -8,7 +8,7 @@ from scipy.integrate import solve_ivp
 from .reciprocal_storage import OUT, Design, I, cycle, orbit, wave
 
 
-def reference(row, des=None, rtol=2e-12, *, normal_modes=False):
+def reference(row, des=None, rtol=2e-12, *, normal_modes=False, rim=None):
     if des is None:
         des = Design()
     # Different ordering, explicit signed channel sums and analytic forces.
@@ -41,19 +41,29 @@ def reference(row, des=None, rtol=2e-12, *, normal_modes=False):
     L = (1 - m0) / I
     a, b, d = des.bright, des.store, des.mix
     init = cycle.expansion(row["launch"], row["d"], row["birth"])[-1].at(np.pi)
-    y0 = np.zeros(7 + len(j), complex)
+    if rim is not None and normal_modes:
+        raise ValueError("rim state already uses the normal basis")
+    start = 7 if rim is None else 5 + len(rim.g)
+    y0 = np.zeros(start + len(j), complex)
     y0[:5] = [init.a.x - init.b.x, init.a.p, init.b.p, 0, 1]
 
     def flow(t, y):
         sep, pa, pb = y[:3].real
-        h, c, z = y[4:7]
-        F = y[7:]
-        m = m0 + I * (
-            L * abs(h) ** 2
-            + a * abs(c) ** 2
-            + b * abs(z) ** 2
-            + 2 * d * (z.conjugate() * c).real
-        )
+        F = y[start:]
+        h = y[4]
+        if rim is None:
+            c, z = y[5:7]
+            excitation = (
+                a * abs(c) ** 2 + b * abs(z) ** 2 + 2 * d * (z.conjugate() * c).real
+            )
+            to_field = catch * c
+        else:
+            modes = y[5:start]
+            excitation = rim.omega @ abs(modes) ** 2
+            to_field = rim.g @ modes
+            if rim.real_force:
+                to_field = 2 * to_field.real
+        m = m0 + I * (L * abs(h) ** 2 + excitation)
         scale = 1 - np.cos(t)
         H = np.hypot(pb, scale * m)
         rate = scale**2 * m / H
@@ -68,7 +78,7 @@ def reference(row, des=None, rtol=2e-12, *, normal_modes=False):
         # -dH/dq for each translated port, in physical momentum units.
         a_force = 2 * I * np.vdot(action, j * local).imag
         h_force = 2 * I * source * (h.conjugate() * (hard @ (j * F))).imag
-        c_force = 2 * I * catch * (c.conjugate() * (soft @ (j * F))).imag
+        c_force = 2 * I * (to_field.conjugate() * (soft @ (j * F))).imag
         dy = np.empty_like(y)
         dy[:4] = [
             pa / np.hypot(pa, scale) - pb / H,
@@ -77,13 +87,19 @@ def reference(row, des=None, rtol=2e-12, *, normal_modes=False):
             c_force,
         ]
         dy[4] = -1j * (rate * L * h + source * (hard @ F))
-        dy[5] = -1j * (rate * (a * c + d * z) + catch * (soft @ F))
-        dy[6] = -1j * rate * (b * z + d * c)
-        dy[7:] = -1j * (
+        if rim is None:
+            dy[5] = -1j * (rate * (a * c + d * z) + catch * (soft @ F))
+            dy[6] = -1j * rate * (b * z + d * c)
+        else:
+            drive = soft @ F
+            if rim.real_force:
+                drive = 2 * drive.real
+            dy[5:start] = -1j * (rate * rim.omega * modes + rim.g * drive)
+        dy[start:] = -1j * (
             (abs(j) - j * pb / H) * F
             + action * phase.conj()
             + source * h * hard
-            + catch * c * soft
+            + to_field * soft
         )
         return dy
 
@@ -106,8 +122,16 @@ def reference(row, des=None, rtol=2e-12, *, normal_modes=False):
     y = sol.y[:, -1]
     values = {
         "eta": sol.t[-1],
-        "stored": float(np.vdot(y[5:7], y[5:7]).real),
-        "internal": abs(y[6]) ** 2,
+        "stored": float(np.vdot(y[5:start], y[5:start]).real),
+        **(
+            {"internal": abs(y[6]) ** 2}
+            if rim is None
+            else {
+                "low": abs(y[5]) ** 2,
+                "high": abs(y[6]) ** 2,
+                "action": np.vdot(y[4:], y[4:]).real,
+            }
+        ),
         "A_ratio": (y[1].real - init.a.p) / (wave.K + k),
         "catch_ratio": -y[3].real / k,
     }
@@ -123,9 +147,13 @@ def reference(row, des=None, rtol=2e-12, *, normal_modes=False):
             else {}
         ),
         rtol=rtol,
-        action_error=abs(np.vdot(y[4:], y[4:]).real - 1),
+        **(
+            {}
+            if rim is not None and rim.real_force
+            else {"action_error": abs(np.vdot(y[4:], y[4:]).real - 1)}
+        ),
         momentum_error=abs(
-            y[1].real + y[2].real + I * (j @ abs(y[7:]) ** 2) - init.a.p - init.b.p
+            y[1].real + y[2].real + I * (j @ abs(y[start:]) ** 2) - init.a.p - init.b.p
         ),
     )
 
