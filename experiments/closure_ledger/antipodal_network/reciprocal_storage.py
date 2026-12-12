@@ -1,0 +1,278 @@
+"""Two reciprocal Bragg channels and a proper-time receiver on the #402 orbit.
+
+Amplitudes have unit total squared norm. Physical field action is I times
+that norm. Mechanical momenta have the original #400 units.
+"""
+
+import json
+from dataclasses import asdict, dataclass
+
+import numpy as np
+
+from . import phase_matched_aperture as pm
+
+wave = pm.wave
+cycle = wave.cycle
+I = wave.K / 1024
+OUT = pm.OUT.parent / "20261212_reciprocal_storage"
+
+
+@dataclass(frozen=True)
+class Design:
+    source: float = 192
+    convert: float = 41
+    hard_shift: float = -13.4
+    soft_shift: float = -20.3
+    catch: float = 9
+    bright: float = 29.3
+    store: float = 34
+    mix: float = 15.5
+    hard_width: float = 4
+    soft_width: float = 1
+    bias: float = 2.64
+    # full integer bands of #402
+    hard_span: int = 120
+    soft_span: int = 24
+
+    def reflector(self):
+        return np.array(
+            [[self.hard_shift, self.convert], [self.convert, self.soft_shift]], float
+        )
+
+    def receiver(self):
+        return np.array([[self.bright, self.mix], [self.mix, self.store]], float)
+
+
+def orbit(speed):
+    if speed == 0.802:
+        return json.loads((wave.geometry.OUT / "geometry.json").read_text())["cases"][
+            "0.802"
+        ]
+    return wave.geometry.evaluate(
+        cycle.START, *wave.geometry.solve(cycle.START, speed=speed)
+    )
+
+
+def basis(design):
+    """Rows 0,1,2,3 select hard+, hard-, soft+, soft- respectively."""
+
+    def band(center, width, span, bias=0.0):
+        j = np.arange(center - span, center + span + 1)
+        w = np.exp(-0.5 * ((j - center - bias) / width) ** 2)
+        return j, w / np.linalg.norm(w)
+
+    h, wh = band(1024, design.hard_width, design.hard_span)
+    _, ah = band(1024, design.hard_width, design.hard_span, design.bias)
+    s, ws = band(111, design.soft_width, design.soft_span)
+    j = np.r_[h, -h, s, -s]
+    cut = 2 * len(h)
+    A = np.zeros((4, len(j)))
+    A[0, : len(h)] = A[1, len(h) : cut] = ah
+    A[2, cut : cut + len(s)] = A[3, cut + len(s) :] = ws
+    B = np.zeros((2, len(j)))
+    B[0, :cut] = np.tile(wh, 2) / np.sqrt(2)
+    B[1, cut:] = np.tile(ws, 2) / np.sqrt(2)
+    return j, A, B, cut
+
+
+def gate(snapshot):
+    return bool(
+        snapshot["stored"] >= 0.9
+        and all(abs(snapshot[k] - 1) <= 0.05 for k in ("A_ratio", "catch_ratio"))
+    )
+
+
+def evolve(row, design=Design(), steps=16384, trace=None, dwell=0.05):
+    """Exact interaction substeps and midpoint dust drift with opposite kicks."""
+    j, A, B, cut = basis(design)
+    A = A.astype(complex)
+    B = B.astype(complex)
+    AT, BT = A.T.copy(), B.T.copy()
+    # Columns collect the two time-reversed channels.
+    ar = np.array([[0, 1], [3, 2]])
+    R = design.reflector()
+    M = design.receiver()
+    start = cycle.expansion(row["launch"], row["d"], row["birth"])[-1].at(np.pi)
+    qa, qb = start.a.x + row["d"], start.b.x
+    pa, pb = start.a.p, start.b.p
+    _, k, mg = row["launch"]
+    hard = (1 - mg) / I
+    f = np.zeros(len(j), complex)
+    x = np.array([1, 0, 0], complex)  # hard source, soft bright, internal store
+    dt = (row["closure"]["reunion"] - np.pi) / steps
+    free = np.exp(-1j * abs(j) * dt)
+    lam, V = np.linalg.eigh(M)
+    eig, U = np.linalg.eigh(R)
+    rot = (U * np.expm1(-0.5j * dt * eig)) @ U.T
+    coupling = np.array([design.source, design.catch])
+    sn = -1j * np.sin(coupling * dt / 2)
+    cm = -2 * np.sin(coupling * dt / 4) ** 2
+    kick = work = 0.0
+    e0 = np.hypot(pa, 2) + np.hypot(pb, 2)
+    err = np.zeros(3)
+
+    def mass():
+        return mg + I * (hard * abs(x[0]) ** 2 + np.vdot(x[1:], M @ x[1:]).real)
+
+    def at_b():
+        nonlocal pb, kick
+        local = phase_b * f
+        u = B @ local
+        delta = BT @ (cm * u + sn * x[:2])
+        x[:2] += cm * x[:2] + sn * u
+        f[:] += phase_b.conj() * delta
+        momentum = j * (2 * (local.conj() * delta).real + abs(delta) ** 2)
+        pb -= I * momentum.sum()
+        kick -= I * momentum[cut:].sum()
+
+    def at_a():
+        nonlocal pa
+        local = phase_a * f
+        u = A @ local
+        u[ar] = rot @ u[ar]
+        delta = AT @ u
+        f[:] += phase_a.conj() * delta
+        pa -= I * (j @ (2 * (local.conj() * delta).real + abs(delta) ** 2))
+
+    def inspect(t):
+        occ = abs(f) ** 2
+        y = (A @ (phase_a * f))[ar]
+        interact = (
+            np.vdot(y, R @ y).real
+            + 2 * np.vdot(x[:2], coupling * (B @ (phase_b * f))).real
+        )
+        a = cycle.scale(t)
+        E = np.hypot(pa, a) + np.hypot(pb, a * mass()) + I * (abs(j) @ occ + interact)
+        err[:] = np.maximum(
+            err,
+            abs(
+                np.array(
+                    [
+                        occ.sum() + np.vdot(x, x).real - 1,
+                        pa + pb + I * (j @ occ) - start.a.p - start.b.p,
+                        E - e0 - work,
+                    ]
+                )
+            ),
+        )
+
+    def obs(t):
+        bright, dark = abs(x[1:]) ** 2
+        return dict(
+            eta=t,
+            separation=qa - qb - row["d"],
+            source=abs(x[0]) ** 2,
+            bright=bright,
+            internal=dark,
+            stored=bright + dark,
+            hard=np.vdot(f[:cut], f[:cut]).real,
+            backward=np.vdot(
+                f[cut + (len(j) - cut) // 2 :], f[cut + (len(j) - cut) // 2 :]
+            ).real,
+            forward=np.vdot(
+                f[cut : cut + (len(j) - cut) // 2], f[cut : cut + (len(j) - cut) // 2]
+            ).real,
+            A_kick=pa - start.a.p,
+            catch_kick=kick,
+            source_kick=pb - start.b.p - kick,
+            A_ratio=(pa - start.a.p) / (wave.K + k),
+            catch_ratio=-kick / k,
+        )
+
+    phase_a = np.exp(1j * j * qa)
+    phase_b = np.exp(1j * j * qb)
+    last = obs(np.pi)
+    if trace is not None:
+        trace.append(last)
+    reunion = None
+    crossings = {}
+    low = 1.0
+    peak = 0.0
+    for i in range(1, int((np.pi - 1e-6) / dt)):
+        t = np.pi + i * dt
+        at_b()
+        at_a()
+        ma = mass()
+        a = cycle.scale(t - dt / 2)
+        work += sum(
+            np.hypot(p, m * cycle.scale(t)) - np.hypot(p, m * cycle.scale(t - dt))
+            for p, m in ((pa, 1), (pb, ma))
+        )
+        qa += dt * pa / np.hypot(pa, a)
+        H = np.hypot(pb, a * ma)
+        qb += dt * pb / H
+        f *= free
+        tau = dt * a * a * ma / H
+        x[0] *= np.exp(-1j * hard * tau)
+        x[1:] += V @ (np.expm1(-1j * lam * tau) * (V.T @ x[1:]))
+        phase_a = np.exp(1j * j * qa)
+        phase_b = np.exp(1j * j * qb)
+        at_a()
+        at_b()
+        now = obs(t)
+        if i % 16 == 0:
+            inspect(t)
+        if trace is not None and i % max(1, steps // 1024) == 0:
+            trace.append(now)
+
+        def between(frac):
+            return {key: v + frac * (now[key] - v) for key, v in last.items()}
+
+        for name, value in (("source", 0.9), ("source", 0.1), ("stored", 0.9)):
+            label = name + str(value)
+            if (
+                label not in crossings
+                and (last[name] - value) * (now[name] - value) <= 0
+                and now[name] != last[name]
+            ):
+                crossings[label] = (
+                    t - dt + dt * (value - last[name]) / (now[name] - last[name])
+                )
+        if reunion is None and now["separation"] >= 2 * np.pi:
+            reunion = between(
+                (2 * np.pi - last["separation"])
+                / (now["separation"] - last["separation"])
+            )
+            low = reunion["stored"]
+            peak = max(peak, low)
+            inspect(t)
+        if reunion is None:
+            peak = max(peak, now["stored"])
+        else:
+            stop = reunion["eta"] + dwell
+            if t >= stop:
+                end = between((stop - last["eta"]) / dt)
+                low = min(low, end["stored"])
+                inspect(t)
+                if trace is not None:
+                    trace.append(end)
+                break
+            low = min(low, now["stored"])
+        last = now
+    else:
+        raise ValueError("missing reunion or dwell")
+    return dict(
+        steps=steps,
+        design=asdict(design),
+        reunion=reunion,
+        after=end,
+        dwell_min=low,
+        peak=peak,
+        crossings=crossings,
+        errors=err.tolist(),
+        joint=gate(reunion),
+    )
+
+
+# Separate in-sample sensitivity example. It sacrifices the ideal timing screen.
+INTERNAL = Design(
+    source=110,
+    convert=21,
+    hard_shift=-5.3,
+    soft_shift=-6.2,
+    catch=6.55,
+    bright=31.5,
+    store=35.25,
+    mix=11.4,
+    bias=2.25,
+)
