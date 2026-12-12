@@ -8,7 +8,9 @@ from scipy.integrate import solve_ivp
 from .reciprocal_storage import OUT, Design, I, cycle, orbit, wave
 
 
-def reference(row, des=Design(), rtol=2e-12):
+def reference(row, des=None, rtol=2e-12, *, normal_modes=False):
+    if des is None:
+        des = Design()
     # Different ordering, explicit signed channel sums and analytic forces.
     jh = np.arange(1024 - des.hard_span, 1025 + des.hard_span)
     js = np.arange(111 - des.soft_span, 112 + des.soft_span)
@@ -20,12 +22,20 @@ def reference(row, des=Design(), rtol=2e-12):
         w = mask * np.exp(-0.5 * ((abs(j) - center) / width) ** 2)
         return w / np.linalg.norm(w)
 
-    hard = weights(1024, des.hard_width, high)
-    soft = weights(111, des.soft_width, ~high)
+    hard = weights(1024 + getattr(des, "source_bias", 0), des.hard_width, high)
+    soft = weights(111 + getattr(des, "catch_bias", 0), des.soft_width, ~high)
     channels = []
     for sign in (1, -1):
-        u = weights(1024 + des.bias, des.hard_width, high & (sign * j > 0))
-        v = weights(111, des.soft_width, ~high & (sign * j < 0))
+        u = weights(
+            1024 + des.bias,
+            getattr(des, "converter_hard_width", des.hard_width),
+            high & (sign * j > 0),
+        )
+        v = weights(
+            111 + getattr(des, "converter_soft_bias", 0),
+            getattr(des, "converter_soft_width", des.soft_width),
+            ~high & (sign * j < 0),
+        )
         channels.append((u, v))
     _, k, m0 = row["launch"]
     L = (1 - m0) / I
@@ -94,15 +104,24 @@ def reference(row, des=Design(), rtol=2e-12):
     if sol.status != 1:
         raise RuntimeError(sol.message)
     y = sol.y[:, -1]
-    values = dict(
-        eta=sol.t[-1],
-        stored=float(np.vdot(y[5:7], y[5:7]).real),
-        internal=abs(y[6]) ** 2,
-        A_ratio=(y[1].real - init.a.p) / (wave.K + k),
-        catch_ratio=-y[3].real / k,
-    )
+    values = {
+        "eta": sol.t[-1],
+        "stored": float(np.vdot(y[5:7], y[5:7]).real),
+        "internal": abs(y[6]) ** 2,
+        "A_ratio": (y[1].real - init.a.p) / (wave.K + k),
+        "catch_ratio": -y[3].real / k,
+    }
     return dict(
         values=values,
+        **(
+            {
+                "normal_action": (
+                    abs(np.linalg.eigh(des.receiver())[1].T @ y[5:7]) ** 2
+                ).tolist()
+            }
+            if normal_modes
+            else {}
+        ),
         rtol=rtol,
         action_error=abs(np.vdot(y[4:], y[4:]).real - 1),
         momentum_error=abs(

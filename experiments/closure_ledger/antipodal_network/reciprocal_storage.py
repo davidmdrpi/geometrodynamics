@@ -86,19 +86,19 @@ def basis(design):
         design.bias,
     )
     if split:
-        _, asof = band(
+        _, soft_a = band(
             111,
             design.converter_soft_width,
             design.soft_span,
             design.converter_soft_bias,
         )
     else:
-        asof = ws
+        soft_a = ws
     j = np.r_[h, -h, s, -s]
     cut = 2 * len(h)
     A = np.zeros((4, len(j)))
     A[0, : len(h)] = A[1, len(h) : cut] = ah
-    A[2, cut : cut + len(s)] = A[3, cut + len(s) :] = asof
+    A[2, cut : cut + len(s)] = A[3, cut + len(s) :] = soft_a
     B = np.zeros((2, len(j)))
     B[0, :cut] = np.tile(wh, 2) / np.sqrt(2)
     B[1, cut:] = np.tile(ws, 2) / np.sqrt(2)
@@ -112,7 +112,16 @@ def gate(snapshot):
     )
 
 
-def evolve(row, design=Design(), steps=16384, trace=None, dwell=0.05, *, receiver=None):
+def evolve(
+    row,
+    design=Design(),
+    steps=16384,
+    trace=None,
+    dwell=0.05,
+    *,
+    receiver=None,
+    sample=None,
+):
     """Exact interaction substeps and midpoint dust drift with opposite kicks."""
     j, A, B, cut = basis(design)
     A = A.astype(complex)
@@ -190,26 +199,26 @@ def evolve(row, design=Design(), steps=16384, trace=None, dwell=0.05, *, receive
     def obs(t):
         bright = abs(x[1]) ** 2
         dark = abs(x[2]) ** 2 if len(x) == 3 else np.vdot(x[2:], x[2:]).real
-        return dict(
-            eta=t,
-            separation=qa - qb - row["d"],
-            source=abs(x[0]) ** 2,
-            bright=bright,
-            internal=dark,
-            stored=bright + dark,
-            hard=np.vdot(f[:cut], f[:cut]).real,
-            backward=np.vdot(
+        return {
+            "eta": t,
+            "separation": qa - qb - row["d"],
+            "source": abs(x[0]) ** 2,
+            "bright": bright,
+            "internal": dark,
+            "stored": bright + dark,
+            "hard": np.vdot(f[:cut], f[:cut]).real,
+            "backward": np.vdot(
                 f[cut + (len(j) - cut) // 2 :], f[cut + (len(j) - cut) // 2 :]
             ).real,
-            forward=np.vdot(
+            "forward": np.vdot(
                 f[cut : cut + (len(j) - cut) // 2], f[cut : cut + (len(j) - cut) // 2]
             ).real,
-            A_kick=pa - start.a.p,
-            catch_kick=kick,
-            source_kick=pb - start.b.p - kick,
-            A_ratio=(pa - start.a.p) / (wave.K + k),
-            catch_ratio=-kick / k,
-        )
+            "A_kick": pa - start.a.p,
+            "catch_kick": kick,
+            "source_kick": pb - start.b.p - kick,
+            "A_ratio": (pa - start.a.p) / (wave.K + k),
+            "catch_ratio": -kick / k,
+        }
 
     phase_a = np.exp(1j * j * qa)
     phase_b = np.exp(1j * j * qb)
@@ -242,12 +251,14 @@ def evolve(row, design=Design(), steps=16384, trace=None, dwell=0.05, *, receive
         at_a()
         at_b()
         now = obs(t)
+        if sample is not None and i % max(1, steps // 2048) == 0:
+            sample(now, qa, qb, f[cut + (len(j) - cut) // 2 :], V.T @ x[1:])
         if i % 16 == 0:
             inspect(t)
         if trace is not None and i % max(1, steps // 1024) == 0:
             trace.append(now)
 
-        def between(frac):
+        def between(frac, last=last, now=now):
             return {key: v + frac * (now[key] - v) for key, v in last.items()}
 
         for name, value in (("source", 0.9), ("source", 0.1), ("stored", 0.9)):

@@ -18,17 +18,17 @@ def local(des):
 
 def summarize(r, row):
     v = r["reunion"]
-    return dict(
-        stored=v["stored"],
-        A=v["A_ratio"],
-        B=v["catch_ratio"],
-        residual=v["catch_ratio"] - v["stored"] * 111 / abs(row["soft_j"]),
-        internal=v["internal"],
-        dwell=r["dwell_min"],
-        errors=r["errors"],
-        joint=r["joint"],
-        steps=r["steps"],
-    )
+    return {
+        "stored": v["stored"],
+        "A": v["A_ratio"],
+        "B": v["catch_ratio"],
+        "residual": v["catch_ratio"] - v["stored"] * 111 / abs(row["soft_j"]),
+        "internal": v["internal"],
+        "dwell": r["dwell_min"],
+        "errors": r["errors"],
+        "joint": r["joint"],
+        "steps": r["steps"],
+    }
 
 
 def save(name, obj):
@@ -51,19 +51,19 @@ def primary():
         for f in (1, 1.5, 2, 4, 8)
     ]:
         result = pair[-1] if label == "1" else evolve(row, design, 16384)
-        cases[label] = dict(summary=summarize(result, row), local=local(design))
+        cases[label] = {"summary": summarize(result, row), "local": local(design)}
         print(label, cases[label], flush=True)
     save(
         "geometry.json",
-        dict(
-            angle=a,
-            scale=r,
-            omega=w.tolist(),
-            rim=u.tolist(),
-            runs=pair,
-            assessment=assess(pair),
-            cases=cases,
-        ),
+        {
+            "angle": a,
+            "scale": r,
+            "omega": w.tolist(),
+            "rim": u.tolist(),
+            "runs": pair,
+            "assessment": assess(pair),
+            "cases": cases,
+        },
     )
 
 
