@@ -69,6 +69,12 @@ jobs:
         run: pytest -q tests/test_r3_nonlinear_budget.py
       - name: Verify BAM foundations saved archives (source may evolve)
         run: python scripts/verify_bam_foundations_release.py
+      - name: Check localized evidence portability
+        # Check archived numerical evidence on each runner before the longer
+        # full suite. Includes a fresh-process CPU-dispatch portability test.
+        run: |
+          python -m experiments.closure_ledger.restore_handle_evidence
+          pytest -q tests/test_localized_mouth.py tests/test_mouth_momentum.py tests/test_localized_mouth_error_budget.py tests/test_handle_evolution.py tests/test_handle_evidence_transport.py tests/test_handle_surfaces.py
       - name: Run test suite
         run: pytest -q
       - name: Verify reduced MTY packet experiment
