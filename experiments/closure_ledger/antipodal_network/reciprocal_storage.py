@@ -53,6 +53,17 @@ def orbit(speed):
     )
 
 
+@dataclass(frozen=True)
+class SplitPorts(Design):
+    """Independent centers and widths, still conjugate under reversal."""
+
+    source_bias: float = 0
+    catch_bias: float = 0
+    converter_soft_bias: float = 0
+    converter_hard_width: float = 4
+    converter_soft_width: float = 1
+
+
 def basis(design):
     """Rows 0,1,2,3 select hard+, hard-, soft+, soft- respectively."""
 
@@ -61,14 +72,33 @@ def basis(design):
         w = np.exp(-0.5 * ((j - center - bias) / width) ** 2)
         return j, w / np.linalg.norm(w)
 
-    h, wh = band(1024, design.hard_width, design.hard_span)
-    _, ah = band(1024, design.hard_width, design.hard_span, design.bias)
-    s, ws = band(111, design.soft_width, design.soft_span)
+    split = isinstance(design, SplitPorts)
+    h, wh = band(
+        1024, design.hard_width, design.hard_span, design.source_bias if split else 0
+    )
+    s, ws = band(
+        111, design.soft_width, design.soft_span, design.catch_bias if split else 0
+    )
+    _, ah = band(
+        1024,
+        design.converter_hard_width if split else design.hard_width,
+        design.hard_span,
+        design.bias,
+    )
+    if split:
+        _, asof = band(
+            111,
+            design.converter_soft_width,
+            design.soft_span,
+            design.converter_soft_bias,
+        )
+    else:
+        asof = ws
     j = np.r_[h, -h, s, -s]
     cut = 2 * len(h)
     A = np.zeros((4, len(j)))
     A[0, : len(h)] = A[1, len(h) : cut] = ah
-    A[2, cut : cut + len(s)] = A[3, cut + len(s) :] = ws
+    A[2, cut : cut + len(s)] = A[3, cut + len(s) :] = asof
     B = np.zeros((2, len(j)))
     B[0, :cut] = np.tile(wh, 2) / np.sqrt(2)
     B[1, cut:] = np.tile(ws, 2) / np.sqrt(2)
@@ -82,7 +112,7 @@ def gate(snapshot):
     )
 
 
-def evolve(row, design=Design(), steps=16384, trace=None, dwell=0.05):
+def evolve(row, design=Design(), steps=16384, trace=None, dwell=0.05, *, receiver=None):
     """Exact interaction substeps and midpoint dust drift with opposite kicks."""
     j, A, B, cut = basis(design)
     A = A.astype(complex)
@@ -91,14 +121,15 @@ def evolve(row, design=Design(), steps=16384, trace=None, dwell=0.05):
     # Columns collect the two time-reversed channels.
     ar = np.array([[0, 1], [3, 2]])
     R = design.reflector()
-    M = design.receiver()
+    M = design.receiver() if receiver is None else receiver
     start = cycle.expansion(row["launch"], row["d"], row["birth"])[-1].at(np.pi)
     qa, qb = start.a.x + row["d"], start.b.x
     pa, pb = start.a.p, start.b.p
     _, k, mg = row["launch"]
     hard = (1 - mg) / I
     f = np.zeros(len(j), complex)
-    x = np.array([1, 0, 0], complex)  # hard source, soft bright, internal store
+    x = np.zeros(1 + len(M), complex)  # hard source, soft bright, internal modes
+    x[0] = 1
     dt = (row["closure"]["reunion"] - np.pi) / steps
     free = np.exp(-1j * abs(j) * dt)
     lam, V = np.linalg.eigh(M)
@@ -157,7 +188,8 @@ def evolve(row, design=Design(), steps=16384, trace=None, dwell=0.05):
         )
 
     def obs(t):
-        bright, dark = abs(x[1:]) ** 2
+        bright = abs(x[1]) ** 2
+        dark = abs(x[2]) ** 2 if len(x) == 3 else np.vdot(x[2:], x[2:]).real
         return dict(
             eta=t,
             separation=qa - qb - row["d"],
@@ -254,6 +286,7 @@ def evolve(row, design=Design(), steps=16384, trace=None, dwell=0.05):
     return dict(
         steps=steps,
         design=asdict(design),
+        **({} if receiver is None else {"receiver_override": M.tolist()}),
         reunion=reunion,
         after=end,
         dwell_min=low,
