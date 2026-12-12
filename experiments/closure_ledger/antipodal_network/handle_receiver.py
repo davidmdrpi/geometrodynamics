@@ -105,3 +105,43 @@ def lower_line(base):
     """Project onto the low normal mode, preserving its matrix element."""
     frequencies, v = np.linalg.eigh(base.receiver())
     return replace(base, bright=frequencies[0], mix=0, catch=base.catch * abs(v[0, 0]))
+
+
+def many_lines(frequencies,ports):
+    """Reflect the normalized drive to e0. Other axes are undriven."""
+    v=ports/np.linalg.norm(ports)
+    v[0]-=1
+    Q=np.eye(len(v))
+    if v@v:
+        Q-=2*np.outer(v,v)/(v@v)
+    return (Q*frequencies)@Q.T
+
+
+def shoot(angle,dirichlet):
+    """Independent continuous shooting with integrated area norm."""
+    from scipy.integrate import solve_ivp
+
+    L=np.arctanh(np.cos(angle))
+    def integrate(w):
+        state=[1.,0.,0.]
+        for start,stop in [(0,L),(L,2*L)]:
+            def ode(x,y):
+                u,du,_=y
+                r=1/np.cosh(x) if x<=L else np.sin(angle)**2*np.cosh(2*L-x)
+                return du,(1-(w*r)**2)*u,(r*u)**2
+            sol=solve_ivp(ode,(start,stop),state,method="DOP853",atol=1e-14,rtol=2e-13)
+            if not sol.success:
+                raise RuntimeError(sol.message)
+            state=sol.y[:,-1]
+            if start==0:
+                rim=state[0]
+        return state[0 if dirichlet else 1],abs(rim)/np.sqrt(state[2])
+    bracket=(2.6,3.6) if dirichlet else (.85,1.3)
+    w=brentq(lambda w:integrate(w)[0],*bracket)
+    return w,integrate(w)[1]
+
+
+def balanced():
+    """Exploratory mean-matched pair at one radian with the frozen spatial ports."""
+    w,u=modes(1.0)
+    return design(matrix(w*soft_line(orbit(.802))/w.mean(),u),replace(localized(),catch=4))
