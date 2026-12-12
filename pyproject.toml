@@ -30,9 +30,15 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+viz = [
+    "pyvista>=0.43",
+    "Pillow>=9.1",
+    "imageio>=2.31",
+]
 dev = [
     "pytest>=7.0",
     "pytest-timeout>=2.1",
+    "gmpy2>=2.2",
 ]
 precision = [
     "gmpy2>=2.1",
