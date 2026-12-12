@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Coherent return with two receiver modes](docs/reciprocal_storage.md)
+  (#406). With extended angular profiles the coupled model stores 97.73%
+  of its initial action at reunion and meets both #402 impulse tolerances.
+  Both held-out speeds pass without retuning. The discharge takes 44 times
+  the direct-ray window, leaving localized packet exchange unresolved.
+
 - Two-time single-record selection on #382's splitter (pre-registered at
   `4aa166e`; `docs/two_time_selection.md`): **UNRESOLVED_NUMERICALLY** under the
   registered rules. Gate N failed only on 3 tiny least-action magnitudes (2.6%
