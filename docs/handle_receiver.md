@@ -2,7 +2,9 @@
 
 **At speed 0.802 the receiver holds 96.07% of the initial action at first reunion.** Its lower and upper normal modes hold 49.14% and 46.94% respectively, rounded independently. The same two-mode design passes the coupled storage and impulse tests and the short dwell check at both fresh test speeds. A wider comparison fails at 0.812.
 
-The calculation advances the [global-mode experiment](reciprocal_storage.md) in two ways. An Alice handle eigenproblem now fixes the receiver matrix once the inner angle, scale and drive law are chosen. Each of the four angular interaction profiles has more than 93% of its squared norm within ±0.08 of its optical center. The field still overlaps the ports during transfer. The actual timing and spatial measurements below leave a detached ray exchange open.
+**These results use a two-mode truncation.** The final inner angle was chosen in a design search. With 16 modes per sector and the same total drive divided among raw rim traces, storage falls to 15.44%. The [scalar rim force follow-up](rim_force.md) derives different weights and checks the effect of restoring the real displacement interaction.
+
+The calculation advances the [global-mode experiment](reciprocal_storage.md) in two ways. An Alice handle eigenproblem now fixes the truncated receiver matrix once the inner angle, scale and drive law are chosen. Each of the four angular interaction profiles has more than 93% of its squared norm within ±0.08 of its optical center. The field still overlaps the ports during transfer. The actual timing and spatial measurements below leave a detached ray exchange open.
 
 [Initial protocol](handle_receiver_protocol.md) · [First spatial design](handle_receiver_freeze.md) · [Two-line test](handle_receiver_second_test.md) · [Code](../experiments/closure_ledger/antipodal_network/handle_receiver.py) · [Numerical archive](../experiments/closure_ledger/runs/20261212_handle_receiver/)
 

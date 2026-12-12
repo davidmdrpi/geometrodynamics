@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Scalar displacement force at the rim](docs/rim_force.md) (#406).
+  At 0.802 the projected interaction stores 94.18% with 256 receiver
+  modes. The real force changes total action and delivers 82.44% of B's
+  recoil target at the registered phase. One overall strength is supplied.
+
 - [Two Alice handle resonances](docs/handle_receiver.md) (#406). With all
   four optical profiles above 93% concentration, the two normal modes hold
   49.14% and 46.94% of initial action at 0.802. Coupled checks and short
