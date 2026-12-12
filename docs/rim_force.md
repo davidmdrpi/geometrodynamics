@@ -1,6 +1,8 @@
 # A scalar line force at the Alice rim
 
-**A displacement force fixes the relative coupling to every radial resonance.** It needs one overall strength. At 0.802 the action-conserving approximation stores 94.18% and passes both recoil tests with 256 receiver modes. The real displacement force at the same strength and initial phase delivers only 82.44% of B's target impulse. The difference persists under refinement. This limits how the previous [two-line result](handle_receiver.md) can be interpreted.
+**The real rim force fails the phase-zero recoil test.** At 0.802 it gives B 82.44% of target recoil and increases total oscillator action by 20.26% at reunion. The receiver holds 82.43% of that current action. The exchange-only approximation gives 94.18% storage but misses these effects at this strength. The force law fixes relative couplings to every radial resonance with one inherited strength.
+
+This experiment is mixed. Only the soft rim coupling includes the terms that change action. The hard source and converter retain the exchange approximation. See the [expansion and launch-phase test](launch_phase.md) for a real-coordinate completion of all three contacts and a new storage denominator.
 
 [Protocol frozen before the runs](https://github.com/davidmdrpi/geometrodynamics/commit/d51bdc018508422f8e28ec384932293ac34c3abf) · [Rim law](../experiments/closure_ledger/antipodal_network/rim_force.py) · [Archive](../experiments/closure_ledger/runs/20261212_rim_force/)
 
@@ -64,9 +66,9 @@ The discarded term carries twice the common phase. For total normalized oscillat
 | Static calibration, phase 0 | 90.43% | 99.98% | 94.16% | 90.30% |
 | Primary, phase π/2, exploratory | 97.07% | 102.90% | 98.21% | 96.01% |
 
-All three use 128 modes per sector and 65,536 steps. A's impulse is within 2% throughout this table. Both registered phase-zero forces fail on B recoil. Even the almost unchanged final action in the static case hides a 23.73% excursion during evolution.
+All three use 128 modes per sector and 65,536 steps. A's impulse is within 2% throughout this table. Both registered phase-zero forces fail on B recoil. The static case at 128 modes per sector gives 0.941609, **0.008391 below the 0.95 floor**. The change from 32,768 to 65,536 steps is 0.000778. Assuming second-order convergence, the fine-step error estimate is 0.000259. At 64 modes per sector the same fine grid gives 0.941492 versus 0.941233 by [independent continuous integration](../experiments/closure_ledger/runs/20261212_launch_phase/static.json), a difference of 0.000259. The 64 to 128 mode change at 65,536 steps is 0.000117. These numerical estimates carry no rigorous error bound. Even the almost unchanged final action in the static case hides a 23.73% excursion during evolution.
 
-After seeing the discrepancy, we varied the initial hard amplitude from 1 to $e^{i\theta}$ at eight equally spaced phases on $[0,\pi)$. A sign flip is redundant. At 64 modes per sector and 32,768 steps, π/4, 3π/8 and π/2 pass the raw storage, recoil and dwell thresholds. None conserves action. The refined π/2 trajectory still departs by up to 21.81% from unit action. Choosing a phase after inspecting this scan would leave the preparation unexplained. A next test is to propagate the source phase from the expanding leg and test the same force with that phase fixed independently.
+After seeing the discrepancy, we varied the initial hard amplitude from 1 to $e^{i\theta}$ at eight equally spaced phases on $[0,\pi)$. A sign flip is redundant. At 64 modes per sector and 32,768 steps, π/4, 3π/8 and π/2 pass the raw storage, recoil and dwell thresholds. None conserves action. Replaying with receiver action divided by current total action at every sample leaves only 3π/8 and π/2 passing this mixed-model scan. At π/4 the receiver fraction falls to 86.48% in the dwell interval. The refined π/2 trajectory still departs by up to 21.81% from unit action. Choosing a phase after inspecting this scan would leave the preparation unexplained. The [next experiment](launch_phase.md) transports the phase from the expanding leg.
 
 ## Numerical and physical checks
 

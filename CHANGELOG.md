@@ -2,10 +2,16 @@
 
 ## Unreleased
 
+- [Launch phase from expansion](docs/launch_phase.md) (#406). The real
+  network leaves only 14.96% of current action in the hard mode at
+  turnaround. The conditional impulsive phase also fails on contraction.
+  A growing converter mode accounts for most of the late field growth.
+
 - [Scalar displacement force at the rim](docs/rim_force.md) (#406).
-  At 0.802 the projected interaction stores 94.18% with 256 receiver
-  modes. The real force changes total action and delivers 82.44% of B's
-  recoil target at the registered phase. One overall strength is supplied.
+  The real rim force fails at the registered phase. B receives 82.44%
+  of target recoil and total action rises 20.26%. The exchange-only
+  approximation misses both effects. Only the soft rim uses the real force
+  in this experiment.
 
 - [Two Alice handle resonances](docs/handle_receiver.md) (#406). With all
   four optical profiles above 93% concentration, the two normal modes hold
