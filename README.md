@@ -74,8 +74,60 @@ subset satisfying the dominant energy condition, including a nonlinear
 20-period control with exterior flux accounted for. This variant uses constant
 Gauss–Bonnet coupling throughout the bulk, so it is an explicit extension of
 the Einstein-away-from-foci baseline. Its shell equation of state is imposed;
-the canonical kinetic norm, coupled evolution, and smooth regularity remain
-uncomputed. It is a candidate to test further, not an admitted focus law.
+the canonical kinetic norm and coupled response were left for the following
+action tests. Smooth regularity remains uncomputed. It is not an admitted focus law.
+
+The [action-level kinetic admission test](docs/egb_shell_kinetic_admission.md)
+now supplies one explicit bulk/surface scalar material action matching that
+equilibrium and EOS, with positive bare material kinetic coefficients. Its
+conserved scalar charge excludes the old radial oscillator when the bulk
+fields are frozen: displacement changes the total charge at first order.
+This result assumes a continuous bulk scalar traced onto the shell and a
+single-invariant barotropic surface action. The bulk must respond at the same
+order as the shell; this action has not reproduced the earlier frequency or
+stability window. It does not establish a gravitational ghost
+or overturn the restricted radial window. The full constrained radial kinetic
+sign was left uncomputed by that first admission test.
+
+The [coupled radial calculation](docs/egb_coupled_radial.md) now solves that
+linear metric–scalar problem for the specified action, including the shell
+junctions, scalar current and conserved charge. The shell oscillation survives
+near the earlier frequency (omega^2 R^2=1.96815015), but its **physical kinetic
+norm is negative** after the gravitational boundary contribution is included.
+Growing radial modes also occur in both reflection parities. An action-level
+formula gives two negative kinetic directions throughout the stated WEC/C>0
+branch of this canonical completion. The [no-shell control](docs/egb_coupled_background_review.md)
+separates one background conformal direction and homogeneous Eddington
+instability from the shell's additional negative direction and benchmark growing
+modes. It fails radial admission relative to that background;
+this does not exclude different focus laws or material actions.
+
+The [null-horizon continuation preflight](docs/null_horizon_continuation_audit.md)
+separates the regular local Tangherlini horizon from that cosmological support
+model. It preserves and audits three submitted continuation laws. The proposed
+linear bounce reverses generator ordering and cannot join the retained exterior
+sides; a separate reciprocal-map control is covariant and conserves horizon
+trace energy, but needs negative-density null-shell stress. Metric, wave-operator,
+and flux-normalization errors in the submitted protocol are identified before
+evolution. This is an analytic and trace-quadrature audit, not a completed packet
+evolution or a new focus-law admission.
+
+The [reciprocal-map packet calculation](docs/reciprocal_packet_evolution.md)
+now evolves the full two-characteristic scalar problem in both exterior patches
+and computes its leading spherical Einstein mass and area response. The packet
+reaches an exterior observer with convergent mass/energy balance, but the two
+null constraints demand different induced radii at O(A²). The fixed reciprocal
+null junction therefore fails perturbative geometric matching for this canonical
+scalar, despite conserving the field trace. A dynamical surface completion has
+not been supplied; no nonlinear matched spacetime is claimed.
+
+The [deflected spacelike-seam calculation](docs/spacelike_seam_junction.md)
+then restores the leading induced-metric match by allowing the seam to change
+causal character. Its required surface stress has the correct reciprocal
+null-shell tensor-density limit, despite a divergent unit-normal angular
+coefficient. A nonzero scalar normal-derivative jump requires a surface scalar
+source. Leading conservation identities hold; a supporting action, full
+subleading conservation, and a regular finite-thickness solution remain open.
 
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 
