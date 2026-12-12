@@ -1,0 +1,7 @@
+# Follow-up after the first projection test
+
+The first frozen spatially concentrated design passed at 0.802 and 0.799, failed at 0.812, and had only 0.45% of initial action in the upper eigenmode at 0.802. Its projection also passed at 0.802 and 0.799. Test whether both lines can participate with the same port profiles.
+
+Freeze `balanced()` here. Keep all four spatial profiles, source, converter and band limits. Return to the kinematic mean from the primary protocol, at internal angle 1 radian and catch 4. This choice is exploratory. Coarse 0.802 screens included angles π/4, 0.9, 1 and 1.1 and catches 3, 4, 4.57, 5 and 6. At (1,4) the coarse estimate was 0.960 stored and 0.611 in the undriven coordinate. Additional optimized fits explored port changes but are discarded.
+
+At 0.802 measure both eigenmode actions via the independent continuous solver. Ask for ≥0.20 of the initial action in **each**, plus the existing joint, dwell, spatial and numerical checks. Compare both single-line projections at unchanged matrix elements, and zero mixing at unchanged bright frequency. Also compare a degenerate pair at the mean with full catch and a single line with full catch at each original frequency. Test the same doublet on 0.796 and 0.808 as fresh speed checks. Reuse 0.799 and 0.812 as known comparison orbits. No retuning. Failure of a few single lines cannot establish necessity over all possible tuned one-line receivers.

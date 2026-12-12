@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+- [Launch phase from expansion](docs/launch_phase.md) (#406). The real
+  network leaves only 14.96% of current action in the hard mode at
+  turnaround. The conditional impulsive phase also fails on contraction.
+  A growing converter mode accounts for most of the late field growth.
+
+- [Scalar displacement force at the rim](docs/rim_force.md) (#406).
+  The real rim force fails at the registered phase. B receives 82.44%
+  of target recoil and total action rises 20.26%. The exchange-only
+  approximation misses both effects. Only the soft rim uses the real force
+  in this experiment.
+
+- [Two Alice handle resonances](docs/handle_receiver.md) (#406). With all
+  four optical profiles above 93% concentration, the two normal modes hold
+  49.14% and 46.94% of initial action at 0.802. Coupled checks and short
+  retention pass at 0.796 and 0.808 and fail at 0.812. The backward field
+  overlaps the ports and the result depends on the assumed rim coupling.
+
+- [Coherent return with two receiver modes](docs/reciprocal_storage.md)
+  (#406). With extended angular profiles the coupled model stores 97.73%
+  of its initial action at reunion and meets both #402 impulse tolerances.
+  Both held-out speeds pass without retuning. The discharge takes 44 times
+  the direct-ray window, leaving localized packet exchange unresolved.
+
 - Two-time single-record selection on #382's splitter (pre-registered at
   `4aa166e`; `docs/two_time_selection.md`): **UNRESOLVED_NUMERICALLY** under the
   registered rules. Gate N failed only on 3 tiny least-action magnitudes (2.6%
