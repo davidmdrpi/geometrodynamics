@@ -34,10 +34,10 @@ def pair(q, p):
     return (q + 1j * p) / 2, (q - 1j * p).conj() / 2
 
 
-def start(y):
+def start(y, phases=angles):
     """Free-transport J-odd and J-even quadratures back from pi to birth."""
     x = np.zeros(len(w), complex)
-    x[1:3] = prep.magnitudes(row) * np.exp(1j * np.array(angles))
+    x[1:3] = prep.magnitudes(row) * np.exp(1j * np.array(phases))
     odd, e = np.ascontiguousarray(y, dtype=float).reshape(2, 2 * m).view(
         complex
     ) * np.sqrt(2)
@@ -52,8 +52,8 @@ def start(y):
     )
 
 
-def state(y):
-    t, x, q, p, z = start(y)
+def state(y, phases=angles):
+    t, x, q, p, z = start(y, phases)
     field = np.empty(len(signed), complex)
     field[keep], field[other] = pair(q, p)
     return ArmState(t[:2], t[2:], x, field, np.array(pair(*z)))
@@ -68,7 +68,7 @@ def join(s):
     return replace(reflect(s), field=s.field.copy())
 
 
-def replay(y, tol):
+def replay(y, tol, *, phases=angles, resonator=rs):
     def arm(initial, expanding):
         return reference(
             row,
@@ -76,13 +76,13 @@ def replay(y, tol):
             rtol=tol,
             rim=r,
             real_network=True,
-            resonator=rs,
+            resonator=resonator,
             expanding=expanding,
             reflected_birth=not expanding,
             history_initial=initial,
         )
 
-    first = arm(state(y), True)
+    first = arm(state(y, phases), True)
     return first, arm(join(first[1][-1]), False)
 
 
@@ -103,7 +103,7 @@ def load_field(path):
     return data[:, 1:].reshape(m, 2, 2).transpose(1, 0, 2).flatten()
 
 
-def budget(t, s):
+def budget(t, s, resonator=rs):
     """Hamiltonian in physical units, oscillator actions in units of I."""
     x, f, z = s.bank, s.field, s.auxiliary
     occ = abs(f) ** 2
@@ -117,8 +117,8 @@ def budget(t, s):
     bank_drive = 2 * (B @ (np.exp(1j * signed * s.q[1]) * f)).real
     amplitudes = [d.source * x[0].real, (r.g @ x[1:]).real]
     coupling = I * (
-        np.vdot(ports, rs.direct @ ports).real
-        + 2 * ((rs.link @ ports).conjugate() * (z[0] + z[1].conjugate())).real
+        np.vdot(ports, resonator.direct @ ports).real
+        + 2 * ((resonator.link @ ports).conjugate() * (z[0] + z[1].conjugate())).real
         + 2 * (bank_drive @ amplitudes)
     )
     scale = 1 - np.cos(t)
@@ -127,7 +127,7 @@ def budget(t, s):
         np.hypot(s.p[0], scale)
         + np.hypot(s.p[1], scale * mass)
         + field_energy
-        + I * rs.omega * aux
+        + I * resonator.omega * aux
         + coupling
     )
     return {
@@ -148,9 +148,9 @@ def budget(t, s):
     }
 
 
-def matching(s):
+def matching(s, resonator=rs):
     t = join(s)
-    mid = budget(np.pi, s)
+    mid = budget(np.pi, s, resonator)
     return {
         "physical_q": max(abs(s.q[::-1] - t.q)),
         "physical_p": max(abs(s.p[::-1] - t.p)),
@@ -175,13 +175,13 @@ def source_test(initial, final):
     }
 
 
-def describe(first, second):
+def describe(first, second, *, resonator=rs):
     initial, mid = first[1][0], first[1][-1]
     after, final = second[1][0], second[1][-1]
-    start_data = budget(birth, initial)
-    before = budget(np.pi, mid)
-    end_data = budget(2 * np.pi - birth, final)
-    glue = matching(mid)
+    start_data = budget(birth, initial, resonator)
+    before = budget(np.pi, mid, resonator)
+    end_data = budget(2 * np.pi - birth, final, resonator)
+    glue = matching(mid, resonator)
     errors = prep.defects(final, reflect(initial))
     mirror = [prep.defects(t, reflect(s)) for s, t in zip(first[1][::-1], second[1])]
     work = 0.0
@@ -189,7 +189,7 @@ def describe(first, second):
     samples = []
     for name, (times, states, kicks, integral) in zip(("out", "in"), (first, second)):
         for t, s, kick, delta in zip(times, states, kicks, integral):
-            h = budget(t, s)
+            h = budget(t, s, resonator)
             drift.append(abs(h["energy"] - start_data["energy"] - work - delta))
             samples.append(
                 dict(
@@ -216,7 +216,7 @@ def describe(first, second):
         turn_errors=glue,
         terminal_errors=errors,
         mirror_errors={key: max(v[key] for v in mirror) for key in errors},
-        energy_jump=budget(np.pi, after)["energy"] - before["energy"],
+        energy_jump=budget(np.pi, after, resonator)["energy"] - before["energy"],
         max_energy_error=max(drift),
         max_abs_momentum=max(abs(h["momentum"]) for h in samples),
         work=work,

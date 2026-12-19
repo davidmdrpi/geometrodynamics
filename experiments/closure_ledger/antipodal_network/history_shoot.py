@@ -81,7 +81,7 @@ def kernel():
     return fun
 
 
-def run(y, n, back=False, *, offset=0.0, impulse=False):
+def run(y, n, back=False, *, offset=0.0, impulse=False, resonator=rs):
     if not 0 < n < 2**30:
         raise ValueError("invalid step count")
     mech, x, q, p, z = y
@@ -94,10 +94,10 @@ def run(y, n, back=False, *, offset=0.0, impulse=False):
             -T if back else T,
             I,
             m0,
-            rs.omega,
-            *rs.direct[0],
-            rs.direct[1, 1],
-            *rs.link,
+            resonator.omega,
+            *resonator.direct[0],
+            resonator.direct[1, 1],
+            *resonator.link,
             d.source,
             *mech,
             offset,

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Source-only matching](docs/source_only.md). At a converter pole raised
+  by 0.0658%, two phase pairs close without an extra homogeneous exterior
+  wave. Both predict recoils within 5% and miss the exact momentum target.
+  Neither passes clean storage. The original resonance remains unresolved.
+
 - [Two-time matching](docs/full_history.md). Two numerical histories carry
   all 804 exterior modes continuously across turnaround. Both require a
   homogeneous incoming field. B reaches 93.05% of its soft impulse target
