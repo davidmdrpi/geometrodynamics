@@ -85,7 +85,7 @@ These are the 256-panel runs to $t=25$. The material excess uses $2r(1+A^2)/d$ m
 
 In all eight runs the waist rises above its initial radius after the sampled minimum. For nominal 1 the waist ranges from 0.67441 to 0.71677 in N and from 0.68708 to 0.70333 in D during the final five time units. The D oscillations remain displaced inward in that window. There is no late-time damping assumption.
 
-### Strong-drive limit
+### Strong-drive numerical stops depend on the mesh
 
 The scalar changes the principal part of the surface equations. In a local orthonormal tangent frame, write $D_\phi$ and $S_\phi$ for the scalar time and meridional derivatives, so $D_\phi^2-S_\phi^2=(W^2-B^2+k^2)/d^2$. The normal principal form has diagonal coefficients $C+r(D_\phi^2+S_\phi^2)/2$ and $-C+r(D_\phi^2+S_\phi^2)/2$ and off-diagonal magnitude $r|D_\phi S_\phi|$. This follows by varying the surface in its normal direction, where the derivative part of the metric change starts at second order. Its determinant is $-C^2+r^2(D_\phi^2-S_\phi^2)^2/4$. Stop if it ceases to be negative, if $d^2$ or r ceases to be positive, or if the velocity solve loses positive definiteness.
 

@@ -111,7 +111,7 @@ $$
 F=D C\int wp(p-u)\,ds,\qquad D=\pi\sigma\lambda\ell^2\gamma^2/I .
 $$
 
-Stationarity gives $-F'(1)=D x\int wu^2ds$ at the carrier. Solve the slope ratio first for C on $[2x,100x]$, then set D by $F(1)=-b$. This inverse calculation requires **$C=10517.56$ and $\sigma\gamma^2=0.131613$**. Neither is independently fixed. At these values the carrier mass per $\sigma\gamma^2$ is $2.59217\times10^{-7}$. Multiplying by the fitted product and dividing by λ recovers the required effective mass. The surface rest energy $4\pi\sigma\ell^2\int\rho^2ds$ times $\gamma^2$ would have to equal 0.00306953 in mouth units. No identification of surface energy with the whole mouth mass is needed.
+Stationarity gives $-F'(1)=D x\int wu^2ds$ at the carrier. Solve the slope ratio first for C on $[2x,100x]$, then set D by $F(1)=-b$. This inverse calculation requires **$C=10517.56$ and $\sigma\gamma^2=0.131613$**. Neither is independently fixed. Once the slope equation has an admissible root, the two matches follow by construction. They demonstrate nonuniqueness of the realization and give no independent support for the fitted converter. At these values the carrier mass per $\sigma\gamma^2$ is $2.59217\times10^{-7}$. Multiplying by the fitted product and dividing by λ recovers the required effective mass. The surface rest energy $4\pi\sigma\ell^2\int\rho^2ds$ times $\gamma^2$ would have to equal 0.00306953 in mouth units. No identification of surface energy with the whole mouth mass is needed.
 
 | Frequency / carrier | Distributed $F/b$ | Target $F_*/b$ |
 |---|---:|---:|
