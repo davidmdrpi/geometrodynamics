@@ -1,6 +1,6 @@
 # Can the interval supply its own radiation?
 
-**Two numerical histories close with no added homogeneous exterior wave at a nearby converter resonance. The original calibration remains unresolved.** Both recoil ratios land inside the 5% band, although the predicted turnaround momenta miss the exact target. The two histories have distinct birth phases and distinct hard launch phases at the same model parameters.
+**The two histories with no added homogeneous exterior wave lie on opposite sides of a numerical fold. The original calibration remains unresolved.** Both recoil ratios land inside the 5% band, although the predicted turnaround momenta miss the exact target. A quadratic fit to columns 2 through 5 of the [continuation data](../experiments/closure_ledger/runs/20261219_source_only/continuation.csv) puts the local minimum pole ratio near 4.00263073 at first phase 1.01234. The chosen ratio is only about $1.3\times10^{-6}$ above that estimate.
 
 [Protocol](https://github.com/davidmdrpi/geometrodynamics/commit/9131c88bc1b4b0dca8bdf665ad27fbb1f59ca367) · [Preceding free-field calculation](full_history.md) · [Inputs and diagnostics](../experiments/closure_ledger/runs/20261219_source_only)
 

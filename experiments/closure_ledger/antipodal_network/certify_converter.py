@@ -35,7 +35,7 @@ def evaluate(coeffs, h):
     return v
 
 
-def propagate(x, band, fixed):
+def propagate(x, band, fixed, *, transverse=False):
     """Enclose displacement, derivative and integrated mass, end to rim.
 
     Taylor propagation in the spatial coordinate. Radius-squared is sech²
@@ -65,17 +65,22 @@ def propagate(x, band, fixed):
         ch = evaluate(C, h) + ball((2 * tail).hi)
         sh = evaluate(D, h) + ball((2 * tail).hi)
         den = [product(C, C, k) for k in range(ORDER)]
-        if band:
+        if band or transverse:
             rho = [1 / den[0]]
             for k in range(1, ORDER):
                 rho.append(-sum(den[i] * rho[k - i] for i in range(1, k + 1)) / den[0])
-        else:
+        # For a transverse shift W = sech(s) X the Jacobi potential
+        # is 1 - 2 sech²(s). The mass density for W is still rho².
+        if transverse:
+            inverse = rho
+        if not band:
             rho = [sin2 * sin2 * d for d in den]
         W, V, M, R = [w], [v], [m], []
         for k in range(ORDER):
             R.append(product(rho, W, k))
             W.append(V[k] / (k + 1))
-            V.append((W[k] - x * R[k]) / (k + 1))
+            curvature = 2 * product(inverse, W, k) if transverse else 0
+            V.append((W[k] - curvature - x * R[k]) / (k + 1))
             M.append(product(R, W, k) / (k + 1))
         w = evaluate(W, h) + ball(e.hi)
         v = evaluate(V, h) + ball((32 * e).hi)

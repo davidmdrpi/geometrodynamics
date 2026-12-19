@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Inertia of a deforming throat](docs/throat_inertia.md). A supported
+  surface gives positive internal inertia. A rim force still leaves the
+  earlier kinetic requirement intact. A distributed drive with two fitted
+  parameters matches the carrier value and slope, with its first coupled
+  pole at 7.70 times the carrier. The histories used 4.002632.
+
 - [Converter resonance from the throat](docs/converter_resonance.md).
   The inherited Alice rim with a passive massless elastic contact cannot
   reproduce the fitted spring. Its response misses by at least 19.81%
@@ -9,8 +15,9 @@
   open Ellis barrier has a strongly damped even pole.
 
 - [Source-only matching](docs/source_only.md). At a converter pole raised
-  by 0.0658%, two phase pairs close without an extra homogeneous exterior
-  wave. Both predict recoils within 5% and miss the exact momentum target.
+  by 0.0658%, a fold pair closes without an extra homogeneous exterior
+  wave about 0.0000013 above the local minimum in pole ratio. Both
+  predict recoils within 5% and miss the exact momentum target.
   Neither passes clean storage. The original resonance remains unresolved.
 
 - [Two-time matching](docs/full_history.md). Two numerical histories carry

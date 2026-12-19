@@ -1,0 +1,230 @@
+{
+  "length": 0.04584221373193455,
+  "rate": 0.6976463261635444,
+  "omega": 202.75199999999995,
+  "x": 177.49692514735614,
+  "action": 2.44140625e-05,
+  "b": 38.600706704957034,
+  "required_slope": 1.0665731849225062,
+  "target_follower_mass": 4.29877138190997e-08,
+  "breathing": {
+    "waist": 0.03245965297839854,
+    "mass_per_tension": 0.004348388620093319,
+    "stiffness_per_tension": 19.092842667230062,
+    "trial_proper_frequency": 66.26300417348965
+  },
+  "rigid_weight": 0.7908443751166889,
+  "rigid_mass_per_tension": 0.010442441758487393,
+  "order": [
+    "N projected",
+    "D"
+  ],
+  "static": [
+    6.756170010307786,
+    1.4623708207754123
+  ],
+  "A": [
+    -43.56303305670535,
+    -71.41122512863036
+  ],
+  "B": [
+    1153.5839823271772,
+    1202.9017262799262
+  ],
+  "mass_per_tension": [
+    0.08581622669296102,
+    0.08948502130165226
+  ],
+  "delta_over_B": [
+    0.04361988709786168,
+    0.06058150417222648
+  ],
+  "scalar_delta_over_B": [
+    0.05747871590349009,
+    0.07305929191154686
+  ],
+  "min_slope": 13.687512893099257,
+  "remaining_T_over_b": 0.9947528577520725,
+  "max_B_difference": 8.076312951743603e-07,
+  "mesh_errors": [
+    {
+      "panels": 1024,
+      "static": 7.630130616220754e-07,
+      "A": 0.004855412917798674,
+      "B": 0.23378575323863515
+    },
+    {
+      "panels": 2048,
+      "static": 1.9076394597306034e-07,
+      "A": 0.0012137538014229676,
+      "B": 0.05843924339501427
+    },
+    {
+      "panels": 4096,
+      "static": 4.7476713227467826e-08,
+      "A": 0.00030343260304732667,
+      "B": 0.014609367287675923
+    }
+  ],
+  "exploratory_distributed": [
+    {
+      "panels": 1024,
+      "coupling": 10517.55252496019,
+      "gain": 24.82982829993859,
+      "tension_times_fractional_gain_squared": 0.1316125855090413,
+      "rest_energy_times_fractional_gain_squared": 0.003069531407019368,
+      "locked_mass_per_tension_gain_squared": 2.5094689116420724e-07,
+      "carrier_mass_per_tension_gain_squared": 2.5921704840302934e-07,
+      "speed_per_unit_gain_and_drive": 2.2770575854037727,
+      "first_internal_eigenvalue": 8.357447408001178,
+      "first_weight": 0.9999722141463432,
+      "first_pole_ratio": 7.700774542006585,
+      "slope": 1.0665731849225049,
+      "mean_residual": 1.3159789865998114e-15,
+      "samples": [
+        {
+          "y": 0,
+          "load_over_b": 0.048587715326666274,
+          "target_over_b": -0.0,
+          "difference_over_b": 0.048587715326666274
+        },
+        {
+          "y": 0.98,
+          "load_over_b": -0.9786758513746933,
+          "target_over_b": -0.9786969006050588,
+          "difference_over_b": 2.104923036549966e-05
+        },
+        {
+          "y": 1,
+          "load_over_b": -1.0,
+          "target_over_b": -1.0,
+          "difference_over_b": 0.0
+        },
+        {
+          "y": 1.02,
+          "load_over_b": -1.021338783793424,
+          "target_over_b": -1.0213599036347423,
+          "difference_over_b": 2.1119841318251176e-05
+        },
+        {
+          "y": 4,
+          "load_over_b": -4.373296814179291,
+          "target_over_b": -4.998247831531108,
+          "difference_over_b": 0.6249510173518171
+        },
+        {
+          "y": 9,
+          "load_over_b": -10.88960447149357,
+          "target_over_b": -19.254857525741688,
+          "difference_over_b": 8.365253054248118
+        }
+      ]
+    },
+    {
+      "panels": 2048,
+      "coupling": 10517.555724563652,
+      "gain": 24.829828472604476,
+      "tension_times_fractional_gain_squared": 0.13161258642427132,
+      "rest_energy_times_fractional_gain_squared": 0.0030695314283648023,
+      "locked_mass_per_tension_gain_squared": 2.509468919561037e-07,
+      "carrier_mass_per_tension_gain_squared": 2.592170466004401e-07,
+      "speed_per_unit_gain_and_drive": 2.277057559939957,
+      "first_internal_eigenvalue": 8.357448268624335,
+      "first_weight": 0.9999722143440304,
+      "first_pole_ratio": 7.700775712739118,
+      "slope": 1.0665731849224982,
+      "mean_residual": 2.8783027063805284e-15,
+      "samples": [
+        {
+          "y": 0,
+          "load_over_b": 0.04858772079022799,
+          "target_over_b": -0.0,
+          "difference_over_b": 0.04858772079022799
+        },
+        {
+          "y": 0.98,
+          "load_over_b": -0.9786758513618559,
+          "target_over_b": -0.9786969006050588,
+          "difference_over_b": 2.1049243202897472e-05
+        },
+        {
+          "y": 1,
+          "load_over_b": -1.0,
+          "target_over_b": -1.0,
+          "difference_over_b": 0.0
+        },
+        {
+          "y": 1.02,
+          "load_over_b": -1.0213387837804524,
+          "target_over_b": -1.0213599036347423,
+          "difference_over_b": 2.111985428987495e-05
+        },
+        {
+          "y": 4,
+          "load_over_b": -4.373296757584482,
+          "target_over_b": -4.998247831531108,
+          "difference_over_b": 0.624951073946626
+        },
+        {
+          "y": 9,
+          "load_over_b": -10.889603985046847,
+          "target_over_b": -19.254857525741688,
+          "difference_over_b": 8.365253540694841
+        }
+      ]
+    },
+    {
+      "panels": 4096,
+      "coupling": 10517.556548208582,
+      "gain": 24.829828517633715,
+      "tension_times_fractional_gain_squared": 0.13161258666295256,
+      "rest_energy_times_fractional_gain_squared": 0.0030695314339314406,
+      "locked_mass_per_tension_gain_squared": 2.509468921540777e-07,
+      "carrier_mass_per_tension_gain_squared": 2.5921704613034566e-07,
+      "speed_per_unit_gain_and_drive": 2.277057553487556,
+      "first_internal_eigenvalue": 8.357448478747362,
+      "first_weight": 0.9999722143946908,
+      "first_pole_ratio": 7.70077601410598,
+      "slope": 1.0665731849224953,
+      "mean_residual": 3.8085339773287496e-14,
+      "samples": [
+        {
+          "y": 0,
+          "load_over_b": 0.04858772213743212,
+          "target_over_b": -0.0,
+          "difference_over_b": 0.04858772213743212
+        },
+        {
+          "y": 0.98,
+          "load_over_b": -0.9786758513810508,
+          "target_over_b": -0.9786969006050588,
+          "difference_over_b": 2.1049224007918532e-05
+        },
+        {
+          "y": 1,
+          "load_over_b": -1.0,
+          "target_over_b": -1.0,
+          "difference_over_b": 0.0
+        },
+        {
+          "y": 1.02,
+          "load_over_b": -1.021338783864069,
+          "target_over_b": -1.0213599036347423,
+          "difference_over_b": 2.1119770673205807e-05
+        },
+        {
+          "y": 4,
+          "load_over_b": -4.373296743062665,
+          "target_over_b": -4.998247831531108,
+          "difference_over_b": 0.6249510884684435
+        },
+        {
+          "y": 9,
+          "load_over_b": -10.889603859884517,
+          "target_over_b": -19.254857525741688,
+          "difference_over_b": 8.365253665857171
+        }
+      ]
+    }
+  ]
+}
