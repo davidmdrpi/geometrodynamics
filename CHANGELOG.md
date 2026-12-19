@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Expanding-arm preparation](docs/reverse_preparation.md). Separate birth
+  phases inferred by reversal raise the hard-mode share from 15.24% to
+  81.07% for the primary target. A separate phase consistency test reaches
+  81.81% but leaves 0.20919 units of residual action at turnaround.
+
 - [Passive converter](docs/passive_converter.md). A spring and internal mass
   remove the growing mode at every fixed subluminal speed while matching the
   old response at the design frequency. The registered run fails recoil and

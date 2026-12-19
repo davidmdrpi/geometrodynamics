@@ -110,7 +110,7 @@ Start with the positive, mass-matched soft pair of #406 and empty field, hard mo
 | √2 | 0.10897 | 9.87% | 0.99510 | 0.94441 | 0.04233 rad |
 | 4, exploratory | 0.16754 | 15.24% | 0.93180 | 0.94808 | 0.03974 rad |
 
-Both fail well before a phase-only decision would make sense. At the high pole the receiver bank still holds 0.48404 and the exterior field 0.44300 in initial units. Only 0.00476 remains in the converter. Improving the timing of soft emission and hard recapture on expansion is a separate problem.
+Both fail well before a phase-only decision would make sense. At the high pole the receiver bank still holds 0.48404 and the exterior field 0.44300 in initial units. Only 0.00476 remains in the converter. The [inverse preparation test](reverse_preparation.md) follows the timing of soft emission and hard recapture and tests independent birth phases.
 
 ## A bound for the coupled contraction
 

@@ -47,7 +47,7 @@ def setup():
     return rim.h.balanced(), rim.force(64, real_force=True)
 
 
-def forward(row, real, phase, steps, *, resonator=None):
+def forward(row, real, phase, steps, *, resonator=None, relative_phase=0.0, trace=None):
     d, force = setup()
     r = evolve(
         row,
@@ -58,6 +58,8 @@ def forward(row, real, phase, steps, *, resonator=None):
         real_converter=real,
         expanding=True,
         resonator=resonator,
+        relative_phase=relative_phase,
+        trace=trace,
         source_phase=phase,
     )
     turn = cycle.expansion(row["launch"], row["d"], row["birth"])[-1].at(np.pi)

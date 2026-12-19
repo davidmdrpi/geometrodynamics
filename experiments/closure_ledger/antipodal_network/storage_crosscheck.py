@@ -19,6 +19,8 @@ def reference(
     expanding=False,
     source_phase=0.0,
     resonator=None,
+    relative_phase=0.0,
+    reflected_birth=False,
 ):
     if des is None:
         des = Design()
@@ -65,9 +67,11 @@ def reference(
         raise ValueError("rim state already uses the normal basis")
     start = 7 if rim is None else 5 + len(rim.g)
     if resonator is not None:
-        if not real_network or expanding:
-            raise ValueError("reference resonator requires real contraction")
+        if not real_network:
+            raise ValueError("reference resonator requires real network")
         start += 2  # displacement and scaled velocity, not traveling amplitudes
+    if relative_phase and not expanding:
+        raise ValueError("relative phase requires expansion")
     y0 = np.zeros(start + len(j), complex)
     y0[:5] = [init.a.x - init.b.x, init.a.p, init.b.p, 0, np.exp(1j * source_phase)]
     if expanding:
@@ -75,6 +79,7 @@ def reference(
             [[1.0, 1.0], rim.omega[:2]], [1.0, (init.b.m - m0) / I]
         )
         y0[5:7] = np.sqrt(fractions) * y0[4]
+        y0[6] *= np.exp(1j * relative_phase)
         y0[4] = 0
 
     def flow(t, y):
@@ -153,33 +158,49 @@ def reference(
     def reunion(t, y):
         return y[0].real - 2 * np.pi
 
+    if reflected_birth and (expanding or resonator is None):
+        raise ValueError("reflected birth requires a contracting passive arm")
     reunion.terminal = True
     reunion.direction = 1
+    terminal = 2 * np.pi - row["birth"] if reflected_birth else 5.5
     sol = solve_ivp(
         flow,
-        (row["birth"], np.pi) if expanding else (np.pi, 5.5),
+        (row["birth"], np.pi) if expanding else (np.pi, terminal),
         y0,
         method="DOP853",
-        events=None if expanding else reunion,
+        events=None if expanding or reflected_birth else reunion,
         rtol=rtol,
         atol=rtol * 1e-3,
     )
-    if sol.status != (0 if expanding else 1):
+    if sol.status != (0 if expanding or reflected_birth else 1):
         raise RuntimeError(sol.message)
     y = sol.y[:, -1]
+    limit = start if resonator is None else start - 2
+    aux = 0.5 * np.vdot(y[limit:start], y[limit:start]).real
+    if reflected_birth:
+        return {
+            "eta": sol.t[-1],
+            "pair": (-np.angle(y[5:7])).tolist(),
+            "fundamental": (abs(y[5:7]) ** 2).tolist(),
+            "field": np.linalg.norm(y[start:]) ** 2,
+            "omitted": abs(y[4]) ** 2
+            + aux
+            + np.linalg.norm(y[7:limit]) ** 2
+            + np.linalg.norm(y[start:]) ** 2,
+            "rtol": rtol,
+        }
     if expanding:
         return {
+            **({"auxiliary": aux} if resonator is not None else {}),
             "hard_phase": np.angle(y[4]),
             "hard": abs(y[4]) ** 2,
-            "soft": np.linalg.norm(y[5:start]) ** 2,
+            "soft": np.linalg.norm(y[5:limit]) ** 2,
             "field": np.linalg.norm(y[start:]) ** 2,
             "separation": -y[0].real,
             "p_A": y[2].real,
             "p_B": y[1].real,
             "rtol": rtol,
         }
-    limit = start if resonator is None else start - 2
-    aux = 0.5 * np.vdot(y[limit:start], y[limit:start]).real
     values = {
         "eta": sol.t[-1],
         "stored": float(np.vdot(y[5:limit], y[5:limit]).real),
