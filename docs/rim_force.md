@@ -78,6 +78,8 @@ After seeing the discrepancy, we varied the initial hard amplitude from 1 to $e^
 
 ### Positive excitation energy without assuming conserved action
 
+This bound assumes exchange interactions at the hard source and converter. It does not extend directly to the real network of #406. Its converter loses positive moving-frame energy at v = 0.90667. The [passive replacement](passive_converter.md) admits a separate energy estimate with all three forces real.
+
 Bootstrap $|p_B|\le5.11$ through η = 5.29. For the prepared masses and scale factor the convex lower bound on the proper rate is $r=0.03738$ rounded down. Follow the [earlier square completion](reciprocal_storage.md) for the source and hard band. The hard pivot $D_h=904-21-97.4^2 I/(0.06r)$ exceeds 779. Drop the nonnegative soft diagonal. For soft harmonics the remaining cost is at least $d_j=|j|-26.2^2/D_h>30$. Weighted Cauchy gives a cost of at least $P|B|^2$ with $P=(\sum |w_j|^2/d_j)^{-1}=113.73$ for the frozen catch weights. The real interaction costs at most $4|B|\sqrt{C\sum\omega_n|z_n|^2}$. Completing the last square leaves $P-4C/r>41$ using the primary C, the larger of the two calibrations. The finite spectra also satisfy this bound.
 
 Thus total energy exceeds the unloaded mechanical baseline, hence bounds $|p_B|$. Energy starts below 5.10 and decreases on contraction through explicit scale dependence alone, so the bootstrap closes by continuity. This statement applies to the reduced Hamiltonian. A local gravitational stress tensor, a causal detached packet and a unique absolute coupling remain open.

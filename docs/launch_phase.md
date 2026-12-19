@@ -80,7 +80,7 @@ The following runs use the impulsive phase rule, keeping the original clean stat
 | 0.808 | 0 | −1.67416 | Real | 57.29% | 16.36% | 79.15% | 84.37% |
 | 0.808 | 0 | −1.67416 | Mixed | 84.21% | 83.50% | 101.37% | 88.12% |
 
-Replaying the eight original launch phases in the mixed model removes π/4 from the passing set. Its 94.19% current share at reunion falls to 86.48% during dwell. Both 3π/8 and π/2 survive the changed test. In the exploratory real model scan none passes. The plotted lines connect samples only. The diamonds use the independently transported phase.
+Replaying the eight original launch phases in the mixed model removes π/4 from the passing set. Its 94.19% current share at reunion falls to 86.48% during dwell. Both 3π/8 and π/2 survive the changed test. In the exploratory real model scan none passes. Failure holds at all eight sampled phases, independently of the transport rule. The scan leaves intermediate phases open. The plotted lines connect samples only. The diamonds use the independently transported phase.
 
 ## Why the dwell share falls
 
@@ -117,6 +117,8 @@ To check excitation of that mode, take the actual converter-frame field one step
 |---|---:|---:|---:|---:|
 | Hard, both directions | 0.11010 | 0.84079 | 0.79473 | 0.01704 |
 | Forward soft | 0.09423 | 0.83896 | 0.79216 | 0.00023 |
+
+The root at interpolated reunion comes from [stability.json](../experiments/closure_ledger/runs/20261212_launch_phase/stability.json). The first step on the right in [replay.json](../experiments/closure_ledger/runs/20261212_launch_phase/replay.json) uses v = 0.95408376, giving $9.39873+22.00190i$. The [passive converter calculation](passive_converter.md) places loss of positive energy at v = 0.90667 and the onset of growth near v = 0.93296.
 
 The frozen calculation reproduces both end occupations within 6%. Removing a spectral component is a diagnostic on this linear replay only. The eigenvector matrix condition number is 1.84. This instability pertains to the chosen converter. Other antipodal dynamics remain open. Dwell is a mathematical continuation past contact. The instability already exists at first reunion. A useful next test is to constrain the real converter by stability along the trajectory before optimizing any capture or phase.
 

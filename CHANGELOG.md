@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Passive converter](docs/passive_converter.md). A spring and internal mass
+  remove the growing mode at every fixed subluminal speed while matching the
+  old response at the design frequency. The registered run fails recoil and
+  storage. A higher resonance improves retention to 80.63% in an exploratory
+  run, but the expanding arm still fails to prepare the required state.
+
 - Audit corrections (11 December 2026 audit):
   - `kretschner_hayward` used angular coefficients of 2 instead of 4 and gave
     K r⁶ = 32 M² for Schwarzschild. It now evaluates the closed form
