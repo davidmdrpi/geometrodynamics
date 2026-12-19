@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Converter resonance from the throat](docs/converter_resonance.md).
+  The inherited Alice rim with a passive massless elastic contact cannot
+  reproduce the fitted spring. Its response misses by at least 19.81%
+  of the carrier load somewhere in a ±2% squared-frequency band. The
+  open Ellis barrier has a strongly damped even pole.
+
 - [Source-only matching](docs/source_only.md). At a converter pole raised
   by 0.0658%, two phase pairs close without an extra homogeneous exterior
   wave. Both predict recoils within 5% and miss the exact momentum target.

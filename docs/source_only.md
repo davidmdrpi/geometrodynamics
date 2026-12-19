@@ -6,7 +6,7 @@
 
 ## What changed
 
-The registered test fixes the passive pole at four times the carrier frequency. I found no converged solution there satisfying every target. I then varied the pole during grid refinement and selected **4.002632**, an increase of **0.0658%**, within a region with two solutions. This was an exploratory choice after seeing trial results, including recoil. Each change to the pole recomputes the spring and link to preserve the same response at the carrier. There is no independent physical determination of this ratio.
+The registered test fixes the passive pole at four times the carrier frequency. I found no converged solution there satisfying every target. I then varied the pole during grid refinement and selected **4.002632**, an increase of **0.0658%**, within a region with two solutions. This was an exploratory choice after seeing trial results, including recoil. Each change to the pole recomputes the spring and link to preserve the same response at the carrier. The subsequent [throat response calculation](converter_resonance.md) excludes this spring response for the inherited Alice rim with a passive massless elastic contact.
 
 For both reported histories the final pole ratio is identical. The birth momenta, initial soft magnitudes, offset, orbit, simultaneous split and reflected final time are unchanged. Both angles are unknown. Neither impulse is in the equations defining these two roots. We let the common magnitude of the two opposite turnaround momenta emerge, as in the second test of the protocol. Both histories use the assumed antipodal transfer of the bank and converter pair. The exterior passes through π unchanged.
 
