@@ -5,7 +5,7 @@ import json
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .reciprocal_storage import OUT, Design, I, cycle, orbit, wave
+from .reciprocal_storage import OUT, ArmState, Design, I, basis, cycle, orbit, wave
 
 
 def reference(
@@ -21,6 +21,7 @@ def reference(
     resonator=None,
     relative_phase=0.0,
     reflected_birth=False,
+    history_initial=None,
 ):
     if des is None:
         des = Design()
@@ -72,7 +73,9 @@ def reference(
         start += 2  # displacement and scaled velocity, not traveling amplitudes
     if relative_phase and not expanding:
         raise ValueError("relative phase requires expansion")
-    y0 = np.zeros(start + len(j), complex)
+    end = start + len(j)
+    replay = history_initial is not None
+    y0 = np.zeros(end + (2 if replay else 0), complex)
     y0[:5] = [init.a.x - init.b.x, init.a.p, init.b.p, 0, np.exp(1j * source_phase)]
     if expanding:
         fractions = np.linalg.solve(
@@ -82,9 +85,25 @@ def reference(
         y0[6] *= np.exp(1j * relative_phase)
         y0[4] = 0
 
+    if replay:
+        if resonator is None or not (expanding or reflected_birth):
+            raise ValueError("history replay requires a fixed passive arm")
+        state = history_initial
+        index = {k: i for i, k in enumerate(basis(des)[0])}
+        order = [index[k] for k in j]
+        y0[:3] = [state.q[0] - state.q[1], *state.p]
+        y0[4 : start - 2] = state.bank
+        left, right = state.auxiliary
+        y0[start - 2 : start] = [
+            left + right.conjugate(),
+            -1j * (left - right.conjugate()),
+        ]
+        y0[start:end] = state.field[order] * np.exp(1j * j * state.q[1])
+        y0[end] = state.q[1]
+
     def flow(t, y):
         sep, pa, pb = y[:3].real
-        F = y[start:]
+        F = y[start:end]
         h = y[4]
         if rim is None:
             c, z = y[5:7]
@@ -147,7 +166,10 @@ def reference(
             if resonator is not None:
                 dy[start - 2] = resonator.omega * velocity
                 dy[start - 1] = -resonator.omega * q - 2 * forcing
-        dy[start:] = -1j * (
+        if replay:
+            dy[end] = pb / H
+            dy[end + 1] = np.sin(t) * scale * (1 / np.hypot(pa, scale) + m * m / H)
+        dy[start:end] = -1j * (
             (abs(j) - j * pb / H) * F
             + action * phase.conj()
             + source * emit * hard
@@ -163,10 +185,12 @@ def reference(
     reunion.terminal = True
     reunion.direction = 1
     terminal = 2 * np.pi - row["birth"] if reflected_birth else 5.5
+    interval = (row["birth"], np.pi) if expanding else (np.pi, terminal)
     sol = solve_ivp(
         flow,
-        (row["birth"], np.pi) if expanding else (np.pi, terminal),
-        y0,
+        interval,
+        t_eval=np.linspace(*interval, 257) if replay else None,
+        y0=y0,
         method="DOP853",
         events=None if expanding or reflected_birth else reunion,
         rtol=rtol,
@@ -174,6 +198,21 @@ def reference(
     )
     if sol.status != (0 if expanding or reflected_birth else 1):
         raise RuntimeError(sol.message)
+    if replay:
+        inverse = np.argsort(order)
+
+        def sample(y):
+            qb = y[end].real
+            q, p = y[start - 2 : start]
+            return ArmState(
+                np.array([y[0].real + qb, qb]),
+                y[1:3].real.copy(),
+                y[4 : start - 2].copy(),
+                (y[start:end] * np.exp(-1j * j * qb))[inverse],
+                np.array([q + 1j * p, (q - 1j * p).conjugate()]) / 2,
+            )
+
+        return sol.t, [sample(y) for y in sol.y.T], sol.y[3].real, sol.y[-1].real
     y = sol.y[:, -1]
     limit = start if resonator is None else start - 2
     aux = 0.5 * np.vdot(y[limit:start], y[limit:start]).real

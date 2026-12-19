@@ -205,8 +205,8 @@ def evolve(
         raise ValueError("expansion and real network require the real rim")
     if fixed_arm and not (real_converter and real_source and resonator is not None):
         raise ValueError("fixed arm requires the passive real network")
-    if initial is not None and not (fixed_arm and expanding):
-        raise ValueError("initial state requires a fixed expanding arm")
+    if initial is not None and not fixed_arm:
+        raise ValueError("initial state requires a fixed arm")
     if relative_phase and (not expanding or initial is not None):
         raise ValueError("relative phase requires a clean expanding precursor")
     j, A, B, cut = basis(design)

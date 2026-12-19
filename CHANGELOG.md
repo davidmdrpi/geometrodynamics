@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Two-time matching](docs/full_history.md). Two numerical histories carry
+  all 804 exterior modes continuously across turnaround. Both require a
+  homogeneous incoming field. B reaches 93.05% of its soft impulse target
+  in the first history. The second imposes the target. Both fail the clean
+  midpoint and current-action storage criteria.
+
 - [Expanding-arm preparation](docs/reverse_preparation.md). Separate birth
   phases inferred by reversal raise the hard-mode share from 15.24% to
   81.07% for the primary target. A separate phase consistency test reaches
