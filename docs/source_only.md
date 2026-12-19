@@ -32,6 +32,22 @@ A’s ratio follows from its endpoint momenta. B’s soft impulse is independent
 
 The original exact momentum magnitude is 1.56815758. Both miss by about 0.001190, far above the numerical tolerance. The #406 clean midpoint and storage criteria also fail. L has 0.998857 hard action plus 0.582551 other action at turnaround, where the allowed other action is 0.005. Its sampled total ranges from 1.434 to 1.903.
 
+### Recoil sensitivity along the fold
+
+The [review follow-up](../experiments/closure_ledger/runs/20261219_source_only/fold_recoil.json) compares both sides at the same pole ratios. The [calculation](../experiments/closure_ledger/antipodal_network/fold_recoil.py) uses the expansion impulse, related to the contraction impulse by reflection on a closed history. It replays the six archived continuation samples and L and R. For the two intermediate ratios it interpolates each branch and reruns the dynamics on all six grids. The interpolated rows are approximate solutions with extrapolated square residual norms below $6\times10^{-9}$. Only the last row here has the independent two-arm checks above.
+
+| Pole ratio | Left B / target | Right B / target |
+|---|---:|---:|
+| 4.0026310 | 104.94150% | 104.95312% |
+| 4.0026318 | 104.93621% | 104.95965% |
+| 4.0026320 | 104.93531% | 104.96087% |
+
+The right side rises to **104.99204%** at its furthest archived point, ratio 4.002641089. The change from five to six grids at fixed input is below $10^{-9}$ percentage points throughout the twelve replays. This measures discretization sensitivity of the impulse alone. The branch beyond the samples and the location of a possible crossing of 105% remain unresolved. The pole was selected after seeing recoil. These checks use the fitted single spring throughout.
+
+~~~sh
+python -m experiments.closure_ledger.antipodal_network.fold_recoil
+~~~
+
 ## How the source condition works
 
 In the free frame at π define $a_j(t)=e^{i|j|(t-π)} f_j(t)$ and $(Ja)_j=(-1)^j\overline{a_{-j}}$. The actual source integrated from birth gives $a(t)-a(t_b)$. Its advanced integral from fusion gives $a(t)-a(t_f)$. Hence the extra homogeneous wave is

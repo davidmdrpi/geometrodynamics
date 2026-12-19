@@ -8,6 +8,8 @@
 
 The left panel compares two drives of the same transverse sector after removing translation. Each curve has its own amplitude normalization. The right panel shows the consequence of extrapolating the local fit.
 
+The subsequent [stress calculation](distributed_traction.md) derives the actual spatial drive for a minimally coupled scalar. It also separates the axisymmetric pressure from the transverse response.
+
 ## Which mass is missing?
 
 Use the [passive converter](passive_converter.md) in one real quadrature of its attractive channel U. Measure time in conformal units η. Set $Q=-\sqrt{\Omega/(2k)}\,q$. The follower energy is

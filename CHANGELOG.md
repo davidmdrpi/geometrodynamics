@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- [Distributed scalar traction](docs/distributed_traction.md). The winding-one
+  wave squeezes the waist but gives zero transverse force on the original
+  background. A homogeneous scalar current drives the spherical band.
+  Propagation into the neck limits the response for every stable current in
+  this model. The normalized slope is at least 2.5 against a target of 1.06657.
+  Added recoil sensitivity measurements on both sides of the source-only fold.
+
 - [Inertia of a deforming throat](docs/throat_inertia.md). A supported
   surface gives positive internal inertia. A rim force still leaves the
   earlier kinetic requirement intact. A distributed drive with two fitted
