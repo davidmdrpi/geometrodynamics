@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- [Nonlinear waist dynamics](docs/nonlinear_waist.md). The waist
+  contracts and rebounds in both scalar sectors under a four-cycle pulse
+  calibrated to the geometric energy barrier. Adjacent scalar modes beat
+  near the radial fundamental. The strongest pulses trigger a numerical
+  stop on refined meshes. Neither collapse nor a linear converter pole
+  follows from these runs.
+
 - [Distributed scalar traction](docs/distributed_traction.md). The winding-one
   wave squeezes the waist but gives zero transverse force on the original
   background. A homogeneous scalar current drives the spherical band.

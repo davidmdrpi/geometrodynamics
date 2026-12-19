@@ -145,7 +145,7 @@ This conservative bound excludes the target for the entire stable current range 
 - The table uses a continuum transfer solve and centered differences in y with steps $10^{-5}$ and $5\times10^{-6}$ and Richardson extrapolation. The largest difference between the two raw derivatives is 0.00098. With translation retained, N at $e=0.5$ gives $A=-27.30247$ and $B=417.0973$.
 - A separate symmetric lumped mesh evaluates B from the kinetic and mixed terms. At 4,096 panels per piece, the maximum differences from the continuum are 0.00095 in A and 0.454 in B, both rounded up. The largest B discrepancy is at $e=0.9$ in N. Successive doublings reduce the errors by approximately four. Only the slope inequality uses interval arithmetic.
 - The tests expand the full metric numerically, differentiate the fixed-rim neck response, verify the energy identity, and compare pulse arrivals and both harmonic solves. The archived source-only [recoil follow-up](source_only.md) uses the old fitted converter.
-- No absolute pressure for a particular history follows without mapping its field normalization onto this surface. A direct next calculation is the retarded, amplitude-dependent response of the breathing coordinate to the same wave, including its backreaction on scalar scattering. No new closed history is claimed.
+- No absolute pressure for a particular history follows without mapping its field normalization onto this surface. The [nonlinear waist calculation](nonlinear_waist.md) follows this pressure through the motion of the full radial graph and its backreaction on scalar scattering. No new closed history is claimed.
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg
