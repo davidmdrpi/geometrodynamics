@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Noncircular throat response](docs/quadrupole.md). The half-barrier pulse
+  narrows the shortest radius by 4.44% in N and 3.63% in D with higher
+  angular harmonics included. Both rebound. The area bound extends to
+  noncircular sections. Stronger pulses hit a local stress guard.
+
 - [Nonlinear waist dynamics](docs/nonlinear_waist.md). The waist
   contracts and rebounds in both scalar sectors under a four-cycle pulse
   calibrated to the geometric energy barrier. Adjacent scalar modes beat
