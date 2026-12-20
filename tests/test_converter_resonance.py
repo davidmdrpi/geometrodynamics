@@ -75,7 +75,10 @@ def test_directed_certificate(archive):
     assert cert == json.loads((cr.OUT / "certificate.json").read_text())
     assert proof.S == cert["denominator"]
     length = cr.rim_force.calibration()[0]
-    assert cert["length"][0] / proof.S < length < cert["length"][1] / proof.S
+    # The directed proof encloses the frozen input. A fresh eigensolve
+    # can move by more than the box width across LAPACK implementations.
+    assert cert["length"][0] / proof.S < archive["length"] < cert["length"][1] / proof.S
+    assert length == pytest.approx(archive["length"], rel=1e-9, abs=0)
     for key in ("proper", "conformal"):
         test = cert[key]
         z = archive[key]["z"]

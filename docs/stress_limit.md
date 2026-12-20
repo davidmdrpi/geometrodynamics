@@ -1,6 +1,6 @@
 # Why the throat loses tension at strong drive
 
-**The original material law has a genuine short-wave instability beyond $|X|=2$. The pulse calculations do not establish that the continuum reaches it.** The free and fixed waist conditions select different signs of the limiting stress on the higher angular grids. A second action removes the spacelike instability and replaces the timelike limit with a speed bound. Its apparent early failures move or disappear under timestep refinement. Neither result establishes pinch-off.
+**The original material law has a genuine short-wave instability beyond $|X|=2$. The pulse calculations do not establish that the continuum reaches it.** The free and fixed waist conditions select different signs of the limiting stress on the higher angular grids. Analytically the square-root characteristics stay hyperbolic for spacelike gradients and impose a timelike speed bound. The numerical comparisons cover only short common intervals. Its apparent early failures move or disappear under timestep refinement. Neither result establishes pinch-off.
 
 [Protocol committed before the runs](https://github.com/davidmdrpi/geometrodynamics/commit/39d7c3a9ad9b291ec4a411c68af040e323457924) · [Action and integrator](../experiments/closure_ledger/antipodal_network/quadrupole_step.cpp) · [48 registered runs and 22 follow-ups](../experiments/closure_ledger/runs/20261219_stress_limit/stress.json)
 
@@ -64,6 +64,8 @@ $$
 The enclosed-area bound therefore survives. At positive radius this energy density diverges as $X\downarrow-1$. At **fixed finite quadrature**, every node has positive weight. An exact finite-energy evolution with bounded coordinates, regular chart and radius bounded away from zero cannot reach this boundary at a node. The linear rest correction stays bounded under those assumptions. An explicit stage can overshoot it. In the continuum the weight of a single point vanishes, so the argument does not rule out energy concentration.
 
 ## Where the original action fails
+
+**No continuum failure time is assigned.** The first rejected stage in N at level one moves from 7.797 to 8.928 on the last axial doubling.
 
 We kept radial harmonics $0,2,\dots,2K-2$ and scalar harmonics $1,3,\dots,2K-1$. N imposes a free scalar at the waist and D fixes its value to zero. The radial waist is free in both. For K = 5 every original strong-drive stop occurred at the waist along the polarization, with radius still above 0.65 and $d^2>0$. The table gives **first rejected stage times**. The signed values come from the 128-panel runs.
 

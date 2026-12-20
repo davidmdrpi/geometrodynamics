@@ -1,6 +1,6 @@
 # The wave narrows the waist along one axis
 
-**Releasing circular symmetry increases the deepest local contraction by 39% in N and 67% in D at the half-barrier pulse.** The angular mean stays close to the circular control. In both sectors the shortest radius subsequently exceeds its resting value. The stronger pulses hit a local stress limit before the end of the run. We see no pinch or evidence of sustained collapse.
+**Releasing circular symmetry deepens the local contraction from 3.20% to 4.44% in N and from 2.18% to 3.63% in D at the half-barrier pulse.** The angular mean stays close to the circular control. In both sectors the shortest radius subsequently exceeds its resting value. The stronger pulses hit a local stress limit before the end of the run. We see no pinch or evidence of sustained collapse.
 
 [Protocol frozen before the runs](https://github.com/davidmdrpi/geometrodynamics/commit/7a122bdfdaaaa14848747cb03a2a334513f4fc2a) · [Angular solver](../experiments/closure_ledger/antipodal_network/quadrupole_step.cpp) · [All comparisons](../experiments/closure_ledger/runs/20261219_quadrupole/response.json) · [Weak-drive check](../experiments/closure_ledger/runs/20261219_quadrupole/weak.json)
 
@@ -103,9 +103,6 @@ The full Hamiltonian is $\sqrt{D^2+l^2(P_r+p A\cdot B/l^2)^2}$ with radial momen
 
 ## Resolution and interrupted runs
 
-The [follow-up stress study](stress_limit.md) identifies which wave loses
-stiffness, tracks the sign of the limiting gradient and tests a second law.
-
 The [archive](../experiments/closure_ledger/runs/20261219_quadrupole/response.json) contains 112 trials and shared-interval comparisons. These are the primary angular results, K = 2 with 128 panels per piece. Entries are the smallest sampled radii in each paired interval.
 
 | Level | N circular | N released | N through t | D circular | D released | D through t |
@@ -113,12 +110,12 @@ The [archive](../experiments/closure_ledger/runs/20261219_quadrupole/response.js
 | 0.01 | 0.706804 | 0.706718 | 25 | 0.707273 | 0.707241 | 25 |
 | 0.1 | 0.698081 | 0.697462 | 25 | 0.701796 | 0.700471 | 25 |
 | 0.5 | 0.685317 | 0.677362 | 25 | 0.692659 | 0.682672 | 25 |
-| 1 | 0.674074 | 0.646163 | 10.72 | 0.680408 | 0.652007 | 12.37 |
-| 2 | 0.655840 | 0.631349 | 5.55 | 0.649951 | 0.622696 | 2.53 |
+| 1 † | 0.674074 | 0.646163 | 10.72 | 0.680408 | 0.652007 | 12.37 |
+| 2 † | 0.655840 | 0.631349 | 5.55 | 0.649951 | 0.622696 | 2.53 |
 
 In normal coordinates the principal form for surface motion is proportional to $(1+X/2)h^{ab}-\Phi^a\Phi^b$. Its determinant relative to the inverse metric contains $(1+X/2)^2(1-X/2)$. Require $|X|<2$ at the angular quadrature nodes, a positive radius and $d^2>0$, and a positive kinetic solve. This checks the parent surface equation locally, including for the circular control. It is stricter than the angularly averaged test in the earlier circular study. It does not certify stability at unresolved angles.
 
-All four shortened intervals in the table ended at a sampled local stress guard. Increasing K to 5 at level 1 stopped the 128-panel runs at last samples 7.79 and 7.77. At 256 panels the corresponding times were 8.92 and 7.77. Neither the stopping times nor the later fate of these strong pulses are determined. In particular, the different terminal radii of interrupted runs cannot establish a collapse threshold.
+† These minima cover different, unconverged intervals. All four shortened intervals in the table ended at a sampled local stress guard. Increasing K to 5 at level 1 stopped the 128-panel runs at last samples 7.79 and 7.77. At 256 panels the corresponding times were 8.92 and 7.77. Neither the stopping times nor the later fate of these strong pulses are determined. In particular, the different terminal radii of interrupted runs cannot establish a collapse threshold.
 
 At level 0.5, increasing K from 2 to 3 to 4 to 5 at 128 panels gives minimum radii 0.677362, 0.676412, 0.676444, 0.676471 in N and 0.682672, 0.682310, 0.682399, 0.682406 in D. Doubling the axial grid at K = 5 changes them by less than 0.00014. Doubling angular quadrature alone changes the K = 2 minima at 128 panels and K = 5 minima at 64 panels by less than $10^{-9}$. Halving the timestep at K = 2, 128 panels changes them by less than $10^{-8}$.
 
