@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Strong-drive stress limit](docs/stress_limit.md). The original neck
+  loses normal stiffness at either sign of the critical scalar gradient.
+  A square-root action derived by requiring equal wave cones removes the
+  spacelike instability. Its timelike speed limit exposes timestep and
+  angular resolution errors. Neither calculation establishes pinch-off.
+
 - [Noncircular throat response](docs/quadrupole.md). The half-barrier pulse
   narrows the shortest radius by 4.44% in N and 3.63% in D with higher
   angular harmonics included. Both rebound. The area bound extends to

@@ -103,6 +103,9 @@ The full Hamiltonian is $\sqrt{D^2+l^2(P_r+p A\cdot B/l^2)^2}$ with radial momen
 
 ## Resolution and interrupted runs
 
+The [follow-up stress study](stress_limit.md) identifies which wave loses
+stiffness, tracks the sign of the limiting gradient and tests a second law.
+
 The [archive](../experiments/closure_ledger/runs/20261219_quadrupole/response.json) contains 112 trials and shared-interval comparisons. These are the primary angular results, K = 2 with 128 panels per piece. Entries are the smallest sampled radii in each paired interval.
 
 | Level | N circular | N released | N through t | D circular | D released | D through t |
