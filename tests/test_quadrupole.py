@@ -15,7 +15,7 @@ compiler = pytest.mark.skipif(
 )
 
 
-def action(y):
+def action(y, root):
     """Full-circle integral via metric determinants, without cofactor identities."""
     n = len(y) // 2
     dz = q.waist.H / n
@@ -44,10 +44,13 @@ def action(y):
         g[..., 0, 0] -= 1
         g[..., 1, 1] += 1
         g[..., 2, 2] += r[row] ** 2
-        kinetic = np.einsum("...i,...ij,...j->...", dv, np.linalg.inv(g), dv)
-        result -= dz * np.sum(
-            np.mean(np.sqrt(-np.linalg.det(g)) * (1 + kinetic / 2), axis=1)
-        )
+        if root:
+            extended = g + dv[..., None, :] * dv[..., None]
+            density = np.sqrt(-np.linalg.det(extended))
+        else:
+            kinetic = np.einsum("...i,...ij,...j->...", dv, np.linalg.inv(g), dv)
+            density = np.sqrt(-np.linalg.det(g)) * (1 + kinetic / 2)
+        result -= dz * np.sum(np.mean(density, axis=1))
         row = slice(n + j, 2 * n + j)
         result += (
             db
@@ -61,23 +64,24 @@ def action(y):
     return result
 
 
-def gradient(y):
+def gradient(y, root):
     grad = np.empty_like(y)
     for idx in np.ndindex(y.shape):
         state = y.astype(complex)
         state[idx] += 1e-20j
-        grad[idx] = action(state).imag / 1e-20
+        grad[idx] = action(state, root).imag / 1e-20
     return grad
 
 
 @compiler
 @pytest.mark.parametrize("fixed", [False, True])
-def test_full_metric_variation(fixed):
+@pytest.mark.parametrize("root", [False, True])
+def test_full_metric_variation(fixed, root):
     n = 4
     y = np.zeros((2 * n + 1, 8))
     y[: n + 1, 0] = q.waist.A * np.cosh(np.linspace(0, weak.beats.L, n + 1))
     y[n:, 0] = np.sin(np.linspace(1, np.pi / 2, n + 1))
-    rest = gradient(y)
+    rest = gradient(y, root)
     rng = np.random.default_rng(408)
     y[:n, :2] += rng.normal(size=(n, 2)) * 0.01
     y[:n, 4:6] = rng.normal(size=(n, 2)) * 0.09
@@ -86,13 +90,15 @@ def test_full_metric_variation(fixed):
     if fixed:
         y[0, 2:4] = y[0, 6:] = 0
     fun = q.library().angular_acceleration
-    fun.argtypes = [ct.c_int] * 3 + [ct.c_void_p] * 2
+    fun.argtypes = [ct.c_int] * 3 + [ct.c_void_p] * 2 + [ct.c_int]
     acc = np.empty((len(y), 4))
-    assert fun(n, fixed, 6, y.ctypes.data, acc.ctypes.data) == 0
+    assert fun(n, fixed, 6, y.ctypes.data, acc.ctypes.data, root) == 0
     rate = np.column_stack([y[:, 4:], acc])
     step = 1e-6
-    dp = (gradient(y + step * rate) - gradient(y - step * rate)) / (2 * step)
-    residual = dp[:, 4:] - gradient(y)[:, :4] + rest[:, :4]
+    dp = (gradient(y + step * rate, root) - gradient(y - step * rate, root)) / (
+        2 * step
+    )
+    residual = dp[:, 4:] - gradient(y, root)[:, :4] + rest[:, :4]
     assert np.max(abs(residual[:n, :2])) < 2e-9
     assert np.max(abs(residual[int(fixed) :, 2:])) < 2e-9
     assert not acc[n:, :2].any()

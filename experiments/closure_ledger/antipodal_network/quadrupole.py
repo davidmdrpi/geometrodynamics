@@ -52,13 +52,37 @@ def library():
         )
         obj = ct.CDLL(str(lib))
         obj.quadrupole.argtypes = (
-            [ct.c_int] * 4 + [ct.c_double] * 2 + [ct.c_int] * 3 + [ct.c_void_p] * 2
+            [ct.c_int] * 4
+            + [ct.c_double] * 2
+            + [ct.c_int] * 3
+            + [ct.c_void_p] * 2
+            + [ct.c_int]
+            + [ct.c_void_p] * 2
         )
         obj.quadrupole.restype = ct.c_int
         return obj
 
 
-def evolve(n, fixed, drive, modes=2, *, panels=None, end=25, refine=1, reverse=False):
+def evolve(
+    n,
+    fixed,
+    drive,
+    modes=2,
+    *,
+    panels=None,
+    end=25,
+    refine=1,
+    reverse=False,
+    root=False,
+    diagnostics=False,
+):
+    """Evolve with the original or square-root neck action.
+
+    By default return samples, status, and optional reversal error.
+    With diagnostics return samples, status, rejected state, and an array
+    of running X extrema, slope roughness, dense X extrema and chart flag.
+    The dense scan reads output states without changing integration.
+    """
     if panels is None:
         panels = 2 * modes
     if (
@@ -74,6 +98,8 @@ def evolve(n, fixed, drive, modes=2, *, panels=None, end=25, refine=1, reverse=F
     stride = int(np.ceil(n / 18)) * refine
     rows = np.full((count, len(NAMES)), np.nan)
     echo = ct.c_double()
+    event = np.full(14, np.nan) if diagnostics else None
+    trace = np.full((count, 6), np.nan) if diagnostics else None
     status = library().quadrupole(
         modes,
         n,
@@ -86,11 +112,16 @@ def evolve(n, fixed, drive, modes=2, *, panels=None, end=25, refine=1, reverse=F
         reverse,
         rows.ctypes.data,
         ct.byref(echo),
+        root,
+        event.ctypes.data if diagnostics else None,
+        trace.ctypes.data if diagnostics else None,
     )
     if status < 0:
         rows = rows[np.isfinite(rows[:, 0])]
     elif status != count:
         raise RuntimeError("missing time samples")
+    if diagnostics:
+        return rows, min(status, 0), event, trace[: len(rows)]
     return rows, min(status, 0), echo.value if reverse and status > 0 else None
 
 

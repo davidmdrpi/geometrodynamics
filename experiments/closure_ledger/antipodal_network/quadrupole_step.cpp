@@ -15,11 +15,14 @@ template<int K> struct Solver {
     struct Block { double mass[D][D]; Vec force; };
     struct Angle {Vec value, derivative; double weight;};
     int n;
-    bool fixed;
+    bool fixed, root=false;
+    double *event=nullptr, *trace=nullptr;
+    double clock=0, xmin=0, xmax=0;
+    int stage=0;
     double dz,db,z,drive;
     State rest;
     std::vector<Block> blocks;
-    std::vector<Angle> angles;
+    std::vector<Angle> angles, audit;
     double margin=1, speed=0;
 
     Solver(int n,bool fixed,int panels,double z,double drive)
@@ -29,6 +32,11 @@ template<int K> struct Solver {
         db=(std::acos(0.)-1)/n;
         for(int i=0;i<=n;i++) rest[i].q[0]=a*std::cosh(i*dz/a);
         for(int i=1;i<=n;i++) rest[n+i].q[0]=std::sin(1.+i*db);
+        angles=grid(panels);
+    }
+
+    static std::vector<Angle> grid(int panels) {
+        std::vector<Angle> result;
         for(int i=0;i<=panels;i++) {
             Angle s{};
             s.weight=(i==0||i==panels ? 1. : 2.)/panels;
@@ -38,14 +46,16 @@ template<int K> struct Solver {
                 s.value[j]=std::cos(phase);
                 s.derivative[j]=-m*std::sin(phase);
             }
-            angles.push_back(s);
+            result.push_back(s);
         }
+        return result;
     }
 
     // Endpoint quadrature on each linear axial element. Output either
     // energies or the velocity Hessian and Euler-Lagrange residual.
-    template<bool measure>
+    template<bool measure, bool inspect=false>
     void neck(const State& s,double* energy) {
+        const auto& points=inspect ? audit : angles;
         for(int i=0;i<n;i++) {
             Vec grad{}, rate{}, flux{};
             for(int j=0;j<D;j++) {
@@ -56,7 +66,7 @@ template<int K> struct Solver {
             const double d0=std::sqrt(1+a0*a0);
             for(int l=i;l<=i+1;l++) {
                 auto& block=blocks[l];
-                for(const auto& angle:angles) {
+                for(const auto& angle:points) {
                     const auto& f=angle.value;
                     const auto& df=angle.derivative;
                     double r=0,u=0,w=0,a=0,b=0,c=0,e=0,da=0,dbdt=0,dc=0,de=0;
@@ -72,16 +82,39 @@ template<int K> struct Solver {
                     c*=inv; e*=inv;
                     dc=(dc-c*u)*inv; de=(de-e*u)*inv;
                     const double h=1+a*a+c*c, d2=h-u*u;
-                    if(!(d2>0 && r>0)) throw Stop{1};
+                    if(!(d2>0 && r>0)) {
+                        if constexpr(inspect) {
+                            energy[2]=1;
+                            continue;
+                        }
+                        throw Stop{1};
+                    }
                     const double d=std::sqrt(d2), id=1/d, id2=id*id;
                     const double j=(a*b+c*e-u*w)*id2;
                     const double x=b*b+e*e-w*w-j*j*d2;
-                    const double gap=1-0.5*std::abs(x);
-                    if(!(gap>0)) throw Stop{2};
+                    if constexpr(inspect) {
+                        // Denser check at output times only. Never changes the projection.
+                        energy[0]=std::min(energy[0],x);
+                        energy[1]=std::max(energy[1],x);
+                        continue;
+                    }
+                    const double gap=root ? 1+x : 1-0.5*std::abs(x);
+                    if(!(gap>0 && std::isfinite(x))) {
+                        if(event) {
+                            double hit[]={clock,double(stage),x,double(i),double(l)/n,
+                                90.*(&angle-angles.data())/(angles.size()-1),r,d2,u,w,a,c,b,e};
+                            std::copy(hit,hit+14,event);
+                        }
+                        throw Stop{std::isfinite(x) ? (root?4:2) : 5};
+                    }
+                    xmin=std::min(xmin,x);
+                    xmax=std::max(xmax,x);
                     margin=std::min(margin,gap);
                     speed=std::max(speed,u*u/h);
-                    const double t=1+0.5*x, y=w-j*u;
-                    const double p=r*d*y, pr=r*t*id*u-j*p;
+                    // t=F, g=2 F', gx=2 F''. The band remains linear.
+                    const double t=root ? std::sqrt(gap) : 1+0.5*x, y=w-j*u;
+                    const double g=root ? 1/t : 1, gx=root ? -0.5*g*g*g : 0;
+                    const double p=r*d*g*y, pr=r*t*id*u-j*p;
                     const double wt=0.5*angle.weight*dz;
                     if constexpr(measure) {
                         const double r0=rest[l].q[0];
@@ -95,14 +128,15 @@ template<int K> struct Solver {
                     const double b1=b-j*a, e1=e-j*c;
                     const double logd=(a*da+c*dc)*id2;
                     const double dj=(da*b+a*dbdt+dc*e+c*de)*id2-2*j*logd;
-                    const double dt=b1*(dbdt-j*da)+e1*(de-j*dc);
-                    const double dp=p*(u*inv+logd)-r*d*dj*u;
+                    const double half_dx=b1*(dbdt-j*da)+e1*(de-j*dc);
+                    const double dt=g*half_dx;
+                    const double dp=p*(u*inv+logd)-r*d*g*dj*u+2*r*d*gx*half_dx*y;
                     const double dpr=u*id*(u*t+r*(dt-t*logd))-dj*p-j*dp;
-                    const double Lb=-r*d*b1, Le=-r*d*e1;
+                    const double Lb=-r*d*g*b1, Le=-r*d*g*e1;
                     const double La=-r*t*id*a-j*Lb, Lc=-r*t*id*c-j*Le;
                     const double Lr=-d*t-(Lc*c+Le*e)*inv;
-                    const double vv=wt*r*h*id, rv=-j*vv;
-                    const double rr=wt*r*id*(t*h*id2+y*y)+j*j*vv;
+                    const double vv=wt*r*(g*h*id-2*d*gx*y*y), rv=-j*vv;
+                    const double rr=wt*r*id*(t*h*id2+g*y*y)+j*j*vv;
                     for(int m=0;m<K;m++) {
                         block.force[m]+=wt*((Lr-dpr)*f[m]+Lc*inv*df[m]);
                         block.force[K+m]+=wt*(-dp*f[K+m]+Le*inv*df[K+m]);
@@ -149,7 +183,8 @@ template<int K> struct Solver {
         }
     }
 
-    double rhs(const State& s,State& out,double time) {
+    double rhs(const State& s,State& out,double time,int rk=0) {
+        clock=time; stage=rk;
         std::fill(blocks.begin(),blocks.end(),Block{});
         neck<false>(s,nullptr);
         band<false>(s,nullptr);
@@ -247,6 +282,7 @@ template<int K> struct Solver {
         for(int j=0; j<=steps+(reverse ? steps-checkpoint : 0);j++) {
             double t=j*dt;
             if(j<=steps && j%stride==0) {
+                clock=t; stage=0;
                 double energy[2]={};
                 neck<true>(s,energy);
                 band<true>(s,energy);
@@ -261,6 +297,24 @@ template<int K> struct Solver {
                 double data[]={t,low,mean,location,smallest(q),q[0],K>1?q[1]:0,K>2?q[2]:0,
                     s[n].q[K],K>1?s[n].q[K+1]:0,K>2?s[n].q[K+2]:0,
                     energy[0],energy[1],work,error,margin,std::sqrt(speed)};
+                if(trace) {
+                    // Relative axial roughness of scalar slopes, summed over harmonics.
+                    double norm=0,jump=0;
+                    for(int l=0;l<n;l++) for(int m=K;m<D;m++) {
+                        double b=s[l+1].q[m]-s[l].q[m];
+                        norm+=b*b;
+                        if(l) {
+                            double delta=b-(s[l].q[m]-s[l-1].q[m]);
+                            jump+=delta*delta;
+                        }
+                    }
+                    double *sample=trace+6*idx;
+                    sample[0]=xmin;
+                    sample[1]=xmax;
+                    sample[2]=norm>0 ? 0.5*std::sqrt(jump/norm) : 0;
+                    sample[3]=sample[4]=sample[5]=0;
+                    neck<true,true>(s,sample+3);
+                }
                 std::copy(data,data+17,rows+17*idx++);
             }
             if(j==checkpoint && reverse) saved=s;
@@ -273,16 +327,16 @@ template<int K> struct Solver {
                     *echo=std::max({*echo,std::abs(s[l].q[m]-saved[l].q[m]),std::abs(s[l].u[m]+saved[l].u[m])});
                 break;
             }
-            double power=rhs(s,k,t);
+            double power=rhs(s,k,t,1);
             add(next,s,k,dt/6);
             add(tmp,s,k,dt/2);
-            power+=2*rhs(tmp,k,t+dt/2);
+            power+=2*rhs(tmp,k,t+dt/2,2);
             add(next,next,k,dt/3);
             add(tmp,s,k,dt/2);
-            power+=2*rhs(tmp,k,t+dt/2);
+            power+=2*rhs(tmp,k,t+dt/2,3);
             add(next,next,k,dt/3);
             add(tmp,s,k,dt);
-            power+=rhs(tmp,k,t+dt);
+            power+=rhs(tmp,k,t+dt,4);
             add(s,next,k,dt/6);
             work+=dt*power/6;
         }
@@ -292,25 +346,30 @@ template<int K> struct Solver {
 
 template<int K>
 int execute(int n,int fixed,int panels,double z,double drive,int count,int stride,
-            int reverse,double* rows,double* echo) {
+            int reverse,double* rows,double* echo,
+            int root,double* event,double* trace) {
     Solver<K> model(n,fixed,panels,z,drive);
+    model.root=root; model.event=event; model.trace=trace;
+    if(trace) model.audit=model.grid(8*panels);
     return model.run(count,stride,reverse,rows,echo);
 }
 } // namespace
 
 extern "C" int quadrupole(int modes,int n,int fixed,int panels,double z,double drive,
-                          int count,int stride,int reverse,double* rows,double* echo) {
+                          int count,int stride,int reverse,double* rows,double* echo,
+                          int root,double* event,double* trace) {
     try {
         auto fn=modes==1?execute<1>:modes==2?execute<2>:modes==3?execute<3>:modes==4?execute<4>:execute<5>;
-        return fn(n,fixed,panels,z,drive,count,stride,reverse,rows,echo);
+        return fn(n,fixed,panels,z,drive,count,stride,reverse,rows,echo,root,event,trace);
     } catch(const Stop& stop) {
         return -stop.code;
     }
 }
 
 // Test the projected equations independently of time stepping.
-extern "C" int angular_acceleration(int n,int fixed,int panels,const double* data,double* out) {
+extern "C" int angular_acceleration(int n,int fixed,int panels,const double* data,double* out,int root) {
     Solver<2> model(n,fixed,panels,1.,0.);
+    model.root=root;
     auto s=model.rest, ds=s;
     for(int i=0;i<=2*n;i++) for(int j=0;j<4;j++) {
         s[i].q[j]=data[8*i+j];
