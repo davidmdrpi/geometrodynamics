@@ -2,7 +2,7 @@
 
 [Protocol before the runs](https://github.com/davidmdrpi/geometrodynamics/commit/eb73beb2ae8a04f9916757b6617c5b83c381a5b6) · [Canonical integrator](../experiments/closure_ledger/antipodal_network/canonical_neck.cpp) · [Run summaries](../experiments/closure_ledger/runs/20261220_canonical_neck/momentum.json)
 
-**With adaptive angular quadrature both sectors reach time 25 at nominal level one. At fixed quadrature the refined free-waist runs reproduce the violation near 16.855.** The strongest new evidence comes from re-solving the velocity at six saved peaks. Even after resolving a very narrow angular layer, a single axial node carries roughly 9–10% of delivered work at the free waist and 17–23% off the fixed waist. These are projected, grid-dependent states. The trajectory with the sharper reconstruction fed back is still unknown.
+**With adaptive angular quadrature both sectors reach time 25 at nominal level one. At fixed quadrature the refined free-waist runs reproduce the violation near 16.855.** The strongest new evidence comes from re-solving the velocity at six saved peaks. Even after resolving a very narrow angular layer, a single axial node carries roughly 9–10% of delivered work at the free waist and 17–23% off the fixed waist. These are projected, grid-dependent states. The [follow-up evolution](log_neck.md) feeds the sharper reconstruction into the velocities and stresses at every stage on promoted nodes.
 
 ![Energy in the peak axial node at fixed velocity and fixed momentum, density versus angular resolution, and reconstructed velocity margins](../experiments/closure_ledger/runs/20261220_canonical_neck/canonical.png)
 
