@@ -1,0 +1,114 @@
+{
+  "original_targets_trial_8192": {
+    "odd_norm": 0.021539828100514705,
+    "antipode": 0.0003751085005712085,
+    "converter_target_error": 0.0002823541791563411,
+    "bank_target_error": -0.0010256323149973046,
+    "mass_error": -0.00023971376156064486,
+    "auxiliary_velocity": 0.23094451267458094,
+    "soft_ratio_expansion": 1.056719548453844
+  },
+  "original_square_20480": {
+    "odd_norm": 4.93944815557413e-11,
+    "antipode": 2.5757174171303632e-14,
+    "converter_target_error": 0.0011548360180688721,
+    "bank_target_error": -0.0011548360180222428,
+    "mass_error": -8.708589405159729e-14,
+    "auxiliary_velocity": 0.04287056971781317,
+    "soft_ratio_expansion": 1.0477031365901603
+  },
+  "original_square_refined": {
+    "odd_norm": 0.03384937089493876,
+    "antipode": 6.39536668822488e-05,
+    "converter_target_error": 0.001099894177444079,
+    "bank_target_error": -0.0011251130205317482,
+    "mass_error": -6.97102572587242e-05,
+    "auxiliary_velocity": 0.045088889826745644,
+    "soft_ratio_expansion": 1.0480682263075876
+  },
+  "original_field_only": {
+    "odd_norm": 7.010633348932696e-08,
+    "antipode": 0.0019316642504164326,
+    "converter_target_error": 0.00011091678525553335,
+    "bank_target_error": -0.00011091686292987165,
+    "mass_error": -0.0025643263627262874,
+    "auxiliary_velocity": 0.07463661626845049,
+    "soft_ratio_expansion": 1.0331612088644035
+  },
+  "left": {
+    "four_grids": {
+      "odd_norm": 2.7916588860936277e-08,
+      "antipode": -7.405562439352405e-13,
+      "converter_target_error": 0.0011900834077793608,
+      "bank_target_error": -0.0011900834472464087,
+      "mass_error": -5.15294522156762e-12,
+      "auxiliary_velocity": 0.026210727379405163,
+      "soft_ratio_expansion": 1.0493530912397806
+    },
+    "five_grids": {
+      "odd_norm": 1.1242260101873645e-10,
+      "antipode": -9.619687445434119e-13,
+      "converter_target_error": 0.0011900834480242772,
+      "bank_target_error": -0.0011900834479823303,
+      "mass_error": 7.527167512829617e-13,
+      "auxiliary_velocity": 0.026210721526807826,
+      "soft_ratio_expansion": 1.0493530912446134
+    },
+    "six_grids": {
+      "odd_norm": 5.929163532897127e-11,
+      "antipode": 2.3219292191267813e-13,
+      "converter_target_error": 0.0011900834472058429,
+      "bank_target_error": -0.001190083446636843,
+      "mass_error": -8.736565697319717e-14,
+      "auxiliary_velocity": 0.02621072154830919,
+      "soft_ratio_expansion": 1.0493530912475253
+    },
+    "original_pole_same_input": {
+      "odd_norm": 0.043673067584422784,
+      "antipode": 7.011869565814377e-07,
+      "converter_target_error": 0.0011243341731921985,
+      "bank_target_error": -0.00118979631791675,
+      "mass_error": -6.534705690794528e-07,
+      "auxiliary_velocity": 0.04410825595604533,
+      "soft_ratio_expansion": 1.0493518769777204
+    }
+  },
+  "right": {
+    "four_grids": {
+      "odd_norm": 2.7989141790823075e-08,
+      "antipode": -5.907993651650977e-13,
+      "converter_target_error": 0.0011900645273384722,
+      "bank_target_error": -0.0011900645663839725,
+      "mass_error": -5.275839784408049e-12,
+      "auxiliary_velocity": 0.02647514324754611,
+      "soft_ratio_expansion": 1.0496086545008787
+    },
+    "five_grids": {
+      "odd_norm": 1.066304448668848e-10,
+      "antipode": -1.011156449572787e-12,
+      "converter_target_error": 0.0011900645672742447,
+      "bank_target_error": -0.0011900645668608458,
+      "mass_error": 8.883071578410775e-13,
+      "auxiliary_velocity": 0.026475137606625357,
+      "soft_ratio_expansion": 1.0496086545029073
+    },
+    "six_grids": {
+      "odd_norm": 4.085449397610117e-11,
+      "antipode": -3.762321412463412e-13,
+      "converter_target_error": 0.0011900645666668057,
+      "bank_target_error": -0.0011900645666560333,
+      "mass_error": 3.6731379271251124e-13,
+      "auxiliary_velocity": 0.02647513761385706,
+      "soft_ratio_expansion": 1.0496086545028551
+    },
+    "original_pole_same_input": {
+      "odd_norm": 0.04376250350606358,
+      "antipode": 6.994682720421195e-07,
+      "converter_target_error": 0.0011235546003394942,
+      "bank_target_error": -0.0011897797238610117,
+      "mass_error": -6.561908246368621e-07,
+      "auxiliary_velocity": 0.0444508053823959,
+      "soft_ratio_expansion": 1.049607477832983
+    }
+  }
+}

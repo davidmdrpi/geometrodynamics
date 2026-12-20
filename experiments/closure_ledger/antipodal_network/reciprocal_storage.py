@@ -134,6 +134,50 @@ class Rim:
             raise ValueError("invalid real rim spectrum")
 
 
+@dataclass(frozen=True)
+class Resonator:
+    """A complex displacement with two real quadratures and a free mass."""
+
+    omega: float
+    direct: np.ndarray
+    link: np.ndarray
+
+    def __post_init__(self):
+        if (
+            not 0 < self.omega < np.inf
+            or self.direct.shape != (2, 2)
+            or self.link.shape != (2,)
+            or np.iscomplexobj(self.direct)
+            or np.iscomplexobj(self.link)
+            or not np.all(np.isfinite(self.potential()))
+            or not np.allclose(self.direct, self.direct.T, atol=1e-12, rtol=0)
+            or np.linalg.eigvalsh(self.response(0))[0] < -1e-10
+        ):
+            raise ValueError("require a real passive resonator")
+
+    def response(self, frequency):
+        return self.direct + (
+            2 * self.omega / (frequency**2 - self.omega**2)
+        ) * np.outer(self.link, self.link)
+
+    def potential(self):
+        # The free oscillator supplies the missing omega/2 displacement term.
+        return np.block(
+            [[self.direct, self.link[:, None]], [self.link[None, :], np.zeros((1, 1))]]
+        )
+
+
+@dataclass(frozen=True)
+class ArmState:
+    """Physical coordinates ordered by role, converter first and bank second."""
+
+    q: np.ndarray
+    p: np.ndarray
+    bank: np.ndarray
+    field: np.ndarray
+    auxiliary: np.ndarray
+
+
 def evolve(
     row,
     design=Design(),
@@ -149,12 +193,22 @@ def evolve(
     real_source=False,
     expanding=False,
     field_sample=None,
+    resonator=None,
+    fixed_arm=False,
+    initial=None,
+    relative_phase=0.0,
 ):
     """Exact interaction substeps and midpoint dust drift with opposite kicks."""
     if (expanding or real_converter or real_source) and (
         rim is None or not rim.real_force
     ):
         raise ValueError("expansion and real network require the real rim")
+    if fixed_arm and not (real_converter and real_source and resonator is not None):
+        raise ValueError("fixed arm requires the passive real network")
+    if initial is not None and not fixed_arm:
+        raise ValueError("initial state requires a fixed arm")
+    if relative_phase and (not expanding or initial is not None):
+        raise ValueError("relative phase requires a clean expanding precursor")
     j, A, B, cut = basis(design)
     A = A.astype(complex)
     B = B.astype(complex)
@@ -194,13 +248,26 @@ def evolve(
         if not 0 <= upper <= 1:
             raise ValueError("precursor mass outside the fundamental doublet")
         x[1:3] = x[0] * np.sqrt([1 - upper, upper])
+        x[2] *= np.exp(1j * relative_phase)
         x[0] = 0
         dt = (np.pi - t0) / steps
     else:
         dt = (row["closure"]["reunion"] - np.pi) / steps
+    if fixed_arm:
+        dt = (np.pi - row["birth"]) / steps
     free = np.exp(-1j * abs(j) * dt)
     eig, U = np.linalg.eigh(R)
     rot = (U * np.expm1(-0.5j * dt * eig)) @ U.T
+    aux = np.zeros(2, complex)
+    if resonator is not None:
+        if not real_converter:
+            raise ValueError("resonator requires a real converter")
+        R = resonator.potential()
+        aux_drift = np.exp(-1j * dt * resonator.omega)
+
+    def aux_action():
+        return np.vdot(aux, aux).real
+
     coupling = np.array([design.source, catch])
     sn = -1j * np.sin(coupling * dt / 2)
     cm = -2 * np.sin(coupling * dt / 4) ** 2
@@ -248,18 +315,26 @@ def evolve(
         u = A @ local
         if real_converter:
             y = u[ar]
-            u[ar] = (-0.5j * dt) * (R @ (y + y[:, ::-1].conj()))
+            if resonator is not None:
+                y = np.vstack((y, aux))
+            change = (-0.5j * dt) * (R @ (y + y[:, ::-1].conj()))
+            u[ar] = change[:2]
+            if resonator is not None:
+                aux[:] += change[2]
         else:
             u[ar] = rot @ u[ar]
         delta = AT @ u
         f[:] += phase_a.conj() * delta
         pa -= I * (j @ (2 * (local.conj() * delta).real + abs(delta) ** 2))
 
-    def inspect(t):
+    def inspect(t, initialize=False):
+        nonlocal e0
         occ = abs(f) ** 2
         y = (A @ (phase_a * f))[ar]
         ports = x[:2] if rim is None else np.array([x[0], direction @ x[1:]])
         drive = coupling * (B @ (phase_b * f))
+        if resonator is not None:
+            y = np.vstack((y, aux))
         interact = np.vdot(y, R @ y).real + 2 * np.vdot(ports, drive).real
         if rim is not None and rim.real_force:
             interact += 2 * (ports[1] * drive[1]).real
@@ -267,15 +342,20 @@ def evolve(
             interact += 2 * (ports[0] * drive[0]).real
         if real_converter:
             interact += np.vdot(y, R @ y[:, ::-1].conj()).real
+        if resonator is not None:
+            interact += resonator.omega * aux_action()
         a = cycle.scale(t)
         E = np.hypot(pa, a) + np.hypot(pb, a * mass()) + I * (abs(j) @ occ + interact)
+        if initialize:
+            e0 = E
+            return
         err[:] = np.maximum(
             err,
             abs(
                 np.array(
                     [
-                        occ.sum() + np.vdot(x, x).real - 1,
-                        pa + pb + I * (j @ occ) - start.a.p - start.b.p,
+                        occ.sum() + np.vdot(x, x).real + aux_action() - 1,
+                        pa + pb + I * (j @ occ) - momentum0,
                         E - e0 - work,
                     ]
                 )
@@ -297,6 +377,9 @@ def evolve(
                 "overtones": total - low - high,
                 "action": abs(x[0]) ** 2 + total + np.vdot(f, f).real,
             }
+        if resonator is not None:
+            extra["auxiliary"] = aux_action()
+            extra["action"] += extra["auxiliary"]
         return {
             **extra,
             "eta": t,
@@ -319,8 +402,16 @@ def evolve(
             "catch_ratio": -kick / k,
         }
 
+    momentum0 = start.a.p + start.b.p
+    if initial is not None:
+        qa, qb = initial.q[0] + row["d"], initial.q[1]
+        pa, pb = initial.p
+        x[:], f[:], aux[:] = initial.bank, initial.field, initial.auxiliary
+        momentum0 = pa + pb + I * (j @ abs(f) ** 2)
     phase_a = np.exp(1j * j * qa)
     phase_b = np.exp(1j * j * qb)
+    if initial is not None:
+        inspect(t0, initialize=True)
     last = obs(t0)
     if trace is not None:
         trace.append(last)
@@ -329,7 +420,7 @@ def evolve(
     low = 1.0
     peak = 0.0
     share_min = 1.0
-    stop_index = steps + 1 if expanding else int((np.pi - 1e-6) / dt)
+    stop_index = steps + 1 if expanding or fixed_arm else int((np.pi - 1e-6) / dt)
     for i in range(1, stop_index):
         t = t0 + i * dt
         at_b()
@@ -344,6 +435,8 @@ def evolve(
         H = np.hypot(pb, a * ma)
         qb += dt * pb / H
         f *= free
+        if resonator is not None:
+            aux[:] *= aux_drift
         tau = dt * a * a * ma / H
         x[0] *= np.exp(-1j * hard * tau)
         if rim is None:
@@ -354,13 +447,21 @@ def evolve(
         phase_b = np.exp(1j * j * qb)
         at_a()
         at_b()
-        if expanding:
+        if expanding or fixed_arm:
+            if trace is not None and (i % max(1, steps // 1024) == 0 or i == steps):
+                trace.append(obs(t))
             if i % 16 == 0 or i == steps:
                 inspect(t)
+            if i == steps and fixed_arm:
+                state = ArmState(
+                    np.array([qa - row["d"], qb]), np.array([pa, pb]), x, f, aux
+                )
+                return state, err.tolist()
             if i == steps:
                 return {
                     "steps": steps,
                     "birth_upper": upper,
+                    **({"auxiliary": aux_action()} if resonator is not None else {}),
                     "mass": mass(),
                     "x_A": qb,
                     "x_B": qa - row["d"],

@@ -2,6 +2,55 @@
 
 ## Unreleased
 
+- [Nonlinear waist dynamics](docs/nonlinear_waist.md). The waist
+  contracts and rebounds in both scalar sectors under a four-cycle pulse
+  calibrated to the geometric energy barrier. Adjacent scalar modes beat
+  near the radial fundamental. The strongest pulses trigger a numerical
+  stop on refined meshes. Neither collapse nor a linear converter pole
+  follows from these runs.
+
+- [Distributed scalar traction](docs/distributed_traction.md). The winding-one
+  wave squeezes the waist but gives zero transverse force on the original
+  background. A homogeneous scalar current drives the spherical band.
+  Propagation into the neck limits the response for every stable current in
+  this model. The normalized slope is at least 2.5 against a target of 1.06657.
+  Added recoil sensitivity measurements on both sides of the source-only fold.
+
+- [Inertia of a deforming throat](docs/throat_inertia.md). A supported
+  surface gives positive internal inertia. A rim force still leaves the
+  earlier kinetic requirement intact. A distributed drive with two fitted
+  parameters matches the carrier value and slope, with its first coupled
+  pole at 7.70 times the carrier. The histories used 4.002632.
+
+- [Converter resonance from the throat](docs/converter_resonance.md).
+  The inherited Alice rim with a passive massless elastic contact cannot
+  reproduce the fitted spring. Its response misses by at least 19.81%
+  of the carrier load somewhere in a ±2% squared-frequency band. The
+  open Ellis barrier has a strongly damped even pole.
+
+- [Source-only matching](docs/source_only.md). At a converter pole raised
+  by 0.0658%, a fold pair closes without an extra homogeneous exterior
+  wave about 0.0000013 above the local minimum in pole ratio. Both
+  predict recoils within 5% and miss the exact momentum target.
+  Neither passes clean storage. The original resonance remains unresolved.
+
+- [Two-time matching](docs/full_history.md). Two numerical histories carry
+  all 804 exterior modes continuously across turnaround. Both require a
+  homogeneous incoming field. B reaches 93.05% of its soft impulse target
+  in the first history. The second imposes the target. Both fail the clean
+  midpoint and current-action storage criteria.
+
+- [Expanding-arm preparation](docs/reverse_preparation.md). Separate birth
+  phases inferred by reversal raise the hard-mode share from 15.24% to
+  81.07% for the primary target. A separate phase consistency test reaches
+  81.81% but leaves 0.20919 units of residual action at turnaround.
+
+- [Passive converter](docs/passive_converter.md). A spring and internal mass
+  remove the growing mode at every fixed subluminal speed while matching the
+  old response at the design frequency. The registered run fails recoil and
+  storage. A higher resonance improves retention to 80.63% in an exploratory
+  run, but the expanding arm still fails to prepare the required state.
+
 - Audit corrections (11 December 2026 audit):
   - `kretschner_hayward` used angular coefficients of 2 instead of 4 and gave
     K r⁶ = 32 M² for Schwarzschild. It now evaluates the closed form

@@ -1,0 +1,10 @@
+# Throat deformation test
+
+Use the inherited one-radian band and catenoid, receiver length, pre-reflection proper clock and carrier of [the resonance calculation](converter_resonance.md). Keep the two numerical histories out of parameter choices.
+
+1. Test an explicit material hypothesis. Give each sheet the relativistic area action with a common positive tension, in a local rest frame. Hold the circular profile by forces doing no work on transverse slice shifts. Use two related halves, the even equator and the same reflection of the angular coordinate at the waist. Include no seam mass or bending modulus.
+2. Derive the inertia for transverse shifts of the circles from the induced metric. Check the quadratic expansion against the unexpanded action. Identify what linear driving a symmetric radius variation or metric coupling can supply. Separate translation by removing the free common shift in the kinetic inner product. Report mass per tension and the conversion to field units. Do not set tension or the field-to-length conversion by fitting the desired spring.
+3. At the proper carrier compute the projected static and harmonic rim stiffness A and kinetic derivative B in each sector. Cross-check with an independent spatial discretization at 1024, 2048 and 4096 panels per segment. Check the derivative by differencing in squared frequency.
+4. Test the entire passive static rim contact class from the previous calculation, now including the independent transverse deformation fields. A necessary condition is that the largest ratio of static-to-carrier stiffness drop to B reach the reciprocal target slope. Report the remaining kinetic requirement if this fails. Passing this inequality alone would still require an independently normalized contact and a bandwidth test.
+
+This tests a thin supported surface as an effective model. No gravitational junction law, material density, scalar background or distributed body force is assumed to have been derived by the earlier scalar calculation.

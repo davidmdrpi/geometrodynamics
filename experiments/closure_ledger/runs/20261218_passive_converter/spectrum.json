@@ -1,0 +1,162 @@
+{
+  "carrier": 202.75199999999995,
+  "pole": 286.7346281982697,
+  "direct": [
+    [
+      32.194955747886276,
+      -9.535450927546364
+    ],
+    [
+      -9.535450927546364,
+      24.406457662027798
+    ]
+  ],
+  "link": [
+    -61.75118593677692,
+    41.483378334216724
+  ],
+  "match_error": 7.105427357601002e-15,
+  "energy_limit": 0.9066666444594681,
+  "gap_limit": 0.9329634875196237,
+  "gap_frequency": 19.22996223366009,
+  "threshold_checks": [
+    {
+      "v": 0.9066666444594681,
+      "dimension": 804,
+      "energy_floor": 2.5840755005182677e-12,
+      "growth": 0.0,
+      "frequency": null
+    },
+    {
+      "v": 0.9328634875196237,
+      "dimension": 804,
+      "energy_floor": -6.322458043030228,
+      "growth": 0.0,
+      "frequency": null
+    },
+    {
+      "v": 0.9330634875196236,
+      "dimension": 804,
+      "energy_floor": -6.380507845223689,
+      "growth": 1.7168945371519455,
+      "frequency": 19.183600030432302
+    }
+  ],
+  "original": {
+    "spectra": [
+      {
+        "v": 0.0,
+        "dimension": 804,
+        "energy_floor": 30.999994659712982,
+        "growth": 0.0,
+        "frequency": null
+      },
+      {
+        "v": 0.802,
+        "dimension": 804,
+        "energy_floor": 6.137985651013695,
+        "growth": 0.0,
+        "frequency": null
+      },
+      {
+        "v": 0.954082,
+        "dimension": 804,
+        "energy_floor": -13.678981208467347,
+        "growth": 22.001247447031215,
+        "frequency": 9.399550172097225
+      },
+      {
+        "v": 0.97,
+        "dimension": 804,
+        "energy_floor": -21.22387769339365,
+        "growth": 25.705771020626184,
+        "frequency": 1.949178528561003
+      }
+    ],
+    "packet": {
+      "energy_in": 207.54359360494567,
+      "relative_error": 2.7422508708241367e-14,
+      "backward_action": 0.17713991424460612,
+      "backward_free_energy_fraction": 0.17809101111801592,
+      "auxiliary": 0.0
+    }
+  },
+  "spring": {
+    "spectra": [
+      {
+        "v": 0.0,
+        "dimension": 806,
+        "energy_floor": 30.99999999999993,
+        "growth": 0.0,
+        "frequency": null
+      },
+      {
+        "v": 0.802,
+        "dimension": 806,
+        "energy_floor": 6.138015859455711,
+        "growth": 0.0,
+        "frequency": null
+      },
+      {
+        "v": 0.954082,
+        "dimension": 806,
+        "energy_floor": 1.4234642816039864,
+        "growth": 0.0,
+        "frequency": null
+      },
+      {
+        "v": 0.97,
+        "dimension": 806,
+        "energy_floor": 0.9300044235342089,
+        "growth": 0.0,
+        "frequency": null
+      }
+    ],
+    "packet": {
+      "energy_in": 207.54360979713763,
+      "relative_error": 3.219646771412954e-14,
+      "backward_action": 0.16262011471394222,
+      "backward_free_energy_fraction": 0.1634450958052754,
+      "auxiliary": 1.1335184231788441e-07
+    }
+  },
+  "static": {
+    "spectra": [
+      {
+        "v": 0.0,
+        "dimension": 804,
+        "energy_floor": 30.999999999999112,
+        "growth": 0.0,
+        "frequency": null
+      },
+      {
+        "v": 0.802,
+        "dimension": 804,
+        "energy_floor": 6.13802118484866,
+        "growth": 0.0,
+        "frequency": null
+      },
+      {
+        "v": 0.954082,
+        "dimension": 804,
+        "energy_floor": 1.423464791446531,
+        "growth": 0.0,
+        "frequency": null
+      },
+      {
+        "v": 0.97,
+        "dimension": 804,
+        "energy_floor": 0.9300046190043258,
+        "growth": 0.0,
+        "frequency": null
+      }
+    ],
+    "packet": {
+      "energy_in": 207.54360797231286,
+      "relative_error": 4.773959005888173e-14,
+      "backward_action": 0.1383715202009243,
+      "backward_free_energy_fraction": 0.13913895668811352,
+      "auxiliary": 0.0
+    }
+  }
+}
