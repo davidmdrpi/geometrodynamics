@@ -27,6 +27,7 @@ template<int K> struct Neck {
         double u,w,Q;
     };
     struct Metrics {
+        double auditResidual=0, peakEnergy=0, peakSite=0;
         double dense=0, projected=0, localPanels=0, dense8=0;
         double gap=1, low=1, peak=0, where=0, phi=0, energy=0, zone[4]={};
     };
@@ -287,9 +288,13 @@ template<int K> struct Neck {
         throw Stop{3};
     }
 
+#include "log_neck.inc"
+
     void check(const State& s,int i,const Vec& v,double time,Metrics* obs) {
-        // At least a midpoint check at every RK stage. Also inspect eight
-        // times the active quadrature at the regularly spaced outputs.
+        // Keep uniform probes between angles even on promoted nodes.
+        // At output, also audit their composite rule on twice the panels.
+        const bool log=layered(i);
+        if(log && obs) checkLayer(s,i,*obs);
         int factor=obs ? auditFactor : 2;
         int index=level[i];
         for(int m=factor;m>1;m/=2) index++;
@@ -302,6 +307,12 @@ template<int K> struct Neck {
                 Point g=point(s[i].q,grad,a);
                 double u=dot(v,a.f,0),w=dot(v,a.f,K);
                 double Q=radicand(g,u,w);
+                if(log) {
+                    int side=l-std::max(0,i-1);
+                    const auto& axis=samples[side*layerRule.size()];
+                    double raw=radicand(axis.g,axis.u,axis.w);
+                    Q=(Q-raw)+axis.g.det*std::exp(seeds[i][hi+side]);
+                }
                 if(!std::isfinite(Q)) throw Stop{2};
                 margin=std::min(margin,Q/g.det);
                 if(g.A-u*u>0) gap=std::min(gap,Q/(g.A-u*u));
@@ -309,8 +320,8 @@ template<int K> struct Neck {
                     obs->low=std::min(obs->low,g.r);
                     double density=g.r*(g.det/std::sqrt(Q)-std::sqrt(g.A));
                     const double excess=0.5*dz*a.wt*density;
-                    obs->dense+=excess;
-                    obs->dense8+=excess*std::clamp(double(n)/8-l,0.,1.);
+                    if(!log) obs->dense+=excess;
+                    if(!log) obs->dense8+=excess*std::clamp(double(n)/8-l,0.,1.);
                     if(density>obs->peak) {
                         obs->localPanels=base<<level[i];
                         obs->peak=density; obs->where=double(i)/n;
@@ -321,7 +332,7 @@ template<int K> struct Neck {
         }
         // Allocate resolution as the normalized distance to the velocity
         // boundary falls. At the cap only a sampled violation is fatal.
-        if((base<<level[i])<limit && margin<0.06/(1<<(2*level[i])))
+        if((base<<level[i])<limit && margin<promotion/(1<<(2*level[i])))
             throw Refine{i};
         if(!(margin>0)) {
             failedNode=i; failedGap=gap; failedTime=time;
@@ -331,6 +342,26 @@ template<int K> struct Neck {
         if(obs) obs->gap=std::min(obs->gap,gap);
     }
 
+    void traction(const Sample& t,int i,State& out) const {
+        const auto& g=t.g;
+        const auto& f=t.angle->f;
+        const auto& df=t.angle->df;
+        const int l=t.element;
+        const double h=std::sqrt(t.Q),wt=0.5*dz*t.angle->wt;
+        const double A=g.A-t.u*t.u,B=g.B-t.w*t.w,C=g.C-t.u*t.w;
+        const double k=-g.r*wt/h;
+        double La=k*(B*g.a-C*g.b),Lb=k*(A*g.b-C*g.a);
+        double Lc=k*(B*g.c-C*g.e),Le=k*(A*g.e-C*g.c);
+        double Lr=-wt*h-(Lc*g.c+Le*g.e)/g.r;
+        for(int j=0;j<K;j++) {
+            out[i].p[j]+=Lr*f[j]+Lc*df[j]/g.r;
+            out[i].p[K+j]+=Le*df[K+j]/g.r;
+            double rflux=La*f[j]/dz,vflux=Lb*f[K+j]/dz;
+            out[l].p[j]-=rflux; out[l+1].p[j]+=rflux;
+            out[l].p[K+j]-=vflux; out[l+1].p[K+j]+=vflux;
+        }
+    }
+
     // Differentiate L with respect to q holding velocities fixed. At the
     // Legendre solution this equals minus the position derivative of H.
     double rhs(const State& s,State& out,double time,Metrics* obs=nullptr) {
@@ -338,7 +369,8 @@ template<int K> struct Neck {
         for(int i=0;i<=n;i++) {
             auto& v=guess[i];
             failedTime=time; failedNode=i;
-            double energy=solve(s,i,v);
+            double energy=reconstruct(s,i,v);
+            double nodal=0;
             check(s,i,v,time,obs);
             out[i].q=v;
             if(obs) obs->energy+=energy;
@@ -346,8 +378,6 @@ template<int K> struct Neck {
             double a0=0,d0=0;
             for(const auto& t:samples) {
                 const auto& g=t.g;
-                const auto& f=t.angle->f;
-                const auto& df=t.angle->df;
                 const int l=t.element;
                 if(l!=last) {
                     a0=(rest[l+1]-rest[l])/dz;
@@ -363,24 +393,18 @@ template<int K> struct Neck {
                     obs->energy-=wt*(d0*g.r+rest[i]*a0/d0*(g.a-a0));
                     double excess=wt*g.r*(g.det/h-std::sqrt(g.A));
                     obs->projected+=excess;
+                    nodal+=excess;
+                    if(nodal>obs->peakEnergy) {
+                        obs->peakEnergy=nodal;
+                        obs->peakSite=double(i)/n;
+                    }
                     for(int j=0;j<4;j++) {
                         double cells=double(n)/(8<<j);
                         obs->zone[j]+=excess*std::clamp(cells-l,0.,1.);
                     }
                     continue;
                 }
-                const double A=g.A-t.u*t.u,B=g.B-t.w*t.w,C=g.C-t.u*t.w;
-                const double k=-g.r*wt/h;
-                double La=k*(B*g.a-C*g.b),Lb=k*(A*g.b-C*g.a);
-                double Lc=k*(B*g.c-C*g.e),Le=k*(A*g.e-C*g.c);
-                double Lr=-wt*h-(Lc*g.c+Le*g.e)/g.r;
-                for(int j=0;j<K;j++) {
-                    out[i].p[j]+=Lr*f[j]+Lc*df[j]/g.r;
-                    out[i].p[K+j]+=Le*df[K+j]/g.r;
-                    double rflux=La*f[j]/dz,vflux=Lb*f[K+j]/dz;
-                    out[l].p[j]-=rflux; out[l+1].p[j]+=rflux;
-                    out[l].p[K+j]-=vflux; out[l+1].p[K+j]+=vflux;
-                }
+                traction(t,i,out);
             }
         }
         for(int i=n;i<=2*n;i++) for(int j=K;j<D;j++) {
@@ -421,7 +445,7 @@ template<int K> struct Neck {
         double work=0,dt=0.01/stride;
         const int steps=(count-1)*stride;
         for(int j=0;j<=steps;) {
-            const double time=dt*j, prior=minGap;
+            const double time=dt*j, prior=minGap, priorLog=lowestLog;
             try {
                 if(j%stride==0) {
                     Metrics obs;
@@ -435,6 +459,16 @@ template<int K> struct Neck {
                         double(top),double(updates),error,double(iterations),guess[n][K],
                         obs.dense,obs.projected,obs.localPanels,obs.dense8,double(duals)};
                     std::copy(row,row+columns,rows+columns*(j/stride));
+                    if(extra) {
+                        double impulse=0,quad=0;
+                        for(int i=0;i<n;i++) {
+                            impulse+=s[i].p[0]; quad+=s[i].p[1];
+                        }
+                        const double data[extraColumns]={double(calls),lowestLog,residualLog,
+                            obs.auditResidual,obs.peakEnergy,obs.peakSite,
+                            impulse,quad,s[0].p[0],s[0].p[1]};
+                        std::copy(data,data+extraColumns,extra+extraColumns*(j/stride));
+                    }
                 }
                 if(j==steps) {
                     if(snapshot) for(int i=0;i<=n;i++) {
@@ -458,11 +492,11 @@ template<int K> struct Neck {
             } catch(Refine ref) {
                 // Return to the start of this step. Rebuild the local
                 // Legendre transform on both grids at identical (q,p).
-                minGap=prior;
+                minGap=prior; lowestLog=priorLog;
                 int i=ref.node;
                 double old=solve(s,i,guess[i]);
                 level[i]++; updates++;
-                double delta=solve(s,i,guess[i])-old;
+                double delta=reconstruct(s,i,guess[i])-old;
                 jump+=delta; variation+=std::abs(delta);
             }
         }
@@ -521,4 +555,58 @@ extern "C" int snapshot(int n,int fixed,double z,double drive,int count,int stri
     } catch(Stop stop) {
         return stop.code;
     }
+}
+
+extern "C" int log_neck(int n,int fixed,double z,double drive,int depth,int order,
+                        const double* rule,double cut,double promotion,int count,int stride,
+                        double* rows,double* extra,double* failure) {
+    Neck<5> model(n,fixed,z,drive,10,10<<depth,8);
+    model.extra=extra;
+    model.promotion=promotion;
+    if(order) model.configure(order,rule,cut);
+    try {
+        model.run(count,stride,rows);
+    } catch(Stop stop) {
+        failure[0]=model.failedTime; failure[1]=model.failedNode; failure[2]=model.failedGap;
+        return stop.code;
+    }
+    return 0;
+}
+
+// Reconstruct a selected unconstrained peak and its contribution to the
+// adjacent nodal forces. Input contains the archived (q,p,v) and slopes.
+extern "C" int log_patch(int n,int i,int order,const double* rule,double cut,
+                         const double* data,double* result) {
+    Neck<5> model(n,false,1.,0.,10,160,8);
+    Neck<5>::State s(2*n+1),out=s;
+    if(order) model.configure(order,rule,cut);
+    model.level[i]=4;
+    for(int j=0;j<10;j++) {
+        s[i].q[j]=data[j];
+        s[i].p[j]=data[10+j];
+        model.guess[i][j]=data[20+j];
+        if(i) s[i-1].q[j]=data[j]-model.dz*data[30+j];
+        s[i+1].q[j]=data[j]+model.dz*data[(i?40:30)+j];
+    }
+    try {
+        auto& v=model.guess[i];
+        double energy=model.reconstruct(s,i,v);
+        double gap=0;
+        for(const auto& t:model.samples) {
+            model.traction(t,i,out);
+            energy-=0.5*model.dz*t.angle->wt*t.g.r*std::sqrt(t.g.A);
+            gap=std::min(gap,std::log(t.Q/t.g.det));
+        }
+        if(order) {
+            gap=model.seeds[i][10];
+            if(i) gap=std::min(gap,model.seeds[i][11]);
+        }
+        result[0]=gap; result[1]=energy;
+        std::copy(v.begin(),v.end(),result+2);
+        for(int j=std::max(0,i-1);j<=i+1;j++)
+            std::copy(out[j].p.begin(),out[j].p.end(),result+12+10*(j-i+1));
+    } catch(Stop stop) {
+        return stop.code;
+    }
+    return 0;
 }

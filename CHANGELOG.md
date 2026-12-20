@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- [Logarithmic angular reconstruction](docs/log_neck.md). Feeding the
+  reconstructed stresses back into the evolution leaves the largest early
+  energy peak at the free scalar waist and about a sixth of the way to the
+  rim for a fixed scalar waist. Both runs reach time 25. Halving the
+  timestep changes the late radial impulse histories by up to 20% and
+  38% of the corresponding peak, so late dynamics remain unresolved.
+
 - [Canonical throat dynamics](docs/canonical_neck.md). Projected momenta
   and local angular refinement carry both level-one runs through time 25.
   Re-solving the momentum constraints at the strongest sampled peaks
