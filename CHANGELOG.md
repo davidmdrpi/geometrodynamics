@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Canonical throat dynamics](docs/canonical_neck.md). Projected momenta
+  and local angular refinement carry both level-one runs through time 25.
+  Re-solving the momentum constraints at the strongest sampled peaks
+  preserves localized energy. Angular and time errors still limit the
+  trajectories. Continuum concentration and pinch-off remain open.
+
 - [Strong-drive stress limit](docs/stress_limit.md). The original neck
   loses normal stiffness at either sign of the critical scalar gradient.
   A square-root action derived by requiring equal wave cones removes the

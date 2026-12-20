@@ -189,3 +189,35 @@ def test_local_and_mean_minima(key):
         abs(trials[128, 2, 0.5]["min_radius"] - trials[256, 2, 0.5]["min_radius"])
         < 0.0002
     )
+
+
+@compiler
+@pytest.mark.parametrize("fixed", [False, True])
+def test_projected_canonical_legendre_map(fixed):
+    """Supply p from the extended metric. Recover v and the full momentum rate."""
+    from experiments.closure_ledger.antipodal_network import canonical_neck as cn
+
+    n = 4
+    y = np.zeros((2 * n + 1, 8))
+    y[: n + 1, 0] = q.waist.A * np.cosh(np.linspace(0, weak.beats.L, n + 1))
+    y[n:, 0] = np.sin(np.linspace(1, np.pi / 2, n + 1))
+    rest = gradient(y, True)
+    rng = np.random.default_rng(411)
+    y[:n, :2] += rng.normal(size=(n, 2)) * 0.012
+    y[:n, 4:6] = rng.normal(size=(n, 2)) * 0.11
+    y[:, 2:4] = rng.normal(size=(len(y), 2)) * 0.018
+    y[:, 6:] = rng.normal(size=(len(y), 2)) * 0.18
+    if fixed:
+        y[0, 2:4] = y[0, 6:] = 0
+    g = gradient(y, True)
+    state = np.column_stack((y[:, :4], g[:, 4:]))
+    rate = g[:, :4] - rest[:, :4]
+    rate[n:, :2] = state[n:, 4:6] = 0
+    if fixed:
+        rate[0, 2:] = state[0, 6:] = 0
+    fun = cn.library().canonical_rhs
+    fun.argtypes = [ct.c_int, ct.c_int, ct.c_void_p, ct.c_void_p]
+    out = np.empty_like(state)
+    assert fun(n, fixed, state.ctypes.data, out.ctypes.data) == 0
+    assert out[:, :4] == pytest.approx(y[:, 4:], abs=2e-9)
+    assert out[:, 4:] == pytest.approx(rate, abs=2e-9)
