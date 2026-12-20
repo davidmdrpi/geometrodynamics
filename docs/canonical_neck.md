@@ -2,11 +2,13 @@
 
 [Protocol before the runs](https://github.com/davidmdrpi/geometrodynamics/commit/eb73beb2ae8a04f9916757b6617c5b83c381a5b6) · [Canonical integrator](../experiments/closure_ledger/antipodal_network/canonical_neck.cpp) · [Run summaries](../experiments/closure_ledger/runs/20261220_canonical_neck/momentum.json)
 
-**With adaptive angular quadrature both sectors reach time 25 at nominal level one. At fixed quadrature the refined free-waist runs reproduce the violation near 16.855.** The strongest new evidence comes from re-solving the velocity at six saved peaks. Even after resolving a very narrow angular layer, a single axial node carries roughly 9–10% of delivered work at the free waist and 17–23% off the fixed waist. These are projected, grid-dependent states. The trajectory with the sharper reconstruction fed back is still unknown.
+**With adaptive angular quadrature both sectors reach time 25 at nominal level one. At fixed quadrature the refined free-waist runs reproduce the violation near 16.855.** The six saved peaks sit numerically at the velocity limit of the truncated model. Re-solving at fixed momentum checks the inversion. The trajectories have not shown convergence in axial spacing, angular quadrature or Fourier cutoff. Even after resolving a very narrow angular layer, a single axial node carries roughly 9–10% of delivered work at the free waist and 17–23% off the fixed waist. These are projected, grid-dependent states. The trajectory with the sharper reconstruction fed back is still unknown.
 
 ![Energy in the peak axial node at fixed velocity and fixed momentum, density versus angular resolution, and reconstructed velocity margins](../experiments/closure_ledger/runs/20261220_canonical_neck/canonical.png)
 
 The upper bars compare three evaluations at the same saved node and time. The first uses the evolution rule. The second reintegrates its velocity at much finer resolution. The third solves again for the same momentum. The lower left holds the axial grid at 64 panels and changes the angular cap. The lower right shows the dimensionless distance to the velocity boundary after the local re-solve. The dotted line marks the scale where direct subtraction from unity loses precision.
+
+See [what this implies for the two-time history](throat_closure_status.md).
 
 ## What is being tested
 

@@ -1,6 +1,6 @@
 # Why the throat loses tension at strong drive
 
-**The original material law has a genuine short-wave instability beyond $|X|=2$. The pulse calculations do not establish that the continuum reaches it.** The free and fixed waist conditions select different signs of the limiting stress on the higher angular grids. A second action removes the spacelike instability and replaces the timelike limit with a speed bound. Its apparent early failures move or disappear under timestep refinement. Neither result establishes pinch-off.
+**The original material law has a genuine short-wave instability beyond $|X|=2$. The pulse calculations do not establish that the continuum reaches it.** The free and fixed waist conditions select different signs of the limiting stress on the higher angular grids. Analytically the square-root characteristics stay hyperbolic for spacelike gradients and impose a timelike speed bound. The numerical comparisons cover only short common intervals. Its apparent early failures move or disappear under timestep refinement. Neither result establishes pinch-off.
 
 [Protocol committed before the runs](https://github.com/davidmdrpi/geometrodynamics/commit/39d7c3a9ad9b291ec4a411c68af040e323457924) · [Action and integrator](../experiments/closure_ledger/antipodal_network/quadrupole_step.cpp) · [48 registered runs and 22 follow-ups](../experiments/closure_ledger/runs/20261219_stress_limit/stress.json)
 
@@ -65,6 +65,8 @@ The enclosed-area bound therefore survives. At positive radius this energy densi
 
 ## Where the original action fails
 
+**No continuum failure time is assigned.** The first rejected stage in N at level one moves from 7.797 to 8.928 on the last axial doubling.
+
 We kept radial harmonics $0,2,\dots,2K-2$ and scalar harmonics $1,3,\dots,2K-1$. N imposes a free scalar at the waist and D fixes its value to zero. The radial waist is free in both. For K = 5 every original strong-drive stop occurred at the waist along the polarization, with radius still above 0.65 and $d^2>0$. The table gives **first rejected stage times**. The signed values come from the 128-panel runs.
 
 | Sector | Level | 64 panels | 128 panels | 256 panels | X at rejection | $d^2$ |
@@ -106,9 +108,6 @@ At level one and K = 5, reducing the timestep by a factor of four or eight lets 
 These are square-root runs at eightfold time refinement. The final N minimum uses samples through 16.85 only. Other entries run to 25. This table diagnoses sensitivity and cannot be read as a converged comparison. Even on the 64-panel grid, doubling angular quadrature changes the closest approach to the speed limit in D from $1+X=3.54\times10^{-4}$ to $4.35\times10^{-5}$. No finite sampling excludes earlier violations between nodes, output times or axial endpoints.
 
 ### Cross-checks and next calculation
-
-The [canonical follow-up](canonical_neck.md) implements this test and reports
-the remaining angular error.
 
 The [metric variation tests](../tests/test_quadrupole.py) differentiate the extended determinant directly and recover the projected accelerations including the interface. The [stress tests](../tests/test_stress_limit.py) check the energy identity, reconstruct rejected X from the full inverse metric, replay a stop, and reverse a weak trajectory. Halving the drive from 0.04 to 0.02 to 0.01 reduces the difference between laws in the first rim harmonic about eightfold each time and the difference in the waist quadrupole about sixteenfold. The leading wave and quadratic squeeze agree. The cubic scalar response depends on the action.
 
