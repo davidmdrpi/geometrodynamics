@@ -2,7 +2,7 @@
 
 [Protocol before the runs](https://github.com/davidmdrpi/geometrodynamics/commit/6845117de9083ff805a28da8d96da4c66e1a3de2) · [Solver](../experiments/closure_ledger/antipodal_network/log_neck.inc) · [Trajectories](../experiments/closure_ledger/runs/20261220_log_neck/evolution.json) · [Peak traces](../experiments/closure_ledger/runs/20261220_log_neck/peaks.csv) · [Force comparison](../experiments/closure_ledger/runs/20261220_log_neck/traction.json)
 
-**The localization survives dynamical feedback.** With a free scalar at the waist (N), the largest early node energy occurs at the waist on all three axial grids. With a fixed scalar (D), it occurs about a sixth of the way to the rim. The sharpest local angular layer has little effect on the early radial impulse at fixed refinement schedule. When refinement starts matters more. Late impulses remain sensitive to the timestep.
+**With the matched angular trigger, live feedback changes the early radial impulse by at most 0.016% of the control peak on the 64- and 128-panel grids.** At 128 panels the largest node share changes from 9.195% to 9.203% in N and from 17.740% to 17.729% in D. With a free scalar at the waist (N), the largest early node energy occurs at the waist on all three axial grids. With a fixed scalar (D), it occurs about a sixth of the way to the rim. The sharpest local angular layer has little effect on the early radial impulse at fixed refinement schedule. When refinement starts matters more. Late impulses remain sensitive to the timestep.
 
 The model is the [supported square-root neck](canonical_neck.md) with a linear exterior. The radial waist is free in both cases. There are five cosine harmonics per field, even windings 0–8 for radius and odd windings 1–9 for the scalar. The same four-cycle level-one rim force acts from rest with amplitude 0.744780 in N and 0.779821 in D. The force and supports are prescribed. This experiment tests the evolution of a conditional throat model.
 
@@ -74,7 +74,9 @@ For radial impulse use $I_r(t)=\sum_{i=0}^{n-1}p_{r,0,i}(t)$. Initially zero, th
 * **Inside the layer.** Halving $c$ and increasing the Gauss order to 16 changes the early impulse by less than $1.4\times10^{-9}$ relative across those four live runs. Changing only the last promotion depth on 64 panels leaves the large angular discrepancy in place. Depths 1–4 can move the D log minimum from about −45 to −64.
 * **Before the layer.** As an exploratory follow-up, increase $\tau$ from 0.06 to 0.24 and 0.60. This acts at every level, including nodes that never reach the composite rule. At 128 panels, changing 0.06 to 0.60 moves the impulse by 1.31% (N) and 2.25% (D). Changing 0.24 to 0.60 moves it by 0.22% and 0.39%. With 0.60, the early angular re-evaluation discrepancy is below 0.013% of work on all three grids. That diagnostic measures quadrature consistency at fixed velocity. It is not a trajectory error bound.
 
-The following early results use $\tau=0.60$ and the standard step. The smallest log margin covers the run through 5.30, so it need not occur at the node-energy maximum.
+At the matched threshold 0.06, 256 panels give 10.18% at time 5.07 in N and 20.00% at $Z/h=0.164$ in D. Earlier promotion changes which N pulse wins. The smallest log margins progress from −41 to −78 to −178 in N and from −64 to −115 to −242 in D as the grid doubles. The inferred determinant fraction approaches the velocity boundary extremely rapidly. This trend alone cannot establish a continuum zero.
+
+The following exploratory early results use $\tau=0.60$ and the standard step. The smallest log margin covers the run through 5.30, so it need not occur at the node-energy maximum.
 
 | Sector | Panels per piece | Peak time | $Z/h$ | Peak / work | Smallest $\ell$ | Minimum radius |
 |---|---:|---:|---:|---:|---:|---:|
