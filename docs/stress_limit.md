@@ -107,6 +107,9 @@ These are square-root runs at eightfold time refinement. The final N minimum use
 
 ### Cross-checks and next calculation
 
+The [canonical follow-up](canonical_neck.md) implements this test and reports
+the remaining angular error.
+
 The [metric variation tests](../tests/test_quadrupole.py) differentiate the extended determinant directly and recover the projected accelerations including the interface. The [stress tests](../tests/test_stress_limit.py) check the energy identity, reconstruct rejected X from the full inverse metric, replay a stop, and reverse a weak trajectory. Halving the drive from 0.04 to 0.02 to 0.01 reduces the difference between laws in the first rim harmonic about eightfold each time and the difference in the waist quadrupole about sixteenfold. The leading wave and quadratic squeeze agree. The cubic scalar response depends on the action.
 
 The next useful calculation is to evolve **canonical momenta** on the square-root branch and solve for admissible velocities with angular refinement. For a local scalar momentum p, the exact algebraic relation
