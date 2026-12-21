@@ -4,7 +4,9 @@
 Most probes are not named in any test, so a change to a shared module can reverse a
 published verdict without failing CI.  That happened after PR #271.  This script
 runs probes in a temporary copy of the checkout and compares, for each one, the exit
-code, the verdict class and the names of failing checks.
+code, the verdict text and every true/false flag in its output.  Measured numbers are
+not compared.  Probes whose output has neither verdict nor flag are listed separately:
+for those only the exit code is checked.
 
     python scripts/check_probe_verdicts.py                      # every baseline probe
     python scripts/check_probe_verdicts.py --shard 1/6 --jobs 4 # one part
@@ -19,13 +21,16 @@ fails the run; it is never counted as unchanged.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -34,37 +39,85 @@ LEDGER = Path("experiments") / "closure_ledger"
 BASELINE = ROOT / LEDGER / "probe_verdict_baseline.json"
 
 
-def signature(payloads: list[dict]) -> dict:
-    """The parts of a probe's JSON output that carry its conclusion."""
-    verdicts, failing, count = [], [], 0
+VERDICT_KEY = re.compile(r"verdict|classification|conclusion|assessment|outcome"
+                         r"|(^|_)(status|result)$", re.IGNORECASE)
+MAX_FALSE_PATHS = 40
+MEASURED = re.compile(r"[-+\u2212]?\d+(?:\.\d+(?:[eE][-+\u2212]?\d+)?|[eE][-+\u2212]?\d+)")
+BOOLEAN = {"True": True, "False": False}       # numpy booleans written as text
+
+
+def normalise(text: str) -> str:
+    """Verdict text without measured numbers; long text is shortened with a hash.
+
+    Decimals are masked because they differ between platforms.  Integers stay, so
+    "9/9 passed" and "8/9 passed" are different verdicts.
+    """
+    text = " ".join(MEASURED.sub("#", text).split())
+    if len(text) <= 100:
+        return text
+    return f"{text[:80]}... [{hashlib.sha256(text.encode()).hexdigest()[:10]}]"
+
+
+def signature(payloads: list, reports: list[str] = ()) -> dict:
+    """The parts of a probe's output that carry its conclusion.
+
+    Walks the whole JSON payload, whatever its layout.  Every string at or
+    below a verdict-like key and every boolean counts.  ``false`` maps the path of each flag that
+    is false to how often it is; ``flags`` is the number of booleans, so a flip in either
+    direction changes the signature.  Rows of a list are identified by name if they
+    have one.  If the JSON holds no verdict text, the verdict section of the Markdown
+    report is used.  ``basis`` is ``exit_only`` when the output has neither.
+    """
+    verdicts: set[str] = set()
+    false: Counter = Counter()
+    flags = 0
+
+    def walk(node, path: str, key: str) -> None:
+        nonlocal flags
+        if isinstance(node, str) and node in BOOLEAN:
+            node = BOOLEAN[node]
+        if isinstance(node, bool):
+            flags += 1
+            if not node:
+                false[path] += 1
+        elif isinstance(node, dict):
+            for child, value in node.items():
+                inherited = key if VERDICT_KEY.search(key) else str(child)
+                walk(value, f"{path}.{child}" if path else str(child), inherited)
+        elif isinstance(node, list):
+            for value in node:
+                name = value.get("name") if isinstance(value, dict) else None
+                walk(value, f"{path}[{name if isinstance(name, str) else ''}]", key)
+        elif isinstance(node, str) and (VERDICT_KEY.search(key) or path == "label"):
+            verdicts.add(f"{path}: {normalise(node)}")
+
     for data in payloads:
-        if isinstance(data.get("verdict_class"), str):
-            verdicts.append(data["verdict_class"])
-        for check in data.get("tests") or data.get("checks") or []:
-            if not isinstance(check, dict):
-                continue
-            result = check.get("pass", check.get("passed"))
-            if result in ("True", "False"):   # numpy booleans written as text
-                result = result == "True"
-            if isinstance(result, bool):
-                count += 1
-                if not result:
-                    failing.append(str(check.get("name") or check.get("id")))
-    return {"verdict_class": sorted(set(verdicts)), "checks": count,
-            "failing": sorted(failing)}
+        walk(data, "", "")
+    if not verdicts:
+        for report in reports:
+            for section in re.findall(r"^#+[^\n]*verdict[^\n]*\n(.*?)(?=^#|\Z)", report,
+                                      re.IGNORECASE | re.MULTILINE | re.DOTALL):
+                verdicts.add(f"report: {normalise(section)}")
+    if len(false) > MAX_FALSE_PATHS:             # candidate scans: count per column
+        grouped: Counter = Counter()
+        for path, count in false.items():
+            grouped[re.sub(r"\[.*\]", "[]", path)] += count
+        false = grouped
+    basis = "verdict" if verdicts else "flags" if flags else "exit_only"
+    return {"basis": basis, "verdicts": sorted(verdicts), "flags": flags,
+            "false": dict(sorted(false.items()))}
 
 
-def read_payloads(directories: list[Path]) -> list[dict]:
-    payloads = []
+def read_outputs(directories: list[Path]) -> tuple[list, list[str]]:
+    payloads, reports = [], []
     for directory in directories:
         for path in sorted(directory.glob("*.json")):
             try:
-                data = json.loads(path.read_text())
+                payloads.append(json.loads(path.read_text()))
             except ValueError:
-                continue
-            if isinstance(data, dict):
-                payloads.append(data)
-    return payloads
+                payloads.append({"unreadable": path.name, "status": "INVALID_JSON"})
+        reports += [path.read_text() for path in sorted(directory.glob("*.md"))]
+    return payloads, reports
 
 
 def run_probe(name: str, checkout: Path, timeout: float) -> dict:
@@ -83,7 +136,7 @@ def run_probe(name: str, checkout: Path, timeout: float) -> dict:
     stem = name.removesuffix("_probe")
     new = [p for p in runs.iterdir() if p.name not in before
            and p.name.split("_", 1)[-1].removesuffix("_probe") == stem]
-    return {"exit": code, **signature(read_payloads(new)),
+    return {"exit": code, **signature(*read_outputs(new)),
             "_seconds": round(time.time() - start, 1), "_stderr": tail}
 
 
@@ -130,10 +183,15 @@ def main() -> int:
         if record["_stderr"] and record["exit"] != 0:
             print("  stderr: " + record["_stderr"].strip().replace("\n", "\n          "))
     print(f"{len(results) - changed} of {len(results)} probes match the baseline")
+    exit_only = sorted(n for n, r in results.items() if r["basis"] == "exit_only")
+    print(f"{len(results) - len(exit_only)} compared by verdict or flags; "
+          f"{len(exit_only)} by exit code only: {', '.join(exit_only) or 'none'}")
     if args.update:
         timeouts = [n for n, r in results.items() if r["exit"] == "timeout"]
         probes.update({n: public(r) for n, r in results.items() if n not in timeouts})
         baseline["probes"] = dict(sorted(probes.items()))
+        baseline["exit_only"] = sorted(n for n, r in probes.items()
+                                       if r["basis"] == "exit_only")
         BASELINE.write_text(json.dumps(baseline, indent=1, ensure_ascii=False) + "\n")
         print(f"baseline updated; {len(timeouts)} timed-out probes left as they were")
         return 1 if timeouts else 0

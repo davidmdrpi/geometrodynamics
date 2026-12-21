@@ -87,10 +87,15 @@ def test_the_number_of_checks_that_cannot_fail_does_not_grow():
     assert total <= 631
 
 
-def test_probe_baseline_names_real_probes_and_records_known_failures():
+def test_probe_baseline_names_real_probes_and_records_verdicts():
     data = json.loads((LEDGER / "probe_verdict_baseline.json").read_text())
-    for name in [*data["probes"], *data["not_covered"]]:
+    probes = data["probes"]
+    for name in [*probes, *data["not_covered"], *data["exit_only"]]:
         assert (LEDGER / f"{name}.py").is_file(), name
-    assert data["probes"]["k5_origin_probe"]["verdict_class"] == ["K_5_FROM_BULK_DIMENSION"]
-    assert all(set(r) == {"exit", "verdict_class", "checks", "failing"}
-               for r in data["probes"].values())
+    assert any(v == "verdict_class: K_5_FROM_BULK_DIMENSION"
+               for v in probes["k5_origin_probe"]["verdicts"])
+    for record in probes.values():
+        assert set(record) == {"exit", "basis", "verdicts", "flags", "false"}
+    # Probes that only have an exit code to compare are declared, not hidden.
+    assert data["exit_only"] == sorted(
+        n for n, r in probes.items() if r["basis"] == "exit_only")

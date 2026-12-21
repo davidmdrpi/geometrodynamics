@@ -5,8 +5,9 @@
 - [Antipodal complex structure](docs/antipodal_complex_structure.md). For a
   free conformal scalar on static R × S⁴, half-period evolution read at the
   antipode is the complex structure of the one-particle quantum theory: it
-  squares to −1 and has positive norm. A finite handle keeps this for low
-  modes, with error of order a⁴, and loses it above a frequency of about 1/b.
+  squares to −1 and has positive norm. On a finite handle the
+  error of a fixed low mode is of order a⁴; it passes 0.1 near 0.4/b, and the
+  norm first turns negative near 1/b, for neck radius b.
   ħ, the Born rule, interactions and many-particle states remain open.
 
 - Corrections from the [December 2026 audit](docs/audits/2026-12-21_repository_audit.md).
@@ -20,8 +21,9 @@
     solver, the operator audit and the quark residual audit.
   - `rstar_to_r` raises on non-finite input where it used to return a default.
   - Nine probes were repaired or had stale expectations corrected.
-    `scripts/check_probe_verdicts.py` compares probe verdicts with a committed
-    baseline, and a weekly workflow runs it.
+    `scripts/check_probe_verdicts.py` compares every verdict text and true/false
+    flag in the probe output with a committed baseline, and a weekly workflow
+    runs it.
   - CI also runs Python 3.13.
   - README round-by-round entries moved to `docs/claims_ledger.md` and
     `docs/research_rounds.md`, so GitHub renders the whole README.

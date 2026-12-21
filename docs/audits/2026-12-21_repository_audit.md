@@ -24,7 +24,7 @@ before these changes.
 |---|---|
 | 1 | Claims corrected. The ladder is labelled as a fit; no derivation has been found. |
 | 2 | Claims corrected, and the offset is now an explicit parameter. The dependence on it is real and remains. |
-| 3 | Fixed. Stale probe targets were updated, the rejected cutoff claim was withdrawn, and a weekly workflow compares probe verdicts with a baseline. |
+| 3 | Fixed, after a correction to this audit (see the note at the end of section 3). Stale probe targets were updated, the rejected cutoff claim was withdrawn, and a weekly workflow compares probe verdicts with a baseline. |
 | 4 | Fixed. The slope converges with the grid. It still depends on the wall offset and the mode normalisation. |
 | 5 | Claims corrected. The pinhole is described as a sum of wall values. |
 | 6 | Claims corrected in the README, claims ledger and main documents. |
@@ -104,6 +104,7 @@ run in an isolated copy and compared with their latest archived run.
 - 302 finished cleanly, 3 exited with an error, and 4 exceeded a 9-minute limit
   (`alice_exchange`, `backreaction`, `klein_splitting_law`, `mouth_kick`), so those 4 are unverified.
 - 274 have an archived run to compare against. In 266 of them no verdict or pass flag changed.
+  (This comparison missed some output layouts. See the correction at the end of this section.)
 - These are the ones that need attention:
 
 | Probe | Published | At `7a0e488` | Cause |
@@ -124,6 +125,20 @@ now selects R = 1.2461 while its fixed prose still says 1.262.
 `two_regions_probe` exits nonzero by design; its gate failure is documented.
 
 **Recommended:** run every probe in a scheduled job and fail on a changed verdict.
+
+**Correction after review, 21 December 2026.** The comparison above read only top-level
+verdicts and lists of checks. A comparison of every verdict text and flag finds 10
+differences in 276 comparable probes. Four were not listed above, and a fifth is harmless:
+
+- `gamma_offset_probe` now reports that the lepton pinhole is **not** explained by a barrier
+  sum. It used to report that it was. `docs/lepton_axioms.md` already withdraws that claim.
+- `transport_resistance_origin_probe` now prefers 7π/100 to 4(ω(1,0) − 1) for the resistance.
+- `throat_reflection_phase_probe` keeps its verdict, but γ/(2π) now misses the phase
+  by 1.5%, outside the probe's 0.5% tolerance. It used to match to 0.17%.
+- `pinhole_origin_probe` has a few candidates that moved across its 5% line. Its verdict stands.
+- `history_action_probe` only gained a flag that an existing test already expects.
+
+The first four use the radial operator that PR #271 changed.
 
 ## 4. The throat charge does not converge
 
@@ -207,7 +222,7 @@ the first matching row gets the retired claim.
 - The barrier constants (100/81 at r^2 = 9/5, and the integral l(l+2) + 3/2), the neck
   relation R_kk = -3/b^2, the vanishing handle curvature and the finite-mouth matching
   were re-derived symbolically here and agree.
-- 266 of 274 comparable, untested probes reproduce their archived verdicts and flags. That is a
+- 266 of 276 comparable, untested probes reproduce their archived verdicts and flags. That is a
   strong record for code that CI never runs.
 - All 746 relative links in the Markdown files resolve.
 - The recent throat-dynamics work states its open convergence problems plainly in the changelog.
