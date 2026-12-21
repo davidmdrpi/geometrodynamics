@@ -1,5 +1,7 @@
 # Shelled-closure axioms (the hadronic-constituent mass ladder, v3)
 
+> **Correction, December 2026.** The transport, pinhole and resistance derivations are near matches at the default wall offset `5e-4`. Between offsets 1e-5 and 2e-3 the derived transport runs from 0.135 to 0.978, and the ladder error reaches about 40% at either end. Pinhole uses values at the outer wall; the true barrier peaks lie outside it. See the [repository audit](audits/2026-12-21_repository_audit.md).
+
 This document is the design-spec companion to
 `geometrodynamics/qcd/quark_spectrum.py` and
 `geometrodynamics/qcd/hadron_spectrum.py`. It mirrors

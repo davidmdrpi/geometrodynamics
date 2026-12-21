@@ -1,5 +1,7 @@
 # Lepton Sector Topological Axioms (Locked Baseline)
 
+> **Correction, December 2026.** The lepton ladder is a fit. Replacing the locked transport, pinhole and resistance with the geometric values proposed here shifts the muon by +16.0% and the tau by +16.4% (transport alone: +8.0%; resistance alone: −6.4%). The off-diagonal decay `α_eff = 0.35 × 0.5 = 0.175` is also a fitted number. See the [repository audit](audits/2026-12-21_repository_audit.md).
+
 This document records the locked axioms now used as the default lepton baseline.
 
 ## 1) Locked geometric invariants

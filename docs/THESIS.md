@@ -43,6 +43,12 @@ claims of regular cores, do not constitute a proof of nonsingular coupled
 spacetime evolution. This revision takes precedence over stronger historical
 framing below.
 
+A [December 2026 audit](audits/2026-12-21_repository_audit.md) adds four corrections that also take
+precedence. The lepton ladder is a fit, and its proposed geometric inputs shift the
+muon and tau by about 16%. The quark residual matches hold at one wall offset. The
+Tangherlini determinant is 1.58606 at that offset, not 1.57437, and depends on it.
+The flavor-CP agreement is not an over-determined prediction (PR #273).
+
 ## The BAM conjecture
 
 > Quantum particles are self-consistent topological boundary conditions on
@@ -4087,7 +4093,7 @@ problems rather than implementation TODOs:
   results — the `−∂_τ²` eigenvalues converge to `(2πk/L)²` and the lattice
   log-determinants to `(2 sinh(mL/2))²` (periodic) and `(2 cosh(mL/2))²`
   (antiperiodic) at the second-order rate `O(1/N²)` (error ratio 16 per
-  `N×4`), the Tangherlini Gel'fand–Yaglom ratio sits at `1.574370`, and the
+  `N×4`), the Tangherlini Gel'fand–Yaglom ratio sits at `1.586058` at wall offset 5e-4 (`1.574370` with the operator superseded by PR #271), and the
   structural quantities (the vanishing η-invariant, the single zero mode, the
   spectrum's `k ↔ N−k` symmetry) hold *exactly* at finite `N` — so the
   software behaves exactly as the analytic derivation. The validation also
@@ -4371,7 +4377,7 @@ problems rather than implementation TODOs:
   tortoise length, sending `S → ∞`, `Γ → 0`, `m_ν → 0` — the "rigid throat ⟹
   massless neutrino" of #88 now read off directly from the metric, regulated by
   the finite healing length (#112). Third, the one-loop prefactor is the
-  Tangherlini fluctuation determinant of #116, `1.574370` — so the geometric arc
+  Tangherlini fluctuation determinant of #116 (`1.574370` as published, `1.586058` with the PR #271 operator) — so the geometric arc
   closes on itself: #116 is the prefactor, #127/#128 the regular stage, and
   #58/#87–#90 the bounce. With the `ΔL = 2` tension window `t ∈ [2π, k₅√(2π)]`
   (#89) and `ε ~ R_c³` (#112), the chain still gives `S ≈ 15–18` and
@@ -5073,7 +5079,8 @@ breaking pattern is the partition asymmetry on the minus block's d-row —
 exactly where #155 located the mixing. The realization costs the v3 law +
 three new targeted couplings (`η_12^+, η_12^−, η_13^−`) + one retune
 (`η_35^−: 5.0 → 5.586`) + diagonal retunes inside the existing law: **+3
-parameters buying +5 independent observables (net surplus +2), with the CP
+parameters fitted to nine observables (the "+5 independent, net surplus +2"
+count is refuted by PR #273), with the CP
 sector at zero parameters** (`φ_h = π/k₅` derived). #164 then migrated this
 lock into `geometrodynamics/qcd` *additively* — the v3 lock stays frozen and
 bit-reproducible (`φ_h = 0` ⇒ real Hamiltonian, real CKM, no CP), while
