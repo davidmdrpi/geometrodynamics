@@ -439,6 +439,32 @@ template<int K> struct Neck {
         }
     }
 
+    void record(const State& s,State& k,double time,double work,double* rows,int index) {
+        Metrics obs;
+        rhs(s,k,time,&obs);
+        int top=base;
+        for(int m:level) top=std::max(top,base<<m);
+        double row[columns]={time,obs.low,s[0].q[0],s[0].q[1],s[n].q[K],
+            obs.energy,work,jump,variation,obs.energy-work-jump,
+            obs.gap,minGap,obs.peak,obs.where,obs.phi,
+            obs.zone[0],obs.zone[1],obs.zone[2],obs.zone[3],
+            double(top),double(updates),error,double(iterations),guess[n][K],
+            obs.dense,obs.projected,obs.localPanels,obs.dense8,double(duals)};
+        std::copy(row,row+columns,rows+columns*index);
+        if(extra) {
+            double impulse=0,quad=0;
+            for(int i=0;i<n;i++) {
+                impulse+=s[i].p[0]; quad+=s[i].p[1];
+            }
+            const double data[extraColumns]={double(calls),lowestLog,residualLog,
+                obs.auditResidual,obs.peakEnergy,obs.peakSite,
+                impulse,quad,s[0].p[0],s[0].p[1]};
+            std::copy(data,data+extraColumns,extra+extraColumns*index);
+        }
+    }
+
+#include "temporal_neck.inc"
+
     void run(int count,int stride,double* rows,double* snapshot=nullptr) {
         State s(2*n+1),k=s,tmp=s,next=s;
         for(int i=0;i<=2*n;i++) s[i].q[0]=rest[i];
@@ -448,27 +474,7 @@ template<int K> struct Neck {
             const double time=dt*j, prior=minGap, priorLog=lowestLog;
             try {
                 if(j%stride==0) {
-                    Metrics obs;
-                    rhs(s,k,time,&obs);
-                    int top=base;
-                    for(int m:level) top=std::max(top,base<<m);
-                    double row[columns]={time,obs.low,s[0].q[0],s[0].q[1],s[n].q[K],
-                        obs.energy,work,jump,variation,obs.energy-work-jump,
-                        obs.gap,minGap,obs.peak,obs.where,obs.phi,
-                        obs.zone[0],obs.zone[1],obs.zone[2],obs.zone[3],
-                        double(top),double(updates),error,double(iterations),guess[n][K],
-                        obs.dense,obs.projected,obs.localPanels,obs.dense8,double(duals)};
-                    std::copy(row,row+columns,rows+columns*(j/stride));
-                    if(extra) {
-                        double impulse=0,quad=0;
-                        for(int i=0;i<n;i++) {
-                            impulse+=s[i].p[0]; quad+=s[i].p[1];
-                        }
-                        const double data[extraColumns]={double(calls),lowestLog,residualLog,
-                            obs.auditResidual,obs.peakEnergy,obs.peakSite,
-                            impulse,quad,s[0].p[0],s[0].p[1]};
-                        std::copy(data,data+extraColumns,extra+extraColumns*(j/stride));
-                    }
+                    record(s,k,time,work,rows,j/stride);
                 }
                 if(j==steps) {
                     if(snapshot) for(int i=0;i<=n;i++) {
@@ -606,6 +612,21 @@ extern "C" int log_patch(int n,int i,int order,const double* rule,double cut,
         for(int j=std::max(0,i-1);j<=i+1;j++)
             std::copy(out[j].p.begin(),out[j].p.end(),result+12+10*(j-i+1));
     } catch(Stop stop) {
+        return stop.code;
+    }
+    return 0;
+}
+
+extern "C" int temporal_neck(int n,int fixed,double z,double drive,const double* rule,
+                             double tolerance,double bracket,double capFactor,int count,double* rows,
+                             double* extra,double* stats,double* failure) {
+    Neck<5> model(n,fixed,z,drive,10,160,8);
+    model.extra=extra;
+    model.configure(10,rule,5e-5);
+    try {
+        model.adaptive(count,tolerance,bracket,capFactor,rows,stats);
+    } catch(Stop stop) {
+        failure[0]=model.failedTime; failure[1]=model.failedNode; failure[2]=model.failedGap;
         return stop.code;
     }
     return 0;

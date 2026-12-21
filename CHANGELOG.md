@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Temporal convergence of the supported throat](docs/temporal_neck.md).
+  Adaptive steps and localized angular switches bring both waist conditions
+  within the impulse and radius targets through time 8 on 64 and 128 panels.
+  The 64-panel time-25 comparison fails initially and passes after two
+  further tolerance refinements. Spatial convergence remains open.
+
 - [Logarithmic angular reconstruction](docs/log_neck.md). Feeding the
   reconstructed stresses back into the evolution leaves the largest early
   energy peak at the free scalar waist and about a sixth of the way to the
