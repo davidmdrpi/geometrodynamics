@@ -129,6 +129,17 @@ coefficient. A nonzero scalar normal-derivative jump requires a surface scalar
 source. Leading conservation identities hold; a supporting action, full
 subleading conservation, and a regular finite-thickness solution remain open.
 
+The [antipodal complex-structure result](docs/antipodal_complex_structure.md)
+applies the antipodal identity to the first step of quantisation. For a free
+conformal scalar on the static 5D bulk R × S⁴, evolving for half a period and
+reading the field at the antipode is exactly the map `J` (`J² = −1`, positive
+norm) that turns classical solutions into one-particle quantum states. On S³
+the same operation gives only `−1`. A registered test shows that the finite
+handle keeps the rule for low modes, with error proportional to `a⁴` for mouth
+angle `a`, and breaks it above a frequency of about `1/b` for neck radius `b`.
+The value of ħ, the Born rule, detection, interactions and many-particle
+states remain open.
+
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 
 The closure-ledger arc (`experiments/closure_ledger/`, PRs #11–#74)
@@ -321,6 +332,7 @@ they have at least as many adjusted numbers as masses reproduced.
 | Quark mass ladder (u, d, s, c, b, t) | **Fitted** | 1.6% max rel err on s, c, b, t with d-anchor, four shell-index axioms, and one phenomenological β |
 | Quark CKM / flavor-CP realization (v4) | **Locally flexible realization, NOT a prediction (PR #273)** | `rank K = 4` where `K = J_F ker(J_M)`: the mass-preserving parameter freedom spans the *entire* physical flavor space, so the CKM agreement is not evidence for the Hamiltonian. Zero left-null vectors ⟹ no predicted relation. Holding the derived `φ_h = π/k₅` fixed leaves rank 4. See `docs/flavor_identifiability.md` |
 | Quark mass-response rank (v3) | **Measured (PR #272)** | `rank J = 4` over the four fitted masses, so the masses constrain four directions of the parameter space. The PR #271 operator correction moves the derived knobs with cosine `+0.873` toward the residual the earlier values left. See `docs/quark_response_jacobian.md` |
+| Complex structure of the free bulk field | **Derived for a conformal scalar on static R × S⁴** | Half-period evolution read at the antipode equals `i` on every positive-frequency mode, and its symplectic norm is positive. Fails for minimal coupling and with interactions; approximate on a finite handle. ħ and the Born rule are not supplied. See `docs/antipodal_complex_structure.md` |
 | Closure measure on a closed Bell history | **Conditional** | The coarea density is derived only after a conditioning variable is chosen, and that choice is not fixed by the closure set (Borel's paradox). See `docs/closure_measurement_dependence.md` |
 | Quark v4 counting: "+3 parameters, +5 independent observables, net +2" | **REFUTED (PR #273)** | A unitary 3×3 CKM has exactly **four** physical parameters, so "+5 independent" exceeds the ceiling. Measured calibration dimension of the v4 additions (`φ_h` fixed) = **4**; net surplus **≤ 0**. The six diagonal-shift symbols measure flavor rank 2+2, not 3+3 — the trace of each triple is an exact CKM gauge |
 | Quark shell-index axioms (ε, η, χ, phase) | **Geometric** | All four expressible in `k_5 = 5` only: `(1−1/k_5², k_5, (k_5−1)·k_5, 0)` |

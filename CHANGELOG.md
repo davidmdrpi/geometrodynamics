@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+- [Antipodal complex structure](docs/antipodal_complex_structure.md). For a
+  free conformal scalar on static R × S⁴, half-period evolution read at the
+  antipode is the complex structure of the one-particle quantum theory: it
+  squares to −1 and has positive norm. A finite handle keeps this for low
+  modes, with error of order a⁴, and loses it above a frequency of about 1/b.
+  ħ, the Born rule, interactions and many-particle states remain open.
+
+- Corrections from the [December 2026 audit](docs/audits/2026-12-21_repository_audit.md).
+  - The lepton ladder is now labelled as a fit, the quark residuals as near
+    matches at one wall offset, the inner-cutoff reading as rejected, and the
+    closed-form Compton vertex as an identity.
+  - `throat_du_dr` differentiates the mode at the wall and converges with the
+    grid. **Its values change**: the slope for l = 1 is about 1040.8 at the
+    default offset, where the old fit fell from 186 to 6 as the grid was refined.
+  - The wall offset is a parameter (`wall_offset`, default 5e-4) of the radial
+    solver, the operator audit and the quark residual audit.
+  - `rstar_to_r` raises on non-finite input where it used to return a default.
+  - Nine probes were repaired or had stale expectations corrected.
+    `scripts/check_probe_verdicts.py` compares probe verdicts with a committed
+    baseline, and a weekly workflow runs it.
+  - CI also runs Python 3.13.
+  - README round-by-round entries moved to `docs/claims_ledger.md` and
+    `docs/research_rounds.md`, so GitHub renders the whole README.
+
 - [Temporal convergence of the supported throat](docs/temporal_neck.md).
   Adaptive steps and localized angular switches bring both waist conditions
   within the impulse and radius targets through time 8 on 64 and 128 panels.

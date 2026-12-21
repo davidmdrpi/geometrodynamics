@@ -63,6 +63,14 @@
    "checks": 8,
    "failing": []
   },
+  "antipodal_complex_structure_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "HANDLE_KEEPS_J_BELOW_THE_NECK_FREQUENCY"
+   ],
+   "checks": 6,
+   "failing": []
+  },
   "antipodal_focusing_threshold_probe": {
    "exit": 0,
    "verdict_class": [
