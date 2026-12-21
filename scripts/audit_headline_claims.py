@@ -7,7 +7,6 @@ Read-only: it changes no module and writes no file. Runs in a few seconds.
 """
 from __future__ import annotations
 
-import inspect
 import math
 
 import numpy as np
@@ -23,7 +22,7 @@ from geometrodynamics.tangherlini.lepton_spectrum import (
 
 PI = math.pi
 M_E, M_MU, M_TAU = 0.51099895, 105.6583755, 1776.86
-EPS_CANONICAL = 5e-4                 # hard-coded in radial.py / operator_audit.py
+EPS_CANONICAL = radial.WALL_OFFSET
 EPS_CLOSED_FORM = 7 * PI / 62500     # README: "resistance / k_5^4"
 
 
@@ -36,16 +35,6 @@ def lepton(transport=25.1, pinhole=22.5, resistance=LEPTON_BASELINE_RESISTANCE,
         winding_mode="max", action_base=action_base, k_uplift_beta=beta,
         action_slope=action_slope)
     return np.array([fit.predicted_mev[3], fit.predicted_mev[5]])
-
-
-def with_cutoff(function, eps):
-    """Copy of `function` with its hard-coded inner cutoff replaced by `eps`."""
-    source = inspect.getsource(function)
-    assert "rs + 5e-4" in source, "inner cutoff literal moved; update this script"
-    scope = dict(inspect.getmodule(function).__dict__)
-    exec("from __future__ import annotations\n"
-         + source.replace("rs + 5e-4", f"rs + {eps!r}"), scope)
-    return scope[function.__name__]
 
 
 def report_leptons():
@@ -100,30 +89,22 @@ def report_barriers():
 
 
 def report_charge():
-    print("\n[3] Throat 'charge' Q against grid size (omega converges, Q does not)")
+    print("\n[3] Throat slope at the wall against grid size")
     for n in (40, 80, 160, 240):
         omega, funcs, _ = radial.solve_radial_modes(1, N=n)
-        print(f"  N={n:3d}  omega={omega[0]:.6f}  Q={abs(throat_du_dr(funcs[0])):10.4f}")
+        print(f"  N={n:3d}  omega={omega[0]:.6f}  slope={abs(throat_du_dr(funcs[0])):10.4f}")
 
 
 def report_cutoff():
     print("\n[4] Spectrum and quark residuals against the inner cutoff")
     V = radial.V_scalar_tangherlini
-    original = operators.chebyshev_grid
-    try:
-        for eps in (2e-3, 1e-3, EPS_CANONICAL, EPS_CLOSED_FORM, 1e-4, 1e-5):
-            omega = with_cutoff(radial.solve_radial_modes, eps)(1)[0][0]
-            grid = with_cutoff(original, eps)
-            operators.chebyshev_grid = residuals.chebyshev_grid = grid
-            transport = residuals.derive_transport(V)[0]
-            resistance = residuals.derive_resistance(V)
-            err = residuals.ladder_error(
-                pinhole=residuals.derive_pinhole(V), transport=transport,
-                resistance=resistance)[2]
-            print(f"  eps={eps:.3e}  omega(1,0)={omega:.5f}  transport={transport:.4f}"
-                  f"  resistance={resistance:.4f}  quark max err={100*err:.1f}%")
-    finally:
-        operators.chebyshev_grid = residuals.chebyshev_grid = original
+    for eps in (2e-3, 1e-3, EPS_CANONICAL, EPS_CLOSED_FORM, 1e-4, 1e-5):
+        omega = radial.solve_radial_modes(1, wall_offset=eps)[0][0]
+        d = residuals.derive_the_three_residuals(V, wall_offset=eps)
+        err = residuals.ladder_error(pinhole=d["pinhole"], transport=d["transport"],
+                                     resistance=d["resistance"])[2]
+        print(f"  eps={eps:.3e}  omega(1,0)={omega:.5f}  transport={d['transport']:.4f}"
+              f"  resistance={d['resistance']:.4f}  quark max err={100*err:.1f}%")
     print("  fitted lock: transport=0.54, resistance=0.14")
 
 

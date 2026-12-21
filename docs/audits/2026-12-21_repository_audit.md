@@ -15,6 +15,21 @@ python scripts/audit_headline_claims.py
 
 No package source, test or README line was changed.
 
+## Status of the findings
+
+Updated 21 December 2026. The numbered sections below describe the repository as audited,
+before these changes.
+
+| # | Status |
+|---|---|
+| 1 | Claims corrected. The ladder is labelled as a fit; no derivation has been found. |
+| 2 | Claims corrected, and the offset is now an explicit parameter. The dependence on it is real and remains. |
+| 3 | Fixed. Stale probe targets were updated, the rejected cutoff claim was withdrawn, and a weekly workflow compares probe verdicts with a baseline. |
+| 4 | Fixed. The slope converges with the grid. It still depends on the wall offset and the mode normalisation. |
+| 5 | Claims corrected. The pinhole is described as a sum of wall values. |
+| 6 | Claims corrected in the README, claims ledger and main documents. |
+| 7 | Fixed, except that the probe checks that always pass remain (a test stops their number growing) and the 216 MB of run archives stays in git. |
+
 ## Summary
 
 | # | Finding | Severity |
