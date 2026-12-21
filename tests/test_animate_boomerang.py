@@ -27,12 +27,30 @@ class AnimateBoomerangTest(unittest.TestCase):
         self.assertAlmostEqual(abs(last[1]), math.pi, places=6)
         self.assertAlmostEqual(abs(last[2]), math.pi, places=6)
 
-    def test_waist_histories(self):
+    def test_reflections_amplify_then_reverse(self):
+        b, a = self.data["reflections"]
+        self.assertEqual((b["event"], a["event"]), ("B reflects", "A reflects"))
+        # B's port runs into the packet; A's port moves with it.
+        self.assertTrue(b["approaching"])
+        self.assertFalse(a["approaching"])
+        self.assertAlmostEqual(b["velocity"], -0.8971, places=4)
+        self.assertAlmostEqual(b["gain"], 18.1601, places=4)
+        self.assertAlmostEqual(a["gain"] * b["gain"], 1.0, places=12)
+
+    def test_axisymmetric_waist(self):
         for key, drop in (("N", 0.0478), ("D", 0.0390)):
-            series = self.data[key]
+            series = self.data["axisym"][key]
             low = min(w for _, w in series)
             self.assertAlmostEqual(1 - low / self.data["rest"], drop, places=4)
-            self.assertGreater(series[-1][1], low)
+
+    def test_replay_reproduces_temporal_archive(self):
+        rest = self.data["rest"]
+        for key, drop in (("N", 0.0880), ("D", 0.0787)):
+            throat = self.data["throat"][key]
+            self.assertAlmostEqual(throat["min"], throat["archived"], places=9)
+            self.assertAlmostEqual(1 - throat["min"] / rest, drop, places=4)
+            self.assertGreater(throat["maxAfter"], rest)
+            self.assertEqual(throat["rows"][-1][0], 25.0)
 
     def test_page_embeds_data(self):
         html = ab.build()
