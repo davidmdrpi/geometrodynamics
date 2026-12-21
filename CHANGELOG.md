@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Boomerang cycle animation](docs/boomerang_animation.html). Replays the
+  archived two-mouth cycle and the level-one throat waist histories, and
+  marks each event as computed, assumed, or tested by the later geometric
+  studies without being derived. Built from the run archives by
+  `animate_boomerang.py`.
+
 - [Temporal convergence of the supported throat](docs/temporal_neck.md).
   Adaptive steps and localized angular switches bring both waist conditions
   within the impulse and radius targets through time 8 on 64 and 128 panels.

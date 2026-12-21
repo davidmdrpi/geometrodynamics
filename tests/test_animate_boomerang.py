@@ -1,0 +1,46 @@
+import json
+import math
+import re
+import unittest
+
+from experiments.closure_ledger.antipodal_network import animate_boomerang as ab
+
+
+class AnimateBoomerangTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = ab.data()
+
+    def test_events_follow_archive(self):
+        names = [e["name"] for e in self.data["events"]]
+        self.assertEqual(names, list(ab.STATUS))
+        etas = [e["eta"] for e in self.data["events"]]
+        self.assertEqual(etas, sorted(etas))
+        self.assertAlmostEqual(etas[0], math.pi / 3, places=12)
+        self.assertAlmostEqual(etas[-1], 5 * math.pi / 3, places=10)
+
+    def test_packet_meets_each_port(self):
+        self.assertLess(self.data["portError"], 1e-9)
+
+    def test_reunion_at_antipode(self):
+        last = self.data["path"][-1]
+        self.assertAlmostEqual(abs(last[1]), math.pi, places=6)
+        self.assertAlmostEqual(abs(last[2]), math.pi, places=6)
+
+    def test_waist_histories(self):
+        for key, drop in (("N", 0.0478), ("D", 0.0390)):
+            series = self.data[key]
+            low = min(w for _, w in series)
+            self.assertAlmostEqual(1 - low / self.data["rest"], drop, places=4)
+            self.assertGreater(series[-1][1], low)
+
+    def test_page_embeds_data(self):
+        html = ab.build()
+        self.assertNotIn("__DATA__", html)
+        blob = re.search(r"const DATA=(\{.*?\});\n", html, re.DOTALL).group(1)
+        self.assertEqual(json.loads(blob)["d"], self.data["d"])
+        self.assertIn("<title>Boomerang cycle status</title>", html)
+
+
+if __name__ == "__main__":
+    unittest.main()
