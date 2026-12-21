@@ -1,3 +1,4 @@
+import itertools
 import json
 import math
 import re
@@ -51,6 +52,19 @@ class AnimateBoomerangTest(unittest.TestCase):
             self.assertAlmostEqual(1 - throat["min"] / rest, drop, places=4)
             self.assertGreater(throat["maxAfter"], rest)
             self.assertEqual(throat["rows"][-1][0], 25.0)
+
+    def test_plotted_series_reach_reported_minima(self):
+        for key in ("N", "D"):
+            throat = self.data["throat"][key]
+            rows = throat["rows"]
+            low = min(rows, key=lambda r: r[1])
+            self.assertAlmostEqual(low[1], throat["min"], places=7)
+            self.assertAlmostEqual(low[0], throat["minTime"], places=9)
+            # One row per 0.01 output, so every archived time is selectable.
+            self.assertEqual(len(rows), 2501)
+            self.assertTrue(
+                all(abs(b[0] - a[0] - 0.01) < 1e-9 for a, b in itertools.pairwise(rows))
+            )
 
     def test_page_embeds_data(self):
         html = ab.build()

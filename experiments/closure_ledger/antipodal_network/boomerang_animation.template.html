@@ -107,7 +107,8 @@ footer code{font-size:13px}
 <div class="card optic">
 <h3>On the shortcut arm</h3>
 <div class="sub" id="armsub"></div>
-<svg id="arm" viewBox="0 0 400 120" role="img" aria-label="Zoomed view of the arm with both ports and the packet"></svg>
+<svg id="arm" viewBox="0 0 400 112" role="img" aria-label="Zoomed view of the arm with both ports and the packet"></svg>
+<div class="erow"><span id="armmsg"></span><span id="armscale"></span></div>
 <div class="erow"><span>Packet momentum <b id="kval"></b></span><span id="kgain"></span></div>
 <div class="ebar"><div id="ebar"></div></div>
 </div>
@@ -127,7 +128,7 @@ footer code{font-size:13px}
 <div class="neck card"><svg id="nN" viewBox="0 0 400 425" role="img" aria-label="Free scalar waist"></svg></div>
 <div class="neck card"><svg id="nD" viewBox="0 0 400 425" role="img" aria-label="Fixed scalar waist"></svg></div>
 </div>
-<div class="ctl"><button id="tplay" type="button">Pause throat</button><input id="tscrub" type="range" min="0" max="500" value="0" aria-label="Throat time"><span class="readout" id="tclock"></span></div>
+<div class="ctl"><button id="tplay" type="button">Pause throat</button><input id="tscrub" type="range" min="0" max="1" value="0" aria-label="Throat time"><span class="readout" id="tclock"></span></div>
 <div class="tw"><table id="cmp"></table></div>
 <div class="facts" id="facts"></div>
 </div></section>
@@ -207,8 +208,6 @@ const iA=A_("g",{}), iB=A_("g",{});
 for(const[g,c,l]of[[iA,"var(--ring)","A"],[iB,"var(--accent)","B"]]){mk("line",{x1:0,x2:0,y1:44,y2:80,stroke:c,"stroke-width":4},g);mk("text",{x:0,y:36,"text-anchor":"middle","font-size":15,"font-weight":700,fill:"var(--ink)"},g).textContent=l;g.arr=mk("path",{fill:c},g)}
 const iP=A_("circle",{r:8,cy:62,fill:"var(--accent)"});
 const iPa=A_("path",{fill:"var(--accent)"});
-const iScale=A_("text",{x:380,y:110,"text-anchor":"end","font-size":13,fill:"var(--soft)"});
-const iMsg=A_("text",{x:200,y:104,"text-anchor":"middle","font-size":14,fill:"var(--soft)"});
 let win=null;
 function arrow(dir,x,y,len){if(!dir)return"";const s=Math.sign(dir),tip=x+s*len;return`M${x} ${y-3}L${tip-s*7} ${y-3}L${tip-s*7} ${y-8}L${tip} ${y}L${tip-s*7} ${y+8}L${tip-s*7} ${y+3}L${x} ${y+3}Z`}
 function drawArm(h,i,y){
@@ -218,14 +217,14 @@ const ref=y==null?yA:y; yA=ref+wrap(yA-ref); yB=ref+wrap(yB-ref);
 const pts=[yA,yB].concat(y==null?[]:[y]);
 let lo=Math.min(...pts),hi=Math.max(...pts),span=Math.max(hi-lo,0.006);
 const tgt={c:(lo+hi)/2,w:span*1.5};
-win=win&&Math.abs(win.c-tgt.c)<1?{c:win.c+0.25*(tgt.c-win.c),w:win.w*Math.pow(tgt.w/win.w,0.25)}:tgt;
+if(win&&Math.abs(win.c-tgt.c)<1){win={c:win.c+0.25*(tgt.c-win.c),w:win.w*Math.pow(tgt.w/win.w,0.25)};const need=2*Math.max(...pts.map(v=>Math.abs(v-win.c)))/0.9;if(need>win.w)win.w=need}else win=tgt;
 const X=v=>200+360*(v-win.c)/win.w;
 const vA=velAt(h,1), vB=velAt(h,2);
 iA.setAttribute("transform",`translate(${X(yA).toFixed(1)},0)`);iB.setAttribute("transform",`translate(${X(yB).toFixed(1)},0)`);
-iA.arr.setAttribute("d",arrow(vA,0,92,8+22*Math.abs(vA)));iB.arr.setAttribute("d",arrow(vB,0,92,8+22*Math.abs(vB)));
-if(y!=null){const k=E[i].k;iP.setAttribute("cx",X(y).toFixed(1));iP.setAttribute("r",6+8*Math.sqrt(Math.abs(k)/0.025));iPa.setAttribute("d",arrow(k,X(y),62,30));iMsg.textContent=""}
-else{iP.setAttribute("r",0);iPa.setAttribute("d","");iMsg.textContent=h>E[2].eta&&h<E[4].eta?"No packet: the energy sits in A's upper level":"No packet on the arm"}
-iScale.textContent=`window ${win.w<0.1?win.w.toFixed(3):win.w.toFixed(2)} rad`;
+iA.arr.setAttribute("d",arrow(vA,0,88,8+22*Math.abs(vA)));iB.arr.setAttribute("d",arrow(vB,0,102,8+22*Math.abs(vB)));
+if(y!=null){const k=E[i].k;iP.setAttribute("cx",X(y).toFixed(1));iP.setAttribute("r",6+8*Math.sqrt(Math.abs(k)/0.025));iPa.setAttribute("d",arrow(k,X(y),62,30));$("armmsg").textContent=i===2||i===5?"Reflected":"In flight"}
+else{iP.setAttribute("r",0);iPa.setAttribute("d","");$("armmsg").textContent=h>=E[3].eta&&h<E[4].eta?"No packet: the energy sits in A's upper level":"No packet on the arm"}
+$("armscale").textContent=`window ${win.w<0.1?win.w.toFixed(3):win.w.toFixed(2)} rad`;
 $("armsub").textContent=(conj?"Conjugate arm":"First arm")+`: ports at y_A = χ_A${conj?" + d":""}, y_B = χ_B${conj?"":" + d"}. Arrows show port velocity. The window zooms to keep both ports in view.`;
 const k=y==null?0:E[i].k;
 $("kval").textContent=k?(k>0?"+":"−")+Math.abs(k).toFixed(5):"0";
@@ -267,7 +266,7 @@ $("scrub").oninput=ev=>{p=T*ev.target.value/1000;draw()};
 $("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play";if(playing&&p>=T)p=0};
 $("play").textContent=playing?"Pause":"Play";
 // throat
-const TH=DATA.throat, AX=DATA.axisym, REST=DATA.rest, TMAX=TH.N.rows[TH.N.rows.length-1][0], EX=4;
+const TH=DATA.throat, NR=TH.N.rows.length, AX=DATA.axisym, REST=DATA.rest, TMAX=TH.N.rows[TH.N.rows.length-1][0], EX=4;
 const pct=x=>(100*x).toFixed(2)+"%";
 $("throatHead").textContent=`The resolved throat contracts ${(100*(1-TH.N.min/REST)).toFixed(1)}% and still rebounds`;
 const neck={};
@@ -291,7 +290,7 @@ g("text",{x:X(r.minTime)+8,y:Y(r.min)+4,"font-size":13,fill:"var(--ink)"}).textC
 const cur=g("circle",{r:6,fill:c,stroke:"var(--panel)","stroke-width":2});
 neck[k]={shape,wt,cur,X,Y,r};
 }
-function drawThroat(tt){for(const k of["N","D"]){const n=neck[k],c0=lerp(n.r.rows,tt,2),c2=lerp(n.r.rows,tt,3),m=lerp(n.r.rows,tt,1);let d="";for(let j=0;j<=72;j++){const ph=2*Math.PI*j/72,rad=95*(1+EX*((c0+c2*Math.cos(2*ph))/REST-1));d+=(j?"L":"M")+(200+rad*Math.cos(ph)).toFixed(1)+" "+(158-rad*Math.sin(ph)).toFixed(1)}n.shape.setAttribute("d",d+"Z");n.wt.textContent=`waist mean ${c0.toFixed(4)}, winding two ${c2>=0?"+":"−"}${Math.abs(c2).toFixed(4)}`;n.cur.setAttribute("cx",n.X(tt));n.cur.setAttribute("cy",n.Y(m))}$("tclock").textContent=`t = ${tt.toFixed(2)}`;$("tscrub").value=Math.round(500*tt/TMAX)}
+function drawThroat(tt){for(const k of["N","D"]){const n=neck[k],c0=lerp(n.r.rows,tt,2),c2=lerp(n.r.rows,tt,3),m=lerp(n.r.rows,tt,1);let d="";for(let j=0;j<=72;j++){const ph=2*Math.PI*j/72,rad=95*(1+EX*((c0+c2*Math.cos(2*ph))/REST-1));d+=(j?"L":"M")+(200+rad*Math.cos(ph)).toFixed(1)+" "+(158-rad*Math.sin(ph)).toFixed(1)}n.shape.setAttribute("d",d+"Z");n.wt.textContent=`waist mean ${c0.toFixed(4)}, winding two ${c2>=0?"+":"−"}${Math.abs(c2).toFixed(4)}`;n.cur.setAttribute("cx",n.X(tt));n.cur.setAttribute("cy",n.Y(m))}$("tclock").textContent=`t = ${tt.toFixed(2)}`;$("tscrub").value=Math.round((NR-1)*tt/TMAX)}
 const minAx=k=>AX[k].reduce((m,x)=>x[1]<m[1]?x:m,AX[k][0]);
 const cmp=[["Observable","N, #408","N, #413","D, #408","D, #413"],
 ["Minimum radius",f3(minAx("N")[1]),TH.N.min.toFixed(5),f3(minAx("D")[1]),TH.D.min.toFixed(5)],
@@ -306,7 +305,8 @@ const FACTS=[
 ["No pinch-off","observed during the accepted evolution intervals; only the square-root law stays causal (#410). Spatial convergence remains open.","k"]];
 $("facts").innerHTML=FACTS.map(([n,l,c])=>`<div class="fact"><div class="n ${c}">${esc(n)}</div>${esc(l)}</div>`).join("");
 let tt=0, tplay=playing;
-$("tscrub").oninput=ev=>{tt=TMAX*ev.target.value/500;drawThroat(tt)};
+$("tscrub").max=NR-1;
+$("tscrub").oninput=ev=>{tt=TH.N.rows[+ev.target.value][0];drawThroat(tt)};
 $("tplay").onclick=()=>{tplay=!tplay;$("tplay").textContent=tplay?"Pause throat":"Play throat";if(tplay&&tt>=TMAX)tt=0};
 $("tplay").textContent=tplay?"Pause throat":"Play throat";
 function tick(ts){const dt=last==null?0:Math.min(0.1,(ts-last)/1000);last=ts;

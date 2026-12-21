@@ -221,8 +221,8 @@ def archived_minimum(sector: str) -> float:
     raise KeyError(sector)
 
 
-def resolved(tag: str, stride: int = 5) -> dict:
-    """#413 replay history at every fifth output (spacing 0.05)."""
+def resolved(tag: str) -> dict:
+    """#413 replay history at every output (spacing 0.01)."""
     with open(REPLAY / f"throat_{tag}.csv", newline="") as f:
         rows = [{k: float(v) for k, v in r.items()} for r in csv.DictReader(f)]
     low = min(rows, key=lambda r: r["min_r"])
@@ -230,7 +230,7 @@ def resolved(tag: str, stride: int = 5) -> dict:
     return {
         "rows": [
             [round(r[k], 7) for k in ("time", "min_r", "waist_mean", "waist_2")]
-            for r in rows[::stride]
+            for r in rows
         ],
         "min": low["min_r"],
         "minTime": low["time"],
