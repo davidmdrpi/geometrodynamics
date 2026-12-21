@@ -13,7 +13,7 @@ rotation, CPT, and the throat Dirac spinor).
 All BAM "5"s trace to k_5 = D_bulk:
   - f(r) = 1 − (rs/r)²            metric power D−3 = 2
   - l(l+2) centrifugal             S³ Casimir l(l+D−3)
-  - 3·rs²/r⁴ throat curvature      coefficient D−2
+  - 3/4 and 9/4 curvature terms   n(n−2)/4 and n²/4, n = D−2
   - β_lepton = k_5²·(2π) = 50π     (#71, quadratic face)
   - #generations = (k_5+1)/2 = 3   (#72, linear face)
   - ε = 7π/(100·k_5⁴)              (hbar_origin, k_5⁴ denominator)
@@ -40,12 +40,13 @@ Tests:
 
 from __future__ import annotations
 
-import inspect
 import json
 import math
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
+
+import numpy as np
 
 from geometrodynamics.tangherlini.radial import V_tangherlini
 
@@ -116,38 +117,46 @@ def test_T2_k5_equals_D_bulk() -> dict:
 # ---------------------------------------------------------------------------
 
 def test_T3_tangherlini_D5_features() -> dict:
-    """Every BAM Tangherlini structure traces to D = 5:
-      - metric power D − 3 = 2: f(r) = 1 − (rs/r)²
-      - centrifugal coefficient (S³ Casimir) D − 3 = 2: l(l+2)
-      - throat curvature coefficient D − 2 = 3: 3·rs²/r⁴
+    """Every BAM Tangherlini structure traces to D = 5 through n = D − 2 = 3:
+      - metric power n − 1 = 2: f(r) = 1 − (rs/r)²
+      - centrifugal term (S³ Casimir) l(l + n − 1) = l(l+2)
+      - scalar curvature terms n(n−2)/4 = 3/4 and n²/4 = 9/4:
+        V/f = [l(l+2) + 3/4]/r² + (9/4)·rs²/r⁴
       - k_5⁴ in ε denominator: 100·5⁴ = 100·625 (hbar_origin).
-    Verify against V_tangherlini source."""
-    src = inspect.getsource(V_tangherlini)
-    has_metric_squared = '(rs / r) ** 2' in src
-    has_centrifugal_l_lp2 = 'l + 2' in src
-    has_throat_curv_3 = '3.0 * rs ** 2' in src
-    metric_power = D_BULK - 3
-    centrifugal_offset = D_BULK - 3
-    throat_curv_coef = D_BULK - 2
+    Checked on the values of V_tangherlini, not on its source text. Before
+    PR #271 the operator carried 3·rs²/r⁴ and no 3/4 term, and this test
+    matched that text."""
+    n = D_BULK - 2
+    r = np.linspace(1.01, 5.0, 200)
+    f = 1.0 - 1.0 / r ** (n - 1)
+    centrifugal, flat, throat = n - 1, n * (n - 2) / 4.0, n ** 2 / 4.0
+
+    def expected(ell, dim):
+        A = 1.0 - 1.0 / r ** (dim - 1)
+        return A * ((ell * (ell + dim - 1) + dim * (dim - 2) / 4.0) / r ** 2
+                    + (dim ** 2 / 4.0) / r ** (dim + 1))
+
+    worst = max(float(np.max(np.abs(V_tangherlini(r, ell, 1.0) - expected(ell, n))))
+                for ell in range(6))
+    others = min(float(np.max(np.abs(V_tangherlini(r, 1, 1.0) - expected(1, dim))))
+                 for dim in (n - 1, n + 1))
     return {
         'name': 'T3_tangherlini_D5_features',
         'description': (
             "All four Tangherlini-D=5 features in V_tangherlini: metric "
             "power D−3=2 (f(r)=1−(rs/r)²), centrifugal l(l+D−3)=l(l+2), "
-            "throat curvature (D−2)=3·rs²/r⁴, ε's k_5⁴=625 denominator. "
-            "All trace to D = 5."
+            "scalar curvature terms 3/4 and 9/4, and ε's k_5⁴=625 "
+            "denominator. All trace to D = 5; D = 4 and D = 6 do not fit."
         ),
-        'metric_power_D_minus_3': metric_power,
-        'metric_squared_in_source': has_metric_squared,
-        'centrifugal_offset_D_minus_3': centrifugal_offset,
-        'centrifugal_l_lp2_in_source': has_centrifugal_l_lp2,
-        'throat_curvature_coefficient_D_minus_2': throat_curv_coef,
-        'throat_curv_3_rs_squared_in_source': has_throat_curv_3,
+        'metric_power_D_minus_3': D_BULK - 3,
+        'centrifugal_offset_D_minus_3': centrifugal,
+        'flat_coefficient': flat,
+        'throat_curvature_coefficient': throat,
+        'worst_deviation_at_D5': worst,
+        'smallest_deviation_at_D4_or_D6': others,
         'epsilon_k5_to_4_denominator': K_5 ** 4,
-        'pass': (has_metric_squared and has_centrifugal_l_lp2
-                 and has_throat_curv_3
-                 and metric_power == 2 and centrifugal_offset == 2
-                 and throat_curv_coef == 3),
+        'pass': bool(worst < 1e-12 and others > 1e-2
+                     and centrifugal == 2 and flat == 0.75 and throat == 2.25),
     }
 
 
@@ -237,7 +246,7 @@ def test_T6_structural_chain() -> dict:
         ('β_lepton = k_5²·(2π) = 50π', 'lepton β coupling (#71)'),
         ('#generations = (k_5+1)/2 = 3', 'lepton generation count (#72)'),
         ('ε = 7π/(100·k_5⁴)', 'inner cutoff (hbar_origin)'),
-        ('V_tangherlini (rs/r)², l(l+2), 3·rs²/r⁴', 'bulk metric/centrifugal/curvature'),
+        ('V_tangherlini (rs/r)², l(l+2), 3/4 and 9/4', 'bulk metric/centrifugal/curvature'),
     ]
     return {
         'name': 'T6_structural_chain',
@@ -336,8 +345,8 @@ def run_probe() -> dict:
             'TANGHERLINI-D=5 STRUCTURE. Every BAM Tangherlini feature in '
             'V_tangherlini traces to D = 5: the squared metric '
             'f(r) = 1 − (rs/r)² (power D−3 = 2), the centrifugal '
-            'l(l+2) (S³ Casimir l(l+D−3)), the throat curvature 3·rs²/r⁴ '
-            '(coefficient D−2 = 3), and the k_5⁴ = 625 denominator of '
+            'l(l+2) (S³ Casimir l(l+D−3)), the scalar curvature terms '
+            '3/4 and 9/4 (n(n−2)/4 and n²/4 with n = D−2 = 3), and the k_5⁴ = 625 denominator of '
             'ε = 7π/(100·k_5⁴).\n\n'
             'D=5 MINIMALITY. Tangherlini in D dimensions has '
             'f(r) = 1 − (rs/r)^(D−3): D=4 (Schwarzschild) gives the linear '
@@ -442,19 +451,20 @@ def render_markdown(s: dict) -> str:
     t3 = s['tests'][2]
     L.append('## T3: All four Tangherlini-D=5 features in `V_tangherlini`')
     L.append('')
-    L.append('| feature | from D = 5 | matches source |')
-    L.append('|---|---|:---:|')
+    L.append('| feature | from D = 5 |')
+    L.append('|---|---|')
     L.append(f"| `f(r) = 1 − (rs/r)²` | metric power D−3 = "
-             f"{t3['metric_power_D_minus_3']} | {t3['metric_squared_in_source']} |")
+             f"{t3['metric_power_D_minus_3']} |")
     L.append(f"| `l(l+2)` centrifugal | S³ Casimir `l(l+D−3)` (offset = "
-             f"{t3['centrifugal_offset_D_minus_3']}) | "
-             f"{t3['centrifugal_l_lp2_in_source']} |")
-    L.append(f"| `3·rs²/r⁴` throat curvature | coefficient D−2 = "
-             f"{t3['throat_curvature_coefficient_D_minus_2']} | "
-             f"{t3['throat_curv_3_rs_squared_in_source']} |")
+             f"{t3['centrifugal_offset_D_minus_3']}) |")
+    L.append(f"| scalar curvature terms | `n(n−2)/4` = {t3['flat_coefficient']}, "
+             f"`n²/4` = {t3['throat_curvature_coefficient']}, n = D−2 |")
     L.append(f"| ε denominator `100·k_5⁴` | `k_5⁴` = "
-             f"{t3['epsilon_k5_to_4_denominator']} | "
-             f"(via hbar_origin) |")
+             f"{t3['epsilon_k5_to_4_denominator']} (via hbar_origin) |")
+    L.append('')
+    L.append(f"Largest deviation from the D = 5 form: "
+             f"{t3['worst_deviation_at_D5']:.1e}; smallest from D = 4 or 6: "
+             f"{t3['smallest_deviation_at_D4_or_D6']:.2f}.")
     L.append('')
 
     # T4 minimal squared

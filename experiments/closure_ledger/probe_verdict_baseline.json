@@ -1,0 +1,2299 @@
+{
+ "note": "Verdict signatures for probes that no test names. Compared by scripts/check_probe_verdicts.py. Failing checks listed here are known failures, recorded so that a change is visible; they are not passes. Timed-out probes from the December 2026 audit are listed under 'not_covered'.",
+ "not_covered": [
+  "alice_exchange_probe",
+  "backreaction_probe",
+  "klein_splitting_law_probe",
+  "mouth_kick_probe"
+ ],
+ "probes": {
+  "R_outer_self_consistency_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "adiabatic_exchange_holonomy_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ADIABATIC_TWO_THROAT_EXCHANGE_HOLONOMY_MEASURES_THE_PIN_MINUS_SIGN_MINUS_ONE_ALONG_THE_SWAP_PATH"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "admissible_correlation_tables_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "aharonov_bohm_hopf_fibre_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "alice_vcurve_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "alpha_G_ledger_classification_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "G_IS_ANCHOR_ALPHA_IS_UNIVERSAL_RESIDUAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "alpha_normalization_ledger_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ALPHA_NORMALIZATION_LEDGER_CHARGE_QUANTUM_AND_2PI_MEASURE_DERIVED_VALUE_ONE_RESIDUAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "alpha_protected_boundary_invariant_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ALPHA_CHARGE_QUANTUM_AND_LOOP_MEASURE_ARE_PROTECTED_BOUNDARY_INVARIANTS_NOT_TUNING_THE_VALUE_REMAINS_RESIDUAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "antipodal_focusing_threshold_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ANTIPODAL_FOCUS_EXACT_AT_PI_R_CAUSTIC_TRIGGERS_NUCLEATION_AT_2MEC2"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "antipodal_horizon_exchange_kernel_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ANTIPODAL_HORIZON_EXCHANGE_KERNEL_UNITARY_RECIPROCAL_PARITY_GRADED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "antipodal_kernel_one_loop_self_energy_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ANTIPODAL_KERNEL_ONE_LOOP_SELF_ENERGY_REAL_SHIFT_STABLE_LIGHTEST_MODE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "antipodal_kick_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "antipodal_kick_review_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "antipodal_matter_interaction_synthesis_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ANTIPODAL_MATTER_INTERACTION_SYNTHESIS_Z2_SELECTION_AND_UNITARY_STABILITY"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "antipodal_vs_absorbing_qnm_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ANTIPODAL_THROAT_REAL_UNDAMPED_VS_ABSORBING_COMPLEX_RINGDOWN"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "aps_lepton_partition_index_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "APS_LEPTON_PARTITION_INDEX_FULLY_TOPOLOGICAL_DERIVED_NO_RESIDUAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "aps_quark_partition_index_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "APS_QUARK_PARTITION_INDEX_TOPOLOGICAL_DOUBLING_STABLE_NPART_VALUE_RESIDUAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "areal_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 9,
+   "failing": []
+  },
+  "b_minus_l_tension_ratio_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "B_MINUS_L_TENSION_BRACKETED_BY_CLOSURE_AND_WINDING_ACTIONS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "bam_coulomb_two_throat_hf_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BAM_COULOMB_PHOTON_KERNEL_REPLACES_YUKAWA_STANDIN_LONG_RANGED_DIRECT_TWO_THROAT_HF_PHYSICS_ROBUST"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "bam_exchange_kernel_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PROPAGATOR_FROM_GEOMETRY"
+   ],
+   "checks": 7,
+   "failing": []
+  },
+  "bam_factorized_sector_sum_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BAM_FACTORIZED_SECTOR_SUM_Z_DISCRETE_Z2_TIMES_CONTINUOUS_ETA_GRADED_UV_CANCELS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "bam_sector_phase_ledger_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BAM_SECTOR_PHASE_LEDGER_CONTINUOUS_ETA_TIMES_DISCRETE_Z2_NO_DOUBLE_COUNT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "bam_spinor_spectrum_effective_action_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "baryonic_exotics_classification_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BARYONIC_EXOTICS_LACK_EXOTIC_JP_LIGHT_SECTOR_MOST_CONSTRAINED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "berger_dirac_analytic_ladder_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ANALYTIC_BERGER_DIRAC_ODD_K_LADDER_PROTECTED_WITH_ALL_CROSSINGS_LOCATED_IN_CLOSED_FORM_NO_SPECTRAL_K5_CUTOFF_AT_ANY_LAMBDA"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "berger_r_unification_audit_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "R_UNIFICATION_BREAKS_GLOBAL_CASIMIR_LOCAL_SELFENERGY_MISMATCH"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "beta_lepton_derivation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BETA_LEPTON_DERIVED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "bhabha_moller_interference_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "DIAGONAL_FAILS_TOO"
+   ],
+   "checks": 8,
+   "failing": [
+    "T4_construction_I_positive_sum",
+    "T5_construction_II_fermi_sign",
+    "T6_construction_III_compton_vertex"
+   ]
+  },
+  "born_rule_equivariance_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PSI_SQUARED_IS_THE_UNIQUE_EQUIVARIANT_DENSITY_OF_THE_BAM_TRANSPORT_FLOW_BORN_RULE_AT_DBB_GRADE_CONDITIONAL_ON_GUIDANCE_AND_EQUILIBRIUM"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "boundary_compliance_bulk_geometry_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "COMPLIANCE_IS_CHARGELESS_THROAT_HEALING_LENGTH_CHAIN_CLOSED_TO_OOM"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "boundary_stress_chi_n_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CHI_N_DERIVED_BOUNDARY_STRESS_INSUFFICIENT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "branch_coupling_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_TRANSFER_IS_SOLVED_FOR_AND_THE_PRIMITIVE_IS_A_PAIR"
+   ],
+   "checks": 11,
+   "failing": []
+  },
+  "brane_tension_tuning_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BRANE_TUNING_DERIVED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "breit_wheeler_cross_process_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PROCESS_GENERAL_UNDER_CROSSING"
+   ],
+   "checks": 5,
+   "failing": []
+  },
+  "bridge_dressing_network_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_TWO_MOUTH_PORT_YIELDS_A_CLOSED_FORM_UNIVERSAL_ZJ1_EQUALS_3J2_THE_INTERIOR_DEPTH_STEPS_IT_TO_PI_OVER_2_THE_ELECTRON_MODE_IS_TRANSIT_PROTECTED_AS_ALPHA_TO_THE_4_AND_THE_DRESSING_IS_EXACTLY_PERTURBATIVE"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "bridge_surgery_swapping_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ENTANGLEMENT_SWAPPING_IS_BRIDGE_SURGERY_THE_JUNCTION_HOLONOMY_IS_THE_BELL_OUTCOME_LOCAL_ANNIHILATION_LINKS_NEVER_CONUCLEATED_THROATS_MONOGAMY_IS_THE_MATCHING"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "bulk_aps_spin_structure_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "bulk_boundary_interaction_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BULK_BOUNDARY_FORMULATED"
+   ],
+   "checks": 7,
+   "failing": []
+  },
+  "bulk_scale_k_rs_audit_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BULK_SCALE_K_RS_TWO_SIDED_BRACKET_SPECTRUM_BOUND_VALUE_RESIDUAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "bulk_scale_ledger_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BULK_SCALE_LEDGER_ONE_BOUNDED_ADS_RATIO_DELTAR_IS_SCALE_MODULUS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "channel_dominant_saddle_derivation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CHANNEL_DOMINANT_SADDLE_DERIVED_MOUTH_CONVERSION_COUNTERFACTUAL_FLIPS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "charge_conjugation_swap_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "C_IS_INNER_OUTER_SWAP"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "charge_form_factor_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CHARGE_FORM_FACTOR_FINITE_Q_WARD_ANCHORED_GEOMETRIC_CHARGE_RADIUS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "charge_non_renormalization_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CHARGE_NON_RENORMALIZATION_Z1_EQ_Z2_DRESSED_CHARGE_EXACT_UNIVERSAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "circle_slice_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_SEAM_IS_CROSSED_IN_PAIRS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "ckm_intra_channel_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CKM_SMALL_HIERARCHICAL_INTRA_CHANNEL_VCB_10PCT_ZERO_NEW_INPUTS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "classical_born_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "closed_orbit_radial_action_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "closure_current_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "closure_cycle_action_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "closure_measurement_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "coherent_recoil_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "cohesive_tension_derivation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "COHESIVE_TENSION_DERIVED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "color_algebra_shell_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "COLOR_ALGEBRA_SU2_Z2_BAM_NATIVE_MASS_HIERARCHY_OPEN"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "combined_matter_sector_aps_ledger_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "COMBINED_MATTER_SECTOR_APS_LEDGER_LEPTON_DERIVED_QUARK_ONE_RESIDUAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "composed_hamiltonian_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "compton_amplitude_structure_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PARTIAL_MATCH"
+   ],
+   "checks": 4,
+   "failing": [
+    "T2_thomson_angular",
+    "T3_ansatz_sensitivity",
+    "T4_photon_factor"
+   ]
+  },
+  "compton_antipodal_kinematics_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 4,
+   "failing": []
+  },
+  "compton_bridge_feasibility_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "compton_coefficient_origin_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "MULTIPLE_PLAUSIBLE"
+   ],
+   "checks": 5,
+   "failing": []
+  },
+  "compton_dimensional_scaling_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "FALSIFIES_C"
+   ],
+   "checks": 5,
+   "failing": []
+  },
+  "compton_edge_capstone_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "RELEASE_II_GREEN_THE_ENTANGLED_SECTOR_CLOSED_OPERATIONALLY_THE_MASS_LADDER_ON_THE_ALPHA_ANCHOR_THE_O1_CONFINED_TO_THE_COMPTON_EDGE_OF_THE_NATURAL_DOMAIN"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "compton_eps2_extension_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CLOSED_WITH_EXTENDED_FAMILY"
+   ],
+   "checks": 7,
+   "failing": []
+  },
+  "compton_finite_energy_kn_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PARTIAL_MATCH_O1_THOMSON_ONLY"
+   ],
+   "checks": 5,
+   "failing": []
+  },
+  "compton_photon_structure_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "FULL_MATCH"
+   ],
+   "checks": 5,
+   "failing": []
+  },
+  "compton_transactional_propagator_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "FEYNMAN_PROPAGATOR_FROM_COMPLETE_HISTORIES_THE_TWO_ORDERINGS_ARE_OFFER_AND_CONFIRMATION_THE_COHERENT_PHASE_FORCED_BY_THE_FROZEN_BULK"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "compton_vertex_derivation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CLEAN_DERIVATION"
+   ],
+   "checks": 5,
+   "failing": []
+  },
+  "compton_vertex_resummation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "EXACT_RESUMMATION"
+   ],
+   "checks": 6,
+   "failing": []
+  },
+  "compton_vertex_structure_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PARTIAL_CLOSURE_50PCT"
+   ],
+   "checks": 6,
+   "failing": [
+    "T2_family_A_eps_dot_k_sweep"
+   ]
+  },
+  "conditioning_variable_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "configuration_space_emergence_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CONFIGURATION_SPACE_EMERGES_FROM_THE_BRIDGE_SCHMIDT_WEIGHTS_ARE_BRIDGE_MODE_AMPLITUDES_CHSH_2_WITHOUT_2SQRT2_WITH_CLASSICAL_ER_EPR_QUANTITATIVE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "congruence_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_CAUSTIC_IS_A_PASSAGE"
+   ],
+   "checks": 11,
+   "failing": []
+  },
+  "cosmological_sigma_mnu_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SIGMA_MNU_AT_NORMAL_ORDERING_FLOOR_60MEV"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "coupled_5d_ekg_weld_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_WELD_IS_DERIVED_AND_IT_REFUTES_SELF_SOURCING_THE_COUPLED_5D_EKG_LOCKS_RS_OMEGA_INTO_1P5_TO_2P8_NEVER_ALPHA_THE_THROAT_IS_PRIMORDIAL_AND_THE_CRITICAL_MASS_MARGINALITY_IS_MEASURED"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "coupled_5d_soliton_solve_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "WEAK_FIELD_COUPLED_SOLVE_OVERPREDICTS_M_E_BY_15X_GAP_NOT_CLOSABLE_IN_WEAK_FIELD_THE_NR_CORE_CONTRACTION_13_TO_45X_IS_THE_TARGET"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "coupled_mouth_throat_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "cp_majorana_phase_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CP_GENERIC_MAJORANA_PHASES_EXIST_VALUES_ANARCHIC"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "cpt_assembly_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CPT_ASSEMBLED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "cpt_dirac_operator_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CPT_OPERATOR_CONSTRUCTED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "cross_channel_pmns_overlap_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PMNS_ANARCHIC_CROSS_COORDINATE_CKM_ALIGNED_INTRA_COORDINATE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "cubic_vertex_ledger_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CUBIC_VERTEX_LEDGER_ANTIPODAL_PARITY_SELECTION_GEOMETRIC_SHAPE_COUPLING_INPUT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "deformable_boundary_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "delta_r_scale_modulus_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "DELTA_R_INVARIANT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "detector_algebra_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "detprime_dtau_eta_invariant_phase_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "DETPRIME_DTAU_PHASE_ETA_INVARIANT_FRAMEWORK_BAM_SECTORS_ETA_ZERO"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "diff_s1_first_order_ghost_audit_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BAM_LOOP_MEASURE_GHOST_FIRST_ORDER_DETPRIME_P_EQUALS_L_NET_dL_OVER_L"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "diff_s1_ghost_determinant_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "DIFF_S1_FP_GHOST_DET_IS_SQRT_DETPTP_EQUALS_L_ANOMALY_FREE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "dirac_tower_mass_ladder_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ELECTRON_LEVEL_REBUILT_ON_THE_INDEX_PROTECTED_ZERO_MODE_FINE_TUNING_REMOVED_HIERARCHY_REMAINS_DYNAMICAL_AND_NATURAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "dirac_trace_geometry_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "DIAGONALS_DERIVED_INTERFERENCE_MAGNITUDE_OK"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "directional_flash_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "discrete_invariant_survival_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "DISCRETE_WINDING_INVARIANT_SURVIVES_CONTINUOUS_EVOLUTION_ON_THE_SOLITON_WHILE_Q_NONZERO"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "dynamic_phase_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "dynamic_two_throat_exchange_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "DYNAMIC_TWO_THROAT_EXCHANGE_RECOVERS_THE_ADIABATIC_MINUS_ONE_WITH_NON_ADIABATIC_AND_BACK_REACTION_CORRECTIONS_VANISHING_ADIABATICALLY"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "dynamical_absorber_propagator_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "EPSILON_IS_THE_ABSORBER_RESPONSE_RATE_AND_THE_ANTIPODE_IS_THE_IMPEDANCE_MATCHED_ABSORBER_OF_THE_CLOSED_BULK"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "egb_coupled_radial_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "egb_shell_kinetic_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "eigenhistory_transaction_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "A_FINITE_SOURCE_INCLUSIVE_ENERGY_CONSERVING_SELF_CONSISTENT_WORMHOLE_TRANSACTION_EXISTS_THE_EIGENHISTORY_AMPLITUDE_FIXED_BY_ENERGY_AND_STATE_CLOSURE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "einstein_throat_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "electron_near_zero_naturalness_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ELECTRON_NEAR_ZERO_IS_UNPROTECTED_CANCELLATION_TUNING_IMPORTED_BY_CALIBRATION_NO_STABILIZING_SYMMETRY_FOUND"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "em_form_factor_decomposition_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "EM_FORM_FACTORS_F1_WARD_PINNED_F2_ALPHA_OVER_2PI_RADII_GEOMETRIC_CAPSTONE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "embedded_wave_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ONE_POTENTIAL_CARRIES_SHAPE_AND_SHEAR"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "eps_n_mixing_anarchy_origin_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "EPS_N_FROM_CHANNEL_DOMINANT_ANARCHY_R32_NATURAL_M1_PREDICTED_LIGHT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "epsilon_bulk_compliance_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "EPSILON_BULK_COMPLIANCE_DERIVES_SMALLNESS_PRECISE_VALUE_STAYS_RESIDUAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "er_link_twist_surgery_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "even_k_absence_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "EVEN_K_EXCLUDED_BY_SPIN_STATISTICS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "factor_1054_search_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "field_solve_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_FIELD_REPRODUCES_THE_LEDGER_AND_ADDS_ITS_PHASES"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "field_theoretic_odd_k_ladder_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "FIELD_THEORETIC_ODD_K_LADDER_ABSOLUTELY_PROTECTED_ON_EVERY_BERGER_SPHERE_STRUCTURE_KINEMATIC_HIERARCHY_DYNAMICAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "final_mile_sector_arc_pinhole_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SECTOR_ARC_WEYL_DERIVED_SOFT_DIRECTION_REDUCED_TO_GAMMA_CEILING_VERIFIED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "finite_mouth_topology_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "finite_throat_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_INTERIOR_GIVES_A_DELAY_AND_THE_POINT_MOUTH_IS_UNSTABLE"
+   ],
+   "checks": 10,
+   "failing": []
+  },
+  "five_d_tangherlini_bulk_lift_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "FIVE_D_TANGHERLINI_BULK_LIFT_RICCI_FLAT_VACUUM_CAVITY_REGULAR"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "five_d_tangherlini_throat_horizon_lift_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "FIVE_D_TANGHERLINI_THROAT_HORIZON_REGULAR_ANTIPODAL_BIFURCATION"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "flavor_hierarchy_log_bounce_audit_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "FLAVOR_HIERARCHY_LOG_BOUNCE_GOVERNS_NEUTRINO_SECTOR_FORM_NOT_VALUE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "flavor_phase_addendum_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "FLAVOR_PHASE_ADDENDUM_ALL_KEYSTONES_REVERIFIED_THESIS_CONSOLIDATED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "flavor_sector_synthesis_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "FLAVOR_SECTOR_ASSEMBLED_ONE_INPUT_ONE_KNOB_RETIRED_FIVE_TARGETS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "focal_refocus_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_STRAINS_REFOCUS_ON_A_RING"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "focus_action_admission_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "focus_regularity_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "focus_regularity_review_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "freeze_deck_parity_obstruction_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "gamma_misfit_resolution_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "GAMMA_RESOLVED_FULL_FLAVOR_CP_DATASET_REALIZED_AT_PI_OVER_K5"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "gamma_offset_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "gauge_matter_coupling_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "GAUGE_MATTER_COUPLING_MINIMAL_Z2_SELECTED_CHARGE_CONSERVED_ALPHA_INPUT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "gauge_ward_identity_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "GAUGE_WARD_IDENTITY_CURRENT_CONSERVED_PHOTON_MASSLESS_FROM_ANTIPODAL_MIRROR"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "generation_dependent_eps_n_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "HIERARCHY_SPREAD_DIRECTION_FROM_EPSILON_N_MAGNITUDE_OVERSHOOTS_STAYS_RESIDUAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "generation_spread_pmns_mixing_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PMNS_CROSS_CHANNEL_CKM_INTRA_CHANNEL_SPREAD_FROM_OVERTONE_COUPLING"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "geometric_hamiltonian_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "geometric_throat_arc_synthesis_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "GEOMETRIC_THROAT_ARC_SYNTHESIS_ANTIPODAL_HORIZON_UNIFIED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "geometric_wave_refocusing_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "GEOMETRY_ALONE_ROUTES_THE_WAVE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "geon_statistics_adjudication_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SSC_THEOREM_HYPOTHESES_HOLD_SIGN_IS_FRAMING_DEPENDENT_BARE_GR_SELECTS_BOSE_PIN_MINUS_FRAMING_SELECTS_FERMI"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "geon_statistics_pi1_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "FR_HOMOTOPY_SURVIVES_PIN_MINUS_MOUTH_GEON_FERMI_CONDITIONAL_ON_EXCHANGEABILITY"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "global_regular_5d_embedding_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "GLOBAL_REGULAR_5D_EMBEDDING_EXISTS_BAM_THROAT_IS_EQUATORIAL_TANGHERLINI_SLICE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "glueball_closed_flux_loop_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "GLUEBALL_SCALE_BENCHMARKS_LATTICE_MOBIUS_TOWER_IS_BAM_TOPOLOGY"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "gr_handle_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "guidance_law_from_5d_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "GUIDANCE_LAW_DERIVED_FROM_THE_5D_BULK_THE_CURRENT_IS_THE_FIBER_BIANCHI_COMPONENT_AND_THE_THROAT_RIDES_ITS_TOPOLOGICAL_CHARGE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "gyromagnetic_ratio_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "G_FACTOR_DERIVED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "hamiltonian_source_eigenhistory_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_SOURCE_PHASE_LAW_IS_DERIVED_FROM_A_HAMILTONIAN_THE_EIGENHISTORY_SOLVES_UXX_EQUALS_X_WITH_TOTAL_ENERGY_CLOSURE_AND_ITS_STABILITY_SPECTRUM_IS_MARGINAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "heavy_mobius_baryon_decay_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "HEAVY_MOBIUS_BARYON_TWIST_UNWINDING_HYBRID_SELECTION_RULE_CROSS_FLAVOR_FINDABLE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "heavy_mobius_baryon_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "HEAVY_MOBIUS_BARYON_FLAVOR_INDEPENDENT_GAP_FINDABLE_UNCONSTRAINED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "heavy_mobius_baryon_search_table_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "HEAVY_MOBIUS_BARYON_SEARCH_TABLE_SHARPENED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "history_action_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "history_throat_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "hopf_helicity_transport_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "Q_DERIVED"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "hopf_transport_cp_phase_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "QUARK_CP_FROM_HOPF_TRANSPORT_TRIANGLE_PREDICTED_PI_OVER_K5_CANDIDATE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "hopf_vector_exchange_kernel_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "VECTOR_KERNEL_FROM_HOPF_BUNDLE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "hyperspherical_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 11,
+   "failing": []
+  },
+  "inner_boundary_derivation_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "israel_junction_weyl_split_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THROAT_IS_TIDAL_CHARGE_BULK_WEYL_FORM_NECESSARY_CONDITIONS_MET_5D_PENDING"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "k1_zero_mode_index_mechanism_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "K1_ZERO_MODE_IS_INDEX_PROTECTED_THE_PIN_DIRAC_STRUCTURE_SUPPLIES_THE_MECHANISM_THE_SCALAR_SURROGATE_LACKS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "k5_origin_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "K_5_FROM_BULK_DIMENSION"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "lattice_validation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "LATTICE_VALIDATION_DISCRETE_MATCHES_CONTINUUM"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "lepton_o1_coefficient_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_QUARTER_WAVE_INVARIANT_IS_DERIVED_PI_OVER_2_PLUS_THROAT_SHIFT_AND_THE_ME_OVER_MMU_LANDING_AT_92_TO_96_PERCENT_IS_CONDITIONAL_ON_THE_SOLITON_CAVITY_WELD"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "lepton_o1_identifiability_audit_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "lepton_qcd_ratio_legitimate_search_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "LEPTON_QCD_RATIO_NO_PRINCIPLED_GEOMETRIC_SELECTION_STAYS_UNDERIVED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "majorana_bounce_action_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "MAJORANA_BOUNCE_IS_TORTOISE_LOG_S_OPEN_AS_TENSION_RATIO"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "maslov_dimensional_bridge_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "B4_IRREDUCIBLE"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "master_integral_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "MASTER_INTEGRAL_COMPLETE"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "maxwell_throat_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "mbb_majorana_phase_prediction_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "MBB_FEW_MEV_PHI_ELL_EXACT_INVARIANT_GENERIC_MAJORANA_PHASES"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "measured_fermi_eos_ensemble_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "MEASURED_FERMI_EOS_FROM_PAULI_FILLING_GAMMA_5_3_AND_4_3"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "measurement_sector_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_MEASUREMENT_CHAIN_CLOSES_THE_KK_COUPLING_MAKES_THE_POINTER_FIBER_INTEGRATED_EQUIVARIANCE_MAKES_BORN_OPERATIONAL_CHSH_2SQRT2_FROM_BEABLE_POSITIONS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "minimal_mixing_interaction_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "mobius_exchange_sign_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SIGNS_DERIVED"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "mobius_exotic_sector_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "MOBIUS_FLUX_GIVES_EXOTIC_JPC_OBSERVED_HYBRIDS_MATCH"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "mobius_identification_quantitative_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "mouth_exchange_dynamics_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_MOUTH_EXCHANGE_IS_A_TEXTBOOK_TWO_LEVEL_BEAT_WITH_PERIOD_PI_OVER_DW_ASYMMETRY_LOCALIZES_BY_THE_RABI_LAW_AND_THE_WIDTH_IS_ZERO_UNTIL_A_CHANNEL_OPENS"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "moving_mouth_berry_phase_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "moving_mouth_pairs_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "moving_mouth_review_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "multi_mouth_bridge_ghz_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "GHZ_IS_A_THREE_MOUTH_BRIDGE_MERMIN_4_MEASURED_CHARGED_GHZ_SUPERSELECTION_FORBIDDEN_PAIRWISE_MARGINALS_EMPTY_BRIDGE_VALENCE_IS_THE_ENTANGLEMENT_CLASS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "multi_throat_exchange_kernel_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "MULTI_THROAT_EXCHANGE_KERNEL_FROM_GR_OVERLAP_TIMES_PIN_MINUS_SIGN_ANTISYMMETRIC_FERMI_PRESSURE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "multipole_coupling_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "COUPLING_STARTS_AT_ELL_TWO"
+   ],
+   "checks": 11,
+   "failing": []
+  },
+  "network_cycle_pi1_class_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "neutrino_eps_n_overshoot_bracket_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "NEUTRINO_EPS_N_REQUIRED_PROFILE_PERCENT_BRACKETED_POWER_LAW_EXCLUDED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "neutrino_mev_scale_sharpening_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "NEUTRINO_MEV_PREDICTIONS_SHARPENED_SPECTRUM_PINNED_SIGMA_TESTABLE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "neutrino_quadrant_suppression_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "NEUTRINO_SUPPRESSION_IS_MAJORANA_SEESAW_SCALE_OPEN"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "nonlinear_antipodal_focusing_pde_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CONTINUOUS_REACHES_DISCRETE_SECTOR_ONLY_THROUGH_ANTIPODAL_FOCUSING_SINGULARITY"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "nonlinear_no_signaling_audit_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "NO_SIGNALING_SURVIVES_AUDIT_THE_ONLY_NONLINEAR_CHANNEL_IS_THE_RETARDED_GRAVITATIONAL_FIELD_EQUIVARIANCE_INTACT_EQUILIBRIUM_SIGNAL_LOCALITY_AT_DBB_GRADE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "nonorientable_er_link_z2_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "nonorientable_experimental_note_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "NONORIENTABLE_SECTOR_EXPERIMENTAL_NOTE_COMPILED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "normal_field_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_NORMALS_INTERSECT"
+   ],
+   "checks": 7,
+   "failing": []
+  },
+  "npart_dynamical_hierarchy_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "QUARK_HIERARCHY_DYNAMICAL_N_PART_COMPENSATES"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "null_throat_boundary_conditions_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "NULL_THROAT_BC_ANTIPODAL_L_PARITY_UNITARY_MIRROR"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "odd_k_generation_survival_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ODD_K_GENERATION_SECTOR_SURVIVES_BULK_DEFORMATION_TOPOLOGICALLY_PROTECTED_CHANGES_ONLY_AT_A_TOPOLOGY_CHANGE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "odd_k_ladder_rigidity_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ODD_K_LADDER_FORCED_RIGID_UNIQUE_TO_NON_ORIENTABLE_5D_GEOMETRY"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "odd_k_ladder_spectral_deformation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ODD_K_LADDER_SPECTRUM_DEFORMS_SMOOTHLY_OVER_A_FINITE_BERGER_WINDOW_BUT_THE_MU_E_HIERARCHY_IS_METRIC_FINE_TUNED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "one_surface_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 9,
+   "failing": []
+  },
+  "pair_annihilation_crossing_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "TRIANGLE_CLOSES"
+   ],
+   "checks": 6,
+   "failing": []
+  },
+  "pair_birth_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "pair_creation_cobordism_capstone_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PAIR_CREATION_COBORDISM_CONSTRUCTED_PAULI_CHAIN_COMPLETE_RELEASE_LEDGER_GREEN"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "pair_creation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_SECOND_INTERACTION_MUST_BE_ANTIPODAL"
+   ],
+   "checks": 10,
+   "failing": []
+  },
+  "pair_history_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BRANCH_COMPLETE_AND_STILL_DISCRETE"
+   ],
+   "checks": 14,
+   "failing": []
+  },
+  "pati_salam_throat_shell_bridge_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PATI_SALAM_THROAT_SHELL_Z2_BUILT_FULL_SU4_REQUIRES_EXTENSIONS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "pde_ring_eigenhistory_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_FULL_PDE_EIGENHISTORY_EXISTS_ITS_COMPLETE_MONODROMY_IS_UNIT_CIRCLE_SYMPLECTIC_AND_THE_219_REDUCTION_IS_CONFIRMED_BY_THE_FIELD_ITSELF"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "phase_slip_topology_change_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "TOPOLOGY_CHANGE_OCCURS_ONLY_AT_AMPLITUDE_ZEROS_EACH_ELEMENTARY_SLIP_CHANGES_Q_BY_PLUS_MINUS_ONE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "phi_h_transport_derivation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PHI_H_PI_OVER_K5_DERIVED_TRANSPORT_EXACT_ALTERNATIVES_EXCLUDED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "physical_gate_set_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_GATE_SET_IS_PHYSICAL_THE_BEAT_IS_THE_CLOCK_THE_TWIST_IS_THE_SWITCH_AND_THE_GRAVITATIONAL_DRESSING_IS_THE_KERR_WITH_T_CZ_32X_FASTER_THAN_THE_CLOCK_AT_LEADING_ORDER_IN_A_STRONG_COUPLING"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "physical_throat_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 9,
+   "failing": []
+  },
+  "pin_rp2_fermi_statistics_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PIN_MINUS_ON_RP2_DELIVERS_FERMI_EXCHANGE_SIGN_AND_EOS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "pinhole_origin_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "pmns_angle_extraction_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PMNS_NATURAL_ONE_HIERARCHY_PERMITTED_CHARGED_ROTATION_E_ROW_PROTECTED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "positive_counting_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "pr349_review_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "program_synthesis_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BAM_TWO_ANCHORS_LOCALIZED_RESIDUALS_DERIVED_GEOMETRY_TOPOLOGICAL_PREDICTIONS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "psi_phi_q_soliton_hardening_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PSI_PHI_Q_SOLITON_HARDENED_REAL_TIME_STATIONARY_SMOOTH_CONVERGENT_BRANCH_ROBUST_ATTRACTOR"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "qcd_confinement_cornell_audit_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CONFINEMENT_GEOMETRIC_STRING_BREAK_IS_SCHWINGER_SCALE_IS_QCD_ANCHOR"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "qcd_shell_waveguide_scaffold_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SHELL_WAVEGUIDE_SCAFFOLD_CONSTRUCTED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "quark_beta_boundary_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "quark_beta_decomposition_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "quark_beta_origin_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "quark_cp_phase_calibration_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "QUARK_CP_CALIBRATED_J_CEILING_DECOMPOSES_TRIANGLE_SHAPE_OPEN"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "quark_hierarchy_flavor_puzzle_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "QUARK_HIERARCHY_IS_FLAVOR_PUZZLE_NOT_RG_RUNNING"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "quark_npart_origin_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "N_PART_IS_PHENOMENOLOGICAL_COMPENSATOR"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "quartic_vertex_bounded_interaction_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "QUARTIC_VERTEX_LEDGER_Z2_SELECTION_POSITIVE_OVERLAP_BOUNDED_STABLE_VACUUM"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "quotient_flash_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "radial_reduction_bridge_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "BRIDGE_FACTORIZED"
+   ],
+   "checks": 7,
+   "failing": []
+  },
+  "radion_stabilization_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_HOPF_CHARGE_STABILIZES_THE_RADION_V_EFF_HAS_A_MINIMUM_WITH_ALPHA_STAR_EQUALS_SQRT_5KAPPA_OVER_28_ORDER_ONE_AT_THE_DIRAC_POINT_AND_M_PHI2_EQUALS_35_OVER_12_V_MIN_THE_OBSERVED_ALPHA_NEEDS_KAPPA_3E_MINUS_4_THE_NAMED_OPEN_PROBLEM"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "ratio_832_npart_recycling_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "RATIO_832_RECYCLES_N_PART_NOT_INDEPENDENT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "regularized_center_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 13,
+   "failing": []
+  },
+  "residual_bracket_synthesis_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "INPUT_BUDGET_ONE_ANCHOR_FOUR_RESIDUALS_TWO_BRACKETED_ZERO_NEW_KNOBS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "resistance_disambiguation_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "rigid_soliton_exchange_kernel_hardening_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "RIGID_SOLITON_EXCHANGE_KERNEL_HARDENED_NORMALIZED_OVERLAP_CONVERGED_DIRECT_TERM_CONTROLLED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "ring_and_fold_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_RING_REACHES_BUT_ONLY_A_FOLD_CROSSES"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "ring_caustic_defect_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "WHOLE_RING_FOCUSES_AT_ONE_POINT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "rp3_dirac_eta_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "rp3_spin_lift_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "rp3_spin_structure_on_223_ring_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "s3_maxwell_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "s_bam_loop_measure_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "LOOP_MEASURE_IDENTIFIED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "s_bam_path_integral_measure_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "S_BAM_PATH_INTEGRAL_MEASURE_STRUCTURALLY_DEFINED_ANALYTIC_CORE_OPEN"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "s_bam_vertex_generation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "S_BAM_VERTICES_FROM_ACTION_EXPANSION_Z2_WARD_SELECTION_MEASURE_POSITIVITY"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "scalar_operator_audit_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 8,
+   "failing": []
+  },
+  "scale_bridge_regularization_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "scale_count_anchors_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "M_E_SQRT_SIGMA_NOT_INDEPENDENT_ONE_G_PLUS_UNDERIVED_RATIO"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "seam_scale_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_GLUING_SETS_THE_SCALE_BUT_NOT_THE_TOPOLOGY"
+   ],
+   "checks": 7,
+   "failing": []
+  },
+  "seesaw_scale_nucleation_compliance_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SEESAW_SUPPRESSION_IS_THROAT_ANTITHROAT_TUNNELING_S_OPEN"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "self_consistent_network_loop_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_LOOP_SOLVED_SELF_CONSISTENTLY_G_EFF_DERIVED_COMPLETED_TRANSACTIONS_SIT_ON_THE_THROAT_RESONANCES_AND_THE_NOVIKOV_FIXED_POINT_IS_PASSIVE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "self_consistent_throat_radius_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SELF_CONSISTENT_THROAT_EQUILIBRIUM"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "self_consistent_two_throat_hf_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SELF_CONSISTENT_TWO_THROAT_HF_RELAXATION_CONVERGES_LOWERS_ENERGY_ORBITALS_DEFORM_IN_DIRECT_PLUS_EXCHANGE_FIELD"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "self_gravitating_axisymmetric_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "REAL_SELF_GRAVITY_REPRODUCES_THE_FOCUSING_THRESHOLD_CRITICAL_MASS_SCALES_AS_INVERSE_G"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "self_gravity_driven_order_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SELF_GRAVITY_DRIVES_THROAT_ORDER_ABOVE_A_CRITICAL_CONCENTRATION_NOT_MERELY_BINDING"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "self_gravity_threshold_hardening_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SELF_GRAVITY_THRESHOLD_HARDENED_GRAVITATIONAL_INVERSE_G_TO_1PCT_ENERGY_VALIDATED_CONVERGED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "sensitivity_jacobian_audit_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "JACOBIAN_AUDIT_FORCED_CORE_4_CKM_UNITARITY_MASSES_FITTED_REDUNDANCY_10"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "shell_junction_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "CONNECTED_MEANS_EXOTIC"
+   ],
+   "checks": 11,
+   "failing": []
+  },
+  "shell_mass_ordering_audit_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SHELL_BASIS_STRUCTURALLY_BETTER_N_PART_NOT_YET_RESOLVED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "shell_to_qcd_match_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SHELL_REPRODUCES_QCD_STRUCTURE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "sigma_z_readout_capstone_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_OBJECT_IS_AN_ELLIPTIC_MOUTH_THE_QUADRUPOLE_IS_DERIVED_GEOMETRY_ITS_OCCUPATION_IS_DETECTOR_STRUCTURE_AND_ITS_ORIENTATION_IS_THE_MEASUREMENT_FREEDOM_REDUCED_TO_ONE_U1_LOCATED_AT_THE_MOUTH"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "single_throat_mouth_doublet_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "sn_phenomenology_audit_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PHI_SOURCES_THE_ACTUAL_CONFIGURATION_SN_SIGNATURES_PREDICTED_NULL_BMV_ENTANGLEMENT_PREDICTED_NULL_EXISTING_BOUNDS_UNTOUCHED_TWO_NEAR_TERM_DISCRIMINATORS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "spin2_tidal_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "A_TENSOR_WAVE_CANNOT_SIT_ON_ITS_OWN_FOCUS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "spin_wigner_rotation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SPIN_WIGNER_COVARIANT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "stable_moving_throat_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "MOVING_THROAT_COVARIANT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "strong_field_core_solve_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "COLLAPSE_READING_REFUTED_CRITICAL_SIGMA_OVER_RS_IS_O_FEW_NOT_88_THE_ANCHOR_RELOCATES_TO_THE_EM_CAPPED_PRIMORDIAL_THROAT_C_EQUALS_LN_ONE_OVER_ALPHA_PLUS_O1"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "tangherlini_dynamics_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 7,
+   "failing": []
+  },
+  "tangherlini_fluctuation_determinant_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "TANGHERLINI_FLUCTUATION_DETERMINANT_REGULARIZED_FINITE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "tangherlini_j_quotient_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "J_QUOTIENT_CONSISTENT_BULK_RP3_ORIENTABLE_BRANE_RP2_NON_ORIENTABLE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "tangherlini_omega_m_e_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "tensor_product_emergence_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_2_TO_N_STATE_SPACE_IS_THE_N_QUANTUM_SECTOR_OF_ONE_FIELD_ON_THE_MOUTH_DOUBLET_NETWORK_LOCALITY_MAKES_THE_TENSOR_PRODUCT_LINEARITY_ALONE_CANNOT_ENTANGLE_DETERMINISTICALLY_AND_THE_COMMITTED_QUARTIC_COMPLETES_THE_GATE_SET"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "theta13_residual_alignment_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THETA13_SUPPRESSED_BY_RESIDUAL_NEAREST_NEIGHBOUR_ALIGNMENT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "three_generation_boundary_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THREE_GENERATIONS_PINNED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "three_throat_modes_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THREE_GENERATIONS_FROM_K5"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "throat_action_derivation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ACTIONS_DERIVED"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "throat_antithroat_nucleation_rate_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THROAT_ANTITHROAT_NUCLEATION_REGULAR_CIGAR_LOG_EPSILON_BOUNCE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "throat_apparatus_pointer_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "throat_boundary_condition_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "throat_core_5d_solve_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "FIVE_D_THROAT_CORE_SOLVED_ODD_K_NODE_AT_THE_CROSS_CAP_SUPPRESSION_IS_A_POWER_LAW_IN_THE_SCALE_RATIO_ELECTRON_SENSITIVITY_ONE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "throat_dirac_spinor_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THROAT_DIRAC_DERIVED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "throat_nucleation_caustic_derivation_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "DERIVATION_COMPLETE"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "throat_operator_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SELF_ADJOINTNESS_IS_CONSERVATION_NOT_STABILITY"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "throat_order_field_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THROAT_ORDER_FIELD_INTRODUCED_DEFECTS_ARE_THROATS_UNIFYING_THE_ARC"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "throat_positivity_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_POSITIVE_SECTOR_IS_A_LIGHT_CONE_AT_GAMMA_ZERO"
+   ],
+   "checks": 11,
+   "failing": []
+  },
+  "throat_reflection_phase_formalization_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "throat_reflection_phase_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "throat_shell_mass_operator_unification_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "MASS_OPERATOR_UNIFIED_BOHR_SOMMERFELD"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "throat_spectral_density_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_BANK_RETIRED_THE_SPECTRAL_DENSITY_IS_THE_THROATS_GREYBODY_IR_TRANSPARENT_BY_THE_AREA_THEOREM_UV_BLACK_ABOVE_THE_PHOTON_SPHERE_AND_THE_HORIZON_IS_THE_CONTINUUM"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "throat_thickness_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "throat_to_shell_transition_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THROAT_TO_SHELL_TRANSITION_CONFIRMED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "throat_transport_gauge_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "throat_vertex_loop_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "SCHWINGER_RECONSTRUCTED"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "throat_wkb_uniform_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "topological_discrete_sector_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PROMOTION_SUCCEEDS"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "transfer_kernel_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 14,
+   "failing": []
+  },
+  "transport_resistance_origin_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "tsirelson_ceiling_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "twist_sector_einstein_dirac_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "twist_sector_selection_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "two_mouth_flux_action_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "PADÉ_DERIVED"
+   ],
+   "checks": 7,
+   "failing": []
+  },
+  "two_regions_probe": {
+   "exit": 1,
+   "verdict_class": [],
+   "checks": 0,
+   "failing": []
+  },
+  "two_source_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "STATIC_THROAT_TOMOGRAPHY_MEASURES_THE_MOUTH_MIXING"
+   ],
+   "checks": 13,
+   "failing": []
+  },
+  "two_throat_coulomb_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "COULOMB_REPRODUCED"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "two_throat_hartree_fock_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "TWO_THROAT_HARTREE_FOCK_OVERLAP_NORMALIZED_DIRECT_PLUS_EXCHANGE_FERMION_LOWER_FOR_REPULSIVE_V_ANTISYM_FORBIDDEN_AT_COINCIDENCE"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "two_wave_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_TWO_WAVE_INVARIANT_IS_BRANCH_RESOLVED"
+   ],
+   "checks": 13,
+   "failing": []
+  },
+  "two_wave_slice_probe": {
+   "exit": 0,
+   "verdict_class": [],
+   "checks": 8,
+   "failing": []
+  },
+  "two_way_psi_phi_q_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "TWO_WAY_PSI_PHI_Q_CONVERGES_TO_A_SELF_CONSISTENT_THROAT_SOLITON_BACK_REACTION_REAL"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "v4_library_migration_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "V4_LOCK_MIGRATED_LIBRARY_DEFAULT_OFF_MASSES_INHERITED_NINE_OBSERVABLES"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "v4_relock_realization_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "V4_LOCK_REALIZED_THREE_TARGETED_COUPLINGS_MINIMAL_LAW_NO_GO_PARTITION"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "vacuum_polarization_running_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "VACUUM_POLARIZATION_WARD_MASSLESS_SCREENING_LOG_RUNNING_ALPHA_INPUT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "warped_sphere_geometry_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_SURFACE_ITSELF_CARRIES_THE_WAVE"
+   ],
+   "checks": 7,
+   "failing": []
+  },
+  "wave_constraints_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "NOTHING_MOVES_EARLY_AND_NOTHING_EVER_SETTLES"
+   ],
+   "checks": 9,
+   "failing": []
+  },
+  "winding_shell_quadrant_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "WINDING_SHELL_QUADRANT_IS_LEPTOQUARK_SECTOR"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "wormhole_ledger_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ONE_WAVE_AND_LINEARITY_IS_WHY"
+   ],
+   "checks": 11,
+   "failing": []
+  },
+  "wormhole_network_confirm_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "THE_ADVANCED_HALF_IS_A_FUTURE_DIRECTED_NETWORK_TRAVERSAL_THE_CLOCK_OFFSET_MOUTH_IS_THE_ANALYTIC_CONTINUATION_AND_PHASE_CLOSURE_IS_THE_COHERENCE_CONDITION_NOW_THROUGH_A_TWO_PORT_THROAT"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "z2_graded_sector_sum_convergence_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "Z2_GRADED_SECTOR_SUM_CONVERGES_NONPERTURBATIVELY"
+   ],
+   "checks": 8,
+   "failing": []
+  },
+  "zeronubb_effective_mass_probe": {
+   "exit": 0,
+   "verdict_class": [
+    "ZERONUBB_OCCURS_NORMAL_ORDERING_M_BB_FEW_MEV"
+   ],
+   "checks": 8,
+   "failing": []
+  }
+ }
+}

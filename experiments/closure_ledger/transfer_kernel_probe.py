@@ -320,7 +320,7 @@ def render_markdown(summary: dict) -> str:
     L += ["## K5b — the kernel integrals are converged", "",
           "The sum rule is analytic; these are its numerical check, and the "
           "memory mass is a quoted number so it has to earn its digits.", "",
-          "| knob | setting | `∫K_reg dt` | `∫\|K_reg\| dt` |", "|--|--|--|--|"]
+          "| knob | setting | `∫K_reg dt` | `∫\\|K_reg\\| dt` |", "|--|--|--|--|"]
     for row in conv["by_decay"]:
         L.append(f"| subtraction `a` | `{row['decay']}` | `{row['sum']:+.7f}` | "
                  f"`{row['mass']:.7f}` |")
@@ -345,7 +345,7 @@ def render_markdown(summary: dict) -> str:
     L += ["", "| spread | "
           + " | ".join(f"`{v:.2e}`" for v in late["spread_across_settings"])
           + " |",
-          "| largest \|value\| | "
+          "| largest \\|value\\| | "
           + " | ".join(f"`{v:.2e}`" for v in late["largest_magnitude"]) + " |",
           "",
           "The spread **exceeds** the values and the sign is not stable. "

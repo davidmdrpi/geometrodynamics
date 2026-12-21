@@ -637,7 +637,11 @@ def test_T4_monodromy() -> dict:
 
     ev = np.linalg.eigvals(Mono)
     mods = np.abs(ev)
-    max_dev = float(np.abs(mods - 1).max())
+    # The pair at 1 (energy and phase) is defective, so its eigenvalues are only
+    # resolved to about sqrt(machine epsilon).  It has its own 1e-8 gate below;
+    # the stability gate is on every other mode.
+    order = np.argsort(np.abs(ev - 1))
+    max_dev = float(np.abs(mods - 1)[order[2:]].max())
     det_M = float(np.linalg.det(Mono).real)
 
     # the dx-weighted symplectic form (canonical pairs (u_i, dx pi_i))
@@ -649,8 +653,7 @@ def test_T4_monodromy() -> dict:
     Jw[2 * _N + 1, 2 * _N] = -1.0
     sympl = float(np.abs(Mono.T @ Jw @ Mono - Jw).max())
 
-    idx = np.argsort(np.abs(ev - 1))
-    trivial_dev = float(np.abs(ev[idx[:2]] - 1.0).max())
+    trivial_dev = float(np.abs(ev[order[:2]] - 1.0).max())
 
     ok = (max_dev < 1e-10 and abs(det_M - 1) < 1e-9
           and sympl < 1e-12 and trivial_dev < 1e-8)
