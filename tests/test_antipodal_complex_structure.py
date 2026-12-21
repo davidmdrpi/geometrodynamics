@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 from scipy.integrate import solve_ivp
+from scipy.special import eval_gegenbauer
 
 from geometrodynamics.waves import antipodal_complex_structure as acs
 
@@ -80,11 +81,43 @@ def test_bulk_correlation_has_the_five_dimensional_flat_limit():
 
 
 @pytest.mark.parametrize("n", [3, 4])
-def test_boost_symmetry_leaves_one_fluctuation_scale(n):
+def test_axial_boost_leaves_one_scale_per_transverse_harmonic(n):
+    count = lambda **kw: acs.invariant_covariances(n, 9, **kw).shape[1]
+    assert count(boost=False) == 9                       # zonal: one per degree
+    assert count() == 1
+    assert count(towers=3, boost=False) == 9 + 8 + 7     # one per (k, l)
+    assert count(towers=3) == 3                          # one per k, not one in all
+    assert count(towers=3, boost=False, rotations=True) == 9
+    assert count(towers=3, rotations=True) == 1
+
+
+def test_distinct_tower_scales_survive_time_translation_and_axial_boost():
+    """The reviewer's counterexample: action scales 1, 2, 3 for k = 0, 1, 2."""
+    for k, action in enumerate((1.0, 2.0, 3.0)):
+        levels = 12 - k
+        omega = np.arange(levels) + k + 1.5
+        cov = np.diag(np.r_[action / omega, action * omega])
+        zero = np.zeros((levels, levels))
+        H = np.block([[zero, np.eye(levels)], [-np.diag(omega ** 2), zero]])
+        for G in (H, acs.axial_boost(4, levels, k)):
+            assert np.max(np.abs(G @ cov + cov @ G.T)) < 1e-12
+
+
+def test_axial_boost_couples_the_true_harmonics_of_each_tower():
+    x, w = np.polynomial.legendre.leggauss(80)
+    chi, w = (x + 1) * math.pi / 2, w * math.pi / 2 * np.sin((x + 1) * math.pi / 2) ** 3
+    for k in range(3):
+        f = np.array([np.sin(chi) ** k * eval_gegenbauer(j, 1.5 + k, np.cos(chi))
+                      for j in range(6)])
+        f /= np.sqrt((f * f * w).sum(axis=1))[:, None]
+        cosine = (f * w * np.cos(chi)) @ f.T
+        assert np.max(np.abs(cosine - acs.axial_boost(4, 6, k)[:6, 6:])) < 1e-12
+
+
+@pytest.mark.parametrize("n", [3, 4])
+def test_the_one_remaining_covariance_has_equal_action_in_every_mode(n):
     levels = 9
-    assert acs.invariant_covariances(n, levels, boost=False).shape[1] == levels
-    basis = acs.invariant_covariances(n, levels, boost=True)
-    assert basis.shape[1] == 1
+    basis = acs.invariant_covariances(n, levels)
     blocks = basis[:, 0].reshape(levels, 3)
     omega = np.arange(levels) + (n - 1) / 2
     action = np.r_[blocks[:, 0] * omega, blocks[:, 1] / omega]
@@ -95,7 +128,7 @@ def test_boost_symmetry_leaves_one_fluctuation_scale(n):
 def test_boost_generator_maps_solutions_to_solutions():
     """[boost, H] = +-i boost pieces: its double commutator with H is -boost."""
     levels = 10
-    G = acs.zonal_boost(4, levels)
+    G = acs.axial_boost(4, levels)
     omega = np.arange(levels) + 1.5
     zero = np.zeros((levels, levels))
     H = np.block([[zero, np.eye(levels)], [-np.diag(omega ** 2), zero]])
@@ -163,11 +196,32 @@ def test_norm_fails_above_the_neck_frequency():
     assert failure * b == pytest.approx(1.1316, abs=1e-3)
 
 
+def test_positivity_does_not_bound_the_defect():
+    """Below the first failure the defect is already large; above it can be small."""
+    rows = acs.summarise_modes(acs.handle_spectrum(0.2, 0, omega_max=29.0, refine=2))
+    b, _ = acs.handle_geometry(0.2)
+    failure = next(i for i, r in enumerate(rows) if r["norm"] <= 0)
+    below = [r for r in rows[:failure] if r["omega"] * b < 1]
+    assert max(r["defect"] for r in below) == pytest.approx(1.279, abs=1e-3)
+    assert rows[failure + 1]["defect"] == pytest.approx(0.0538, abs=1e-3)
+    band = acs.accuracy_band([(r["omega"], r["parity"]) for r in rows], 0.1)
+    assert band * b == pytest.approx(0.452, abs=1e-3)
+
+
+@pytest.mark.parametrize("a", [0.04, 0.06, 0.09, 0.135, 0.2])
+def test_refinement_bisects_every_element_of_both_pieces(a):
+    for base, fine in zip(acs._segments(a, False, 8.0, 1), acs._segments(a, False, 8.0, 2)):
+        assert len(fine[0]) - 1 == 2 * (len(base[0]) - 1)
+        assert np.allclose(fine[0][::2], base[0], rtol=0, atol=1e-15)
+        assert np.allclose(fine[0][1::2], (base[0][1:] + base[0][:-1]) / 2)
+
+
 def test_archived_run_passed_the_registered_predictions():
     runs = sorted((ROOT / "experiments/closure_ledger/runs").glob(
         "*_antipodal_complex_structure_probe/probe.json"))
     data = json.loads(runs[-1].read_text())
-    assert data["verdict_class"] == "HANDLE_KEEPS_J_BELOW_THE_NECK_FREQUENCY"
+    assert data["verdict_class"] == (
+        "FIXED_MODES_APPROACH_J_AND_NORM_FIRST_FAILS_NEAR_NECK_FREQUENCY")
     assert [t["pass"] for t in data["tests"]] == [True] * 6
 
 

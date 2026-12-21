@@ -131,54 +131,80 @@ def bulk_wightman_modes(t, chi, eps: float, lmax: int = 400) -> np.ndarray:
 
 # -- what fixes the size of the fluctuations -----------------------------------
 
-def zonal_boost(n: int, levels: int) -> np.ndarray:
-    """Conformal boost on zonal data in the normalised harmonic basis, at t = 0.
+def axial_boost(n: int, levels: int, k: int = 0) -> np.ndarray:
+    """Conformal boost along the polar axis of S^n on transverse harmonic ``k``, at t = 0.
 
-    The conformal Killing field ``cos(chi) cos(t) d_t - sin(chi) sin(t) d_chi`` acts as
+    Acts on data for degrees ``l = k, k+1, ...`` in the normalised harmonic basis.  The
+    conformal Killing field ``cos(chi) cos(t) d_t - sin(chi) sin(t) d_chi`` acts as
     ``phi -> cos(chi) pi`` and ``pi -> -cos(chi) B^2 phi - sin(chi) phi' -
-    ((n-1)/2) cos(chi) phi`` with ``B = l + (n-1)/2``.
+    ((n-1)/2) cos(chi) phi`` with ``B = l + (n-1)/2``.  It never changes k.  Writing the
+    field as ``sin(chi)^k g`` turns tower k of S^n into the zonal problem of S^(n+2k).
     """
-    lam = (n - 1) / 2.0
-    ell = np.arange(levels)
-    # cos(chi) couples l and l+1 for normalised Gegenbauer functions
-    c = 0.5 * np.sqrt((ell[:-1] + 1) * (ell[:-1] + 2 * lam)
-                      / ((ell[:-1] + lam) * (ell[:-1] + 1 + lam)))
+    if k < 0:
+        raise ValueError("k must be nonnegative")
+    m = n + 2 * k
+    lam = (m - 1) / 2.0
+    j = np.arange(levels)
+    # cos(chi) couples j and j+1 for normalised Gegenbauer functions
+    c = 0.5 * np.sqrt((j[:-1] + 1) * (j[:-1] + 2 * lam)
+                      / ((j[:-1] + lam) * (j[:-1] + 1 + lam)))
     cosine = np.diag(c, 1) + np.diag(c, -1)
-    # -sin(chi) d/dchi: from the commutator [Laplacian, cos] = -n cos - 2 sin d/dchi
-    laplacian = -ell * (ell + n - 1.0)
+    # -sin(chi) d/dchi: from the commutator [Laplacian, cos] = -m cos - 2 sin d/dchi
+    laplacian = -j * (j + m - 1.0)
     commutator = laplacian[:, None] * cosine - cosine * laplacian[None, :]
-    minus_sin_d = (commutator + n * cosine) / 2.0
-    energy = np.diag((ell + lam) ** 2)
+    minus_sin_d = (commutator + m * cosine) / 2.0
+    energy = np.diag((j + lam) ** 2)
     zero = np.zeros((levels, levels))
     return np.block([[zero, cosine],
                      [-cosine @ energy + minus_sin_d - lam * cosine, zero]])
 
 
-def invariant_covariances(n: int, levels: int, *, boost: bool) -> np.ndarray:
-    """Basis of Gaussian covariances fixed by time translation, and by the boost.
+def invariant_covariances(n: int, degrees: int, *, towers: int = 1, boost: bool = True,
+                          rotations: bool = False) -> np.ndarray:
+    """Basis of Gaussian covariances with the requested symmetries on S^n.
 
-    Unknowns are the three entries of a symmetric 2x2 block for each level.  The boost
-    is tridiagonal in level and the covariance block diagonal, so every equation
-    kept here is exact despite the cut at ``levels``.
+    The field is expanded in degrees ``l < degrees`` and transverse harmonics
+    ``k < towers``.  Unknowns are the three entries of a symmetric 2x2 block for each
+    (k, l), so invariance under rotations about the axis is built in.  Time
+    translation is always imposed, ``boost`` adds the boost along the axis, and
+    ``rotations`` adds the full rotation group of S^n.
+
+    The harmonics of one degree form a single real irreducible representation, so by
+    Schur's lemma full rotation invariance means the same block for every k at given l.
+    The boost is tridiagonal in l and the covariance block diagonal, so every
+    equation kept here is exact despite the cut in degree.
     """
-    lam = (n - 1) / 2.0
-    omega = np.arange(levels) + lam
-    zero = np.zeros((levels, levels))
-    time = np.block([[zero, np.eye(levels)], [-np.diag(omega ** 2), zero]])
-    generators = [time]
-    if boost:
-        generators.append(zonal_boost(n, levels))
-    columns = []
-    for level in range(levels):
-        for i, j in ((0, 0), (1, 1), (0, 1)):
-            cov = np.zeros((2 * levels, 2 * levels))
-            cov[level + i * levels, level + j * levels] = 1.0
-            cov[level + j * levels, level + i * levels] = 1.0
-            rows = []
-            for G in generators:
-                rows.append((G @ cov + cov @ G.T).ravel())
-            columns.append(np.concatenate(rows))
-    return null_space(np.array(columns).T, rcond=1e-11)
+    if not 1 <= towers < degrees:
+        raise ValueError("need 1 <= towers < degrees")
+    index = {(k, ell): i for i, (k, ell) in enumerate(
+        (k, ell) for k in range(towers) for ell in range(k, degrees))}
+    size = 3 * len(index)
+    equations = []
+    for k in range(towers):
+        levels = degrees - k
+        omega = np.arange(levels) + k + (n - 1) / 2.0
+        zero = np.zeros((levels, levels))
+        generators = [np.block([[zero, np.eye(levels)], [-np.diag(omega ** 2), zero]])]
+        if boost:
+            generators.append(axial_boost(n, levels, k))
+        block = np.zeros((len(generators) * (2 * levels) ** 2, size))
+        for level in range(levels):
+            for entry, (i, j) in enumerate(((0, 0), (1, 1), (0, 1))):
+                cov = np.zeros((2 * levels, 2 * levels))
+                cov[level + i * levels, level + j * levels] = 1.0
+                cov[level + j * levels, level + i * levels] = 1.0
+                block[:, 3 * index[k, level + k] + entry] = np.concatenate(
+                    [(G @ cov + cov @ G.T).ravel() for G in generators])
+        equations.append(block)
+    if rotations:
+        for (k, ell), i in index.items():
+            if k:
+                same = np.zeros((3, size))
+                same[:, 3 * i:3 * i + 3] = np.eye(3)
+                first = 3 * index[0, ell]
+                same[:, first:first + 3] = -np.eye(3)
+                equations.append(same)
+    return null_space(np.vstack(equations), rcond=1e-11)
 
 
 # -- four spacetime dimensions: the whole half-period is needed -----------------
@@ -253,17 +279,22 @@ def handle_geometry(a: float) -> Tuple[float, float]:
 
 
 def _segments(a: float, filled: bool, omega_max: float, refine: int):
-    """Elements as (length measure ds, areal radius r, potential) callables."""
+    """Elements as (edges, length measure ds, areal radius r, potential).
+
+    ``refine`` splits every element of the base mesh into that many equal parts.
+    """
+    if refine < 1:
+        raise ValueError("refine must be a positive integer")
     b, S = handle_geometry(a)
-    order_scale = max(1.0, omega_max / 12.0) * refine
+    order_scale = max(1.0, omega_max / 12.0)
     pieces = []
     if filled:
-        cells = max(2, math.ceil(a * order_scale * 1.2)) * refine
+        cells = max(2, math.ceil(a * order_scale * 1.2))
         pieces.append((np.linspace(0.0, a, cells + 1),
                        lambda x: np.ones_like(x), np.sin, 2.25))
     else:
         top = math.asinh(S / b)
-        cells = max(4, math.ceil(top * 1.5), math.ceil(S * order_scale * 3)) * refine
+        cells = max(4, math.ceil(top * 1.5), math.ceil(S * order_scale * 3))
         pieces.append((np.linspace(0.0, top, cells + 1),
                        lambda x: b * np.cosh(x), lambda x: b * np.cosh(x), 0.0))
     # Exterior elements grow away from the mouth.
@@ -272,7 +303,12 @@ def _segments(a: float, filled: bool, omega_max: float, refine: int):
         edges.append(min(math.pi / 2, edges[-1]
                          + min(0.5 * edges[-1], 1.2 / order_scale)))
     pieces.append((np.array(edges), lambda x: np.ones_like(x), np.sin, 2.25))
-    return pieces
+
+    def split(edges):
+        steps = np.arange(refine) / refine
+        inner = (edges[:-1, None] + np.diff(edges)[:, None] * steps).ravel()
+        return np.append(inner, edges[-1])
+    return [(split(edges), *rest) for edges, *rest in pieces]
 
 
 def handle_spectrum(a: float, k: int, *, omega_max: float = 12.0, filled: bool = False,
@@ -363,8 +399,25 @@ def summarise_modes(modes: Sequence[Tuple[float, int]]) -> List[Dict[str, float]
 
 
 def first_norm_failure(modes: Sequence[Tuple[float, int]]) -> float | None:
-    """Lowest frequency at which ``Omega(f, A f)`` is not positive."""
+    """Lowest frequency at which ``Omega(f, A f)`` is not positive.
+
+    This is where the quadratic form becomes indefinite.  It is not an accuracy limit
+    for ``A = J``: the defect is already of order one below it, and single modes above it
+    can be close to i again.  Use :func:`accuracy_band` for accuracy.
+    """
     for row in summarise_modes(modes):
         if row["norm"] <= 0.0:
+            return row["omega"]
+    return None
+
+
+def accuracy_band(modes: Sequence[Tuple[float, int]], tolerance: float) -> float | None:
+    """Frequency of the first mode with ``|z - i| > tolerance``.
+
+    Every mode below it is within the tolerance, so this is the band where A can be used
+    as J to that accuracy.  None if every supplied mode is.
+    """
+    for row in summarise_modes(modes):
+        if row["defect"] > tolerance:
             return row["omega"]
     return None

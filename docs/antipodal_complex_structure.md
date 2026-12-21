@@ -8,9 +8,10 @@
 classically for half a period and read it at the antipode. That operation is exactly
 the complex structure that quantum field theory uses to turn classical solutions into
 one-particle states: it squares to −1, commutes with time evolution and gives a
-positive norm. No frequency splitting is put in by hand. BAM's finite handle preserves
-the rule for low modes, with errors that fall as the fourth power of the mouth size,
-and breaks it above a frequency of about 1/b, where b is the neck radius.
+positive norm. No frequency splitting is put in by hand. On BAM's finite handle the
+error of each fixed low mode falls as the fourth power of the mouth size. At a given
+mouth size the error grows with frequency and passes 0.1 at about 0.35/b to 0.48/b, where b
+is the neck radius. The norm first turns negative near 1/b.
 
 **This is not a derivation of QFT.** It addresses one step, where the complex
 amplitudes and their norm come from. The size of ħ, the Born rule, detectors and
@@ -79,17 +80,31 @@ $$J\phi(x)=-\frac1{2\pi}\,\mathrm{PV}\!\!\int_{-\pi/2}^{\pi/2}\!\Big[\cot\tfrac 
 It is still built from the field and its antipodal image. The one-step rule is special to
 the bulk.
 
-## One constant, not one per mode
+## One variance scale, if the full symmetry is imposed
 
 J fixes the shape of the vacuum, not its size. A classical Gaussian ensemble that is only
-stationary may give each mode its own action, so a tower of 12 levels has 12 free
-constants. The conformal wave equation has more symmetry than time translation.
-Requiring invariance under one conformal boost leaves **one** constant, with the
-same action in every mode. This is Boyer's argument for the Lorentz-invariant zero-point
-spectrum, carried to the closed universe.
+stationary may give each mode its own mean action. The conformal wave equation has more
+symmetry than time translation, and two parts of it are needed to link the modes:
 
-So the symmetry behind the antipodal identity gives a universal quantum of action, but
-not its value. Zero is allowed. Nothing here forces the fluctuations to exist.
+- **A boost along one axis** links neighbouring degrees l, but it keeps the transverse S³
+  harmonic k. Each k tower keeps its own scale. For zonal data (k = 0) this leaves one constant.
+- **Spatial rotations, SO(5),** make all modes of one degree equivalent, which links the towers.
+
+Free constants for the full field, cut at 12 degrees and 3 towers:
+
+| Symmetry imposed | constants |
+|---|---:|
+| time translation, rotations about the axis | 33, one per (k, l) |
+| + axial boost | 3, one per k |
+| + SO(5), no boost | 12, one per l |
+| + SO(5) and axial boost | **1** |
+
+With both, every mode has the same **mean** action. This is Boyer's argument for the
+Lorentz-invariant zero-point spectrum, carried to the closed universe.
+
+The remaining constant is a common variance scale. The action of an individual oscillator
+is still a continuous random variable, so nothing here is a discrete quantum of action.
+The scale is not fixed, zero is allowed, and nothing forces the fluctuations to exist.
 
 ## The finite handle (registered test)
 
@@ -102,17 +117,40 @@ spectrum was computed (`f216179`). All three passed.
 |---|---|---|
 | H1. Defect of fixed modes falls as a⁴ | exponents 3.7 to 4.3 | 3.92 to 4.11 for the seven lowest modes |
 | H2. The norm first fails at ω_c = c/b | c varies by less than 2× | c = 1.007, 1.049, 1.065, 1.132 at a = 0.1, 0.15, 0.2, 0.3 |
-| H3. Higher S³ harmonics fail later | increasing in k | ω_c = 27.0, 46.0, 65.0, 82.0 for k = 0 to 3 at a = 0.2 |
+| H3. In higher S³ harmonics the norm fails later | increasing in k | ω_c = 27.0, 46.0, 65.0, 82.0 for k = 0 to 3 at a = 0.2 |
 
 Gates: the solver returns the sphere to 6e-13 when the cap is filled, changes by at most
 3e-7 on refinement, and agrees with shooting to 6e-13.
 
 A small handle is nearly invisible to long waves. At a = 0.04 the lowest mode misses `i`
-by 2.3e-6. A wave short enough to pass through the neck comes out at the antipodal mouth
-early, its phase is wrong, and the geometric norm turns negative.
+by 2.3e-6.
 
-After the first run the eigenproblem was inverted to reduce rounding error in the smallest
-defects (about 10% at a = 0.04). No prediction, threshold or verdict changed.
+**What H2 and H3 do not say.** They locate where the quadratic form Ω(f, Af) becomes
+indefinite. That is not an accuracy limit for A as J. At a = 0.2 (k = 0, 1/b = 25.34):
+
+| ω | Im z | defect \|z − i\| |
+|---:|---:|---:|
+| 25.05828 | +0.1821 | 1.2790 |
+| 26.98009 | −0.0625 | 1.4578 |
+| 28.48288 | +0.9986 | 0.0538 |
+
+The defect is already of order one below 1/b, and a single mode above the first failure can
+be close to `i` again. The useful band is set by the running maximum of the defect. This
+table was added after review and was not a registered prediction. Entries are ωb at the
+first k = 0 mode past each tolerance:
+
+| a | defect > 0.1 | > 0.5 | > 1 |
+|---:|---:|---:|---:|
+| 0.1 | 0.35 | 0.65 | 0.85 |
+| 0.15 | 0.39 | 0.66 | 0.87 |
+| 0.2 | 0.45 | 0.68 | 0.91 |
+| 0.3 | 0.48 | 0.81 | 0.97 |
+
+**Changes after the first run.** The eigenproblem was inverted to reduce rounding error in
+the smallest defects (about 10% at a = 0.04). The first archived G2 comparison did not
+refine the exterior mesh in the H1 runs, because a growth limit overrode the refinement.
+Refinement now bisects every element, and G2 is still 3.1e-7. The first run's verdict name
+also overstated H2 and was replaced. No prediction, threshold or pass/fail result changed.
 
 The handle has unit lapse and needs null-energy violation at the neck
 (`null_energy_at_neck` in [`bulk/finite_mouth.py`](../geometrodynamics/bulk/finite_mouth.py)). It is a supplied geometry, not a solution with known matter.
@@ -136,8 +174,9 @@ The handle has unit lapse and needs null-energy violation at the neck
 | Ingredient of QFT | Status after this result |
 |---|---|
 | Complex structure and norm, free bulk field | **Obtained** from antipodal transport on R × S⁴ |
-| Same, with a finite handle | Approximate below ω ≈ 1/b |
-| Same action in every mode | Follows from conformal symmetry, if the ensemble is required to have it |
+| Same, with a finite handle | Approximate for low modes: defect below 0.1 up to ωb ≈ 0.35 to 0.48 (k = 0) |
+| Same mean action in every mode | Follows if the ensemble is required to have SO(5) and boost symmetry |
+| Discrete quanta of action | Open. The symmetric Gaussian ensemble has continuous oscillator actions |
 | Value of ħ, and why it is not zero | Open |
 | Born rule and discrete detection | Open. A positive norm is not yet a probability of an event |
 | Many-particle state space, statistics | Open |
@@ -155,7 +194,7 @@ universe, not a horizon.
 
 The rule links J to a classical operation, so a classical detector can be asked to use it. A
 localized absorber on the handle background should respond to Ω(f, Af) and not to another
-quadratic form. If the energy or action it absorbs is linear in that norm, the readout
+quadratic form. The test should stay in the band where the defect is small. If the energy or action it absorbs is linear in that norm, the readout
 question of the QFT audit gets a dynamical answer. If it follows a different quadratic, this
 route to the Born rule fails.
 

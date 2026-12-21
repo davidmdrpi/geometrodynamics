@@ -135,8 +135,9 @@ conformal scalar on the static 5D bulk R × S⁴, evolving for half a period and
 reading the field at the antipode is exactly the map `J` (`J² = −1`, positive
 norm) that turns classical solutions into one-particle quantum states. On S³
 the same operation gives only `−1`. A registered test shows that the finite
-handle keeps the rule for low modes, with error proportional to `a⁴` for mouth
-angle `a`, and breaks it above a frequency of about `1/b` for neck radius `b`.
+handle keeps the rule for each fixed low mode, with error proportional to `a⁴`
+for mouth angle `a`. The error passes 0.1 at a frequency of roughly `0.4/b` for
+neck radius `b`, and the norm first turns negative near `1/b`.
 The value of ħ, the Born rule, detection, interactions and many-particle
 states remain open.
 

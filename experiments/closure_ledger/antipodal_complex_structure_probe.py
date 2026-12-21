@@ -73,6 +73,15 @@ def run_probe() -> dict:
     shot = acs.handle_spectrum_by_shooting(0.2, 0, low[:8])
     g3 = max(abs(m[0] / s - 1) for m, s in zip(low, shot))
 
+    # Descriptive, added after review: where the running maximum defect passes each
+    # tolerance.  Positivity (H2) does not bound the defect.
+    band = {}
+    for a in (0.1, 0.15, 0.2, 0.3):
+        b = acs.handle_geometry(a)[0]
+        modes = acs.handle_spectrum(a, 0, omega_max=1.2 / b)
+        band[str(a)] = {str(tol): acs.accuracy_band(modes, tol) * b
+                        for tol in (0.1, 0.5, 1.0)}
+
     # H1
     defects = np.array([[r["defect"] for r in acs.summarise_modes(base[a])] for a in angles])
     exponents = [float(np.polyfit(np.log(angles), np.log(defects[:, i]), 1)[0])
@@ -101,16 +110,20 @@ def run_probe() -> dict:
     ]
     gates = all(ch["pass"] for ch in checks[:3])
     verdict = ("UNRESOLVED_GATE_FAILURE" if not gates else
-               "HANDLE_KEEPS_J_BELOW_THE_NECK_FREQUENCY" if all(ch["pass"] for ch in checks)
+               "FIXED_MODES_APPROACH_J_AND_NORM_FIRST_FAILS_NEAR_NECK_FREQUENCY" if all(ch["pass"] for ch in checks)
                else "REGISTERED_PREDICTION_FAILED")
     return {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "protocol": "docs/antipodal_complex_structure_prereg.md",
         "transport": transport_table(),
         "controls": controls(),
-        "free_covariances": {
-            f"n={n}": {"time_only": acs.invariant_covariances(n, 12, boost=False).shape[1],
-                       "with_boost": acs.invariant_covariances(n, 12, boost=True).shape[1]}
+        "free_covariances_12_degrees_3_towers": {
+            f"n={n}": {label: acs.invariant_covariances(n, 12, towers=3, **kw).shape[1]
+                       for label, kw in (
+                           ("time", {"boost": False}),
+                           ("time_and_axial_boost", {}),
+                           ("time_and_rotations", {"boost": False, "rotations": True}),
+                           ("time_boost_and_rotations", {"rotations": True}))}
             for n in (3, 4)},
         "conformal_lifetime_over_pi_n4": {
             name: acs.closed_universe_conformal_lifetime(4, w) / math.pi
@@ -118,6 +131,7 @@ def run_probe() -> dict:
         "interaction_defect": {str(x): acs.homogeneous_interacting_defect(x)
                                for x in (1e-3, 1e-2, 1e-1)},
         "handle_defects": {str(a): defects[i].tolist() for i, a in enumerate(angles)},
+        "omega_b_where_running_max_defect_passes_tolerance_k0": band,
         "tests": checks,
         "verdict_class": verdict,
     }
@@ -131,7 +145,7 @@ def main() -> int:
     text = json.dumps(summary, indent=1)
     (out / "probe.json").write_text(text + "\n")
     print(text)
-    return 0 if summary["verdict_class"].startswith("HANDLE_KEEPS") else 1
+    return 0 if summary["verdict_class"].startswith("FIXED_MODES") else 1
 
 
 if __name__ == "__main__":
