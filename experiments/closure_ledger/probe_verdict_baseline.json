@@ -1164,7 +1164,7 @@
    "verdict_class": [
     "LATTICE_VALIDATION_DISCRETE_MATCHES_CONTINUUM"
    ],
-   "checks": 8,
+   "checks": 9,
    "failing": []
   },
   "lepton_o1_coefficient_probe": {
