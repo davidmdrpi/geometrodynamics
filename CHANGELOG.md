@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- [The wave returning to the neck can supply the detector's second
+  quadrature](docs/neck_launch.md). The coupling follows from the action of a
+  breathing throat with flux. Response error 0.042 to 0.066 out of 0.5. What
+  matters is that the coupling is odd. A counterterm, the detector frequency and
+  the contact schedule are supplied. Registered predictions L1, L2 and L4 passed;
+  L3 failed.
+
 - [The neck of the handle as a detector](docs/neck_detector.md). The isolated
   resonance amplitude decays on a timescale of about 2b. On the closed handle the
   neck is nearly empty at π/2 and recovers at least 96% of the registered packet's

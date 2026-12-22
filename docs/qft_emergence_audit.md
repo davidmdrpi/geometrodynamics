@@ -170,7 +170,8 @@ connection ⟹ QFT" is not closed. Four statements summarise the state:
    transport; see [the result](antipodal_complex_structure.md). A supplied classical
    [antipodal detector](antipodal_detector.md) responds with the matching
    `|⟨v,f⟩|²` weight, without discrete events. A state
-   released in the neck of the handle [returns without the required phase](neck_detector.md). The rest of this item stands,
+   released in the neck of the handle [returns without the required
+   phase](neck_detector.md) if it is even, but [an odd coupling can use the return](neck_launch.md). The rest of this item stands,
    including amplitude weights, `|A|²` as a probability and the tensor
    product.)* The repository has both explicit
    Hilbert-space calculations (`bell/bulk_identity.py`) and a formal

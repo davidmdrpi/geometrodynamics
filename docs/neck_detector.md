@@ -135,13 +135,9 @@ low modes, where the half-period rule holds best.
 
 ## Next test
 
-The detector problem now splits in two. The first part is whether the returning state can serve
-at the second contact: which packets come back with phase correlation near +1, and does a coupling
-to them reproduce the weight |⟨v, f⟩|²? The second is
-nonlinearity, without which there are no discrete events. The second is the more important one for
-the Born rule. A minimal test is a throat with two stable states and a random background field:
-does its switching rate follow |⟨v, f⟩|², and do two such throats ever switch together on a
-one-particle wave? Classical threshold detectors are known to have trouble with the second part.
+Can the returning state serve at the second contact? See [the derived launch profile](neck_launch.md).
+It can, for couplings that are odd across the neck, such as the one a breathing throat has in a flux
+background. The detector's frequency, a counterterm and the contact schedule are still supplied.
 
 ## Reproduce
 
