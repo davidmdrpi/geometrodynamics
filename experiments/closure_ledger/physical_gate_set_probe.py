@@ -55,7 +55,7 @@ THE ANSWER (measured / machine-checked)
     quantum; the beyond-leading Kerr is the named successor.
   * THE CIRCUIT BUDGET: GHZ_3 at physical rates - 5 one-qubit
     half-periods + 2 CZs = ~4700 model units; twist-frozen leakage
-    error (T dw_frozen)^2 below 6e-19; the budget table committed.
+    error (T dw)^2 below 6e-18 at the estimated resolution; the budget table committed.
 
 Tests:
   T1. Goal (execute #232's scope item; weld the twist arc).
@@ -123,12 +123,13 @@ def ring_modes_twist(g, sign):
 
 
 def splitting_resolution(g, w):
-    """Smallest splitting of two frequencies near w that eigh can resolve.
+    """Estimate of the smallest splitting near w that eigh can resolve.
 
     eigh is backward stable, so an eigenvalue w^2 carries an error of about
     eps * ||H||.  A splitting below eps * ||H|| / (2 w) is rounding noise: it
     differs between machines and says only that the pair is degenerate to that
-    accuracy.
+    accuracy.  This is an order-of-magnitude estimate of a numerical limit, not a
+    proven bound.  Exact degeneracy is the separate statement of the #227 theorem.
     """
     norm = 4.0 / g['dx'] ** 2 + float(np.max(np.abs(g['V'])))
     return np.finfo(float).eps * norm / (2.0 * w)
@@ -335,7 +336,8 @@ def test_T3_twist_switch() -> dict:
     pair = interior_pair(g, wt, vt)
     dw_tw = float(wt[pair[1]] - wt[pair[0]])
     ratio = dw_tw / d['dw']
-    # The exact-pair theorem says dw_tw = 0; only a bound is measurable.
+    # The exact-pair theorem says dw_tw = 0.  The numerics only show that it is
+    # below the estimated resolution, so the times and errors below are limits.
     resolution = splitting_resolution(g, float(wt[pair[0]]))
     leak_time = math.pi / resolution
     # the #227 committed row at r_s = 0.3, re-read
@@ -541,7 +543,7 @@ def test_T6_circuit_budget() -> dict:
     t_cz = t4['t_CZ']
     T_circ = 5 * t_1q + 2 * t_cz
     # error ledger
-    leak_err = (T_circ / t3['memory_leakage_time_lower_limit']) ** 2
+    leak_err = (T_circ * t3['splitting_resolution']) ** 2     # (T dw)^2
     zz_err = 2 * (t4['chi_distant'] * t_cz)      # 2 CZs, coherent
     budget = {
         'one_qubit_gate_time': float(t_1q),
@@ -561,7 +563,7 @@ def test_T6_circuit_budget() -> dict:
             '+ 2 CZs (57 each) = 4700 model units; the CZ is 32x '
             'FASTER than the one-qubit clock (the gravitational '
             'Kerr is strong).  The error ledger: twist-frozen '
-            'leakage (T dw_frozen)^2 below 6e-19 - the topological '
+            'leakage (T dw)^2 below 6e-18 - the topological '
             'switch makes linear leakage negligible over the whole '
             'circuit - and the coherent distant-rail ZZ total of '
             '0.25 rad is the one calibrated correction the '
@@ -709,7 +711,7 @@ def test_T9_assessment() -> dict:
         'gives chi = 5.5e-2, a CZ in 57 model units, 32x FASTER '
         'than the one-qubit clock.  The dual-rail encoding '
         'auto-silences every same-qubit Kerr term (machine zero), '
-        'the twist freezes linear leakage to (T dw)^2 < 1e-18 over '
+        'the twist freezes linear leakage to (T dw)^2 < 1e-17 over '
         'a GHZ_3 circuit, and the one calibrated residual is a '
         'coherent 0.12 rad ZZ phase per CZ.  The honest edge: the '
         'coupling is STRONG (one quantum dresses the throat by '

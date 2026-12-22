@@ -143,11 +143,12 @@ states remain open.
 
 The [antipodal detector](docs/antipodal_detector.md) puts the rule to use. A
 classical oscillator that touches the field at x and again at −x half a period
-later draws action in proportion to a squared one-particle amplitude, the
-quadratic form of the Born rule. In a registered test on the finite handle the
-best error falls as `a^2.69`, against a predicted `a^(8/3)`. The transfer is
-continuous: it gives no discrete events and no probabilities, and the detector
-is supplied, not derived.
+later responds in proportion to a squared one-particle amplitude, the
+quadratic form of the Born rule. In a registered test on the finite handle with
+equal kicks, the smallest response error falls as `a^2.69`, against a predicted
+`a^(8/3)`. A three-contact schedule found afterwards does better, with an error
+falling as `a^4`. The transfer is continuous: it gives no discrete events and no
+probabilities. The detector is supplied and driven, not derived.
 
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 
@@ -342,7 +343,7 @@ they have at least as many adjusted numbers as masses reproduced.
 | Quark CKM / flavor-CP realization (v4) | **Locally flexible realization, NOT a prediction (PR #273)** | `rank K = 4` where `K = J_F ker(J_M)`: the mass-preserving parameter freedom spans the *entire* physical flavor space, so the CKM agreement is not evidence for the Hamiltonian. Zero left-null vectors ⟹ no predicted relation. Holding the derived `φ_h = π/k₅` fixed leaves rank 4. See `docs/flavor_identifiability.md` |
 | Quark mass-response rank (v3) | **Measured (PR #272)** | `rank J = 4` over the four fitted masses, so the masses constrain four directions of the parameter space. The PR #271 operator correction moves the derived knobs with cosine `+0.873` toward the residual the earlier values left. See `docs/quark_response_jacobian.md` |
 | Complex structure of the free bulk field | **Derived for a conformal scalar on static R × S⁴** | Half-period evolution read at the antipode equals `i` on every positive-frequency mode, and its symplectic norm is positive. Fails for minimal coupling and with interactions; approximate on a finite handle. ħ and the Born rule are not supplied. See `docs/antipodal_complex_structure.md` |
-| Classical uptake with the one-particle weight | **Shown for a supplied antipodal detector** | Two contacts, at x and at −x half a period later, read both quadratures; many weak pairs give uptake `sin²Θ·\|⟨v,f⟩\|²/⟨v,v⟩`. Fails without the antipode. No discrete events, probabilities or ħ. See `docs/antipodal_detector.md` |
+| Classical detector response with the one-particle weight | **Shown for a supplied antipodal detector** | Two contacts, at x and at −x half a period later, read both quadratures; many weak pairs, or three suitably weighted contacts, give the response `sin²Θ·\|⟨v,f⟩\|²/⟨v,v⟩`. Fails without the antipode. No discrete events, probabilities or ħ. See `docs/antipodal_detector.md` |
 | Closure measure on a closed Bell history | **Conditional** | The coarea density is derived only after a conditioning variable is chosen, and that choice is not fixed by the closure set (Borel's paradox). See `docs/closure_measurement_dependence.md` |
 | Quark v4 counting: "+3 parameters, +5 independent observables, net +2" | **REFUTED (PR #273)** | A unitary 3×3 CKM has exactly **four** physical parameters, so "+5 independent" exceeds the ceiling. Measured calibration dimension of the v4 additions (`φ_h` fixed) = **4**; net surplus **≤ 0**. The six diagonal-shift symbols measure flavor rank 2+2, not 3+3 — the trace of each triple is an exact CKM gauge |
 | Quark shell-index axioms (ε, η, χ, phase) | **Geometric** | All four expressible in `k_5 = 5` only: `(1−1/k_5², k_5, (k_5−1)·k_5, 0)` |

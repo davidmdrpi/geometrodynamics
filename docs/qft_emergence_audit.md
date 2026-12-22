@@ -168,7 +168,7 @@ connection ⟹ QFT" is not closed. Four statements summarise the state:
    free conformally coupled scalar on static R × S⁴, the complex structure and
    the positive one-particle norm now follow from half-period antipodal
    transport; see [the result](antipodal_complex_structure.md). A supplied classical
-   [antipodal detector](antipodal_detector.md) takes up action with the matching
+   [antipodal detector](antipodal_detector.md) responds with the matching
    `|⟨v,f⟩|²` weight, without discrete events. The rest of this item stands,
    including amplitude weights, `|A|²` as a probability and the tensor
    product.)* The repository has both explicit

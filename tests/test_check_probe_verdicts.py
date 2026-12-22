@@ -181,3 +181,12 @@ def test_gate_set_probe_treats_the_twisted_splitting_as_a_bound():
     w, vectors = gates.ring_modes_twist(network, 1.0)
     low, high = gates.interior_pair(network, w, vectors)
     assert w[high] - w[low] > 1e9 * resolution
+
+
+def test_gate_set_budget_uses_its_stated_leakage_formula():
+    """(T dw)^2 with the resolution, not (T / leakage time)^2, which is pi^2 smaller."""
+    from experiments.closure_ledger import physical_gate_set_probe as gates
+    switch, budget = gates.test_T3_twist_switch(), gates.test_T6_circuit_budget()["budget"]
+    angle = budget["ghz3_circuit_time"] * switch["splitting_resolution"]
+    assert budget["twist_frozen_leakage_error"] == pytest.approx(angle ** 2)
+    assert 5e-18 < budget["twist_frozen_leakage_error"] < 6e-18

@@ -193,7 +193,7 @@ universe, not a horizon.
 ## Next test
 
 Can a classical detector use the rule? See [the antipodal detector](antipodal_detector.md). A
-detector that touches the field at x and at the antipode half a period later draws action in
+detector that touches the field at x and at the antipode half a period later responds in
 proportion to the one-particle norm of the matching amplitude. It produces no discrete events.
 
 ## Reproduce

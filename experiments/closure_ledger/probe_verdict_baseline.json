@@ -115,7 +115,7 @@
    "exit": 0,
    "basis": "verdict",
    "verdicts": [
-    "verdict_class: ANTIPODAL_DETECTOR_ABSORBS_THE_ONE_PARTICLE_WEIGHT_UP_TO_THE_HANDLE_ERROR"
+    "verdict_class: ANTIPODAL_DETECTOR_RESPONSE_FOLLOWS_THE_ONE_PARTICLE_WEIGHT"
    ],
    "flags": 7,
    "false": {}

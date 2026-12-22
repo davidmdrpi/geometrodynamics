@@ -3,10 +3,12 @@
 ## Unreleased
 
 - [Antipodal detector](docs/antipodal_detector.md). A classical oscillator that
-  touches the bulk field at x and at −x half a period later draws action in
-  proportion to a squared one-particle amplitude. On the finite handle the best
-  error scales as a^2.69 (predicted 8/3). All four registered predictions pass.
-  The transfer is continuous, and the detector is supplied.
+  touches the bulk field at x and at −x half a period later responds in
+  proportion to a squared one-particle amplitude. On the finite handle with equal
+  kicks the smallest response error scales as a^2.69 (predicted 8/3). All four
+  registered predictions pass. A three-contact schedule, added after review, is
+  exact on the round sphere and scales as a^4.03. The transfer is continuous, and
+  the detector is supplied and driven.
 
 - The probe comparison resets its working copy after every probe, because some
   probes read the latest archive of another. `physical_gate_set_probe` now

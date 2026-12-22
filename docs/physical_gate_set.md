@@ -34,7 +34,9 @@ weight to 10⁻⁹ using #224's own construction).
 Flipping one exterior link (the #227 holonomy) makes the same doublet
 exactly degenerate. The computed splittings, 8.3×10⁻¹⁴ in the #227
 row and 5.5×10⁻¹⁴ on another machine, are rounding noise below the
-eigensolver's resolution of 5×10⁻¹³. (Until December 2026 this page
+eigensolver's estimated resolution of 5×10⁻¹³. Exact degeneracy is the
+theorem; the limits quoted here only say how far the numerics confirm it.
+(Until December 2026 this page
 quoted the first one as a measured value, with a leakage time of
 3.8×10¹³.) So a single Z₂ bit toggles the qubit
 between **gate mode** (clock running) and **memory mode** (the #227
@@ -100,7 +102,7 @@ GHZ₃ at physical rates (the #232 circuit: 5 one-qubit gates + 2 CZs):
 | one-qubit gate (half X period) | 916 |
 | CZ | 57.2 |
 | GHZ₃ total | ≈ 4700 model units |
-| twist-frozen leakage error (T·Δω_frozen)² | < 6×10⁻¹⁹ |
+| twist-frozen leakage error (T·δω)², with δω = 5×10⁻¹³ the estimated numerical resolution | < 6×10⁻¹⁸ |
 | coherent ZZ total (2 CZs) | 0.26 rad, compensable |
 
 The topological switch makes linear leakage negligible over the whole
