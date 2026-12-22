@@ -1,5 +1,7 @@
 # Zeta / heat-kernel regularization of the Tangherlini fluctuation determinant (PR #116)
 
+> **Correction, December 2026.** With the scalar operator of PR #271 the ratio is 1.58606 at wall offset 5e-4, 1.656 at 1e-4 and 1.720 at 1e-5. It is finite at a fixed wall but not scheme-independent. See the [repository audit](audits/2026-12-21_repository_audit.md).
+
 PR #115 constructed the `S_BAM` path-integral measure structurally but left
 its hard analytic core **open**: the one-loop factor is the fluctuation
 determinant of the Tangherlini cavity operator (the second variation of

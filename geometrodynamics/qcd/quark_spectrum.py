@@ -611,28 +611,29 @@ def extract_physical_spectrum(
 # See docs/quark_axioms.md §8 "N-stability ablation" for the
 # evidence and the recommended next steps.
 #
-# RESIDUAL SECTOR GEOMETRIZED (added after transport+pinhole+
-# resistance derivations): the three residual knobs in this lock
-# match within 1% of geometric values derived from
-# `tangherlini.radial.solve_radial_modes` and
-# `tangherlini.alpha_q.derive_alpha_q` on the eigensolver tortoise
-# grid:
+# RESIDUAL SECTOR, NEAR MATCHES AT ONE WALL OFFSET: the three residual
+# knobs in this lock are fitted.  At the default WALL_OFFSET = 5e-4 of
+# `tangherlini.radial` they lie within 1% of these radial quantities:
 #
-#   pinhole    = Σ_{l=1..5} V_max(l)                      (-1.09%)
-#   transport  = mean ⟨u_l|V_{l+2}-V_l|u_{l+2}⟩            (+0.87%)
-#   resistance = transport · ln(α_q(5,0) / α_q(1,0))       (-0.43%)
+#   pinhole    = Σ_{l=1..5} V(l) at the outer wall         (+0.36%)
+#   transport  = mean ⟨u_l|V_{l'}-V_l|u_{l'}⟩              (+0.70%)
+#   resistance = transport · ln(α_q(5,0) / α_q(1,0))       (+0.09%)
+#
+# The wall offset is itself a choice.  Between 1e-5 and 2e-3 the derived
+# transport runs from 0.14 to 0.98 and the ladder error from 39% to 40%,
+# with its minimum near 5e-4.  Substituting the derived values at the
+# default offset raises the ladder error from 1.6% to 3.8%.
 #
 # DECISIVE N-ABLATION (added after the geometric ablation): even
 # with all three residuals pinned to their derived values, N still
-# drifts by 90 units under physical perturbations.  The residual
-# sector is fully geometrized, but β remains the model's last fit
-# knob — the heaviest-shell closure winding number with no
-# discovered topological reading.
+# drifts by 90 units under physical perturbations.  β is a fit knob —
+# the heaviest-shell closure winding number with no discovered
+# topological reading.
 #
 # v3 ansatz status (see docs/quark_axioms.md §9 for full picture):
 #   Shell-index axioms (ε, η, χ, phase): geometric in k_5 = 5  ✓
 #   γ_q = 1/10                         : empirical clean        ✓
-#   transport / pinhole / resistance   : geometric (tortoise)   ✓
+#   transport / pinhole / resistance   : fitted; near matches at one wall offset
 #   N (β = N·π/2)                      : phenomenological       ✗
 #
 # β at k=5 only contributes to b and t directly; the lighter
@@ -688,8 +689,10 @@ LOCKED_QUARK_PARAMS: Optional[QuarkParams] = QuarkParams(
 # lock INHERITS the v3 mass spectrum exactly (eigenvalues preserved to
 # ~1e-10) while ``extract_ckm_matrix`` returns the full CKM matrix:
 # |V_us|, |V_cb|, |V_ub|, |V_td|, |V_ts|, J, β, γ, α and sin δ all land
-# at ≤ 1%.  The counting: +3 parameters buy +5 independent observables
-# (net surplus +2); the entire CP sector costs zero parameters.  See
+# at ≤ 1% of the values they were fitted to.  An earlier count (+3 parameters
+# for +5 observables, "net surplus +2") was refuted by the response-Jacobian
+# audit of PR #273: the flavor layer is not over-determined, so these are fit
+# residuals and not predictions.  See `qcd.response_jacobian` and
 # experiments/closure_ledger/v4_library_migration_probe.py.
 LOCKED_QUARK_PARAMS_V4: QuarkParams = replace(
     LOCKED_QUARK_PARAMS,

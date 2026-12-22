@@ -1,0 +1,202 @@
+{
+ "timestamp_utc": "2026-12-22T06:04:54.747106+00:00",
+ "protocol": "docs/neck_launch_prereg.md",
+ "flux_tau_2b": {
+  "0.06": {
+   "response_error": 0.04235869230839473,
+   "action_balance": 0.04145680953575753,
+   "symplectic": 7.216449660063518e-14
+  },
+  "0.08": {
+   "response_error": 0.05080347926769638,
+   "action_balance": 0.034799092066277605,
+   "symplectic": 7.127631818093505e-14
+  },
+  "0.1": {
+   "response_error": 0.06611252047885408,
+   "action_balance": 0.029225832879839646,
+   "symplectic": 6.816769371198461e-14
+  }
+ },
+ "uniform_tau_2b": {
+  "0.06": {
+   "response_error": 0.11870262329534512,
+   "action_balance": 0.06336375755673435,
+   "symplectic": 7.083222897108499e-14
+  },
+  "0.08": {
+   "response_error": 0.10977388131772309,
+   "action_balance": 0.06234214020265328,
+   "symplectic": 6.94999613415348e-14
+  },
+  "0.1": {
+   "response_error": 0.10763904544898634,
+   "action_balance": 0.0639019973918517,
+   "symplectic": 6.927791673660977e-14
+  }
+ },
+ "flux_a_0.06_by_tau_over_b": {
+  "1.0": {
+   "response_error": 0.08392571637020763,
+   "action_balance": 0.1117198733996374,
+   "symplectic": 6.994405055138486e-14
+  },
+  "2.0": {
+   "response_error": 0.04235869230839473,
+   "action_balance": 0.04145680953575753,
+   "symplectic": 7.216449660063518e-14
+  },
+  "4.0": {
+   "response_error": 0.06198946461981844,
+   "action_balance": 0.012214819481241864,
+   "symplectic": 8.781864124784988e-14
+  }
+ },
+ "g2_components": {
+  "flux_bisected": 4.769973749318979e-09,
+  "flux_cutoff_5": 0.00014348303038369536,
+  "flux_half_step": 0.00357482142401766,
+  "uniform_bisected": 5.144895620645684e-11,
+  "uniform_cutoff_5": 8.962918621069349e-06,
+  "uniform_half_step": 4.994884413078715e-05
+ },
+ "after_registration": {
+  "same_duration_2b_a_0.1": {
+   "gaussian_even": {
+    "response_error": 0.2826233713430857,
+    "action_balance": 0.3650079755762532
+   },
+   "gaussian_odd": {
+    "response_error": 0.0635177302248642,
+    "action_balance": 0.0292031568469086
+   }
+  },
+  "duration_error_alone_a_0.06": {
+   "1.0": {
+    "response_error": 0.009935806174211276,
+    "action_balance": 0.0014911465268075273
+   },
+   "2.0": {
+    "response_error": 0.02700002716789158,
+    "action_balance": 0.0036420013263122283
+   },
+   "4.0": {
+    "response_error": 0.061677321825959946,
+    "action_balance": 0.00929897555635153
+   }
+  },
+  "contact_spacing_a_0.1": {
+   "1.5708": {
+    "response_error": 0.636784220165958,
+    "action_balance": 0.6411722970514282
+   },
+   "3.1000": {
+    "response_error": 0.4674808739227536,
+    "action_balance": 1.2408738589391788
+   },
+   "3.1316": {
+    "response_error": 0.20638755434302344,
+    "action_balance": 0.41162517816518196
+   },
+   "3.1516": {
+    "response_error": 0.13902573044970057,
+    "action_balance": 0.2920771907216476
+   },
+   "3.1800": {
+    "response_error": 0.47968500916670165,
+    "action_balance": 1.0837290353304296
+   }
+  },
+  "no_counterterm_a_0.1": {
+   "response_error": 0.5550143905480772,
+   "action_balance": 0.3281510635779661
+  },
+  "detector_frequency_a_0.1": {
+   "0.5": {
+    "response_error": 0.035107593235537166,
+    "action_balance": 0.028094835703808312
+   },
+   "2.3": {
+    "response_error": 0.1532808958160558,
+    "action_balance": 0.15146339311394663
+   },
+   "2.4": {
+    "response_error": 0.10041530989513404,
+    "action_balance": 0.08200804044425404
+   },
+   "2.6": {
+    "response_error": 0.040252092982958815,
+    "action_balance": 0.032441501025787654
+   },
+   "2.7": {
+    "response_error": 0.11393311363484875,
+    "action_balance": 0.09243466441784642
+   }
+  }
+ },
+ "tests": [
+  {
+   "name": "G1_coupling_is_the_action_derivative",
+   "value": 9.875054551855555e-09,
+   "pass": true
+  },
+  {
+   "name": "G2_mesh_cutoff_step",
+   "value": 0.00357482142401766,
+   "pass": true
+  },
+  {
+   "name": "G3_symplectic",
+   "value": 8.781864124784988e-14,
+   "pass": true
+  },
+  {
+   "name": "L1_flux_coupling_reads_both_quadratures",
+   "value": [
+    [
+     0.04235869230839473,
+     0.04145680953575753
+    ],
+    [
+     0.05080347926769638,
+     0.034799092066277605
+    ],
+    [
+     0.06611252047885408,
+     0.029225832879839646
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "L2_flux_beats_uniform",
+   "value": [
+    0.11870262329534512,
+    0.10977388131772309,
+    0.10763904544898634
+   ],
+   "pass": true
+  },
+  {
+   "name": "L3_longer_contacts_do_better",
+   "value": [
+    0.08392571637020763,
+    0.04235869230839473,
+    0.06198946461981844
+   ],
+   "pass": false
+  },
+  {
+   "name": "L4_controls_fail",
+   "value": [
+    0.4974233986286005,
+    1.452467536512617
+   ],
+   "pass": true
+  }
+ ],
+ "failed_predictions": [
+  "L3_longer_contacts_do_better"
+ ],
+ "verdict_class": "REGISTERED_PREDICTION_FAILED"
+}

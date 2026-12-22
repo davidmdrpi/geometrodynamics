@@ -11,7 +11,11 @@ from pathlib import Path
 import numpy as np
 
 from geometrodynamics.waves.moving_mouth_pairs import MovingMouthPairs, harmonics
-from moving_mouth_pairs_probe import save_trace
+
+try:
+    from moving_mouth_pairs_probe import save_trace
+except ModuleNotFoundError:   # python -m experiments.closure_ledger...
+    from experiments.closure_ledger.moving_mouth_pairs_probe import save_trace
 
 
 def components(model, eta):

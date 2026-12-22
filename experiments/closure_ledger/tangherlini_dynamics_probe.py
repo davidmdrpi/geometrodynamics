@@ -205,7 +205,7 @@ def run_probe() -> dict:
         "detail": pot,
         "pass": bool(pot["gap_matches_the_closed_form"] < 1e-12
                      and pot["flat_limit_matches_bessel"] < 1e-12
-                     and pot["nothing_was_changed"])})
+                     and pot["nothing_was_changed_in_this_round"])})
 
     spec = measure_the_spectrum_is_not_yet_cross_validated()
     checks.append({
@@ -316,14 +316,14 @@ def render_markdown(summary: dict) -> str:
     L += ["## T5 — a discrepancy found in passing", "",
           f"| | potential |", "|--|--|",
           f"| derived here | `{t5['derived']}` |",
-          f"| `tangherlini.radial.V_tangherlini` | `{t5['in_the_repository']}` |",
+          f"| `V_tangherlini` before PR #271 | `{t5['in_the_repository_before_271']}` |",
           f"| difference | `{t5['the_difference']}` |", "",
           f"The difference matches that closed form to "
           f"`{t5['gap_matches_the_closed_form']:.1e}`, and the flat limit matches "
           f"Bessel to `{t5['flat_limit_matches_bessel']:.1e}` — "
           f"{t5['the_flat_limit_is_the_proof']}.", "",
-          f"**Nothing was changed.** {t5['why_not'].capitalize()}.", "",
-          f"*Caveat:* {t5['caveat']}.", ""]
+          f"**Nothing was changed in this round.** {t5['why_not_here']}.", "",
+          f"*Acted on in* {t5['acted_on_in']}.", ""]
 
     t6 = next(c for c in summary["checks"] if c["id"] == "T6")["detail"]
     L += ["## T6 — what this round did not earn", "",

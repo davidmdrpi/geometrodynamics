@@ -1,9 +1,14 @@
 """
 Deriving the regular interior from the wormhole-throat condensate.
 
-This module closes the gap between ``condensate.py`` (microscopic) and
-``interior.py`` (effective metric) by showing that the Hayward regular
-metric *emerges* from the throat ensemble through the Einstein equations.
+This module connects ``condensate.py`` (microscopic) and ``interior.py``
+(effective metric): it solves the Einstein equations for a chosen throat density
+profile and recovers the Hayward metric.
+
+Two steps are inputs.  The density profile below is the one whose mass function
+is Hayward's, so the metric follows from that choice.  The bare
+mode frequency ω₀ = 1/(4M) is set by requiring T = 1/(8πM), so step 7 is a
+consistency check on the Hawking temperature and not a derivation of it.
 
 The derivation chain
 --------------------
@@ -29,7 +34,8 @@ The derivation chain
    throat packing geometry, not asserted.
 
 7. **Temperature from collective modes**: the lowest collective
-   resonance at the horizon reproduces T = κ/(2π).
+   resonance at the horizon, with ω₀ fixed to the Schwarzschild value,
+   is compared with T = κ/(2π).
 
 Key result
 ----------
@@ -405,7 +411,7 @@ class TemperatureDerivation:
 def derive_temperature_from_modes(
     condensate: CoherentCondensate,
 ) -> TemperatureDerivation:
-    """Derive the Hawking temperature from the collective mode spectrum.
+    """Compare a calibrated collective-mode temperature with surface gravity.
 
     Physical argument: the lowest collective resonance frequency Ω_min
     of the throat condensate at the horizon determines the thermal

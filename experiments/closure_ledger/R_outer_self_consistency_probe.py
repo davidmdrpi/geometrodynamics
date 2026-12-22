@@ -2,7 +2,8 @@
 Self-consistency loop probe for R_OUTER.
 
 The Compton-bridge feasibility probe established that the γ-lock
-geometry (R_OUTER ≈ 1.262, Σ V_max = 22.5) is the unique physical
+geometry (Σ V_max = 22.5 at R_OUTER ≈ 1.262 with the pre-#271 operator,
+≈ 1.246 with the scalar operator) is the unique physical
 R_OUTER selection — the Compton-bridge alternative breaks the lepton
 spectrum by ~46 %. This probe asks the next question: **is the
 γ-lock R_OUTER a unique fixed point under a self-consistency loop
@@ -337,7 +338,8 @@ def render_markdown(summary: dict) -> str:
     lines.append("")
     lines.append(
         "Both species' errors cross zero in the SAME narrow R_OUTER "
-        "interval near 1.262 — non-trivial cross-species consistency."
+        f"interval near {summary['fixed_point_mu_only']['R_star']:.4f}. Both errors "
+        "follow the same γ, and γ was itself fitted to these two masses."
     )
     lines.append("")
 
@@ -504,7 +506,7 @@ def render_markdown(summary: dict) -> str:
     lines.append("")
     lines.append(
         "The cross-species agreement to 0.01 % is a non-trivial test "
-        "the framework PASSES: a single geometric R_OUTER ≈ 1.262 "
+        f"the framework PASSES: a single R_OUTER ≈ {fp_mu['R_star']:.4f} "
         "fits both m_μ/m_e and m_τ/m_e simultaneously, with γ pulled "
         "from Σ V_max on the same grid. This was NOT guaranteed and "
         "represents a substantive structural prediction."

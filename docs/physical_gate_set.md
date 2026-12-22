@@ -14,7 +14,7 @@
 | element | mechanism | rate (model units) |
 |---|---|---|
 | **one-qubit clock** | the #224 doublet beat (intra-rail tunneling) | Δω = 1.714×10⁻³; X period π/Δω = 1833 |
-| **memory/gate switch** | the #227 Z₂ link twist on the qubit's cycle | freeze ratio 4.9×10⁻¹¹; leakage time 3.8×10¹³ |
+| **memory/gate switch** | the #227 Z₂ link twist on the qubit's cycle | exactly degenerate pair; numerically, freeze ratio < 3×10⁻¹⁰ and leakage time > 6×10¹² |
 | **entangling gate (CZ)** | the **gravitational Kerr**: the #223 dressing per quantum | χ = 5.5×10⁻²; t_CZ = π/χ = 57.2 |
 
 The CZ is **32× faster than the one-qubit clock**: on this substrate
@@ -31,11 +31,16 @@ weight to 10⁻⁹ using #224's own construction).
 
 ## 2. The switch: one topological bit, and it spares the Kerr
 
-Flipping one exterior link (the #227 holonomy) freezes the same
-doublet's beat to 8.35×10⁻¹⁴ — the #227 committed row at r_s = 0.3
-re-derived to machine agreement. So a single Z₂ bit toggles the qubit
+Flipping one exterior link (the #227 holonomy) makes the same doublet
+exactly degenerate. The computed splittings, 8.3×10⁻¹⁴ in the #227
+row and 5.5×10⁻¹⁴ on another machine, are rounding noise below the
+eigensolver's estimated resolution of 5×10⁻¹³. Exact degeneracy is the
+theorem; the limits quoted here only say how far the numerics confirm it.
+(Until December 2026 this page
+quoted the first one as a measured value, with a leakage time of
+3.8×10¹³.) So a single Z₂ bit toggles the qubit
 between **gate mode** (clock running) and **memory mode** (the #227
-exact-pair theorem; leakage time 3.8×10¹³).
+exact-pair theorem; numerically, leakage time > 6×10¹²).
 
 The crucial compatibility: the twist acts on the *linear* channel
 only. Rotating the exactly degenerate twisted pair to its maximally
@@ -97,7 +102,7 @@ GHZ₃ at physical rates (the #232 circuit: 5 one-qubit gates + 2 CZs):
 | one-qubit gate (half X period) | 916 |
 | CZ | 57.2 |
 | GHZ₃ total | ≈ 4700 model units |
-| twist-frozen leakage error (T·Δω_frozen)² | 1.6×10⁻²⁰ |
+| twist-frozen leakage error (T·δω)², with δω = 5×10⁻¹³ the estimated numerical resolution | < 6×10⁻¹⁸ |
 | coherent ZZ total (2 CZs) | 0.26 rad, compensable |
 
 The topological switch makes linear leakage negligible over the whole
@@ -106,10 +111,10 @@ circuit; the compiler owes exactly one calibrated correction.
 ## 6. The arc-weld holdout
 
 Seven committed constants from **four ledgers spanning both
-development arcs** — #224 (the clock Δω and basins), #227 (the frozen
-beat and freeze ratio, from the *other* session's arc), #223 (the
+development arcs** — #224 (the clock Δω and basins), #227 (the
+degenerate twisted pair, from the *other* session's arc), #223 (the
 exactly-quadratic dressing), #232 (the structural gate exactness) —
-re-read and re-derived on one machine, all at machine agreement. The
+re-read and re-derived within numerical resolution. The
 two arcs meet in one calibrated gate set without retuning anything.
 
 ## 7. Honest scope

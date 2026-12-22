@@ -1,0 +1,212 @@
+{
+ "timestamp_utc": "2026-12-22T01:47:35.308609+00:00",
+ "protocol": "docs/antipodal_detector_prereg.md",
+ "round_sphere_error": {
+  "1": 0.11685027506808532,
+  "2": 0.025391618333125348,
+  "4": 0.006145526039686824,
+  "8": 0.0015242130245621544,
+  "16": 0.00038029993514882915,
+  "32": 9.502801276963944e-05,
+  "64": 2.3754069248656712e-05
+ },
+ "round_sphere_controls": {
+  "no_antipode": 0.5751529522354042,
+  "detector_frequency_half_64_pairs": 0.25454948960537604
+ },
+ "handle_best": {
+  "0.04": {
+   "pairs": 29,
+   "error": 0.00022697812606871736,
+   "action_balance": 0.013725999816861553
+  },
+  "0.06": {
+   "pairs": 17,
+   "error": 0.0006709111524063409,
+   "action_balance": 0.023640077365414493
+  },
+  "0.09": {
+   "pairs": 10,
+   "error": 0.0019925396123875536,
+   "action_balance": 0.04084532568810698
+  },
+  "0.135": {
+   "pairs": 6,
+   "error": 0.006013844093652467,
+   "action_balance": 0.0698967351414943
+  }
+ },
+ "handle_by_width_a_0.135": {
+  "0.35": {
+   "pairs": 6,
+   "error": 0.006013844093652467,
+   "action_balance": 0.0698967351414943
+  },
+  "0.25": {
+   "pairs": 5,
+   "error": 0.008662724307476942,
+   "action_balance": 0.08499803765019201
+  },
+  "0.18": {
+   "pairs": 4,
+   "error": 0.013015733469725682,
+   "action_balance": 0.10840171104927852
+  },
+  "0.13": {
+   "pairs": 3,
+   "error": 0.020505088948989107,
+   "action_balance": 0.14952548167422053
+  }
+ },
+ "tests": [
+  {
+   "name": "G1_filled_cap",
+   "value": 8.283009294469391e-12,
+   "pass": true
+  },
+  {
+   "name": "G2_mesh_and_cutoff",
+   "value": 2.4145930477281752e-08,
+   "pass": true
+  },
+  {
+   "name": "G3_symplectic",
+   "value": 1.3022916078853086e-13,
+   "pass": true
+  },
+  {
+   "name": "D1_best_error_exponent",
+   "value": 2.6930617992965695,
+   "pass": true
+  },
+  {
+   "name": "D2_best_pairs_exponent",
+   "value": -1.2965942637744738,
+   "pass": true
+  },
+  {
+   "name": "D3_smaller_detectors_do_worse",
+   "widths": [
+    0.35,
+    0.25,
+    0.18,
+    0.13
+   ],
+   "value": [
+    0.006013844093652467,
+    0.008662724307476942,
+    0.013015733469725682,
+    0.020505088948989107
+   ],
+   "pass": true
+  },
+  {
+   "name": "D4_antipode_needed",
+   "value": 0.5733596339038465,
+   "pass": true
+  }
+ ],
+ "failed_predictions": [],
+ "after_registration": {
+  "round_sphere": {
+   "response_error": 2.8460875315540944e-16,
+   "action_balance": 5.347716202122842e-16,
+   "energy_change_for_state_v": {
+    "field": -1.1056514555261556,
+    "detector": 0.7499999999999997,
+    "work_by_contacts": -0.35565145552615596
+   }
+  },
+  "round_sphere_no_antipode": 0.48726520287994346,
+  "handle": {
+   "0.04": {
+    "response_error": 6.086765387390673e-06,
+    "action_balance": 3.06976232615719e-06,
+    "energy_change_for_state_v": {
+     "field": -1.1056512384104198,
+     "detector": 0.7499999999190277,
+     "work_by_contacts": -0.35565123849139213
+    }
+   },
+   "0.06": {
+    "response_error": 3.09322604286907e-05,
+    "action_balance": 1.5639164543573188e-05,
+    "energy_change_for_state_v": {
+     "field": -1.1056505781526162,
+     "detector": 0.7499999979089848,
+     "work_by_contacts": -0.3556505802436315
+    }
+   },
+   "0.09": {
+    "response_error": 0.00015820777524138996,
+    "action_balance": 8.043654421724389e-05,
+    "energy_change_for_state_v": {
+     "field": -1.1056468427708728,
+     "detector": 0.7499999453128858,
+     "work_by_contacts": -0.35564689745798694
+    }
+   },
+   "0.135": {
+    "response_error": 0.000825133904560009,
+    "action_balance": 0.00042463684359055894,
+    "energy_change_for_state_v": {
+     "field": -1.1056167957955596,
+     "detector": 0.7499985140116888,
+     "work_by_contacts": -0.3556182817838708
+    }
+   }
+  },
+  "handle_exponents": {
+   "response_error": 4.034970170692051,
+   "action_balance": 4.051296274678668
+  },
+  "handle_a_0.135_refined_cutoff_60": {
+   "response_error": 0.0008251342809581315,
+   "action_balance": 0.0004246371026051129,
+   "energy_change_for_state_v": {
+    "field": -1.105616795826402,
+    "detector": 0.7499985140098238,
+    "work_by_contacts": -0.3556182818165783
+   }
+  },
+  "handle_by_width_a_0.135": {
+   "0.35": {
+    "response_error": 0.000825133904560009,
+    "action_balance": 0.00042463684359055894,
+    "energy_change_for_state_v": {
+     "field": -1.1056167957955596,
+     "detector": 0.7499985140116888,
+     "work_by_contacts": -0.3556182817838708
+    }
+   },
+   "0.25": {
+    "response_error": 0.0014260868414449543,
+    "action_balance": 0.0007663881563217871,
+    "energy_change_for_state_v": {
+     "field": -1.292997582376975,
+     "detector": 0.749995575133654,
+     "work_by_contacts": -0.543002007243321
+    }
+   },
+   "0.18": {
+    "response_error": 0.0026335913266794827,
+    "action_balance": 0.0014478177440917113,
+    "energy_change_for_state_v": {
+     "field": -1.5403249898235727,
+     "detector": 0.749984952266094,
+     "work_by_contacts": -0.7903400375574787
+    }
+   },
+   "0.13": {
+    "response_error": 0.005201143844060724,
+    "action_balance": 0.00292021448720593,
+    "energy_change_for_state_v": {
+     "field": -1.865028123823916,
+     "detector": 0.749941506872015,
+     "work_by_contacts": -1.115086616951901
+    }
+   }
+  }
+ },
+ "verdict_class": "ANTIPODAL_DETECTOR_RESPONSE_FOLLOWS_THE_ONE_PARTICLE_WEIGHT"
+}

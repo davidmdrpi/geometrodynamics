@@ -73,7 +73,8 @@ from scipy.linalg import eig as scipy_eig
 from scipy.optimize import brentq
 
 from geometrodynamics.constants import R_MID, R_OUTER
-from geometrodynamics.tangherlini.radial import (V_scalar_tangherlini,
+from geometrodynamics.tangherlini.radial import (WALL_OFFSET,
+                                                 V_scalar_tangherlini,
                                                  V_tangherlini_legacy,
                                                  _cheb_diff, r_to_rstar,
                                                  rstar_to_r)
@@ -108,14 +109,15 @@ OPERATORS: Dict[str, Callable] = {
 # ── the shared numerical spine ──────────────────────────────────────────────
 
 def chebyshev_grid(points: int = 80, rs: float = R_MID,
-                   r_outer: float = R_OUTER) -> Tuple[np.ndarray, np.ndarray, float]:
+                   r_outer: float = R_OUTER,
+                   wall_offset: float = WALL_OFFSET) -> Tuple[np.ndarray, np.ndarray, float]:
     """The canonical tortoise Chebyshev grid used by `solve_radial_modes`.
 
     Reproduced here rather than imported so the audit can vary ``r_outer``
     without touching the production solver.
     """
-    rs_min = r_to_rstar(rs + 5e-4, rs)
-    rs_max = r_to_rstar(r_outer - 5e-4, rs)
+    rs_min = r_to_rstar(rs + wall_offset, rs)
+    rs_max = r_to_rstar(r_outer - wall_offset, rs)
     x, D = _cheb_diff(points)
     half = (rs_max - rs_min) / 2.0
     rsg = rs_min + half * (1.0 - x)
@@ -125,9 +127,10 @@ def chebyshev_grid(points: int = 80, rs: float = R_MID,
 
 def eigen_solve(ell: int, potential: Callable, points: int = 80,
                 rs: float = R_MID, r_outer: float = R_OUTER,
-                n_modes: int = 4) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+                n_modes: int = 4, wall_offset: float = WALL_OFFSET
+                ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """``H = −∂²_{r*} + V`` on the canonical grid, for whichever ``V`` is given."""
-    rg, D, half = chebyshev_grid(points, rs, r_outer)
+    rg, D, half = chebyshev_grid(points, rs, r_outer, wall_offset)
     V = np.asarray(potential(rg, ell, rs), dtype=float)
     H = -(1.0 / half ** 2) * (D @ D) + np.diag(V)
     ev, evec = scipy_eig(H[1:points, 1:points])
@@ -146,9 +149,14 @@ def eigen_solve(ell: int, potential: Callable, points: int = 80,
 
 
 def vmax_sum(potential: Callable, lo: int, hi: int, points: int = 80,
-             rs: float = R_MID, r_outer: float = R_OUTER) -> float:
-    """``Σ_ℓ max_r V(r, ℓ)`` on the canonical grid — the γ / pinhole quantity."""
-    rg, _, _ = chebyshev_grid(points, rs, r_outer)
+             rs: float = R_MID, r_outer: float = R_OUTER,
+             wall_offset: float = WALL_OFFSET) -> float:
+    """``Σ_ℓ max_r V(r, ℓ)`` on the canonical grid — the γ / pinhole quantity.
+
+    The true barrier peaks lie at ``r = 1.34 … 1.41 rs``, outside
+    ``R_OUTER = 1.26``, so this is the sum of values at the outer wall.
+    """
+    rg, _, _ = chebyshev_grid(points, rs, r_outer, wall_offset)
     return float(sum(float(np.max(np.asarray(potential(rg, l, rs), dtype=float)))
                      for l in range(lo, hi + 1)))
 
@@ -168,7 +176,8 @@ def r_outer_fixed_point(potential: Callable, lo: int, hi: int,
 
 def one_way_wkb_action(omega: float, potential: Callable, ell: int,
                        points: int = 4000, rs: float = R_MID,
-                       r_outer: float = R_OUTER) -> float:
+                       r_outer: float = R_OUTER,
+                       wall_offset: float = WALL_OFFSET) -> float:
     """``∫ √(ω² − V) dr*`` over the classically allowed region — **one way**.
 
     Not the closure ledger's closed-orbit action, which is
@@ -177,8 +186,8 @@ def one_way_wkb_action(omega: float, potential: Callable, ell: int,
     operator correction is identical either way, but the two must not be
     confused: only the doubled one is the ``∮p dq`` quantity.
     """
-    rs_min = r_to_rstar(rs + 5e-4, rs)
-    rs_max = r_to_rstar(r_outer - 5e-4, rs)
+    rs_min = r_to_rstar(rs + wall_offset, rs)
+    rs_max = r_to_rstar(r_outer - wall_offset, rs)
     grid = np.linspace(rs_min, rs_max, points)
     rphys = np.array([rstar_to_r(s, rs) for s in grid])
     V = np.asarray(potential(rphys, ell, rs), dtype=float)

@@ -362,24 +362,6 @@ def route_agreement(field: Dict[int, np.ndarray],
             "below_floor": bool(scale <= floor)}
 
 
-def killing_charges(field: Dict[int, np.ndarray],
-                    momentum: Dict[int, np.ndarray]) -> np.ndarray:
-    """The six ``SO(4)`` Killing charges ``-p^T D_i q`` of the momentum sector.
-
-    The momentum constraint's own solvability conditions come from the Killing
-    fields, not from the ``l=1`` scalar kernel. The generators act within a
-    single multiplet, so these charges are diagonal in degree.
-    """
-    charges = []
-    for n in sorted(set(field) & set(momentum)):
-        mult = harmonic_multiplet(n)
-        q, p = field[n], momentum[n]
-        charges.append(np.array([-p @ (D @ q) for D in mult.D]))
-    if not charges:
-        return np.zeros(3)
-    return np.sum(charges, axis=0)
-
-
 def momentum_sector_report() -> Dict[str, object]:
     """Is the momentum obstruction a parity condition? Measured, not predicted.
 

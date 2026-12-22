@@ -14,7 +14,11 @@ same way.
     residual                     locked      legacy         corrected
     pinhole   Σ V_max[1..5]      22.25       22.008 (−1.09%)  22.331 (+0.36%)
     transport ⟨u₁|ΔV|u₂⟩ mean     0.54        0.5447 (+0.88%)   0.5438 (+0.70%)
-    resistance transport·ln(α₅/α₁) 0.14       0.1407 (+0.49%)   0.1400 (−0.02%)
+    resistance transport·ln(α₅/α₁) 0.14       0.1408 (+0.60%)   0.1401 (+0.09%)
+
+(December 2026: the resistance row uses the converged wall slope of
+``tangherlini.alpha_q``.  All three rows hold at the default wall offset 5e-4
+only; see ``measure_the_wall_offset_dependence``.)
 
 The two sectors were reading the same barrier and disagreeing about it.  Under
 the legacy operator the lepton target (22.5) and the quark target (22.25) both
@@ -30,7 +34,7 @@ not worth the same amount.  At their respective locks
     quark     d ln m_s / d ln pinhole  =  +4.798
 
 so the quark ladder is ~3.6× less stiff.  The lepton's improved −0.75 % residual
-is still a 9 % muon error; the quark's +0.36 % is a ~1.7 % strange error.  Same
+is still a 15.2 % muon error (an earlier linear estimate of 9 % is withdrawn); the quark's +0.36 % is a ~1.7 % strange error.  Same
 operator, same barrier, different consequence — because the two Hamiltonians
 amplify their geometric scalar by different factors.
 
@@ -114,7 +118,8 @@ from geometrodynamics.tangherlini.operator_audit import (OPERATORS,
                                                          eigen_solve,
                                                          r_outer_fixed_point,
                                                          vmax_sum)
-from geometrodynamics.tangherlini.radial import r_to_rstar
+from geometrodynamics.tangherlini.radial import (V_scalar_tangherlini,
+                                                 WALL_OFFSET, r_to_rstar)
 
 __all__ = [
     "LOCKED_PINHOLE",
@@ -137,6 +142,7 @@ __all__ = [
     "measure_the_n_stability",
     "measure_the_two_sectors_side_by_side",
     "measure_the_quark_ledger",
+    "measure_the_wall_offset_dependence",
 ]
 
 # The three residual knobs of the frozen v3 quark lock (quark_spectrum.py).
@@ -156,18 +162,19 @@ _LMAX = 5
 
 # ── the three derivations, with the operator injectable ─────────────────────
 
-def mode_profiles(potential: Callable, points: int = 80, lmax: int = _LMAX
-                  ) -> Tuple[Dict[int, dict], np.ndarray]:
+def mode_profiles(potential: Callable, points: int = 80, lmax: int = _LMAX,
+                  wall_offset: float = WALL_OFFSET) -> Tuple[Dict[int, dict], np.ndarray]:
     """``solve_radial_modes``'s ``funcs`` dict, for whichever ``V`` is given.
 
     Reproduced from the production solver rather than imported, because
     ``solve_radial_modes`` hard-wires the canonical ``V_tangherlini``; the audit
     has to run both operators through numerics that are otherwise identical.
     """
-    grid, _, _ = chebyshev_grid(points, R_MID, R_OUTER)
+    grid, _, _ = chebyshev_grid(points, R_MID, R_OUTER, wall_offset)
     out: Dict[int, dict] = {}
     for ell in range(1, lmax + 1):
-        omegas, vecs, _ = eigen_solve(ell, potential, points=points, n_modes=4)
+        omegas, vecs, _ = eigen_solve(ell, potential, points=points, n_modes=4,
+                                      wall_offset=wall_offset)
         funcs = []
         for k in range(vecs.shape[1]):
             u = np.zeros(points + 1)
@@ -181,7 +188,8 @@ def mode_profiles(potential: Callable, points: int = 80, lmax: int = _LMAX
 
 
 def derive_pinhole(potential: Callable, points: int = 80,
-                   r_outer: float = R_OUTER) -> float:
+                   r_outer: float = R_OUTER,
+                   wall_offset: float = WALL_OFFSET) -> float:
     """``Σ_{ℓ=1..5} max_r V(r, ℓ)`` on the eigensolver's tortoise grid.
 
     The tortoise grid is the canonical evaluation domain — the same one that
@@ -189,7 +197,8 @@ def derive_pinhole(potential: Callable, points: int = 80,
     (see `derive_pinhole_raw_grid`); the difference is quadrature, not physics,
     and the tortoise value is the one the README quotes.
     """
-    return vmax_sum(potential, 1, _LMAX, points=points, r_outer=r_outer)
+    return vmax_sum(potential, 1, _LMAX, points=points, r_outer=r_outer,
+                    wall_offset=wall_offset)
 
 
 def derive_pinhole_raw_grid(potential: Callable, points: int = 400) -> float:
@@ -202,8 +211,8 @@ def derive_pinhole_raw_grid(potential: Callable, points: int = 400) -> float:
                      for ell in range(1, _LMAX + 1)))
 
 
-def derive_transport(potential: Callable, points: int = 80
-                     ) -> Tuple[float, Dict[Tuple[int, int], float]]:
+def derive_transport(potential: Callable, points: int = 80,
+                     wall_offset: float = WALL_OFFSET) -> Tuple[float, Dict[Tuple[int, int], float]]:
     """``mean_pairs |⟨u_{ℓ₁}| V_{ℓ₂} − V_{ℓ₁} |u_{ℓ₂}⟩|``, L2-normalised in ``r*``.
 
     The genuine off-diagonal element — both eigenvectors, not one squared.  The
@@ -211,7 +220,7 @@ def derive_transport(potential: Callable, points: int = 80
     (``ΔV = 3A²/4r²`` carries no ``ℓ``), so every part of the drift here comes
     from the eigenvectors.
     """
-    profiles, grid = mode_profiles(potential, points)
+    profiles, grid = mode_profiles(potential, points, wall_offset=wall_offset)
     rstar = np.array([r_to_rstar(float(v), R_MID) for v in grid])
     order = np.argsort(rstar)
     xs = rstar[order]
@@ -230,10 +239,10 @@ def derive_transport(potential: Callable, points: int = 80
     return float(np.mean(list(per_pair.values()))), per_pair
 
 
-def derive_alpha_q_table(potential: Callable, points: int = 80
-                         ) -> Dict[int, float]:
+def derive_alpha_q_table(potential: Callable, points: int = 80,
+                         wall_offset: float = WALL_OFFSET) -> Dict[int, float]:
     """``α_q(ℓ,0) = (du/dr)|_throat / |(du/dr)|_throat at ℓ=1|`` for ℓ = 1..5."""
-    profiles, _ = mode_profiles(potential, points)
+    profiles, _ = mode_profiles(potential, points, wall_offset=wall_offset)
     ref = abs(throat_du_dr(profiles[1]["funcs"][0], R_MID))
     return {ell: float(throat_du_dr(profiles[ell]["funcs"][0], R_MID) / ref)
             for ell in range(1, _LMAX + 1)}
@@ -254,13 +263,14 @@ def derive_resistance(potential: Callable, points: int = 80,
     return float(transport * math.log(table[5] / table[1]))
 
 
-def derive_the_three_residuals(potential: Callable, points: int = 80) -> dict:
+def derive_the_three_residuals(potential: Callable, points: int = 80,
+                               wall_offset: float = WALL_OFFSET) -> dict:
     """All three residual knobs from one operator, in one pass."""
-    transport, per_pair = derive_transport(potential, points)
-    table = derive_alpha_q_table(potential, points)
+    transport, per_pair = derive_transport(potential, points, wall_offset)
+    table = derive_alpha_q_table(potential, points, wall_offset)
     log_ratio = math.log(table[5] / table[1])
     return {
-        "pinhole": derive_pinhole(potential, points),
+        "pinhole": derive_pinhole(potential, points, wall_offset=wall_offset),
         "pinhole_raw_grid": derive_pinhole_raw_grid(potential),
         "transport": transport,
         "transport_pairs": {f"{a},{b}": v for (a, b), v in per_pair.items()},
@@ -710,3 +720,24 @@ def measure_the_quark_ledger() -> dict:
                      f"{elasticity['local_d_ln_m_d_ln_pinhole_at_the_lock']['s']:+.3f} "
                      "against the lepton's -17.471"),
     }
+
+
+def measure_the_wall_offset_dependence(
+        offsets: Tuple[float, ...] = (2e-3, 1e-3, 5e-4, 1e-4, 1e-5)) -> dict:
+    """The derived knobs and the ladder error against the hard-wall offset.
+
+    The offset is not fixed by the geometry.  The transport and resistance knobs
+    fall steadily with it and the ladder error has its minimum near the default,
+    so agreement at 5e-4 is a match at a chosen value and not a derivation.
+    """
+    rows = []
+    for offset in offsets:
+        d = derive_the_three_residuals(V_scalar_tangherlini, wall_offset=offset)
+        _, _, error = ladder_error(pinhole=d["pinhole"],
+                                   transport=d["transport"],
+                                   resistance=d["resistance"])
+        rows.append({"wall_offset": offset, "pinhole": d["pinhole"],
+                     "transport": d["transport"],
+                     "resistance": d["resistance"],
+                     "ladder_max_rel_err": error})
+    return {"rows": rows}

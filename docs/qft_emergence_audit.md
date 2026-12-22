@@ -164,7 +164,16 @@ connection ⟹ QFT" is not closed. Four statements summarise the state:
    by itself kill the alternative already in the repository (PR #206), where
    the bridge is non-traversable and the pair identity is a global constraint
    imprinted at nucleation; that alternative is simply underived.
-4. **The quantization map is not derived.** The repository has both explicit
+4. **The quantization map is not derived.** *(Update, 21 December 2026: for a
+   free conformally coupled scalar on static R × S⁴, the complex structure and
+   the positive one-particle norm now follow from half-period antipodal
+   transport; see [the result](antipodal_complex_structure.md). A supplied classical
+   [antipodal detector](antipodal_detector.md) responds with the matching
+   `|⟨v,f⟩|²` weight, without discrete events. A state
+   released in the neck of the handle [returns without the required
+   phase](neck_detector.md) if it is even, but [an odd coupling can use the return](neck_launch.md). The rest of this item stands,
+   including amplitude weights, `|A|²` as a probability and the tensor
+   product.)* The repository has both explicit
    Hilbert-space calculations (`bell/bulk_identity.py`) and a formal
    path-integral arc (`Z = Σ ∫ (dL/L) det^{−1/2} e^{−S_BAM}`, PRs #74,
    #115–#122). Nothing derives from the classical Einstein equations why

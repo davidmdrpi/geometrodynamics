@@ -10,6 +10,60 @@
   64-panel setting and reproducing the archived minimum radii exactly
   ([histories](experiments/closure_ledger/runs/20261221_boomerang_animation)).
 
+- [The wave returning to the neck can supply the detector's second
+  quadrature](docs/neck_launch.md). The coupling follows from the action of a
+  breathing throat with flux. Response error 0.042 to 0.066 out of 0.5. What
+  matters is that the coupling is odd. A counterterm, the detector frequency and
+  the contact schedule are supplied. Registered predictions L1, L2 and L4 passed;
+  L3 failed.
+
+- [The neck of the handle as a detector](docs/neck_detector.md). The isolated
+  resonance amplitude decays on a timescale of about 2b. On the closed handle the
+  neck is nearly empty at π/2 and recovers at least 96% of the registered packet's
+  energy at π, but without the phase the rule requires.
+  An internal oscillator must be tuned to within about twice its coupling rate. Registered
+  predictions N1 and N2 failed on their numbers; N3 passed.
+
+- [Antipodal detector](docs/antipodal_detector.md). A classical oscillator that
+  touches the bulk field at x and at −x half a period later responds in
+  proportion to a squared one-particle amplitude. On the finite handle with equal
+  kicks the smallest response error scales as a^2.69 (predicted 8/3). All four
+  registered predictions pass. A three-contact schedule, added after review, is
+  exact on the round sphere and scales as a^4.03. The transfer is continuous, and
+  the detector is supplied and driven.
+
+- The probe comparison resets its working copy after every probe, because some
+  probes read the latest archive of another. `physical_gate_set_probe` now
+  compares the twisted splitting with zero at the eigensolver's resolution. The
+  quoted freeze ratio 4.9e-11 and leakage time 3.8e13 were rounding noise and
+  are replaced by bounds.
+
+- [Antipodal complex structure](docs/antipodal_complex_structure.md). For a
+  free conformal scalar on static R × S⁴, half-period evolution read at the
+  antipode is the complex structure of the one-particle quantum theory: it
+  squares to −1 and has positive norm. On a finite handle the
+  error of a fixed low mode is of order a⁴; it passes 0.1 near 0.4/b, and the
+  norm first turns negative near 1/b, for neck radius b.
+  ħ, the Born rule, interactions and many-particle states remain open.
+
+- Corrections from the [December 2026 audit](docs/audits/2026-12-21_repository_audit.md).
+  - The lepton ladder is now labelled as a fit, the quark residuals as near
+    matches at one wall offset, the inner-cutoff reading as rejected, and the
+    closed-form Compton vertex as an identity.
+  - `throat_du_dr` differentiates the mode at the wall and converges with the
+    grid. **Its values change**: the slope for l = 1 is about 1040.8 at the
+    default offset, where the old fit fell from 186 to 6 as the grid was refined.
+  - The wall offset is a parameter (`wall_offset`, default 5e-4) of the radial
+    solver, the operator audit and the quark residual audit.
+  - `rstar_to_r` raises on non-finite input where it used to return a default.
+  - Nine probes were repaired or had stale expectations corrected.
+    `scripts/check_probe_verdicts.py` compares every verdict text and true/false
+    flag in the probe output with a committed baseline, and a weekly workflow
+    runs it.
+  - CI also runs Python 3.13.
+  - README round-by-round entries moved to `docs/claims_ledger.md` and
+    `docs/research_rounds.md`, so GitHub renders the whole README.
+
 - [Temporal convergence of the supported throat](docs/temporal_neck.md).
   Adaptive steps and localized angular switches bring both waist conditions
   within the impulse and radius targets through time 8 on 64 and 128 panels.
