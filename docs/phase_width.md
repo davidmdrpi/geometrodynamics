@@ -121,6 +121,59 @@ $B$ by less than 0.00001% and time-step halving by less than 0.6%.
 The time-step effect exceeds the last cutoff change. W4 establishes stability
 over a finite cutoff range at fixed time step.
 
+## After review — finite contacts
+
+The [review of #419](https://github.com/davidmdrpi/geometrodynamics/pull/419#pullrequestreview-6467359163)
+identified a physical alternative to fitting. For a normalized Gaussian pulse
+of width $\tau$, hold the detector position fixed while a field mode responds
+to the contact. Its retarded kernel is $\sin(\omega t)/\omega$ for $t>0$.
+The pulse autocorrelation is proportional to $\exp[-t^2/(4\tau^2)]$.
+Integrating the kernel against it and dividing by the zero-lag autocorrelation
+gives $2\tau D(\omega\tau)/\omega$ with $D$ Dawson's integral. Hence the
+multiplier cancelling the second-order impulse relative to the static pull is
+
+$$
+M_\tau=\frac{\sum_j(h_j^2/\omega_j) D(\omega_j\tau)}
+{\sum_j(h_j^2/\omega_j)/(2\omega_j\tau)} .
+$$
+
+This predicts a pulse correction under a frozen-detector approximation.
+It does not derive the underlying stiffness or minimize the full map.
+The following checks are exploratory. They use the registered cutoff and
+40 time steps per width unless indicated.
+
+| Flux, $\tau=2b$ | Calculated multiplier | $X$ | $E$ |
+|---|---:|---:|---:|
+| 0.09 | 1.08174 | 0.000649 | 0.05324 |
+| 0.12 | 1.09541 | 0.000491 | 0.07998 |
+
+The fitted value wins on $X$ and loses on $E$ at both angles. At 0.06 the
+calculated value reduces $X$ from 0.00346 to 0.00105 while $E$ increases
+from 0.04251 to 0.04368. In these baselines $X/B$ is so close to 1.5 that
+$X$ adds little as a diagnostic of mixing. The cheaper identity
+$B=(\|S\|_F^2-2N)/4$ follows by adding the squared direct and conjugate
+coefficients and using the signed area sum.
+
+W1 and W2 had large margins in the pilot. W3 was the more demanding test,
+but angle alone gave little variation. At 0.10, changing to the uniform
+background at $2b$ makes the frozen fit worse than 1 in both $X$ (0.01792
+to 0.02418) and $E$ (0.10763 to 0.11120). For flux at $b$, the calculated
+0.96827 raises $X$ from 0.00409 to 0.00452. Even the ordering at $4b$
+is sensitive to temporal resolution. Repeating the review's flux control at
+0.10 with the same cutoff gives
+
+| Steps per width | $X(1)$ | $X(1.106394)$ | $X(M_{4b})$ |
+|---:|---:|---:|---:|
+| 20 | 0.013975 | 0.019646 | 0.000628 |
+| 40 | 0.017607 | 0.016083 | 0.000362 |
+| 80 | 0.018591 | 0.015258 | 0.000348 |
+| 160 | 0.018842 | 0.015055 | 0.000348 |
+
+The apparent worsening at 20 steps reverses on refinement. The calculated
+1.05468 remains much better throughout. Reproduce by passing the indicated
+multiplier, duration and steps to the neck launch module, then calling
+the phase width module's measure function on the full transfer matrix.
+
 ## What would advance the physics
 
 1. Derive the slow mode, restoring term and coupling from a dynamical throat

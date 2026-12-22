@@ -168,8 +168,9 @@ the contact schedule are supplied. One of four registered predictions failed.
 [Phase-plane widths](docs/phase_width.md) bound positive and negative frequency
 mixing in the full canonical map. A counterterm multiplier fitted at one mouth
 angle reduced geometric excess by factors of 6.62 and 9.41 at two held-out angles.
-The calculation covers one angular sector at finite cutoff. Whether the throat
-action supplies this correction remains open.
+The calculation covers one angular sector at finite cutoff. A finite Gaussian
+pulse explains much of the correction. The static restoring term and throat
+inertia still require an action.
 
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 

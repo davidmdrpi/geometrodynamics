@@ -114,8 +114,8 @@ def pulsed_contacts(omega, coupling, duration: float, *, parity=None, detector_f
 
     While the coupling is on, fast modes follow the detector and lower its stiffness by
     ``sum h_j^2/omega_j^2``.  The multiplier ``counterterm`` (True = 1, False = 0)
-    scales the restoring stiffness. At 1,
-    ``detector_frequency`` is the observed frequency (Caldeira and Leggett).
+    scales the restoring stiffness. At 1 it cancels the static softening. A finite
+    contact has a frequency-dependent response (see docs/phase_width.md).
     """
     if not math.isfinite(counterterm) or counterterm < 0:
         raise ValueError("counterterm multiplier must be finite and nonnegative")
