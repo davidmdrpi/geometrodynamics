@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [The neck of the handle is not the antipodal detector](docs/neck_detector.md).
+  Its resonances lose amplitude at about 1/(2b), and a disturbance released in
+  the neck returns after half a period with a negative norm. An internal
+  oscillator must be tuned to within twice its coupling rate. Registered
+  predictions N1 and N2 failed on their numbers; N3 passed.
+
 - [Antipodal detector](docs/antipodal_detector.md). A classical oscillator that
   touches the bulk field at x and at −x half a period later responds in
   proportion to a squared one-particle amplitude. On the finite handle with equal

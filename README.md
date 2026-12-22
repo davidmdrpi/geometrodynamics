@@ -150,6 +150,12 @@ equal kicks, the smallest response error falls as `a^2.69`, against a predicted
 falling as `a^4`. The transfer is continuous: it gives no discrete events and no
 probabilities. The detector is supplied and driven, not derived.
 
+The handle's own neck [cannot replace that detector](docs/neck_detector.md) for
+this geometry and field. It loses its state within about two neck radii, and a
+disturbance released in it returns with a negative norm. An internal oscillator
+at the throat works only when tuned to a mode of the universe. Two of the three
+registered predictions failed on their numbers; the page explains how.
+
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 
 The closure-ledger arc (`experiments/closure_ledger/`, PRs #11–#74)

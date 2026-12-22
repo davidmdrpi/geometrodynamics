@@ -311,8 +311,14 @@ def _segments(a: float, filled: bool, omega_max: float, refine: int):
     return [(split(edges), *rest) for edges, *rest in pieces]
 
 
-def _solve_handle(a, k, omega_max, filled, refine, order, profile=None):
-    """Modes as ``(omega, P-parity, overlap)``; overlap is None without a profile."""
+def _solve_handle(a, k, omega_max, filled, refine, order, profile=None, region=1):
+    """Modes as ``(omega, P-parity, overlap)``; overlap is None without a profile.
+
+    The profile is a function of chi on the exterior (``region=1``) or of the proper
+    distance s from the neck centre (``region=0``).
+    """
+    if region == 0 and filled:
+        raise ValueError("the filled cap has no neck")
     x, w = np.polynomial.legendre.leggauss(order + 4)
     nodes = np.cos(math.pi * np.arange(order, -1, -1) / order)
     vander = np.polynomial.legendre.legvander(nodes, order)
@@ -337,9 +343,11 @@ def _solve_handle(a, k, omega_max, filled, refine, order, profile=None):
             K[block, block] += (slope.T * stiff) @ slope
             K[block, block] += (shape.T * (mass * (potential + k * (k + 2) / r ** 2))) @ shape
             M[block, block] += (shape.T * mass) @ shape
-            if profile is not None and index == 1:   # the exterior only
-                near[block] += shape.T @ (mass * profile(y))
-                far[block] += shape.T @ (mass * profile(math.pi - y))
+            if profile is not None and index == region:
+                here = y if region else handle_geometry(a)[0] * np.sinh(y)
+                mirror = math.pi - y if region else -here
+                near[block] += shape.T @ (mass * profile(here))
+                far[block] += shape.T @ (mass * profile(mirror))
             start += order
     modes = []
     for reflection in (1, -1):
