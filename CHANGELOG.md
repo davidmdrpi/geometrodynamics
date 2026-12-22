@@ -15,7 +15,7 @@
   breathing throat with flux. Response error 0.042 to 0.066 out of 0.5. What
   matters is that the coupling is odd. A counterterm, the detector frequency and
   the contact schedule are supplied. Registered predictions L1, L2 and L4 passed;
-  L3 failed.
+  L3 failed. With a counterterm matched to the pulse length its predicted order holds.
 
 - [The neck of the handle as a detector](docs/neck_detector.md). The isolated
   resonance amplitude decays on a timescale of about 2b. On the closed handle the

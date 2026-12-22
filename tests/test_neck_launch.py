@@ -75,7 +75,7 @@ def test_detector_frequency_and_counterterm_are_needed(flux):
 
 
 def test_duration_error_alone_grows_with_duration():
-    """The reason registered prediction L3 failed."""
+    """At the slow-contact counterterm, part of why L3 failed. See docs/neck_launch.md."""
     b = handle_geometry(0.06)[0]
     omega, h = nl.breathing_couplings(0.06, "flux", cutoff=3.0)
     ideal = 2.5 + 2.0 * np.round((omega - 2.5) / 2.0)
