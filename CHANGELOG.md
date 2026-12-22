@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Antipodal detector](docs/antipodal_detector.md). A classical oscillator that
+  touches the bulk field at x and at −x half a period later draws action in
+  proportion to a squared one-particle amplitude. On the finite handle the best
+  error scales as a^2.69 (predicted 8/3). All four registered predictions pass.
+  The transfer is continuous, and the detector is supplied.
+
 - The probe comparison resets its working copy after every probe, because some
   probes read the latest archive of another. `physical_gate_set_probe` now
   compares the twisted splitting with zero at the eigensolver's resolution. The

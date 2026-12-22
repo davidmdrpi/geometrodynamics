@@ -1,0 +1,103 @@
+{
+ "timestamp_utc": "2026-12-22T01:26:32.223153+00:00",
+ "protocol": "docs/antipodal_detector_prereg.md",
+ "round_sphere_error": {
+  "1": 0.11685027506808542,
+  "2": 0.025391618333125407,
+  "4": 0.006145526039686925,
+  "8": 0.0015242130245621916,
+  "16": 0.0003802999351488521,
+  "32": 9.502801276965873e-05,
+  "64": 2.3754069248650772e-05
+ },
+ "round_sphere_controls": {
+  "no_antipode": 0.5751529522354042,
+  "detector_frequency_half_64_pairs": 0.25454948960537604
+ },
+ "handle_best": {
+  "0.04": {
+   "pairs": 29,
+   "error": 0.00022697812606873853
+  },
+  "0.06": {
+   "pairs": 17,
+   "error": 0.0006709111524065117
+  },
+  "0.09": {
+   "pairs": 10,
+   "error": 0.0019925396123875827
+  },
+  "0.135": {
+   "pairs": 6,
+   "error": 0.006013844093652405
+  }
+ },
+ "handle_by_width_a_0.135": {
+  "0.35": {
+   "pairs": 6,
+   "error": 0.006013844093652405
+  },
+  "0.25": {
+   "pairs": 5,
+   "error": 0.008662724307476936
+  },
+  "0.18": {
+   "pairs": 4,
+   "error": 0.013015733469725673
+  },
+  "0.13": {
+   "pairs": 3,
+   "error": 0.020505088948989104
+  }
+ },
+ "tests": [
+  {
+   "name": "G1_filled_cap",
+   "value": 8.283009294469391e-12,
+   "pass": true
+  },
+  {
+   "name": "G2_mesh_and_cutoff",
+   "value": 2.4146100563449124e-08,
+   "pass": true
+  },
+  {
+   "name": "G3_symplectic",
+   "value": 1.3022916078853086e-13,
+   "pass": true
+  },
+  {
+   "name": "D1_best_error_exponent",
+   "value": 2.693061799296433,
+   "pass": true
+  },
+  {
+   "name": "D2_best_pairs_exponent",
+   "value": -1.2965942637744738,
+   "pass": true
+  },
+  {
+   "name": "D3_smaller_detectors_do_worse",
+   "widths": [
+    0.35,
+    0.25,
+    0.18,
+    0.13
+   ],
+   "value": [
+    0.006013844093652405,
+    0.008662724307476936,
+    0.013015733469725673,
+    0.020505088948989104
+   ],
+   "pass": true
+  },
+  {
+   "name": "D4_antipode_needed",
+   "value": 0.5733596339038466,
+   "pass": true
+  }
+ ],
+ "failed_predictions": [],
+ "verdict_class": "ANTIPODAL_DETECTOR_ABSORBS_THE_ONE_PARTICLE_WEIGHT_UP_TO_THE_HANDLE_ERROR"
+}

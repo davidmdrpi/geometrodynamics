@@ -311,14 +311,8 @@ def _segments(a: float, filled: bool, omega_max: float, refine: int):
     return [(split(edges), *rest) for edges, *rest in pieces]
 
 
-def handle_spectrum(a: float, k: int, *, omega_max: float = 12.0, filled: bool = False,
-                    refine: int = 1, order: int = 12) -> List[Tuple[float, int]]:
-    """``[(omega, P-parity), ...]`` up to omega_max for S^3 harmonic ``k``.
-
-    High-order Galerkin elements on the half circle from the neck centre to the
-    equator.  The join carries no shell, so continuity of u is imposed and the flux
-    condition is natural.  ``filled`` replaces the neck by the missing cap of S^4.
-    """
+def _solve_handle(a, k, omega_max, filled, refine, order, profile=None):
+    """Modes as ``(omega, P-parity, overlap)``; overlap is None without a profile."""
     x, w = np.polynomial.legendre.leggauss(order + 4)
     nodes = np.cos(math.pi * np.arange(order, -1, -1) / order)
     vander = np.polynomial.legendre.legvander(nodes, order)
@@ -330,8 +324,9 @@ def handle_spectrum(a: float, k: int, *, omega_max: float = 12.0, filled: bool =
     count = sum(len(p[0]) - 1 for p in pieces)
     size = count * order + 1
     K, M = np.zeros((size, size)), np.zeros((size, size))
+    near, far = np.zeros(size), np.zeros(size)      # profile on this side, and mirrored
     start = 0
-    for edges, measure, radius, potential in pieces:
+    for index, (edges, measure, radius, potential) in enumerate(pieces):
         for left, right in zip(edges[:-1], edges[1:]):
             half = (right - left) / 2.0
             y = left + half * (x + 1.0)
@@ -342,18 +337,53 @@ def handle_spectrum(a: float, k: int, *, omega_max: float = 12.0, filled: bool =
             K[block, block] += (slope.T * stiff) @ slope
             K[block, block] += (shape.T * (mass * (potential + k * (k + 2) / r ** 2))) @ shape
             M[block, block] += (shape.T * mass) @ shape
+            if profile is not None and index == 1:   # the exterior only
+                near[block] += shape.T @ (mass * profile(y))
+                far[block] += shape.T @ (mass * profile(math.pi - y))
             start += order
     modes = []
     for reflection in (1, -1):
         first = 0 if filled and k == 0 or not filled and reflection == 1 else 1
         last = size if reflection == 1 else size - 1
         keep = slice(first, last)
+        parity = reflection * (-1) ** k
         # Solve for 1/omega^2.  K is positive definite, and the low modes keep their
         # relative accuracy although the weights span b^3 to 1.
-        values = eigh(M[keep, keep], K[keep, keep], eigvals_only=True,
-                      subset_by_value=(omega_max ** -2, np.inf))
-        modes += [(1.0 / math.sqrt(v), reflection * (-1) ** k) for v in values]
-    return sorted(modes)
+        window = dict(subset_by_value=(omega_max ** -2, np.inf))
+        if profile is None:
+            values = eigh(M[keep, keep], K[keep, keep], eigvals_only=True, **window)
+            modes += [(1.0 / math.sqrt(v), parity, None) for v in values]
+            continue
+        values, vectors = eigh(M[keep, keep], K[keep, keep], **window)
+        # vectors have u K u = 1, so u M u = value; the full circle doubles it.
+        overlap = (near + reflection * far)[keep] @ vectors / np.sqrt(2.0 * values)
+        modes += [(1.0 / math.sqrt(v), parity, h) for v, h in zip(values, overlap)]
+    return sorted(modes, key=lambda mode: mode[0])
+
+
+def handle_spectrum(a: float, k: int, *, omega_max: float = 12.0, filled: bool = False,
+                    refine: int = 1, order: int = 12) -> List[Tuple[float, int]]:
+    """``[(omega, P-parity), ...]`` up to omega_max for S^3 harmonic ``k``.
+
+    High-order Galerkin elements on the half circle from the neck centre to the
+    equator.  The join carries no shell, so continuity of u is imposed and the flux
+    condition is natural.  ``filled`` replaces the neck by the missing cap of S^4.
+    """
+    return [(omega, parity) for omega, parity, _ in
+            _solve_handle(a, k, omega_max, filled, refine, order)]
+
+
+def handle_couplings(a: float, profile, *, omega_max: float = 40.0, filled: bool = False,
+                     refine: int = 1, order: int = 12
+                     ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """``(omega, parity, h)`` for k = 0, with ``h_j`` the integral of ``profile * u_j``.
+
+    ``profile(chi)`` lives on the exterior a <= chi <= pi - a and is zero in the neck.
+    Modes are normalised over the whole circle.
+    """
+    modes = _solve_handle(a, 0, omega_max, filled, refine, order, profile)
+    omega, parity, overlap = (np.array(column, float) for column in zip(*modes))
+    return omega, parity, overlap
 
 
 def handle_spectrum_by_shooting(a: float, k: int, brackets: Sequence[Tuple[float, int]],
