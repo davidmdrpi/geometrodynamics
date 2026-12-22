@@ -169,8 +169,11 @@ the contact schedule are supplied. One of four registered predictions failed.
 mixing in the full canonical map. A counterterm multiplier fitted at one mouth
 angle reduced geometric excess by factors of 6.62 and 9.41 at two held-out angles.
 The calculation covers one angular sector at finite cutoff. A finite Gaussian
-pulse explains much of the correction. The static restoring term and throat
-inertia still require an action.
+pulse explains much of the correction. The [breathing action](docs/neck_restoring.md)
+gives positive relaxed stiffness but leaves a negative radius inertia in the
+scalar sector alone. After adding a diagnostic inertia the mode near 5/2
+carries less than one part per million of radius weight at both tested angles.
+The supporting matter and gravitational response remain open.
 
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 

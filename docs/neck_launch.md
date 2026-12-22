@@ -98,7 +98,7 @@ higher frequency.
 0.10 or less. At 2.3 it is 0.15. The value 1/2, equivalent to 5/2 modulo 2, gives 0.035.
 
 **The counterterm matters.** While the coupling is on, fast field modes follow the detector and soften
-it. The counterterm restores the observed frequency. It is the usual prescription for an oscillator
+it. The counterterm cancels the static softening. It is the usual prescription for an oscillator
 coupled to a field, but here it is supplied and must be switched with the coupling. Without it
 E is 0.56.
 
@@ -120,6 +120,9 @@ The contacts are switched, so the detector is still driven. Its state v lives in
 has frequencies up to about 1/τ. It is not a detector of particles at a point in ordinary space.
 
 ## Next test
+
+The [breathing action probe](neck_restoring.md) now computes the scalar
+contribution and measures the radius weight of the low modes.
 
 The breathing radius is a dynamical variable in its own right. Its action fixes its frequency, its
 coupling strength and the q² term that the counterterm stands for. The next question is whether that

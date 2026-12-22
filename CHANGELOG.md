@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Breathing neck action](docs/neck_restoring.md). Derived the static Hessian
+  and velocity mixing from the conformal scalar in a fixed-mouth family.
+  The scalar alone leaves negative radius inertia. R1–R3 passed. The separate
+  Gaussian pulse prediction R4 failed for the shorter flux contact.
+
 - [Phase-plane widths and frequency mixing](docs/phase_width.md). Proved a
   two-sided bound on the squared Hilbert–Schmidt norm of the conjugate block.
   All four registered predictions passed at two held-out angles in the zonal

@@ -1,0 +1,145 @@
+"""Quadratic breathing action in the fixed-mouth family of neck_launch.
+
+All integrals are per unit solid angle. See docs/neck_restoring.md for the
+external support assumption and the separate switched-detector calculation.
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.linalg import cholesky, eigh, solve
+from scipy.special import dawsn
+
+from .antipodal_complex_structure import _assemble_handle, _segments, handle_geometry
+from .neck_launch import mouth_shell
+
+XI = 3 / 16
+
+
+def pulse_multiplier(omega, coupling, duration):
+    """Ratio of retarded to static impulse for one Gaussian and a frozen detector."""
+    w, h = np.asarray(omega, float), np.asarray(coupling, float)
+    if (w.ndim != 1 or w.shape != h.shape or not np.all(np.isfinite(w) & (w > 0))
+            or not np.isfinite(h).all() or not np.any(h)
+            or not math.isfinite(duration) or duration <= 0):
+        raise ValueError("need positive frequencies and duration and a nonzero coupling vector")
+    z = w * duration
+    weights = (h / w) ** 2
+    return float(weights @ (2 * z * dawsn(z)) / weights.sum())
+
+
+def direct_terms(a, step=1e-4):
+    """Fixed-background potential Hessian and kinetic terms for unit flux."""
+    b, length = handle_geometry(a)
+    radius = math.sin(a)
+    t, weights = np.polynomial.legendre.leggauss(96)
+    top = math.asinh(length / b)
+    z = (t + 1) * top / 2
+    # s = b sinh(z), ds = r dz. Fold both halves into the weights.
+    dz = weights * top
+    r = b * np.cosh(z)
+    x = b * np.sinh(z) / length
+    phi = np.tanh(z) / b ** 2
+    endpoint = math.cos(a) / b ** 2
+    u = -b / length ** 2
+    v = b * (1 - x ** 2) / r ** 2
+    volume = dz * r ** 4
+    inertia = XI * (volume @ (6 * v * (u + v) * phi ** 2))
+    deficit = 0.75 * XI * (volume @ ((u - v) ** 2 * phi ** 2))
+
+    # Relative second derivative of r^3/S at fixed x, plus the two junctions.
+    ratio2 = (3 * (1 - x ** 2) / r ** 2 + 3 * v ** 2 - 6 * u * v
+              + 1 / length ** 2 + 3 * u ** 2)
+    stiffness = 0.5 * (dz @ (ratio2 / r ** 2)) - 9 / 8 * radius ** 3 / length ** 3 * endpoint ** 2
+
+    def potential(q):
+        half = math.sqrt(radius ** 2 - (b + q) ** 2)
+        changed = np.hypot(b + q, half * x)
+        gradient = 0.5 * (dz @ ((changed / r) ** 3 / r ** 2)) * length / half
+        shell = 9 / 8 * radius ** 2 * (math.cos(a) - half / radius)
+        return gradient - shell * endpoint ** 2
+
+    dq = step * b
+    fd = (potential(dq) - 2 * potential(0) + potential(-dq)) / dq ** 2
+    return dict(C=float(stiffness), C_fd=float(fd), M=float(inertia), L=float(deficit))
+
+
+def static_pull(a):
+    """Continuum hᵀ K⁻¹ h from the exterior impedance and neck first integral."""
+    b, length = handle_geometry(a)
+
+    def exterior(chi, y):
+        weight = math.sin(chi) ** 3
+        return y[1] / weight, 2.25 * weight * y[0]
+
+    sol = solve_ivp(exterior, (math.pi / 2, a), [0., -1.],
+                    method="DOP853", rtol=1e-12, atol=1e-13)
+    if not sol.success:
+        raise RuntimeError(sol.message)
+    impedance = -sol.y[1, -1] / sol.y[0, -1]
+    # y = s/r, ds/r^3 = dy/b^2. F is quadratic in y.
+    nodes, weights = np.polynomial.legendre.leggauss(4)
+    y = (nodes + 1) * math.cos(a) / 2
+    dmu = weights * math.cos(a) / (2 * b ** 2)
+    force = 3 * ((1 - y ** 2) / b - b * y ** 2 / length ** 2) + b / length ** 2
+    load = mouth_shell(a) * math.cos(a) / b ** 2 - force
+    trace = (dmu @ load) / (1 + impedance * dmu.sum())
+    return float(2 * (dmu @ (load - impedance * trace) ** 2 + impedance * trace ** 2))
+
+
+def field_blocks(a, refine=1, order=12):
+    """Odd field stiffness, mass, q-force and velocity cross term on the full circle."""
+    b, length = handle_geometry(a)
+    scale = 4 / b
+    radius = math.sin(a)
+
+    def force(s):
+        # Integrate the gradient coupling by parts, retaining its boundary term below.
+        r2 = s ** 2 + b ** 2
+        return -6 * b * s * radius ** 2 / (length ** 2 * r2 ** 3.5)
+
+    def cross(s):
+        r2 = s ** 2 + b ** 2
+        phi = s / (b ** 2 * np.sqrt(r2))
+        expansion = -b / length ** 2 + 3 * b * (1 - (s / length) ** 2) / r2
+        return 2 * XI * expansion * phi
+
+    args = (a, 0, scale, False, refine, order)
+    k, m, h = _assemble_handle(*args, profile=force, region=0)[:3]
+    c = _assemble_handle(*args, profile=cross, region=0)[2]
+    mouth = (len(_segments(a, False, scale, refine)[0][0]) - 1) * order
+    h[mouth] += mouth_shell(a) * math.cos(a) / b ** 2 - b / length ** 2
+    return (2 * k[1:-1, 1:-1], 2 * m[1:-1, 1:-1], 2 * h[1:-1], 2 * c[1:-1])
+
+
+def radius_probe(a, refine=1):
+    """Solve the dynamical pencil and check a specified pole by inverse design."""
+    terms = direct_terms(a)
+    stiffness, mass, loss = terms["C"], terms["M"], terms["L"]
+    k, m, h, c = field_blocks(a, refine)
+    pull = h @ solve(k, h, assume_a="pos")
+    residual = mass - c @ solve(m, c, assume_a="pos")
+    target = 0.5
+    lam = target ** 2
+    drive = h + lam * c
+    required = (stiffness - drive @ solve(k - lam * m, drive, assume_a="pos")) / lam - mass
+    full_k = np.block([[k, -h[:, None]], [-h[None, :], np.array([[stiffness]])]])
+
+    def modes(extra, count):
+        full_m = np.block([[m, c[:, None]], [c[None, :], np.array([[mass + extra]])]])
+        cholesky(full_m)
+        # Solve in reciprocal eigenvalues. eigh also checks stiffness positivity.
+        vals, vecs = eigh(full_m, full_k, subset_by_index=[len(k) + 1 - count, len(k)])
+        # Eigenvectors have unit stiffness norm and mass norm squared vals.
+        fractions = (residual + extra) * vecs[-1] ** 2 / vals
+        return (1 / np.sqrt(vals[::-1])).tolist(), fractions[::-1].tolist()
+
+    frequencies, fractions = modes(2 * loss, 5)
+    check, _ = modes(required, 1)
+    return dict(terms, P=float(pull), P_static=static_pull(a), C_over_P=float(stiffness / pull),
+                residual_over_L=float(residual / loss), required_over_L=float(required / loss),
+                target_check=check[0], frequencies=frequencies, fractions=fractions,
+                first_five=sum(fractions))

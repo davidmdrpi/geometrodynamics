@@ -176,8 +176,9 @@ the phase width module's measure function on the full transfer matrix.
 
 ## What would advance the physics
 
-1. Derive the slow mode, restoring term and coupling from a dynamical throat
-   action. Compare its predictions with these data without tuning to $X$.
+1. The [breathing action test](neck_restoring.md) separates the scalar
+   restoring term from the finite pulse and checks the low pole's radius
+   weight. Derive the remaining support response without tuning to $X$.
 2. Test additional angular sectors including their multiplicities. Establish a
    limiting canonical map and control the high-frequency tail before applying
    the infinite-dimensional criterion to the physical model.
