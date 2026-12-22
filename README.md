@@ -150,6 +150,14 @@ equal kicks, the smallest response error falls as `a^2.69`, against a predicted
 falling as `a^4`. The transfer is continuous: it gives no discrete events and no
 probabilities. The detector is supplied and driven, not derived.
 
+Can the [handle's own neck](docs/neck_detector.md) replace that detector? The
+isolated resonance amplitude decays on a timescale of about `2b`. On the closed
+handle the neck is nearly empty at `π/2` and recovers at least 96% of the
+registered packet's energy at `π`. The packets tested do not return with the
+phase the rule requires. The neck
+is not ruled out: two of the three registered predictions failed on their
+numbers. An internal oscillator at the throat works only when tuned.
+
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 
 The closure-ledger arc (`experiments/closure_ledger/`, PRs #11–#74)

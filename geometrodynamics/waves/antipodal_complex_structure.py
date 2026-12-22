@@ -311,8 +311,15 @@ def _segments(a: float, filled: bool, omega_max: float, refine: int):
     return [(split(edges), *rest) for edges, *rest in pieces]
 
 
-def _solve_handle(a, k, omega_max, filled, refine, order, profile=None):
-    """Modes as ``(omega, P-parity, overlap)``; overlap is None without a profile."""
+def _assemble_handle(a, k, omega_max, filled, refine, order, profile=None, region=1):
+    """``(K, M, near, far, K_first, M_first)`` on the half circle, node 0 at the neck centre.
+
+    The profile is a function of chi on the exterior (``region=1``) or of the proper
+    distance s from the neck centre (``region=0``).  ``near`` and ``far`` are its loads on
+    this half and the mirrored one; the last two matrices hold the neck (or cap) alone.
+    """
+    if region == 0 and filled:
+        raise ValueError("the filled cap has no neck")
     x, w = np.polynomial.legendre.leggauss(order + 4)
     nodes = np.cos(math.pi * np.arange(order, -1, -1) / order)
     vander = np.polynomial.legendre.legvander(nodes, order)
@@ -337,10 +344,22 @@ def _solve_handle(a, k, omega_max, filled, refine, order, profile=None):
             K[block, block] += (slope.T * stiff) @ slope
             K[block, block] += (shape.T * (mass * (potential + k * (k + 2) / r ** 2))) @ shape
             M[block, block] += (shape.T * mass) @ shape
-            if profile is not None and index == 1:   # the exterior only
-                near[block] += shape.T @ (mass * profile(y))
-                far[block] += shape.T @ (mass * profile(math.pi - y))
+            if profile is not None and index == region:
+                here = y if region else handle_geometry(a)[0] * np.sinh(y)
+                mirror = math.pi - y if region else -here
+                near[block] += shape.T @ (mass * profile(here))
+                far[block] += shape.T @ (mass * profile(mirror))
             start += order
+        if index == 0:
+            K_first, M_first = K.copy(), M.copy()
+    return K, M, near, far, K_first, M_first
+
+
+def _solve_handle(a, k, omega_max, filled, refine, order, profile=None, region=1):
+    """Modes as ``(omega, P-parity, overlap)``; overlap is None without a profile."""
+    K, M, near, far, _, _ = _assemble_handle(a, k, omega_max, filled, refine, order,
+                                             profile, region)
+    size = len(K)
     modes = []
     for reflection in (1, -1):
         first = 0 if filled and k == 0 or not filled and reflection == 1 else 1

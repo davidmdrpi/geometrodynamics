@@ -2257,6 +2257,18 @@
    "flags": 47,
    "false": {}
   },
+  "neck_detector_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: REGISTERED_PREDICTION_FAILED"
+   ],
+   "flags": 6,
+   "false": {
+    "tests[N1_no_memory].pass": 1,
+    "tests[N2_wrong_phase].pass": 1
+   }
+  },
   "network_cycle_pi1_class_probe": {
    "exit": 0,
    "basis": "verdict",
