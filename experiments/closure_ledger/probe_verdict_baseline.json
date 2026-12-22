@@ -111,6 +111,15 @@
    "flags": 6,
    "false": {}
   },
+  "antipodal_detector_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: ANTIPODAL_DETECTOR_RESPONSE_FOLLOWS_THE_ONE_PARTICLE_WEIGHT"
+   ],
+   "flags": 7,
+   "false": {}
+  },
   "antipodal_focusing_threshold_probe": {
    "exit": 0,
    "basis": "verdict",
@@ -2543,8 +2552,8 @@
    "exit": 0,
    "basis": "verdict",
    "verdicts": [
-    "tests[T9_assessment].assessment: The gate set is physical. The one-qubit clock is the network's own tunneling bea... [ea4fa1560e]",
-    "verdict: ESTABLISHED (the argument is in docs/physical_gate_set.md). THE CLOCK. The #224 ... [ec1538256b]",
+    "tests[T9_assessment].assessment: The gate set is physical. The one-qubit clock is the network's own tunneling bea... [eb53b9261f]",
+    "verdict: ESTABLISHED (the argument is in docs/physical_gate_set.md). THE CLOCK. The #224 ... [7d8bf4c8d4]",
     "verdict_class: THE_GATE_SET_IS_PHYSICAL_THE_BEAT_IS_THE_CLOCK_THE_TWIST_IS_THE_SWITCH_AND_THE_G... [8d733db4ba]"
    ],
    "flags": 17,

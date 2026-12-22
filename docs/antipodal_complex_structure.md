@@ -192,11 +192,9 @@ universe, not a horizon.
 
 ## Next test
 
-The rule links J to a classical operation, so a classical detector can be asked to use it. A
-localized absorber on the handle background should respond to Ω(f, Af) and not to another
-quadratic form. The test should stay in the band where the defect is small. If the energy or action it absorbs is linear in that norm, the readout
-question of the QFT audit gets a dynamical answer. If it follows a different quadratic, this
-route to the Born rule fails.
+Can a classical detector use the rule? See [the antipodal detector](antipodal_detector.md). A
+detector that touches the field at x and at the antipode half a period later responds in
+proportion to the one-particle norm of the matching amplitude. It produces no discrete events.
 
 ## Reproduce
 
