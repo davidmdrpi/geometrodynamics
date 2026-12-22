@@ -3,8 +3,8 @@
 ``antipodal_detector`` supplies an oscillator that keeps its state for half a period between
 contacts at x and -x.  Here the neck of the finite handle is asked to do that job.
 
-* ``neck_resonance``: damped modes of the isolated neck with outgoing waves.  They say how
-  fast a state leaves, not what comes back on the closed handle.
+* ``neck_resonance``: damped modes of the isolated neck with outgoing waves.  They give a
+  decay timescale, not the time to clear the neck or what comes back on the closed handle.
 * ``closed_return``: what is in the neck at later times on the closed handle.
 * ``neck_packet_defect``: how well a disturbance that starts in the neck obeys the
   half-period rule on the closed handle.

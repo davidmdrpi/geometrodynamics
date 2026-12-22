@@ -9,8 +9,8 @@
 state for half a period. BAM's own neck joins two antipodal mouths, so it could have taken that role
 for free. Three separate things were measured, for this geometry and a free conformal scalar:
 
-1. **Decay.** An isolated neck loses its state in a time of about 2b, where b is the neck radius.
-   It does not store anything.
+1. **Decay.** The amplitude of an isolated neck resonance decays on a timescale of about 2b, where b
+   is the neck radius. The neck has no trapped mode that could store a state.
 2. **Return.** On the closed handle the state comes back. The wave leaves through both mouths, is
    refocused by the universe, and 96% to 99.996% of its energy is in the neck again after half a
    period.
@@ -56,10 +56,14 @@ of 0.01. All archives are kept. The same two predictions fail in each.
 
 The neck is the top of a potential barrier, not a well. With outgoing waves its resonances have
 frequency close to (k+1)/b and lose amplitude at about 1/(2b). At a = 0.1, b is 0.01. The survival
-figure in N1 extrapolates one such resonance. It says how fast the state leaves and nothing about
-what the closed handle sends back.
+figure in N1 extrapolates one such resonance. It says nothing about what the
+closed handle sends back, and it is not the time a packet needs to clear the neck. That is set by
+the neck's half-length S = sin a cos a. The registered packet still has 82% of its energy inside at
+time S and at most 3.3% at 2S, for all four mouth angles. At time 2b, 93% is inside at a = 0.3 and
+more than 99.99% at the smaller angles.
 
-*Exploratory, after review.* The registered packet evolved on the closed handle, from rest:
+*Exploratory, after review.* The registered packet evolved on the closed handle, from rest,
+with modes up to 8/b:
 
 | a | neck energy at π/2 | neck energy at π | field at the centre, φ(π)/φ(0) |
 |---:|---:|---:|---:|
@@ -68,8 +72,9 @@ what the closed handle sends back.
 | 0.2 | 1e-10 | 98.67% | −0.51 |
 | 0.3 | 5e-7 | 96.43% | −0.62 |
 
-A separate finite-difference calculation gives the same energy fractions. In between, the neck is
-empty, so this is refocusing and not storage.
+A separate finite-difference calculation gives the same energy fractions at π. The values at π/2
+depend on the cutoff: at a = 0.1 they are 1e-8, 2e-11 and 8e-14 for modes up to 6/b, 8/b and 10/b.
+That the neck is nearly empty does not depend on it, so this is refocusing and not storage.
 
 ## The phase on return
 

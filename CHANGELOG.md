@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-- [The neck of the handle as a detector](docs/neck_detector.md). An isolated neck
-  loses its state at about 1/(2b). On the closed handle at least 96% of the
-  energy returns after half a period, but without the phase the rule requires.
+- [The neck of the handle as a detector](docs/neck_detector.md). The isolated
+  resonance amplitude decays on a timescale of about 2b. On the closed handle the
+  neck is nearly empty at π/2 and recovers at least 96% of the registered packet's
+  energy at π, but without the phase the rule requires.
   An internal oscillator must be tuned to within about twice its coupling rate. Registered
   predictions N1 and N2 failed on their numbers; N3 passed.
 

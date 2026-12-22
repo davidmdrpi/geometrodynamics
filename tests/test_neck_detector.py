@@ -9,7 +9,8 @@ import pytest
 
 from geometrodynamics.waves import antipodal_detector as det
 from geometrodynamics.waves import neck_detector as neck
-from geometrodynamics.waves.antipodal_complex_structure import _solve_handle, handle_couplings
+from geometrodynamics.waves.antipodal_complex_structure import (_solve_handle, handle_couplings,
+                                                                handle_geometry)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,7 +32,7 @@ def test_potential_is_the_reduced_radial_operator():
 
 
 @pytest.mark.parametrize("k", range(4))
-def test_neck_loses_its_state_in_about_two_neck_radii(k):
+def test_isolated_resonance_decays_on_a_timescale_of_two_neck_radii(k):
     found = [neck.neck_resonance(neck.neck_potential(k), k + 1 - 0.5j, theta=t)
              for t in (0.9, 0.7)]
     assert abs(found[0] - found[1]) < 1e-9
@@ -54,6 +55,13 @@ def test_closed_handle_returns_the_energy_after_half_a_period(a, returned, centr
     assert middle[0] < 1e-6
     assert end[0] == pytest.approx(returned, abs=1e-4)
     assert end[1] == pytest.approx(centre, abs=2e-3)
+
+
+def test_packet_clears_the_neck_in_a_crossing_time_not_in_two_radii():
+    for a, inside in ((0.15, 0.9999), (0.3, 0.927)):
+        b, S = handle_geometry(a)
+        at = [e for e, _ in neck.closed_return(a, neck.gaussian_packet(a), [2 * b, S, 2 * S])]
+        assert at[0] > inside and 0.8 < at[1] < 0.84 and at[2] < 0.04
 
 
 def test_sign_of_the_phase_correlation_depends_on_the_packet():
