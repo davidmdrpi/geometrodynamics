@@ -1,0 +1,33 @@
+name: Probe verdicts
+
+# Runs the probes that no test names and compares each verdict with
+# experiments/closure_ledger/probe_verdict_baseline.json.  About 80 minutes of
+# CPU time in total, so it runs weekly and on request, not on every push.
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install package
+        run: pip install -e ".[dev]"
+      - name: Compare probe verdicts with the baseline
+        run: python scripts/check_probe_verdicts.py --shard ${{ matrix.shard }}/6 --jobs 2

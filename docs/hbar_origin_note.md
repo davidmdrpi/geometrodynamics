@@ -1,5 +1,7 @@
 # From closed geometry to a single scale gap
 
+> **Correction, December 2026.** The lepton ladder is a fit. Replacing the locked transport, pinhole and resistance with the geometric values proposed here shifts the muon by +16.0% and the tau by +16.4% (transport alone: +8.0%; resistance alone: −6.4%). With the radial operator corrected in PR #271 the inner-cutoff reading `ε = 7π/62500` closes the Compton bridge to 0.14% and not 0.04%, which is outside the 0.1% tolerance used below. The text is kept as written. See the [repository audit](audits/2026-12-21_repository_audit.md).
+
 *Where ℏ enters in BAM, after the closure-ledger sequence.*
 
 **Status:** Working paper draft. Companion: `docs/hbar_origin_status.md`

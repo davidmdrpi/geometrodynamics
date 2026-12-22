@@ -1,10 +1,14 @@
 """
 Kinematic Bell from shared bulk identity.
 
-This module proves the Bell correlation law from pure topology alone,
-with no cavity stepping, no history evolution, and no time-domain
-handshake.  It provides a second, independent path to the same E(a,b)
-that the dynamic cavity/history modules produce.
+This module evaluates the singlet correlation for a pair state built from the
+throat transport T.  It uses no cavity stepping, history evolution or
+time-domain handshake.
+
+Three quantum rules are inputs here and are not derived from topology: the
+two-mouth tensor-product state, the spin-1/2 projectors, and P = |A|^2.  Any T in
+SU(2) with T^2 = -1 then gives the same E(a,b), so the result does not
+test the throat.  See finding F2 of `docs/qft_emergence_audit.md`.
 
 The argument is:
 
@@ -12,7 +16,8 @@ The argument is:
    topological object (a non-orientable wormhole throat).
 
 2. The throat's non-orientable transport is T = iσ_y, derived from
-   the unique orientation-reversing, Hopf-preserving isometry of S³.
+   the base antipode composed with fibre reversal on the Hopf bundle
+   (an orientation-preserving isometry of S³; see `embedding.transport`).
 
 3. A detector at angle θ imposes a boundary constraint on its mouth:
    the spin state is projected onto the axis n(θ) = (sinθ, 0, cosθ).
@@ -21,9 +26,9 @@ The argument is:
    constraints at A and B jointly determine the allowed state of
    the single continuous throat.
 
-5. The correlation is a geometric projection law:
+5. With P = |A|², the correlation is
        E(a,b) = −cos(a − b)
-   following from T and the SU(2) projection, with nothing else.
+   following from T, the tensor product and the SU(2) projection.
 
 This is the "higher-dimensional locality" reading: the correlation
 is not nonlocal action — it is two boundary samples of one object

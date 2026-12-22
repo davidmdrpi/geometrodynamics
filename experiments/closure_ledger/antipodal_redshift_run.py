@@ -79,10 +79,11 @@ def markdown(rep):
     for r in rep["rows"]:
         J = ratio(r, "J")
         ead = ratio(r, "E_ad")
+        wkb = r["prediction"]["wkb_E_ad_ratio"]
         L.append(f"| {r['emission']} | {r['d']} | {r['coupling']} | {r['packet']} | {r['redshift']:.6f} | "
                  f"{ratio(r, 'E_phys'):.6f} | {ratio(r, 'E_phys') / r['redshift']:.6f} | "
                  f"{'—' if J is None else f'{J:.6f}'} | "
-                 f"{'—' if ead is None else f'{ead / r['prediction']['wkb_E_ad_ratio']:.6f}'} | "
+                 f"{'—' if ead is None else f'{ead / wkb:.6f}'} | "
                  f"{r['absorb']['cap_antipode']:.5f} | {ratio(r, 'E_canonical') / r['redshift']:.4f} |")
     L += ["", "| gate | result |", "|---|---|"]
     L.append(f"| G1 conformal identity | {'pass' if g['G1']['passed'] else 'FAIL'} "

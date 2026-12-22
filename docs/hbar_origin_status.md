@@ -1,5 +1,7 @@
 # ℏ-origin status — summary of the closure-cycle action probe sequence
 
+> **Correction, December 2026.** The lepton ladder is a fit. Replacing the locked transport, pinhole and resistance with the geometric values proposed here shifts the muon by +16.0% and the tau by +16.4% (transport alone: +8.0%; resistance alone: −6.4%). The cutoff reading no longer passes its 0.1% tolerance (0.14%, not 0.04%). See the [repository audit](audits/2026-12-21_repository_audit.md).
+
 Closes the ℏ-origin research thread opened in
 `docs/hbar_origin_research_plan.md`. An eight-probe sequence under
 `experiments/closure_ledger/` localized the structural content of

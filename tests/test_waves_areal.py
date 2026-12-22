@@ -94,9 +94,14 @@ def test_the_tangent_frame_is_orthonormal_and_perpendicular_to_the_mouth():
 def test_the_tangent_frame_is_deterministic_and_not_svd_derived():
     doc = areal.tangent_frame.__doc__ or ""
     assert "Householder" in doc
-    import inspect
-    body = inspect.getsource(areal.tangent_frame).replace(doc, "")
-    assert "svd" not in body.lower(), "the code, not the docstring, must be SVD-free"
+    # Names and constants the code uses.  Removing the docstring from the source
+    # text fails on Python 3.13, which stores docstrings without indentation.
+    code = areal.tangent_frame.__code__
+    used = [*code.co_names, *(c for c in code.co_consts
+                              if isinstance(c, str) and c != areal.tangent_frame.__doc__)]
+    assert "norm" in used, "expected the frame's own numpy calls to be visible"
+    assert not any("svd" in name.lower() for name in used), \
+        "the code, not the docstring, must be SVD-free"
     c = (0.3, -0.4, 0.5, 0.7)
     assert np.array_equal(areal.tangent_frame(c), areal.tangent_frame(c))
 

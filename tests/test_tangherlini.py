@@ -7,7 +7,12 @@ from geometrodynamics.tangherlini import (
     solve_radial_modes,
     solve_maxwell_from_eigenmode,
 )
-from geometrodynamics.tangherlini.alpha_q import derive_alpha_q, throat_du_dr
+from geometrodynamics.tangherlini.alpha_q import (
+    derive_alpha_q,
+    throat_du_dr,
+    throat_du_drstar,
+)
+from geometrodynamics.tangherlini.radial import rstar_to_r
 
 
 @pytest.fixture
@@ -50,6 +55,59 @@ class TestAlphaQ:
         table = derive_alpha_q(computed_modes)
         for key, val in table.items():
             assert np.isfinite(val)
+
+
+class TestThroatSlope:
+    def test_slope_and_charge_converge_in_the_grid(self):
+        """The old straight-line fit fell from 185.7 to 5.9 over this range."""
+        slopes = [throat_du_dr(solve_radial_modes(1, N=n, n_modes=1)[1][0])
+                  for n in (40, 80, 160, 240)]
+        assert slopes[0] > 0
+        assert np.ptp(slopes) / slopes[-1] < 1e-6
+
+    def test_slope_matches_an_independent_shooting_solution(self):
+        """Integrate the radial ODE from the wall and compare the wall slope."""
+        from scipy.integrate import solve_ivp
+        from geometrodynamics.constants import R_OUTER
+        from geometrodynamics.tangherlini.radial import (
+            V_tangherlini, WALL_OFFSET, r_to_rstar)
+        omegas, funcs, _ = solve_radial_modes(3, n_modes=1)
+
+        def rhs(_, y):
+            r, u, du = y
+            return [1.0 - 1.0 / r**2, du,
+                    (float(V_tangherlini(r, 3)) - omegas[0]**2) * u]
+
+        a = r_to_rstar(1.0 + WALL_OFFSET)
+        b = r_to_rstar(R_OUTER - WALL_OFFSET)
+        sol = solve_ivp(rhs, (a, b), [1.0 + WALL_OFFSET, 0.0, 1.0],
+                        rtol=1e-11, atol=1e-13, dense_output=True)
+        peak = np.max(sol.sol(np.linspace(a, b, 20001))[1])
+        assert abs(sol.y[1, -1]) / peak < 1e-5
+        assert throat_du_drstar(funcs[0]) == pytest.approx(1.0 / peak, rel=1e-3)
+
+    def test_slope_depends_on_the_wall_offset(self):
+        """No hard-wall limit exists, so the slope is not a derived charge."""
+        slope = {eps: throat_du_dr(solve_radial_modes(
+            1, n_modes=1, wall_offset=eps)[1][0]) for eps in (5e-4, 1e-4)}
+        assert slope[1e-4] / slope[5e-4] > 3.0
+
+    def test_other_grids_are_rejected(self):
+        r = np.linspace(1.001, 1.2, 81)
+        with pytest.raises(ValueError):
+            throat_du_dr({"r_phys": r, "u_half": np.sin(r)})
+
+    def test_wall_offset_is_validated(self):
+        for bad in (0.0, -1e-3, 0.2):
+            with pytest.raises(ValueError):
+                solve_radial_modes(1, wall_offset=bad)
+
+    def test_tortoise_inverse_round_trips_next_to_the_horizon(self):
+        for gap in (1e-2, 1e-6, 1e-9, 1e-12):
+            rstar = 1.0 + gap + 0.5 * np.log(gap / (2.0 + gap))
+            assert rstar_to_r(rstar) - 1.0 == pytest.approx(gap, rel=2e-3)
+        with pytest.raises(ValueError):
+            rstar_to_r(float("nan"))
 
 
 class TestMaxwellSolver:

@@ -1,11 +1,15 @@
 """
 Sourced Maxwell solver on the wormhole background.
 
-Extracts charge Q from the l=1 eigenmode throat derivative, then validates
-d*F = J by solving the Coulomb BVP and comparing to Q/r.
+Uses the l=1 eigenmode slope at the inner wall as the charge Q, then solves the
+Coulomb BVP with that Q as Neumann data and compares with Q/r.
+
+The comparison tests the BVP solver.  It does not test the charge: any positive
+Q in the boundary condition returns Q/r.  Q itself depends on the wall offset and
+on the unit-maximum normalisation of the eigenfunction (see `alpha_q`).
 
 Steps:
-  1. Q = R_MID² |du_{1,0}/dr|_{r=R_MID}  (no free parameter)
+  1. Q = R_MID² |du_{1,0}/dr| at the inner wall  (a model input)
   2. Solve (1/r²)d/dr[r² dA/dr] = 0 with Neumann BC and Dirichlet A=0
   3. Compare A_solved to exact A = Q/r − Q/R_OUTER
 """
@@ -24,7 +28,7 @@ def solve_maxwell_from_eigenmode(
     r_mid: float = R_MID,
     r_outer: float = R_OUTER,
 ) -> dict:
-    """Validate the Coulomb law from eigenfunction throat flux.
+    """Solve the Coulomb BVP with the eigenmode wall slope as its source.
 
     Parameters
     ----------

@@ -1,5 +1,7 @@
 # BAM effective-action scaffold — barrier closure status
 
+> **Correction, December 2026.** Entries quoting the Tangherlini determinant 1.57437 used the operator superseded by PR #271; the value is 1.58606 at wall offset 5e-4 and depends on that offset. The Compton "master integral" is a factorisation of Klein–Nishina, not a derivation of it. See the [repository audit](audits/2026-12-21_repository_audit.md).
+
 Tracks the closure programme for the covariant BAM effective-action
 scaffold. The scaffold (PR #49; **note:** the probe module
 `bam_effective_action_scaffold_probe` is referenced throughout this

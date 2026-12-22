@@ -3,6 +3,13 @@
 This module models depth-k lepton states as a k-state instanton transition
 matrix, rather than a coupled differential operator.  Off-diagonal couplings
 are exponentially suppressed by a topological action S_topological.
+
+The muon and tau masses are fitted.  The locked block has more adjustable numbers
+(transport, pinhole, resistance, action base, action slope, uplift) than the two
+mass ratios it reproduces, and the ratios are stiff: d ln m_mu / d ln x is +57 for
+the transport, -31 for the action base and slope, -17 for the pinhole and -7 for
+the resistance.  A 0.1 % match of an input to a geometric number therefore moves
+the muon by up to 6 %.  `scripts/audit_headline_claims.py` recomputes this.
 """
 
 from __future__ import annotations
@@ -24,6 +31,10 @@ LEPTON_BASELINE_TRANSPORT = 25.1
 LEPTON_BASELINE_PINHOLE = 22.5
 LEPTON_BASELINE_RESISTANCE = 0.217869435878
 LEPTON_BASELINE_DEPTHS = (1, 3, 5)
+# Multiplies ``action_slope`` in the generation block when ``winding_mode`` is
+# "max".  With the default slope 0.5 the exponent per pass is 0.175.  A fitted
+# number with no derivation.
+MAX_WINDING_SLOPE_FACTOR = 0.35
 
 
 @lru_cache(maxsize=1)
@@ -255,7 +266,7 @@ def _build_generation_block(
                 alpha_eff = alpha
             elif winding_mode == "max":
                 dk = max(depths[a], depths[b])
-                alpha_eff = 0.35 * alpha
+                alpha_eff = MAX_WINDING_SLOPE_FACTOR * alpha
             else:
                 raise ValueError(f"Unknown winding_mode: {winding_mode}")
             amp = transport_strength * np.exp(-alpha_eff * dk)

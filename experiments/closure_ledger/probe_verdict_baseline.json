@@ -1,0 +1,3953 @@
+{
+ "note": "Verdict signatures for probes that no test names. Compared by scripts/check_probe_verdicts.py. 'verdicts' holds verdict text with measured numbers masked, 'flags' the number of booleans and 'false' the paths of those that are false. A false flag is not always a failure: many record a negative finding. Probes under 'exit_only' print no verdict or flag, so only their exit code is compared. Timed-out probes from the December 2026 audit are listed under 'not_covered'.",
+ "not_covered": [
+  "alice_exchange_probe",
+  "backreaction_probe",
+  "klein_splitting_law_probe",
+  "mouth_kick_probe"
+ ],
+ "probes": {
+  "R_outer_self_consistency_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **Cross-species consistency holds at R_OUTER ≈ #** to # %: both species independ... [a6a9628a7a]"
+   ],
+   "flags": 1,
+   "false": {}
+  },
+  "adiabatic_exchange_holonomy_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ADIABATIC_TWO_THROAT_EXCHANGE_HOLONOMY_MEASURES_THE_PIN_MINUS_SIGN_MINUS_ONE_ALONG_THE_SWAP_PATH",
+    "verdict: MEASURED — THE PIN⁻ EXCHANGE SIGN −1, AS AN ADIABATIC HOLONOMY ALONG THE SWAP PA... [bdbdcf946c]",
+    "verdict_class: ADIABATIC_TWO_THROAT_EXCHANGE_HOLONOMY_MEASURES_THE_PIN_MINUS_SIGN_MINUS_ONE_ALONG_THE_SWAP_PATH"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "admissible_correlation_tables_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T8.items[].status: CORRECTED -- that is a SINGLE-SHOT statement only. The convex hull of the c = 1 ... [ae588613ee]",
+    "T8.items[].status: PROMOTED -- single-shot it is the one knob lifting the family from measure zero ... [a3814faf64]",
+    "T8.items[].status: SCOPED, not retracted -- correct for the CHSH MAXIMUM, which is what it measured... [46905cfcb0]",
+    "T8.items[].status: THE ONE SURVIVING RESTRICTION -- immune to mixing, since a mixture of zero-margi... [84029930d2]",
+    "T9.verdict_class: THE_REPRESENTATION_ADMITS_THE_GRAM_TLM_BODY_AND_SO_DOES_BAM_ONCE_MIXING_IS_ALLOW... [f76f51b73f]",
+    "summary.verdict_class: THE_REPRESENTATION_ADMITS_THE_GRAM_TLM_BODY_AND_SO_DOES_BAM_ONCE_MIXING_IS_ALLOW... [f76f51b73f]"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "aharonov_bohm_hopf_fibre_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **Hopf-fibre Aharonov-Bohm holonomy verified.** The closed-form `π·cos(χ)` match... [e9400da697]"
+   ],
+   "flags": 23,
+   "false": {
+    "spinor_closure_table[].double_is_integer": 4,
+    "spinor_closure_table[].single_is_integer": 6
+   }
+  },
+  "alice_vcurve_probe": {
+   "exit": 0,
+   "basis": "exit_only",
+   "verdicts": [],
+   "flags": 0,
+   "false": {}
+  },
+  "alpha_G_ledger_classification_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T3_G_is_dimensionful_anchor].classification: DIMENSIONFUL ANCHOR (B4); the gravitational, foundational one",
+    "tests[T5_alpha_universal_residual].classification: OPEN dimensionless residual (UNIVERSAL — like the flavor puzzle)",
+    "tests[T8_assessment].classification: G_IS_ANCHOR_ALPHA_IS_UNIVERSAL_RESIDUAL",
+    "verdict: G IS THE GRAVITATIONAL ANCHOR; α IS A UNIVERSAL RESIDUAL. PR #104 reduced BAM's ... [63843c4c2f]",
+    "verdict_class: G_IS_ANCHOR_ALPHA_IS_UNIVERSAL_RESIDUAL"
+   ],
+   "flags": 14,
+   "false": {
+    "tests[T2_baseline_c_and_hbar].hbar_is_independent_input": 1,
+    "tests[T3_G_is_dimensionful_anchor].derivable_within_framework": 1,
+    "tests[T4_alpha_used_as_input].value_137_derived": 1,
+    "tests[T5_alpha_universal_residual].bam_specific": 1
+   }
+  },
+  "alpha_normalization_ledger_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ALPHA_NORMALIZATION_LEDGER_CHARGE_QUANTUM_AND_2PI_MEASURE_DERIVED_VALUE_ONE_RESIDUAL",
+    "verdict: THE EM COUPLING'S CHARGE QUANTUM, 1/2π MEASURE, STRUCTURE, AND RUNNING ARE DERIV... [7d65606438]",
+    "verdict_class: ALPHA_NORMALIZATION_LEDGER_CHARGE_QUANTUM_AND_2PI_MEASURE_DERIVED_VALUE_ONE_RESIDUAL"
+   ],
+   "flags": 17,
+   "false": {
+    "tests[T6_value_is_one_em_residual].scan[].needs_adhoc_term": 5
+   }
+  },
+  "alpha_protected_boundary_invariant_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ALPHA_CHARGE_QUANTUM_AND_LOOP_MEASURE_ARE_PROTECTED_BOUNDARY_INVARIANTS_NOT_TUNI... [23a6d94901]",
+    "verdict: PROTECTED — α'S STRUCTURE IS A BOUNDARY INVARIANT, NOT A TUNING KNOB. The EM-sec... [7b86f83632]",
+    "verdict_class: ALPHA_CHARGE_QUANTUM_AND_LOOP_MEASURE_ARE_PROTECTED_BOUNDARY_INVARIANTS_NOT_TUNI... [23a6d94901]"
+   ],
+   "flags": 13,
+   "false": {}
+  },
+  "antipodal_complex_structure_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: FIXED_MODES_APPROACH_J_AND_NORM_FIRST_FAILS_NEAR_NECK_FREQUENCY"
+   ],
+   "flags": 6,
+   "false": {}
+  },
+  "antipodal_focusing_threshold_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ANTIPODAL_FOCUS_EXACT_AT_PI_R_CAUSTIC_TRIGGERS_NUCLEATION_AT_2MEC2",
+    "verdict: THE ANTIPODAL FOCUS IS REAL, EXACT, AND CONFORMAL — THE GEOMETRIC TRIGGER FOR PA... [9820865108]",
+    "verdict_class: ANTIPODAL_FOCUS_EXACT_AT_PI_R_CAUSTIC_TRIGGERS_NUCLEATION_AT_2MEC2"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "antipodal_horizon_exchange_kernel_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ANTIPODAL_HORIZON_EXCHANGE_KERNEL_UNITARY_RECIPROCAL_PARITY_GRADED",
+    "verdict: THE ANTIPODAL-HORIZON MATTER EXCHANGE KERNEL IS THE ANTIPODAL-BC CAVITY RESOLVEN... [ae9ecbc4bd]",
+    "verdict_class: ANTIPODAL_HORIZON_EXCHANGE_KERNEL_UNITARY_RECIPROCAL_PARITY_GRADED"
+   ],
+   "flags": 12,
+   "false": {}
+  },
+  "antipodal_kernel_one_loop_self_energy_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ANTIPODAL_KERNEL_ONE_LOOP_SELF_ENERGY_REAL_SHIFT_STABLE_LIGHTEST_MODE",
+    "verdict: THE ONE-LOOP SELF-ENERGY OF THE ANTIPODAL MATTER KERNEL IS A FINITE REAL MASS SH... [11347afd30]",
+    "verdict_class: ANTIPODAL_KERNEL_ONE_LOOP_SELF_ENERGY_REAL_SHIFT_STABLE_LIGHTEST_MODE"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "antipodal_kick_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: SUPPORTED_FOR_THIS_SCALAR_FAMILY"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "antipodal_kick_review_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "status: POST_REVIEW_REPLICATION"
+   ],
+   "flags": 0,
+   "false": {}
+  },
+  "antipodal_matter_interaction_synthesis_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ANTIPODAL_MATTER_INTERACTION_SYNTHESIS_Z2_SELECTION_AND_UNITARY_STABILITY",
+    "verdict: THE ANTIPODAL MATTER-INTERACTION ARC IS TWO THREADS FROM ONE POSTULATE: THE ANTI... [a06ff1b342]",
+    "verdict_class: ANTIPODAL_MATTER_INTERACTION_SYNTHESIS_Z2_SELECTION_AND_UNITARY_STABILITY"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "antipodal_vs_absorbing_qnm_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ANTIPODAL_THROAT_REAL_UNDAMPED_VS_ABSORBING_COMPLEX_RINGDOWN",
+    "verdict: THE ANTIPODAL THROAT GIVES A REAL, UNDAMPED SPECTRUM; THE ABSORBING HORIZON GIVE... [c029f64198]",
+    "verdict_class: ANTIPODAL_THROAT_REAL_UNDAMPED_VS_ABSORBING_COMPLEX_RINGDOWN"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "aps_lepton_partition_index_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "conclusion: leptons the clean APS case; quark n_part the program's lone compensator residual",
+    "tests[T8_assessment].classification: APS_LEPTON_PARTITION_INDEX_FULLY_TOPOLOGICAL_DERIVED_NO_RESIDUAL",
+    "verdict: THE APS LEPTON PARTITION INDEX IS FULLY DETERMINED — STRUCTURE AND VALUE — BY DE... [bb096e865b]",
+    "verdict_class: APS_LEPTON_PARTITION_INDEX_FULLY_TOPOLOGICAL_DERIVED_NO_RESIDUAL"
+   ],
+   "flags": 12,
+   "false": {}
+  },
+  "aps_quark_partition_index_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: APS_QUARK_PARTITION_INDEX_TOPOLOGICAL_DOUBLING_STABLE_NPART_VALUE_RESIDUAL",
+    "verdict: THE APS QUARK PARTITION INDEX IS A TOPOLOGICAL SPECTRAL-FLOW INTEGER — IT FIXES ... [fba790a002]",
+    "verdict_class: APS_QUARK_PARTITION_INDEX_TOPOLOGICAL_DOUBLING_STABLE_NPART_VALUE_RESIDUAL"
+   ],
+   "flags": 17,
+   "false": {}
+  },
+  "areal_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 33,
+   "false": {}
+  },
+  "b_minus_l_tension_ratio_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: B_MINUS_L_TENSION_BRACKETED_BY_CLOSURE_AND_WINDING_ACTIONS",
+    "verdict: THE ΔL=2 / B−L TENSION RATIO IS BRACKETED BY THE CLOSURE QUANTUM AND THE WINDING... [47e6e0dea4]",
+    "verdict_class: B_MINUS_L_TENSION_BRACKETED_BY_CLOSURE_AND_WINDING_ACTIONS"
+   ],
+   "flags": 13,
+   "false": {}
+  },
+  "bam_coulomb_two_throat_hf_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: BAM_COULOMB_PHOTON_KERNEL_REPLACES_YUKAWA_STANDIN_LONG_RANGED_DIRECT_TWO_THROAT_HF_PHYSICS_ROBUST",
+    "verdict: REPLACED — THE BAM COULOMB-PHOTON KERNEL, AND THE #187 PHYSICS SURVIVES. The scr... [666477f158]",
+    "verdict_class: BAM_COULOMB_PHOTON_KERNEL_REPLACES_YUKAWA_STANDIN_LONG_RANGED_DIRECT_TWO_THROAT_HF_PHYSICS_ROBUST"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "bam_exchange_kernel_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: PROPAGATOR DERIVED FROM BAM GEOMETRY. The QED photon propagator 1/q² is recovere... [c017ea895a]",
+    "verdict_class: PROPAGATOR_FROM_GEOMETRY"
+   ],
+   "flags": 7,
+   "false": {}
+  },
+  "bam_factorized_sector_sum_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: BAM_FACTORIZED_SECTOR_SUM_Z_DISCRETE_Z2_TIMES_CONTINUOUS_ETA_GRADED_UV_CANCELS",
+    "verdict: THE BAM LOOP MEASURE ASSEMBLES INTO A FACTORIZED SECTOR SUM: A DISCRETE Z₂-SIGNE... [4de2ce49db]",
+    "verdict_class: BAM_FACTORIZED_SECTOR_SUM_Z_DISCRETE_Z2_TIMES_CONTINUOUS_ETA_GRADED_UV_CANCELS"
+   ],
+   "flags": 18,
+   "false": {
+    "tests[T3_discrete_sector_sum_signs_pull_out].rows[].closes_under_odd_k_lemma": 2
+   }
+  },
+  "bam_sector_phase_ledger_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: BAM_SECTOR_PHASE_LEDGER_CONTINUOUS_ETA_TIMES_DISCRETE_Z2_NO_DOUBLE_COUNT",
+    "verdict: THE BAM LOOP-MEASURE PHASE FACTORIZES INTO A CONTINUOUS η-PHASE (U(1) HOLONOMY) ... [a874b03168]",
+    "verdict_class: BAM_SECTOR_PHASE_LEDGER_CONTINUOUS_ETA_TIMES_DISCRETE_Z2_NO_DOUBLE_COUNT"
+   ],
+   "flags": 17,
+   "false": {}
+  },
+  "bam_spinor_spectrum_effective_action_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T6.cases[].outcome: energetics favour untwisted here TOO, so energy does not explain matter. The twi... [72c11a0aa8]",
+    "T6.cases[].outcome: untwisted favoured by pi/(4C) -> the Moebius states are excitations ABOVE the or... [044d35de72]",
+    "T7.verdict_class: THE_BAM_SPINOR_SWAPS_THE_MODING_SO_ENERGETICS_FAVOUR_UNTWISTED_IN_BOTH_SECTORS_A... [a98cfbc376]",
+    "summary.verdict_class: THE_BAM_SPINOR_SWAPS_THE_MODING_SO_ENERGETICS_FAVOUR_UNTWISTED_IN_BOTH_SECTORS_A... [a98cfbc376]"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "baryonic_exotics_classification_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: BARYONIC_EXOTICS_LACK_EXOTIC_JP_LIGHT_SECTOR_MOST_CONSTRAINED",
+    "verdict: BAM-SPECIFIC BARYONIC EXOTICS HAVE NO SMOKING GUN AND LIVE IN THE MOST CONSTRAIN... [e26e1d5fd2]",
+    "verdict_class: BARYONIC_EXOTICS_LACK_EXOTIC_JP_LIGHT_SECTOR_MOST_CONSTRAINED"
+   ],
+   "flags": 20,
+   "false": {}
+  },
+  "berger_dirac_analytic_ladder_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ANALYTIC_BERGER_DIRAC_ODD_K_LADDER_PROTECTED_WITH_ALL_CROSSINGS_LOCATED_IN_CLOSE... [2335fa66a5]",
+    "verdict: CLOSED-FORM SPECTRAL GEOMETRY (the argument is in docs/berger_dirac_analytic_lad... [9a9e4afaf5]",
+    "verdict_class: ANALYTIC_BERGER_DIRAC_ODD_K_LADDER_PROTECTED_WITH_ALL_CROSSINGS_LOCATED_IN_CLOSE... [2335fa66a5]"
+   ],
+   "flags": 17,
+   "false": {}
+  },
+  "berger_r_unification_audit_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "negative_result: ρ(1) = # vs measured # — ~35 orders off",
+    "tests[T8_assessment].classification: R_UNIFICATION_BREAKS_GLOBAL_CASIMIR_LOCAL_SELFENERGY_MISMATCH",
+    "verdict: NEGATIVE RESULT FIRST — CLEAN FAILURE. The 'everything rides on one R' assumptio... [34b2e474fc]",
+    "verdict_class: R_UNIFICATION_BREAKS_GLOBAL_CASIMIR_LOCAL_SELFENERGY_MISMATCH"
+   ],
+   "flags": 19,
+   "false": {
+    "tests[T4_local_self_energy].well_stability_DISCOUNTED.counts_as_evidence": 1
+   }
+  },
+  "beta_lepton_derivation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: β_lepton DERIVED. The structural form β_lepton = k_5²·(2π) = 50π identifies the ... [6795e2eca7]",
+    "verdict_class: BETA_LEPTON_DERIVED"
+   ],
+   "flags": 26,
+   "false": {
+    "tests[T6_lepton_quark_beta_asymmetry].quark_principled_bounded": 1,
+    "tests[T7_falsification_b4].alternatives[].in_k5_ladder": 3
+   }
+  },
+  "bhabha_moller_interference_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: DIAGONAL_FAILS_TOO. Even the diagonal channel intensities for Bhabha/Møller do n... [205e1a2fd6]",
+    "verdict_class: DIAGONAL_FAILS_TOO"
+   ],
+   "flags": 10,
+   "false": {
+    "tests[T4_construction_I_positive_sum].pass": 1,
+    "tests[T5_construction_II_fermi_sign].pass": 1,
+    "tests[T6_construction_III_compton_vertex].pass": 1
+   }
+  },
+  "born_rule_equivariance_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: PSI_SQUARED_IS_THE_UNIQUE_EQUIVARIANT_DENSITY_OF_THE_BAM_TRANSPORT_FLOW_BORN_RUL... [49e4573421]",
+    "verdict: THE DEEPEST REFUTATION VECTOR DID NOT FIRE (the argument is in docs/born_rule_eq... [7398184705]",
+    "verdict_class: PSI_SQUARED_IS_THE_UNIQUE_EQUIVARIANT_DENSITY_OF_THE_BAM_TRANSPORT_FLOW_BORN_RUL... [49e4573421]"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "boundary_compliance_bulk_geometry_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: COMPLIANCE_IS_CHARGELESS_THROAT_HEALING_LENGTH_CHAIN_CLOSED_TO_OOM",
+    "verdict: THE BOUNDARY COMPLIANCE IS THE CHARGELESS THROAT'S SUB-THROAT HEALING LENGTH; TH... [88ebe40217]",
+    "verdict_class: COMPLIANCE_IS_CHARGELESS_THROAT_HEALING_LENGTH_CHAIN_CLOSED_TO_OOM"
+   ],
+   "flags": 17,
+   "false": {
+    "tests[T4_bulk_geometry_candidates].rows[].in_window": 1
+   }
+  },
+  "boundary_stress_chi_n_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T7_structural_interpretation_pr79_vs_pr80].v3_species_map_status: flagged for revision: under boundary-stress reading, natural assignment is \"+ = ... [69991d9cab]",
+    "tests[T8_honest_scope_assessment].classification: CHI_N_DERIVED_BOUNDARY_STRESS_INSUFFICIENT",
+    "verdict: CHI_N DERIVED FROM BOUNDARY STRESS, INSUFFICIENT FOR OBSERVED SPLITTINGS. The PR... [a4660fa800]",
+    "verdict_class: CHI_N_DERIVED_BOUNDARY_STRESS_INSUFFICIENT"
+   ],
+   "flags": 20,
+   "false": {
+    "tests[T4_sign_pattern_vs_pr78_ansatz].boundary_stress_gives_sign_flipping_pattern": 1,
+    "tests[T4_sign_pattern_vs_pr78_ansatz].sign_match_per_n.3": 1,
+    "tests[T5_chi_n_magnitude_audit_vs_observed].boundary_stress_alone_sufficient_for_splittings": 1
+   }
+  },
+  "branch_coupling_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: YES -- AND IT WAS NOT A REARRANGEMENT OF PR #254. That round applied the mouth r... [37f31967a3]",
+    "verdict_class: THE_TRANSFER_IS_SOLVED_FOR_AND_THE_PRIMITIVE_IS_A_PAIR"
+   ],
+   "flags": 54,
+   "false": {
+    "tests[T10_what_the_transfer_model_leaves_out].rows[].unitary_1x1": 2
+   }
+  },
+  "brane_tension_tuning_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: BRANE TUNING DERIVED. The Randall–Sundrum-like fine-tuning of the throat brane t... [b1b6cffda9]",
+    "verdict_class: BRANE_TUNING_DERIVED"
+   ],
+   "flags": 16,
+   "false": {}
+  },
+  "breit_wheeler_cross_process_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: PROCESS-GENERAL UNDER CROSSING. The BAM Compton vertex factor F²(x, c) = 4·x³·(x... [f4c166ff6c]",
+    "verdict_class: PROCESS_GENERAL_UNDER_CROSSING"
+   ],
+   "flags": 5,
+   "false": {}
+  },
+  "bridge_dressing_network_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T9_assessment].assessment: Both requested steps are executed on the #222-forced primordial background. The ... [b7d80efcd0]",
+    "verdict: ESTABLISHED (the argument is in docs/bridge_dressing_network.md). THE BRIDGE. Th... [b27122bad6]",
+    "verdict_class: THE_TWO_MOUTH_PORT_YIELDS_A_CLOSED_FORM_UNIVERSAL_ZJ1_EQUALS_3J2_THE_INTERIOR_DE... [f171abe71d]"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "bridge_surgery_swapping_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ENTANGLEMENT_SWAPPING_IS_BRIDGE_SURGERY_THE_JUNCTION_HOLONOMY_IS_THE_BELL_OUTCOM... [204b419425]",
+    "verdict: THE DYNAMICAL PATH IS OPEN - LOCAL ANNIHILATION LINKS NEVER-CO-NUCLEATED THROATS... [30bbaa3014]",
+    "verdict_class: ENTANGLEMENT_SWAPPING_IS_BRIDGE_SURGERY_THE_JUNCTION_HOLONOMY_IS_THE_BELL_OUTCOM... [204b419425]"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "bulk_aps_spin_structure_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T5.verdict_class: BOTH_SPIN_STRUCTURES_EXTEND_SO_INFLOW_DOES_NOT_SELECT_BUT_ABK_FORCES_THE_TWO_MOU... [5480ad669c]",
+    "summary.verdict_class: BOTH_SPIN_STRUCTURES_EXTEND_SO_INFLOW_DOES_NOT_SELECT_BUT_ABK_FORCES_THE_TWO_MOU... [5480ad669c]"
+   ],
+   "flags": 20,
+   "false": {
+    "T3.inflow_selects": 1,
+    "T4.answers_selection_question": 1,
+    "T4.pairs[].bounds": 2,
+    "T4.pairs[].opposite_structures": 2
+   }
+  },
+  "bulk_boundary_interaction_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: BULK-BOUNDARY INTERACTION FORMULATED. The same throat cavity (r ∈ [R_MID, R_OUTE... [eb9aeccc5e]",
+    "verdict_class: BULK_BOUNDARY_FORMULATED"
+   ],
+   "flags": 28,
+   "false": {}
+  },
+  "bulk_scale_k_rs_audit_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: BULK_SCALE_K_RS_TWO_SIDED_BRACKET_SPECTRUM_BOUND_VALUE_RESIDUAL",
+    "verdict: THE BULK-SCALE RESIDUAL k·r_s IS BRACKETED TWO-SIDED BY THE PROGRAM'S OWN STRUCT... [e28bd9f759]",
+    "verdict_class: BULK_SCALE_K_RS_TWO_SIDED_BRACKET_SPECTRUM_BOUND_VALUE_RESIDUAL"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "bulk_scale_ledger_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: BULK_SCALE_LEDGER_ONE_BOUNDED_ADS_RATIO_DELTAR_IS_SCALE_MODULUS",
+    "verdict: THE BULK SCALE LEDGER REDUCES κ₅²/Λ₅ TO ONE BOUNDED DIMENSIONLESS NUMBER, WITH Δ... [a372ebafa8]",
+    "verdict_class: BULK_SCALE_LEDGER_ONE_BOUNDED_ADS_RATIO_DELTAR_IS_SCALE_MODULUS"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "channel_dominant_saddle_derivation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: CHANNEL_DOMINANT_SADDLE_DERIVED_MOUTH_CONVERSION_COUNTERFACTUAL_FLIPS",
+    "verdict: THE #151 CHANNEL-DOMINANT SADDLE RULE IS DERIVED: THE CONVERSION VERTEX LIVES AT... [3d996cfa04]",
+    "verdict_class: CHANNEL_DOMINANT_SADDLE_DERIVED_MOUTH_CONVERSION_COUNTERFACTUAL_FLIPS"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "charge_conjugation_swap_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: C IS THE INNER/OUTER SWAP. Charge conjugation is promoted from a postulate to a ... [864d2d2dc3]",
+    "verdict_class: C_IS_INNER_OUTER_SWAP"
+   ],
+   "flags": 26,
+   "false": {
+    "tests[T7_falsification_b4].swap_invariant_would_falsify": 1
+   }
+  },
+  "charge_form_factor_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: CHARGE_FORM_FACTOR_FINITE_Q_WARD_ANCHORED_GEOMETRIC_CHARGE_RADIUS",
+    "verdict: THE CHARGE FORM FACTOR ON THE ANTIPODAL CAVITY IS ANCHORED AT F(0) = c₁ (#145), ... [02d1128bdd]",
+    "verdict_class: CHARGE_FORM_FACTOR_FINITE_Q_WARD_ANCHORED_GEOMETRIC_CHARGE_RADIUS"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "charge_non_renormalization_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: CHARGE_NON_RENORMALIZATION_Z1_EQ_Z2_DRESSED_CHARGE_EXACT_UNIVERSAL",
+    "verdict: THE WARD IDENTITY Z₁ = Z₂ HOLDS ON THE ANTIPODAL CAVITY TO MACHINE PRECISION: TH... [2b0e399a68]",
+    "verdict_class: CHARGE_NON_RENORMALIZATION_Z1_EQ_Z2_DRESSED_CHARGE_EXACT_UNIVERSAL"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "circle_slice_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "the_result: signed crossings and winding number are identically zero",
+    "verdict: THE SEAM IS CROSSED IN PAIRS. Gluing the vacuole's outer boundary to its inner o... [4f22b7d273]",
+    "verdict_class: THE_SEAM_IS_CROSSED_IN_PAIRS"
+   ],
+   "flags": 22,
+   "false": {}
+  },
+  "ckm_intra_channel_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: CKM_SMALL_HIERARCHICAL_INTRA_CHANNEL_VCB_10PCT_ZERO_NEW_INPUTS",
+    "verdict: THE CKM MATRIX EXTRACTED FROM THE MASS-LOCKED PARTITION BLOCKS IS SMALL, CORRECT... [d5c6959a82]",
+    "verdict_class: CKM_SMALL_HIERARCHICAL_INTRA_CHANNEL_VCB_10PCT_ZERO_NEW_INPUTS"
+   ],
+   "flags": 14,
+   "false": {}
+  },
+  "classical_born_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "classification.conclusion: symmetry and fibre Haar constrain f only by f(pi-theta) = 1-f(theta); Born, the ... [942cd84caf]",
+    "narrow_verdict: CURRENT_BAM_PREPARATION_AND_DETECTOR_DYNAMICS_DO_NOT_DERIVE_BORN",
+    "verdict: BORN_REQUIRES_AN_IMPORTED_MEASURE_OR_DETECTOR_LAW"
+   ],
+   "flags": 23,
+   "false": {
+    "C1.reaches_born": 1,
+    "detector_mouth.kappa_derived": 1
+   }
+  },
+  "closed_orbit_radial_action_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: Integer quantization not confirmed at high n; the (n + 1) reading does not hold ... [f37853261d]"
+   ],
+   "flags": 31,
+   "false": {
+    "integer_quantization_at_high_n": 1,
+    "radial_action_table[].integer_quantized_within_tol": 6
+   }
+  },
+  "closure_current_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "R3.status: equal prior = counting measure on sectors: chosen",
+    "R3b.status: the equal sector prior is chosen and load-bearing on BOTH branches: the holonomy... [c9696cbbe9]",
+    "R4_proxy.classification: phase-stationarity proxy: incompatible with sharp phase closure for generic (non... [cff677e2de]",
+    "open_audit_item.status: open; recorded as an audit item, not a success criterion",
+    "oriented_current_audit.status: open; recorded as an audit item, not a success criterion",
+    "verdict: FORK_UNRESOLVED_BY_CURRENT_STRUCTURES"
+   ],
+   "flags": 34,
+   "false": {
+    "R3b.rows[].equals_cos": 2,
+    "R3b.rows[].equals_minus_cos": 2,
+    "R4.implemented": 1,
+    "open_audit_item.established_here": 1,
+    "oriented_current_audit.established_here": 1
+   }
+  },
+  "closure_cycle_action_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "p1_status: PASS"
+   ],
+   "flags": 10,
+   "false": {
+    "layer_2_effect_analysis[].preserves_integer_quantization": 2
+   }
+  },
+  "closure_measurement_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: CLOSURE_INDUCES_SETTING_DEPENDENT_SOURCE_MEASURE_NO_SIGNALLING_NOT_BORN"
+   ],
+   "flags": 26,
+   "false": {
+    "controls.two_leg.source_measure_conditioned": 1,
+    "measurement_dependence.coplanar.measurement_independence_holds": 1,
+    "measurement_dependence.coplanar_standard_pairs.measurement_independence_holds": 1,
+    "measurement_dependence.non_coplanar.coplanar": 1,
+    "measurement_dependence.non_coplanar.measurement_independence_holds": 1
+   }
+  },
+  "coherent_recoil_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 650,
+   "false": {
+    "[].advanced_boundary": 260
+   }
+  },
+  "cohesive_tension_derivation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: COHESIVE TENSION DERIVED. The cohesive B·R² term posited in PR #55 is derived as... [366137c01e]",
+    "verdict_class: COHESIVE_TENSION_DERIVED"
+   ],
+   "flags": 19,
+   "false": {}
+  },
+  "color_algebra_shell_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "four_pr_arc_status: CLOSED (structurally); mass hierarchy open",
+    "tests[T1_color_algebra_candidates].candidates[Pati-Salam SU(4)].verdict: OPEN — requires throat↔shell algebra map",
+    "tests[T1_color_algebra_candidates].candidates[SU(2) × Z₂].verdict: NATURAL BAM-derivable algebra",
+    "tests[T1_color_algebra_candidates].candidates[SU(3)].verdict: NO BAM-derivable origin",
+    "tests[T1_color_algebra_candidates].candidates[U(1) Cartan-only].verdict: Too weak; abelian — no inter-mode mixing strength",
+    "tests[T7_no_su3_in_current_scaffold].verdict: SU(3) color requires additional structural input outside the current BAM scaffol... [4424d01d9d]",
+    "tests[T8_four_pr_arc_closure].classification: COLOR_ALGEBRA_SU2_Z2_BAM_NATIVE_MASS_HIERARCHY_OPEN",
+    "verdict: BAM-NATIVE COLOR ALGEBRA = SU(2)×Z₂; INTER-GENERATION MASS HIERARCHY OUTSIDE BAM... [c11f816cce]",
+    "verdict_class: COLOR_ALGEBRA_SU2_Z2_BAM_NATIVE_MASS_HIERARCHY_OPEN"
+   ],
+   "flags": 29,
+   "false": {
+    "tests[T4_singlet_projector_populated].commutes_with_H_kin": 1,
+    "tests[T6_n_part_reaudit_with_su2_z2_H_couple].mass_hierarchy_in_scope_of_BAM_color_algebra": 1,
+    "tests[T7_no_su3_in_current_scaffold].natural_triplets_evaluated[].gives_su3": 5
+   }
+  },
+  "combined_matter_sector_aps_ledger_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: COMBINED_MATTER_SECTOR_APS_LEDGER_LEPTON_DERIVED_QUARK_ONE_RESIDUAL",
+    "verdict: THE COMBINED MATTER-SECTOR APS LEDGER: EVERY PARTITION IS (DERIVED TOPOLOGICAL F... [84e88ec2e8]",
+    "verdict_class: COMBINED_MATTER_SECTOR_APS_LEDGER_LEPTON_DERIVED_QUARK_ONE_RESIDUAL"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "composed_hamiltonian_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **No variant reaches factor-of-5 agreement with the observed lepton mass ratios.... [8dc576126d]"
+   ],
+   "flags": 48,
+   "false": {
+    "variants[].closes_b1_within_1e_9": 8,
+    "variants[].closes_d1_within_1e_9": 7,
+    "variants[].has_negative_eigenvalues": 7,
+    "variants[].is_near_identity_d1_regime": 6,
+    "variants[].matches_observed_within_factor_of_2": 8,
+    "variants[].matches_observed_within_factor_of_5": 8
+   }
+  },
+  "compton_amplitude_structure_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: PARTIAL STRUCTURAL MATCH — the BAM amplitude reproduces the propagator pole stru... [c92eb926ce]",
+    "verdict_class: PARTIAL_MATCH"
+   ],
+   "flags": 5,
+   "false": {
+    "tests[T2_thomson_angular].pass": 1,
+    "tests[T3_ansatz_sensitivity].pass": 1,
+    "tests[T4_photon_factor].pass": 1,
+    "tests[T4_photon_factor].photon_factor_restores_KN": 1
+   }
+  },
+  "compton_antipodal_kinematics_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: PASS — BAM antipodal-closure picture is kinematically consistent with standard C... [d7f7b6fbea]"
+   ],
+   "flags": 5,
+   "false": {}
+  },
+  "compton_bridge_feasibility_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: Compton-bridge geometry is INCOMPATIBLE with the locked lepton mass spectrum: ev... [e2590b4273]"
+   ],
+   "flags": 24,
+   "false": {
+    "compton_beta_sweep_all[].matches_sub_percent": 18,
+    "compton_beta_sweep_best_joint.matches_sub_percent": 1,
+    "compton_beta_sweep_best_mu_only.matches_sub_percent": 1,
+    "compton_beta_sweep_best_tau_only.matches_sub_percent": 1,
+    "compton_bridge_compatible_with_lepton_lock": 1,
+    "compton_naive.matches_sub_percent": 1
+   }
+  },
+  "compton_coefficient_origin_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].label: A_doubled_electron_casimir",
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].label: B_photon_casimir_minus_hopf_charge",
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].label: C_embedding_over_polarization",
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].label: D_hopf_charge_times_photon_multiplicity",
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].label: E_antipodal_throat_natural_units",
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].label: F_closure_winding_plus_hopf",
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].label: G_pauli_trace_normalized",
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].label: H_two_mouth_spin_half_casimir",
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].rationale: Embedding-dim / polarisation count is a structural counting argument; the natura... [fc9ff392a6]",
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].rationale: Scalar derivation — silent on α, β.",
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].rationale: Throat-pinch is speculative; angular structure unconstrained.",
+    "verdict: MULTIPLE PLAUSIBLE — 8 candidates evaluate to γ = −3/2. Top candidate by natural... [a164a752d6]",
+    "verdict_class: MULTIPLE_PLAUSIBLE"
+   ],
+   "flags": 73,
+   "false": {
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].predicts_alpha_zero": 7,
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].predicts_beta_zero": 7,
+    "tests[T2_alpha_beta_prediction].candidate_assessments[].predicts_full_triple": 7,
+    "tests[T3_naturalness_ranking].ranked_candidates[].predicts_alpha_beta_zero": 7,
+    "tests[T3_naturalness_ranking].ranked_candidates[].sign_derived": 2,
+    "tests[T3_naturalness_ranking].ranked_candidates[].single_ingredient": 7,
+    "tests[T3_naturalness_ranking].top_candidate.predicts_alpha_beta_zero": 1
+   }
+  },
+  "compton_dimensional_scaling_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: FALSIFIES_C — γ is d-independent (numerical γ_d matches −3/2 in d ∈ {3, 4, 5, 6}... [37bdefbbd9]",
+    "verdict_class: FALSIFIES_C"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "compton_edge_capstone_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: RELEASE_II_GREEN_THE_ENTANGLED_SECTOR_CLOSED_OPERATIONALLY_THE_MASS_LADDER_ON_TH... [824c112dc2]",
+    "verdict: RELEASE II - THE ARC CLOSES GREEN (the argument is in docs/compton_edge_capstone... [7201c2ca1d]",
+    "verdict_class: RELEASE_II_GREEN_THE_ENTANGLED_SECTOR_CLOSED_OPERATIONALLY_THE_MASS_LADDER_ON_TH... [824c112dc2]"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "compton_eps2_extension_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: CLOSED WITH EXTENDED FAMILY (B + A + odd-c) — the O(ε²) gap closes analytically ... [b43c8b0706]",
+    "verdict_class: CLOSED_WITH_EXTENDED_FAMILY"
+   ],
+   "flags": 16,
+   "false": {
+    "tests[T3_family_B_prime_polynomial].exact_solution_exists": 1,
+    "tests[T4_family_A_plus_B_prime].exact_solution_exists": 1
+   }
+  },
+  "compton_finite_energy_kn_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: PARTIAL MATCH — KN reproduced at O(1) in ε = ω/m_e (Thomson limit, PR #28), but ... [f4c418f22c]",
+    "verdict_class: PARTIAL_MATCH_O1_THOMSON_ONLY"
+   ],
+   "flags": 7,
+   "false": {}
+  },
+  "compton_photon_structure_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: FULL STRUCTURAL MATCH — the BAM Compton amplitude with explicit photon transvers... [4332228f89]",
+    "verdict_class: FULL_MATCH"
+   ],
+   "flags": 6,
+   "false": {}
+  },
+  "compton_transactional_propagator_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].assessment: The transactional derivation closes: on a frozen bulk that is static (time symme... [d20f2ada31]",
+    "verdict: DERIVED (the argument is in docs/compton_transactional_propagator.md). THE CONST... [659ddef292]",
+    "verdict_class: FEYNMAN_PROPAGATOR_FROM_COMPLETE_HISTORIES_THE_TWO_ORDERINGS_ARE_OFFER_AND_CONFI... [e8f57de8b3]"
+   ],
+   "flags": 12,
+   "false": {}
+  },
+  "compton_vertex_derivation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T2_linear_system_AB].conclusion: EXACT solution exists. The empirical (β, γ) = (−1/2, −1) from PR #30 corresponds... [7861e324df]",
+    "verdict: CLEAN DERIVATION — the small-ε linear system for Family A + B has an EXACT solut... [19c8003e0c]",
+    "verdict_class: CLEAN_DERIVATION"
+   ],
+   "flags": 6,
+   "false": {}
+  },
+  "compton_vertex_resummation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: EXACT RESUMMATION ACHIEVED — the BAM vertex modification factor F(ε, θ) has the ... [bc48ebcc0a]",
+    "verdict_class: EXACT_RESUMMATION"
+   ],
+   "flags": 17,
+   "false": {}
+  },
+  "compton_vertex_structure_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: PARTIAL CLOSURE (< 50 %) — best ansatz (B alone) brings KN residual to # on the ... [01802e4ac3]",
+    "verdict_class: PARTIAL_CLOSURE_50PCT"
+   ],
+   "flags": 14,
+   "false": {
+    "tests[T2_family_A_eps_dot_k_sweep].pass": 1,
+    "tests[T5_combined_best_ansatz].closes_gap_below_10pct": 1,
+    "tests[T5_combined_best_ansatz].closes_gap_below_1pct": 1,
+    "tests[T6_interpretation].alpha_optimal_clean": 1
+   }
+  },
+  "conditioning_variable_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "ledger[].status: chosen",
+    "ledger[].status: derived",
+    "ledger[].status: repository axiom",
+    "verdict.A_conditioning_variable: CONDITIONING_VARIABLE_IS_A_CHOSEN_INPUT_JUSTIFIED_BY_THE_PHASE_AXIOM",
+    "verdict.B_kappa: route-local parameter, not a fourth universal input",
+    "verdict.C_velocity_uniqueness: born_rule_equivariance.md:73 reason (iii) is withdrawn",
+    "verdict.ledger_change: coarea conditioning: derived -> chosen (the variable)"
+   ],
+   "flags": 28,
+   "false": {}
+  },
+  "configuration_space_emergence_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: CONFIGURATION_SPACE_EMERGES_FROM_THE_BRIDGE_SCHMIDT_WEIGHTS_ARE_BRIDGE_MODE_AMPL... [ddb3a701eb]",
+    "verdict: ENTANGLEMENT IS BRIDGE TOPOLOGY - MEASURED (the argument is in docs/configuratio... [d4d082606f]",
+    "verdict_class: CONFIGURATION_SPACE_EMERGES_FROM_THE_BRIDGE_SCHMIDT_WEIGHTS_ARE_BRIDGE_MODE_AMPL... [ddb3a701eb]"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "congruence_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T1_goal].the_three_outcomes[]: caustic -> finite-radius reconnection",
+    "tests[T1_goal].the_three_outcomes[]: caustic -> passage",
+    "tests[T1_goal].the_three_outcomes[]: caustic -> singular termination",
+    "verdict: THE CAUSTIC IS A PASSAGE. Focusing was carried to the pinch threshold without as... [77d460767a]",
+    "verdict_class: THE_CAUSTIC_IS_A_PASSAGE"
+   ],
+   "flags": 62,
+   "false": {
+    "tests[T5_the_three_cases_separate].rows[].ring_caustic": 3,
+    "tests[T5_the_three_cases_separate].rows[].source_caustic": 2,
+    "tests[T9_case_three_is_out_of_scope].evolution_terminated": 1
+   }
+  },
+  "cosmological_sigma_mnu_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: SIGMA_MNU_AT_NORMAL_ORDERING_FLOOR_60MEV",
+    "verdict: Σm_ν ≈ 59–65 meV — AT THE NORMAL-ORDERING FLOOR, AT THE COSMOLOGICAL FRONTIER. T... [7e5bf210d2]",
+    "verdict_class: SIGMA_MNU_AT_NORMAL_ORDERING_FLOOR_60MEV"
+   ],
+   "flags": 14,
+   "false": {}
+  },
+  "coupled_5d_ekg_weld_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T9_assessment].assessment: The audit's missing weld is supplied by the requested coupled system - and the w... [dbf7581a9e]",
+    "verdict: ESTABLISHED (the argument is in docs/coupled_5d_ekg_weld.md). THE SYSTEM. The re... [c29661be46]",
+    "verdict_class: THE_WELD_IS_DERIVED_AND_IT_REFUTES_SELF_SOURCING_THE_COUPLED_5D_EKG_LOCKS_RS_OME... [b2ccefa690]"
+   ],
+   "flags": 12,
+   "false": {}
+  },
+  "coupled_5d_soliton_solve_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: WEAK_FIELD_COUPLED_SOLVE_OVERPREDICTS_M_E_BY_15X_GAP_NOT_CLOSABLE_IN_WEAK_FIELD_... [b6be7cf174]",
+    "verdict: THE EDGE FIRED, AND THE RESULT IS CLEAN (the argument is in docs/coupled_5d_soli... [625fe71767]",
+    "verdict_class: WEAK_FIELD_COUPLED_SOLVE_OVERPREDICTS_M_E_BY_15X_GAP_NOT_CLOSABLE_IN_WEAK_FIELD_... [b6be7cf174]"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "coupled_mouth_throat_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 90,
+   "false": {
+    "acceleration_gate": 9,
+    "complete_mechanism": 9,
+    "cutoff_reached": 9,
+    "parameters.fixed_mouths": 8,
+    "parameters.fixed_radius": 8,
+    "return_windows[].passes": 27,
+    "shrinkage_gate": 9
+   }
+  },
+  "cp_majorana_phase_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: CP_GENERIC_MAJORANA_PHASES_EXIST_VALUES_ANARCHIC",
+    "verdict: CP VIOLATION IS GENERIC, AND TWO MAJORANA PHASES EXIST BECAUSE THE NEUTRINO IS M... [47c69cafa1]",
+    "verdict_class: CP_GENERIC_MAJORANA_PHASES_EXIST_VALUES_ANARCHIC"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "cpt_assembly_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: CPT ASSEMBLED. The three BAM discrete symmetries compose to the antiunitary CPT ... [20a6cd78af]",
+    "verdict_class: CPT_ASSEMBLED"
+   ],
+   "flags": 21,
+   "false": {}
+  },
+  "cpt_dirac_operator_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: CPT OPERATOR CONSTRUCTED. The explicit gamma-matrix CPT operator on the throat D... [cf36fbacfc]",
+    "verdict_class: CPT_OPERATOR_CONSTRUCTED"
+   ],
+   "flags": 30,
+   "false": {}
+  },
+  "cross_channel_pmns_overlap_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: PMNS_ANARCHIC_CROSS_COORDINATE_CKM_ALIGNED_INTRA_COORDINATE",
+    "verdict: PMNS IS ANARCHIC (CROSS-COORDINATE), CKM IS ALIGNED (INTRA-COORDINATE). PR #91 a... [be5a750493]",
+    "verdict_class: PMNS_ANARCHIC_CROSS_COORDINATE_CKM_ALIGNED_INTRA_COORDINATE"
+   ],
+   "flags": 14,
+   "false": {}
+  },
+  "cubic_vertex_ledger_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: CUBIC_VERTEX_LEDGER_ANTIPODAL_PARITY_SELECTION_GEOMETRIC_SHAPE_COUPLING_INPUT",
+    "verdict: THE ANTIPODAL STRUCTURE DERIVES THE CUBIC VERTEX'S SELECTION RULE AND GEOMETRIC ... [b4773f8c01]",
+    "verdict_class: CUBIC_VERTEX_LEDGER_ANTIPODAL_PARITY_SELECTION_GEOMETRIC_SHAPE_COUPLING_INPUT"
+   ],
+   "flags": 46,
+   "false": {
+    "tests[T3_angular_selection_rule_derived].rows[].allowed": 4,
+    "tests[T3_angular_selection_rule_derived].rows[].even": 3,
+    "tests[T3_angular_selection_rule_derived].rows[].nonzero": 4,
+    "tests[T3_angular_selection_rule_derived].rows[].triangle": 3
+   }
+  },
+  "deformable_boundary_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "[].closure.compatible.status: nonunique",
+    "[].closure.compatible.status: unique",
+    "[].closure.homogeneous.status: nonunique",
+    "[].closure.homogeneous.status: unique",
+    "[].closure.unselected.status: incompatible",
+    "[].closure.unselected.status: unique",
+    "bam_status: Boundary-matched antipodal moving-mouth GR solution remains unresolved"
+   ],
+   "flags": 7,
+   "false": {}
+  },
+  "delta_r_scale_modulus_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "theorem_status: scale-modulus theorem satisfied (one anchor), not evaded",
+    "verdict: ΔR INVARIANT under S³ cosmological expansion. The bulk separation ΔR = R_OUTER −... [de609bf359]",
+    "verdict_class: DELTA_R_INVARIANT"
+   ],
+   "flags": 25,
+   "false": {
+    "tests[T8_assessment].derives_the_value": 1
+   }
+  },
+  "detector_algebra_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T7.items[].status: CORRECTED -- that was computed for the fiber x sigma_x pairing only. Per pairing... [153c148354]",
+    "T7.items[].status: FALSE -- the docs say fiber-frame rotation (diag(e^{i th}, e^{-i th})), the code... [de4e9bf285]",
+    "T7.items[].status: NOT REFUTED, BUT LOCATED -- it requires exactly one ingredient the repo has not ... [5ef7b3af88]",
+    "T7.items[].status: RETRACTED as a general claim -- true only for the fiber x sigma_x pairing. Under... [1ebb31da17]",
+    "T8.verdict_class: THE_DERIVED_PAIRING_GENERATES_ONLY_THE_ABELIAN_ALGEBRA_SPAN_I_SIGMA_Z_SO_ITS_CHS... [61538ee83b]",
+    "summary.verdict_class: THE_DERIVED_PAIRING_GENERATES_ONLY_THE_ABELIAN_ALGEBRA_SPAN_I_SIGMA_Z_SO_ITS_CHS... [61538ee83b]"
+   ],
+   "flags": 34,
+   "false": {
+    "T2.rows[].abelian": 2,
+    "T2.rows[].both_derived": 2,
+    "T2.rows[].equals_span_I_sigma_z": 2,
+    "T4.rows[].both_derived": 2,
+    "T4.rows[].detector_derived": 1,
+    "T4.rows[].setting_derived": 1
+   }
+  },
+  "detprime_dtau_eta_invariant_phase_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: DETPRIME_DTAU_PHASE_ETA_INVARIANT_FRAMEWORK_BAM_SECTORS_ETA_ZERO",
+    "verdict: THE PHASE OF det'(∂_τ) IS GOVERNED BY THE η-INVARIANT: det'(A) = |det'|·exp[±i(π... [b3738309a8]",
+    "verdict_class: DETPRIME_DTAU_PHASE_ETA_INVARIANT_FRAMEWORK_BAM_SECTORS_ETA_ZERO"
+   ],
+   "flags": 21,
+   "false": {
+    "tests[T4_eta_invariant_with_flux].rows[].symmetric": 3
+   }
+  },
+  "diff_s1_first_order_ghost_audit_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: BAM_LOOP_MEASURE_GHOST_FIRST_ORDER_DETPRIME_P_EQUALS_L_NET_dL_OVER_L",
+    "verdict: THE Diff(S¹) FP GHOST IS FIRST-ORDER: det'(P) = L; THE L² POWER APPEARS ONLY UND... [aa47ee741c]",
+    "verdict_class: BAM_LOOP_MEASURE_GHOST_FIRST_ORDER_DETPRIME_P_EQUALS_L_NET_dL_OVER_L"
+   ],
+   "flags": 21,
+   "false": {}
+  },
+  "diff_s1_ghost_determinant_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: DIFF_S1_FP_GHOST_DET_IS_SQRT_DETPTP_EQUALS_L_ANOMALY_FREE",
+    "verdict: THE Diff(S¹) FADDEEV–POPOV GHOST DETERMINANT IS det'(P†P)^{1/2} = L (NOT L²); TH... [444a0f6703]",
+    "verdict_class: DIFF_S1_FP_GHOST_DET_IS_SQRT_DETPTP_EQUALS_L_ANOMALY_FREE"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "dirac_tower_mass_ladder_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ELECTRON_LEVEL_REBUILT_ON_THE_INDEX_PROTECTED_ZERO_MODE_FINE_TUNING_REMOVED_HIER... [6f890d3141]",
+    "verdict: THE #194 DIAL IS REMOVED (the argument is in docs/dirac_tower_mass_ladder.md; th... [0e389bc706]",
+    "verdict_class: ELECTRON_LEVEL_REBUILT_ON_THE_INDEX_PROTECTED_ZERO_MODE_FINE_TUNING_REMOVED_HIER... [6f890d3141]"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "dirac_trace_geometry_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: DIAGONALS DERIVED FROM BAM SPINOR TRACES. The QED 4-fermion diagonal numerator s... [e2fceacb8d]",
+    "verdict_class: DIAGONALS_DERIVED_INTERFERENCE_MAGNITUDE_OK"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "directional_flash_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "preserved_negative_result: No demonstrated sustained approach, collapse or bound trajectory; scalar candidate remains negative."
+   ],
+   "flags": 0,
+   "false": {}
+  },
+  "discrete_invariant_survival_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: DISCRETE_WINDING_INVARIANT_SURVIVES_CONTINUOUS_EVOLUTION_ON_THE_SOLITON_WHILE_Q_NONZERO",
+    "verdict: SURVIVES — THE CONTINUOUS SOLITON CARRIES THE DISCRETE CHARGE. On the #180 self-... [41e94434cc]",
+    "verdict_class: DISCRETE_WINDING_INVARIANT_SURVIVES_CONTINUOUS_EVOLUTION_ON_THE_SOLITON_WHILE_Q_NONZERO"
+   ],
+   "flags": 13,
+   "false": {}
+  },
+  "dynamic_phase_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **No natural loop phase closes or tightens** the residual for either C1 or D1 wi... [83c7feb7b9]"
+   ],
+   "flags": 372,
+   "false": {
+    "all_results[].closes": 172,
+    "all_results[].helps": 172,
+    "best_per_candidate.C1_eigenvector_weighted_B1.any_mechanism_closes": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.any_mechanism_helps": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.best_per_mechanism.M1_moving_throat.closes": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.best_per_mechanism.M1_moving_throat.helps": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.best_per_mechanism.M2_hopf_fibre_loop.closes": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.best_per_mechanism.M2_hopf_fibre_loop.helps": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.best_per_mechanism.M3_antipodal_out_and_back.closes": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.best_per_mechanism.M3_antipodal_out_and_back.helps": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.best_per_mechanism.M4_worldline_crossings.closes": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.best_per_mechanism.M4_worldline_crossings.helps": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.best_per_mechanism.M5_antipodal_pair_with_hopf.closes": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.best_per_mechanism.M5_antipodal_pair_with_hopf.helps": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.overall_best.closes": 1,
+    "best_per_candidate.C1_eigenvector_weighted_B1.overall_best.helps": 1,
+    "best_per_candidate.D1_potential_difference_phase.any_mechanism_closes": 1,
+    "best_per_candidate.D1_potential_difference_phase.any_mechanism_helps": 1,
+    "best_per_candidate.D1_potential_difference_phase.best_per_mechanism.M1_moving_throat.closes": 1,
+    "best_per_candidate.D1_potential_difference_phase.best_per_mechanism.M1_moving_throat.helps": 1,
+    "best_per_candidate.D1_potential_difference_phase.best_per_mechanism.M2_hopf_fibre_loop.closes": 1,
+    "best_per_candidate.D1_potential_difference_phase.best_per_mechanism.M2_hopf_fibre_loop.helps": 1,
+    "best_per_candidate.D1_potential_difference_phase.best_per_mechanism.M3_antipodal_out_and_back.closes": 1,
+    "best_per_candidate.D1_potential_difference_phase.best_per_mechanism.M3_antipodal_out_and_back.helps": 1,
+    "best_per_candidate.D1_potential_difference_phase.best_per_mechanism.M4_worldline_crossings.closes": 1,
+    "best_per_candidate.D1_potential_difference_phase.best_per_mechanism.M4_worldline_crossings.helps": 1,
+    "best_per_candidate.D1_potential_difference_phase.best_per_mechanism.M5_antipodal_pair_with_hopf.closes": 1,
+    "best_per_candidate.D1_potential_difference_phase.best_per_mechanism.M5_antipodal_pair_with_hopf.helps": 1,
+    "best_per_candidate.D1_potential_difference_phase.overall_best.closes": 1,
+    "best_per_candidate.D1_potential_difference_phase.overall_best.helps": 1
+   }
+  },
+  "dynamic_two_throat_exchange_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: DYNAMIC_TWO_THROAT_EXCHANGE_RECOVERS_THE_ADIABATIC_MINUS_ONE_WITH_NON_ADIABATIC_... [ac7cd5c991]",
+    "verdict: DYNAMICAL — THE EXCHANGE −1 IS THE ADIABATIC LIMIT OF THE FULL DYNAMICS. Finite-... [0c3bc8335d]",
+    "verdict_class: DYNAMIC_TWO_THROAT_EXCHANGE_RECOVERS_THE_ADIABATIC_MINUS_ONE_WITH_NON_ADIABATIC_... [ac7cd5c991]"
+   ],
+   "flags": 12,
+   "false": {}
+  },
+  "dynamical_absorber_propagator_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].assessment: The absorber is now a degree of freedom, and everything #213 imposed is an outco... [8cf09ea3a0]",
+    "verdict: DERIVED (the argument is in docs/dynamical_absorber_propagator.md). THE PROMOTIO... [7eb00f73cb]",
+    "verdict_class: EPSILON_IS_THE_ABSORBER_RESPONSE_RATE_AND_THE_ANTIPODE_IS_THE_IMPEDANCE_MATCHED_... [f77578ffd0]"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "egb_coupled_radial_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "label: COUPLED_RADIAL_ADMISSION_FAILED"
+   ],
+   "flags": 10,
+   "false": {
+    "auxiliary_mass_is_physical_norm": 1
+   }
+  },
+  "egb_shell_kinetic_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "label: STATIC_ACTION_MATCH_FROZEN_MODE_REJECTED"
+   ],
+   "flags": 15,
+   "false": {
+    "admission.original_frozen_radial_mode_satisfies_constraints": 1,
+    "bulk_completion_countercontrols[].bulk_material_admissible": 1
+   }
+  },
+  "eigenhistory_transaction_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].assessment: The transaction is now a THEOREM OBJECT: a homogeneous solution of the source-in... [b109dc1a70]",
+    "verdict: ESTABLISHED (the argument is in docs/eigenhistory_transaction.md). THE FORMULATI... [f70924ce7b]",
+    "verdict_class: A_FINITE_SOURCE_INCLUSIVE_ENERGY_CONSERVING_SELF_CONSISTENT_WORMHOLE_TRANSACTION... [97f79af307]"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "einstein_throat_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 6,
+   "false": {
+    "bam_mouth_center_acceleration_solved": 1,
+    "charged_history_continued_beyond_cauchy_horizon": 1,
+    "evolved_support_constitutive_law": 1,
+    "nonsingular_annihilation_solved": 1,
+    "router_modified": 1
+   }
+  },
+  "electron_near_zero_naturalness_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ELECTRON_NEAR_ZERO_IS_UNPROTECTED_CANCELLATION_TUNING_IMPORTED_BY_CALIBRATION_NO... [4048d712fe]",
+    "verdict: DIALED, NOT STABILIZED — and the dial is identified. EXCLUSIONS. The near-zero s... [60d8ccc3d2]",
+    "verdict_class: ELECTRON_NEAR_ZERO_IS_UNPROTECTED_CANCELLATION_TUNING_IMPORTED_BY_CALIBRATION_NO... [4048d712fe]"
+   ],
+   "flags": 13,
+   "false": {
+    "tests[T3_symmetry_candidates_excluded].spectral_reflection": 1
+   }
+  },
+  "em_form_factor_decomposition_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: EM_FORM_FACTORS_F1_WARD_PINNED_F2_ALPHA_OVER_2PI_RADII_GEOMETRIC_CAPSTONE",
+    "verdict: THE ELECTRIC/MAGNETIC FORM-FACTOR DECOMPOSITION IS ASSEMBLED ON THE ANTIPODAL CA... [e30ebb2358]",
+    "verdict_class: EM_FORM_FACTORS_F1_WARD_PINNED_F2_ALPHA_OVER_2PI_RADII_GEOMETRIC_CAPSTONE"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "embedded_wave_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: ONE POTENTIAL CARRIES SHAPE AND SHEAR. A spin-2 field can be drawn as a continuo... [c5b1b63d1e]",
+    "verdict_class: ONE_POTENTIAL_CARRIES_SHAPE_AND_SHEAR"
+   ],
+   "flags": 12,
+   "false": {}
+  },
+  "eps_n_mixing_anarchy_origin_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: EPS_N_FROM_CHANNEL_DOMINANT_ANARCHY_R32_NATURAL_M1_PREDICTED_LIGHT",
+    "verdict: THE #149 HYPOTHESIS TESTS POSITIVE: CHANNEL-DOMINANT ANARCHIC MIXING IN THE OVER... [fba6a10dd0]",
+    "verdict_class: EPS_N_FROM_CHANNEL_DOMINANT_ANARCHY_R32_NATURAL_M1_PREDICTED_LIGHT"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "epsilon_bulk_compliance_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T1_question_and_current_status].current_status: ε inferred from observed S = ln(m_D/m_ν)",
+    "tests[T8_assessment].classification: EPSILON_BULK_COMPLIANCE_DERIVES_SMALLNESS_PRECISE_VALUE_STAYS_RESIDUAL",
+    "verdict: BULK COMPLIANCE DERIVES THE SMALLNESS OF ε (AND HENCE m_ν), BUT NOT ITS PRECISE ... [08a39f4950]",
+    "verdict_class: EPSILON_BULK_COMPLIANCE_DERIVES_SMALLNESS_PRECISE_VALUE_STAYS_RESIDUAL"
+   ],
+   "flags": 12,
+   "false": {
+    "tests[T5_steep_sensitivity_precision_not_geometric].precision_geometric": 1
+   }
+  },
+  "er_link_twist_surgery_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T5.verdict_class: THE_SURGERY_COMPOSITION_LAW_HAS_NO_Z2_TERM_THE_PAIR_PHASE_IS_A_RATIO_AND_THE_TWI... [fe81248523]",
+    "summary.verdict_class: THE_SURGERY_COMPOSITION_LAW_HAS_NO_Z2_TERM_THE_PAIR_PHASE_IS_A_RATIO_AND_THE_TWI... [fe81248523]"
+   ],
+   "flags": 42,
+   "false": {
+    "T2.rows[].junction_twisted": 16
+   }
+  },
+  "even_k_absence_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: EVEN-K EXCLUDED BY SPIN-STATISTICS. The even-k absence from the charged-lepton t... [a73556e684]",
+    "verdict_class: EVEN_K_EXCLUDED_BY_SPIN_STATISTICS"
+   ],
+   "flags": 41,
+   "false": {
+    "tests[T1_monodromy_Tk].rows[].T_k_offdiagonal": 3,
+    "tests[T4_even_k_classified].rows[].is_charged_lepton": 3
+   }
+  },
+  "factor_1054_search_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **No high-plausibility candidate matches within #%.** Overall best (no plausibil... [7839f6ea9a]"
+   ],
+   "flags": 18,
+   "false": {
+    "best_per_family.k5_pi.matches_canonical_under_01pct": 1,
+    "best_per_family.k5_pi.matches_gamma_lock_under_01pct": 1,
+    "best_per_family.rational.matches_canonical_under_01pct": 1,
+    "best_per_family.root.matches_canonical_under_01pct": 1,
+    "best_per_family.series.matches_canonical_under_01pct": 1,
+    "best_per_family.series.matches_gamma_lock_under_01pct": 1,
+    "high_plausibility_top_10[].matches_canonical_under_01pct": 4,
+    "high_plausibility_top_10[].matches_gamma_lock_under_01pct": 4,
+    "overall_best.matches_canonical_under_01pct": 1
+   }
+  },
+  "field_solve_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: YES -- AND THE BRANCHES ARE EXACT SUPPORT, NOT STATIONARY-PHASE CONTRIBUTIONS. O... [9a9f2e0934]",
+    "verdict_class: THE_FIELD_REPRODUCES_THE_LEDGER_AND_ADDS_ITS_PHASES"
+   ],
+   "flags": 51,
+   "false": {}
+  },
+  "field_theoretic_odd_k_ladder_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: FIELD_THEORETIC_ODD_K_LADDER_ABSOLUTELY_PROTECTED_ON_EVERY_BERGER_SPHERE_STRUCTU... [24f5f65ab9]",
+    "verdict: THE ACTUAL WAVE OPERATOR, NO SURROGATE. The scalar Laplacian on the Berger spher... [bef9d4c7f6]",
+    "verdict_class: FIELD_THEORETIC_ODD_K_LADDER_ABSOLUTELY_PROTECTED_ON_EVERY_BERGER_SPHERE_STRUCTU... [24f5f65ab9]"
+   ],
+   "flags": 18,
+   "false": {}
+  },
+  "final_mile_sector_arc_pinhole_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: SECTOR_ARC_WEYL_DERIVED_SOFT_DIRECTION_REDUCED_TO_GAMMA_CEILING_VERIFIED",
+    "verdict: BOTH FINAL-MILE ITEMS CLOSE: THE SECTOR ARC IS THE WEYL COMMUTATOR QUANTUM OF TH... [0941a5358b]",
+    "verdict_class: SECTOR_ARC_WEYL_DERIVED_SOFT_DIRECTION_REDUCED_TO_GAMMA_CEILING_VERIFIED"
+   ],
+   "flags": 16,
+   "false": {}
+  },
+  "finite_mouth_topology_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "checks.h6.comparison.outcome: B",
+    "checks.h6.outcome: B",
+    "checks.h7.spin_frame_verdict: HOPF_IS_MOUTH_SPIN_BUNDLE_AND_PAIRING_FIXES_OPPOSITE_PIN_SECTORS",
+    "spin_frame_verdict: HOPF_IS_MOUTH_SPIN_BUNDLE_AND_PAIRING_FIXES_OPPOSITE_PIN_SECTORS",
+    "verdict: FINITE_MOUTH_ADMITS_BUT_DOES_NOT_SELECT_THE_BAM_LIFT"
+   ],
+   "flags": 178,
+   "false": {
+    "checks.h1.reflection_is_scalar_on_l2": 1,
+    "checks.h2.o5_table[].free_on_S4": 5,
+    "checks.h2.o5_table[].swaps_antipodal_centres": 1,
+    "checks.h2.pin_types.2.orientable": 1,
+    "checks.h2.pin_types.2.pin_plus": 1,
+    "checks.h2.pin_types.2.spin": 1,
+    "checks.h2.pin_types.4.orientable": 1,
+    "checks.h2.pin_types.4.pin_minus": 1,
+    "checks.h2.pin_types.4.spin": 1,
+    "checks.h3.antipodal_control_free": 1,
+    "checks.h5.J.commutes_with_L_i": 1,
+    "checks.h5.antipode_lifts.commutes_with_all_generators": 1,
+    "checks.h6.comparison.ambient_spinor_level.conjugate_in_Pin4": 1,
+    "checks.h6.comparison.vector_level.same_O4_class": 1,
+    "checks.h6.pin_counts.sign_of_holonomy_fixed_by_geometry": 1,
+    "checks.h6.stiefel_whitney.intrinsic_pin_plus": 1,
+    "checks.h7.bordism.pairs[].bounds": 2,
+    "checks.h7.bordism.single_mouth[].bounds_alone": 2,
+    "checks.h7.deck_lifts.rows[].covers_antipode": 2,
+    "checks.h7.deck_lifts.rows[].perp_to_i": 2,
+    "checks.h7.involution.preferred_by_geometry": 1
+   }
+  },
+  "finite_throat_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THE THROAT NOW HAS AN INTERIOR, AND THE INTERIOR IS THE DELAY. PRs #253-#259 all... [c3e6213f92]",
+    "verdict_class: THE_INTERIOR_GIVES_A_DELAY_AND_THE_POINT_MOUTH_IS_UNSTABLE"
+   ],
+   "flags": 61,
+   "false": {
+    "tests[T7_the_interior_mass_is_a_cutoff].rows[].propagating": 5,
+    "tests[T9_the_contour_must_clear_it].rows[].above_the_mode": 1,
+    "tests[T9_the_contour_must_clear_it].rows[].resolved": 2
+   }
+  },
+  "five_d_tangherlini_bulk_lift_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T7_ads5_rs_reconciliation].exact_k_status: open: κ₅²/Λ₅ (PR #112), the known bulk-ratio residual",
+    "tests[T8_assessment].classification: FIVE_D_TANGHERLINI_BULK_LIFT_RICCI_FLAT_VACUUM_CAVITY_REGULAR",
+    "verdict: THE BAM THROAT LIFTS TO A GENUINE D=5 TANGHERLINI VACUUM BULK. PR #116 ran the T... [a9fe423b4e]",
+    "verdict_class: FIVE_D_TANGHERLINI_BULK_LIFT_RICCI_FLAT_VACUUM_CAVITY_REGULAR"
+   ],
+   "flags": 19,
+   "false": {}
+  },
+  "five_d_tangherlini_throat_horizon_lift_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: FIVE_D_TANGHERLINI_THROAT_HORIZON_REGULAR_ANTIPODAL_BIFURCATION",
+    "verdict: THE 5D TANGHERLINI THROAT LIFTS TO HORIZON-REGULAR COORDINATES, AND ITS MAXIMAL ... [63350aaeb0]",
+    "verdict_class: FIVE_D_TANGHERLINI_THROAT_HORIZON_REGULAR_ANTIPODAL_BIFURCATION"
+   ],
+   "flags": 21,
+   "false": {}
+  },
+  "flavor_hierarchy_log_bounce_audit_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: FLAVOR_HIERARCHY_LOG_BOUNCE_GOVERNS_NEUTRINO_SECTOR_FORM_NOT_VALUE",
+    "verdict: THE LOGARITHMIC THROAT BOUNCE GOVERNS THE NEUTRINO FLAVOR SECTOR — ITS FORM AND ... [fe98ab9f0c]",
+    "verdict_class: FLAVOR_HIERARCHY_LOG_BOUNCE_GOVERNS_NEUTRINO_SECTOR_FORM_NOT_VALUE"
+   ],
+   "flags": 14,
+   "false": {}
+  },
+  "flavor_phase_addendum_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T6_chain_and_bookkeeping].chain[].status: derived (#159; alternatives excluded)",
+    "tests[T6_chain_and_bookkeeping].chain[].status: derived (#160 algebra)",
+    "tests[T6_chain_and_bookkeeping].chain[].status: derived (#63 C-swap)",
+    "tests[T6_chain_and_bookkeeping].chain[].status: derived (connection module)",
+    "tests[T6_chain_and_bookkeeping].chain[].status: locked (the v3 mass calibration)",
+    "tests[T8_assessment].classification: FLAVOR_PHASE_ADDENDUM_ALL_KEYSTONES_REVERIFIED_THESIS_CONSOLIDATED",
+    "verdict: EVERY STEP OF THE #156→#161 CP ARC RE-VERIFIES IN ONE RUN AND THE CONSOLIDATED A... [dba10d1107]",
+    "verdict_class: FLAVOR_PHASE_ADDENDUM_ALL_KEYSTONES_REVERIFIED_THESIS_CONSOLIDATED"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "flavor_sector_synthesis_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T6_the_flavor_card].card[].status: derived",
+    "tests[T6_the_flavor_card].card[].status: falsifiable",
+    "tests[T6_the_flavor_card].card[].status: falsifiable (~1–2 meV cosmology)",
+    "tests[T6_the_flavor_card].card[].status: one input; shape open",
+    "tests[T6_the_flavor_card].card[].status: out-of-sample, zero inputs",
+    "tests[T6_the_flavor_card].card[].status: predicted",
+    "tests[T6_the_flavor_card].card[].status: statistical",
+    "tests[T8_assessment].classification: FLAVOR_SECTOR_ASSEMBLED_ONE_INPUT_ONE_KNOB_RETIRED_FIVE_TARGETS",
+    "verdict: THE FLAVOR SECTOR IS ASSEMBLED: MASSES, BOTH MIXING MATRICES, AND CP IN BOTH SEC... [216eeb9d64]",
+    "verdict_class: FLAVOR_SECTOR_ASSEMBLED_ONE_INPUT_ONE_KNOB_RETIRED_FIVE_TARGETS"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "focal_refocus_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THE STRAINS REFOCUS ON A RING, NEVER ON THE POINT. Every principal-strain histor... [c6197ccb0c]",
+    "verdict_class: THE_STRAINS_REFOCUS_ON_A_RING"
+   ],
+   "flags": 14,
+   "false": {}
+  },
+  "focus_action_admission_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "known_result: Torii-Shinkai 2013 eqs ##, table I; replication, not discovery",
+    "label: CANDIDATE_REJECTED_STATIC_AND_BOUNDARY_GATES"
+   ],
+   "flags": 11,
+   "false": {
+    "admission_gates.bounded_local_kinetic_hamiltonian": 1,
+    "admission_gates.closed_bulk_scalar_matching_supplied": 1,
+    "admission_gates.focal_activation_law_supplied": 1,
+    "admission_gates.original_mouth_contract": 1,
+    "admission_gates.static_two_ended_stability": 1
+   }
+  },
+  "focus_regularity_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "label: REGULARITY_DOES_NOT_SELECT_EVENT_LAW"
+   ],
+   "flags": 5,
+   "false": {}
+  },
+  "focus_regularity_review_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "label: VACUUM_COLLAPSES_SMOOTH_REGULARITY_UNDERDETERMINED"
+   ],
+   "flags": 8,
+   "false": {
+    "vacuum_controls[].exterior_causally_excluded": 1
+   }
+  },
+  "freeze_deck_parity_obstruction_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T6.items[].status: CORRECTED -- true only when every exterior arc has length pi, i.e. when all N th... [8e08282b5f]",
+    "T6.items[].status: DEMOTED back to an observation about the two rings the repo contains -- correct ... [824bb08a70]",
+    "T6.items[].status: RESTORED, in corrected form -- it exists. Not as #231 phrased it (an interior ch... [36abb3d7a0]",
+    "T6.items[].status: RETRACTED -- on the quarter-circle two-throat ring the cycle IS the pi_1(RP^3) g... [ad487ebcc5]",
+    "T6.items[].status: RETRACTED -- they are INDEPENDENT. T4 exhibits rings carrying both, with the fre... [aaab36d3de]",
+    "T6.items[].status: STANDS -- argued, measured, and now verified at operator level (||[H,S]|| < #, S^N = W exactly)",
+    "T7.verdict_class: THE_FREEZE_NEEDS_EVEN_N_BUT_THE_DECK_CLASS_IS_SET_BY_MOUTH_PLACEMENT_NOT_BY_N_SO... [1bc9cab89a]",
+    "summary.verdict_class: THE_FREEZE_NEEDS_EVEN_N_BUT_THE_DECK_CLASS_IS_SET_BY_MOUTH_PLACEMENT_NOT_BY_N_SO... [1bc9cab89a]"
+   ],
+   "flags": 59,
+   "false": {
+    "T2.measured_on_real_rings[].N_is_even": 1,
+    "T2.measured_on_real_rings[].frozen": 1,
+    "T2.root_of_unity_argument[].N_is_even": 2,
+    "T2.root_of_unity_argument[].full_freeze_predicted": 2,
+    "T2.root_of_unity_argument[].twisted_has_real_eigenvalue": 3,
+    "T5.inhomogeneous_or_structured[].frozen": 3,
+    "T5.non_cyclic_theta_network[].frozen": 5,
+    "T5.one_throat_finite_channel[].frozen": 4
+   }
+  },
+  "gamma_misfit_resolution_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: GAMMA_RESOLVED_FULL_FLAVOR_CP_DATASET_REALIZED_AT_PI_OVER_K5",
+    "verdict: THE γ MISFIT IS RESOLVED: IT WAS AN ARTIFACT OF THE RESTRICTED TWO-PLANE FAMILY.... [11e8927ab0]",
+    "verdict_class: GAMMA_RESOLVED_FULL_FLAVOR_CP_DATASET_REALIZED_AT_PI_OVER_K5"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "gamma_offset_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **The γ offset is NOT closed within the scanned candidate list.** No single form... [7e69d7e780]"
+   ],
+   "flags": 28,
+   "false": {
+    "best_by_gamma_closeness.closes_muon_within_5pct": 1,
+    "best_by_muon_match.closes_muon_within_5pct": 1,
+    "candidates[composite_bare_plus_V_max_l_eq_0].closes_gamma_within_1pct": 1,
+    "candidates[composite_bare_plus_V_max_l_eq_0].closes_muon_within_5pct": 1,
+    "candidates[composite_bare_plus_min_omega_sq].closes_gamma_within_1pct": 1,
+    "candidates[composite_bare_plus_min_omega_sq].closes_muon_within_5pct": 1,
+    "candidates[ext_R_to_2rs_Sum_l_0to5].closes_gamma_within_1pct": 1,
+    "candidates[ext_R_to_2rs_Sum_l_0to5].closes_muon_within_5pct": 1,
+    "candidates[ext_R_to_2rs_Sum_l_1to5].closes_gamma_within_1pct": 1,
+    "candidates[ext_R_to_2rs_Sum_l_1to5].closes_muon_within_5pct": 1,
+    "candidates[extend_Sum_l_0to5_V_max].closes_gamma_within_1pct": 1,
+    "candidates[extend_Sum_l_0to5_V_max].closes_muon_within_5pct": 1,
+    "candidates[extend_Sum_l_0to6_V_max].closes_gamma_within_1pct": 1,
+    "candidates[extend_Sum_l_0to6_V_max].closes_muon_within_5pct": 1,
+    "candidates[extend_Sum_l_1to6_V_max].closes_gamma_within_1pct": 1,
+    "candidates[extend_Sum_l_1to6_V_max].closes_muon_within_5pct": 1,
+    "candidates[ref_QCD_Sum_l_1to5_V_max].closes_muon_within_5pct": 1,
+    "candidates[tp_Sum_l_1to5_V_at_outer_tp].closes_gamma_within_1pct": 1,
+    "candidates[tp_Sum_l_1to5_V_at_outer_tp].closes_muon_within_5pct": 1,
+    "candidates[weight_Sum_2lp1_V_max_l_1to5].closes_gamma_within_1pct": 1,
+    "candidates[weight_Sum_2lp1_V_max_l_1to5].closes_muon_within_5pct": 1,
+    "candidates[weight_Sum_lp1_V_max_l_0to5].closes_gamma_within_1pct": 1,
+    "candidates[weight_Sum_lp1_V_max_l_0to5].closes_muon_within_5pct": 1,
+    "candidates[weight_Sum_lpls2_V_max_l_1to5].closes_gamma_within_1pct": 1,
+    "candidates[weight_Sum_lpls2_V_max_l_1to5].closes_muon_within_5pct": 1
+   }
+  },
+  "gauge_matter_coupling_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T6_coupling_strength_is_alpha].status: input residual (the 137 problem, #105/#108)",
+    "tests[T8_assessment].classification: GAUGE_MATTER_COUPLING_MINIMAL_Z2_SELECTED_CHARGE_CONSERVED_ALPHA_INPUT",
+    "verdict: THE U(1)_HOPF GAUGE FIELD COUPLES MINIMALLY TO THE ANTIPODAL MATTER AT THE THROA... [876fac3243]",
+    "verdict_class: GAUGE_MATTER_COUPLING_MINIMAL_Z2_SELECTED_CHARGE_CONSERVED_ALPHA_INPUT"
+   ],
+   "flags": 17,
+   "false": {
+    "tests[T4_gauge_vertex_antipodal_z2_selection].rows[].allowed": 1,
+    "tests[T4_gauge_vertex_antipodal_z2_selection].rows[].even": 1
+   }
+  },
+  "gauge_ward_identity_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: GAUGE_WARD_IDENTITY_CURRENT_CONSERVED_PHOTON_MASSLESS_FROM_ANTIPODAL_MIRROR",
+    "verdict: THE MATTER CURRENT IS CONSERVED AT THE ANTIPODAL THROAT, THE WARD IDENTITY HOLDS... [3c44665f13]",
+    "verdict_class: GAUGE_WARD_IDENTITY_CURRENT_CONSERVED_PHOTON_MASSLESS_FROM_ANTIPODAL_MIRROR"
+   ],
+   "flags": 13,
+   "false": {}
+  },
+  "generation_dependent_eps_n_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "status: ε_n accommodates the spread but does not derive it — stays a residual",
+    "tests[T8_assessment].classification: HIERARCHY_SPREAD_DIRECTION_FROM_EPSILON_N_MAGNITUDE_OVERSHOOTS_STAYS_RESIDUAL",
+    "verdict: A GENERATION-DEPENDENT ε_n GETS THE HIERARCHY DIRECTION RIGHT BUT OVERSHOOTS ITS... [fa6d3b5ca5]",
+    "verdict_class: HIERARCHY_SPREAD_DIRECTION_FROM_EPSILON_N_MAGNITUDE_OVERSHOOTS_STAYS_RESIDUAL"
+   ],
+   "flags": 15,
+   "false": {
+    "tests[T6_accommodates_not_predicts].predicts": 1
+   }
+  },
+  "generation_spread_pmns_mixing_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: PMNS_CROSS_CHANNEL_CKM_INTRA_CHANNEL_SPREAD_FROM_OVERTONE_COUPLING",
+    "verdict: LARGE PMNS IS CROSS-CHANNEL, SMALL CKM IS INTRA-CHANNEL; THE GENERATION SPREAD I... [cbe930738c]",
+    "verdict_class: PMNS_CROSS_CHANNEL_CKM_INTRA_CHANNEL_SPREAD_FROM_OVERTONE_COUPLING"
+   ],
+   "flags": 13,
+   "false": {}
+  },
+  "geometric_hamiltonian_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **One variant closes D1 trivially (identity eigenvectors × D1's zero diagonal → ... [c6a7aa6a27]"
+   ],
+   "flags": 20,
+   "false": {
+    "variants[GH_A_diagonal_omega_squared].closes_b1_within_1e_9": 1,
+    "variants[GH_A_diagonal_omega_squared].matches_observed_within_factor_of_2": 1,
+    "variants[GH_B_potential_average].closes_b1_within_1e_9": 1,
+    "variants[GH_B_potential_average].closes_d1_within_1e_9": 1,
+    "variants[GH_B_potential_average].is_trivial_d1_closure": 1,
+    "variants[GH_B_potential_average].matches_observed_within_factor_of_2": 1,
+    "variants[GH_C_induced_hamiltonian].closes_b1_within_1e_9": 1,
+    "variants[GH_C_induced_hamiltonian].closes_d1_within_1e_9": 1,
+    "variants[GH_C_induced_hamiltonian].is_trivial_d1_closure": 1,
+    "variants[GH_C_induced_hamiltonian].matches_observed_within_factor_of_2": 1,
+    "variants[GH_D_omega_squared_overlap].closes_b1_within_1e_9": 1,
+    "variants[GH_D_omega_squared_overlap].closes_d1_within_1e_9": 1,
+    "variants[GH_D_omega_squared_overlap].is_trivial_d1_closure": 1,
+    "variants[GH_D_omega_squared_overlap].matches_observed_within_factor_of_2": 1,
+    "variants[GH_E_symmetric_momentum].closes_b1_within_1e_9": 1,
+    "variants[GH_E_symmetric_momentum].closes_d1_within_1e_9": 1,
+    "variants[GH_E_symmetric_momentum].is_trivial_d1_closure": 1,
+    "variants[GH_E_symmetric_momentum].matches_observed_within_factor_of_2": 1
+   }
+  },
+  "geometric_throat_arc_synthesis_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: GEOMETRIC_THROAT_ARC_SYNTHESIS_ANTIPODAL_HORIZON_UNIFIED",
+    "verdict: THE GEOMETRIC THROAT ARC UNIFIES INTO ONE PICTURE: THE ANTIPODAL IDENTIFICATION ... [d0d32f36e3]",
+    "verdict_class: GEOMETRIC_THROAT_ARC_SYNTHESIS_ANTIPODAL_HORIZON_UNIFIED"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "geometric_wave_refocusing_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: GEOMETRY ALONE ROUTES THE WAVE. A linear classical wave on a fixed closed surfac... [7ee9564e3d]",
+    "verdict_class: GEOMETRY_ALONE_ROUTES_THE_WAVE"
+   ],
+   "flags": 17,
+   "false": {
+    "tests[T7_twist_aims_orientation_hides].orientation_visibility.rows[].mirror_broken": 2
+   }
+  },
+  "geon_statistics_adjudication_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: SSC_THEOREM_HYPOTHESES_HOLD_SIGN_IS_FRAMING_DEPENDENT_BARE_GR_SELECTS_BOSE_PIN_M... [a9ec833a23]",
+    "verdict: THE ADJUDICATION (the argument is in docs/geon_statistics_adjudication.md; this ... [fa500566b7]",
+    "verdict_class: SSC_THEOREM_HYPOTHESES_HOLD_SIGN_IS_FRAMING_DEPENDENT_BARE_GR_SELECTS_BOSE_PIN_M... [a9ec833a23]"
+   ],
+   "flags": 29,
+   "false": {
+    "tests[T4_pin_lift_of_rotation].bare_diff_spinorial": 1
+   }
+  },
+  "geon_statistics_pi1_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "result: exchange = −1 (Fermi) survives; conditional on the cited Dowker–Sorkin slide hypothesis",
+    "tests[T8_assessment].classification: FR_HOMOTOPY_SURVIVES_PIN_MINUS_MOUTH_GEON_FERMI_CONDITIONAL_ON_EXCHANGEABILITY",
+    "verdict: THE −1 SURVIVES — ON THE CORRECT FOOTING. PR #170's orientable Finkelstein–Rubin... [309a75df22]",
+    "verdict_class: FR_HOMOTOPY_SURVIVES_PIN_MINUS_MOUTH_GEON_FERMI_CONDITIONAL_ON_EXCHANGEABILITY"
+   ],
+   "flags": 20,
+   "false": {}
+  },
+  "global_regular_5d_embedding_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: GLOBAL_REGULAR_5D_EMBEDDING_EXISTS_BAM_THROAT_IS_EQUATORIAL_TANGHERLINI_SLICE",
+    "verdict: THE GAP CLOSES. The 5D derivation PR #167 flagged is supplied by an explicit, gl... [0177b8925b]",
+    "verdict_class: GLOBAL_REGULAR_5D_EMBEDDING_EXISTS_BAM_THROAT_IS_EQUATORIAL_TANGHERLINI_SLICE"
+   ],
+   "flags": 18,
+   "false": {}
+  },
+  "glueball_closed_flux_loop_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: GLUEBALL_SCALE_BENCHMARKS_LATTICE_MOBIUS_TOWER_IS_BAM_TOPOLOGY",
+    "verdict: CLOSED FLUX LOOPS BENCHMARK LATTICE ON SCALE; THE BAM MÖBIUS TOWER IS A TOPOLOGI... [227a12fef6]",
+    "verdict_class: GLUEBALL_SCALE_BENCHMARKS_LATTICE_MOBIUS_TOWER_IS_BAM_TOPOLOGY"
+   ],
+   "flags": 16,
+   "false": {
+    "tests[T6_non_observable_legitimate_divergence].glueballs_experimentally_observed": 1,
+    "tests[T6_non_observable_legitimate_divergence].mobius_tower_contradicted_by_experiment": 1
+   }
+  },
+  "gr_handle_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 1,
+   "false": {
+    "bam_solution_established": 1
+   }
+  },
+  "guidance_law_from_5d_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: GUIDANCE_LAW_DERIVED_FROM_THE_5D_BULK_THE_CURRENT_IS_THE_FIBER_BIANCHI_COMPONENT... [a09a439b23]",
+    "verdict: CONDITION (1) OF #198 IS DISCHARGED (the argument is in docs/guidance_law_from_5... [06ec8fab86]",
+    "verdict_class: GUIDANCE_LAW_DERIVED_FROM_THE_5D_BULK_THE_CURRENT_IS_THE_FIBER_BIANCHI_COMPONENT... [a09a439b23]"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "gyromagnetic_ratio_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: g = 2 DERIVED. The electron throat's gyromagnetic ratio g=2 follows from the BAM... [5b82dc6b43]",
+    "verdict_class: G_FACTOR_DERIVED"
+   ],
+   "flags": 23,
+   "false": {
+    "tests[T3_bmt_spin_tracks_momentum].rows[].spin_tracks_momentum": 3
+   }
+  },
+  "hamiltonian_source_eigenhistory_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].assessment: Nothing about the source is imposed anymore, and nothing about its dynamics is f... [c9e84b2ff1]",
+    "verdict: ESTABLISHED (the argument is in docs/hamiltonian_source_eigenhistory.md). THE SO... [6582f5b9a5]",
+    "verdict_class: THE_SOURCE_PHASE_LAW_IS_DERIVED_FROM_A_HAMILTONIAN_THE_EIGENHISTORY_SOLVES_UXX_E... [2a615bb8b1]"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "heavy_mobius_baryon_decay_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: HEAVY_MOBIUS_BARYON_TWIST_UNWINDING_HYBRID_SELECTION_RULE_CROSS_FLAVOR_FINDABLE",
+    "verdict: THE HEAVY MÖBIUS BARYON DECAYS BY TWIST-UNWINDING, INHERITS THE HYBRID SELECTION... [0bfa4746fe]",
+    "verdict_class: HEAVY_MOBIUS_BARYON_TWIST_UNWINDING_HYBRID_SELECTION_RULE_CROSS_FLAVOR_FINDABLE"
+   ],
+   "flags": 17,
+   "false": {}
+  },
+  "heavy_mobius_baryon_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: HEAVY_MOBIUS_BARYON_FLAVOR_INDEPENDENT_GAP_FINDABLE_UNCONSTRAINED",
+    "verdict: THE HEAVY-QUARK MÖBIUS BARYON SITS AT A FLAVOR-INDEPENDENT FLUX-TUBE GAP, JUST A... [604b166274]",
+    "verdict_class: HEAVY_MOBIUS_BARYON_FLAVOR_INDEPENDENT_GAP_FINDABLE_UNCONSTRAINED"
+   ],
+   "flags": 13,
+   "false": {}
+  },
+  "heavy_mobius_baryon_search_table_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T6_tiered_priority].rows[].status: NO measured excitations — unexplored",
+    "tests[T6_tiered_priority].rows[].status: above the 2017 Ω_c excitations (≤3120)",
+    "tests[T6_tiered_priority].rows[].status: above Λ_b(6152) ceiling",
+    "tests[T6_tiered_priority].rows[].status: above Λ_c(2940) ceiling",
+    "tests[T8_assessment].classification: HEAVY_MOBIUS_BARYON_SEARCH_TABLE_SHARPENED",
+    "verdict: PRs #109/#110 SHARPENED INTO A TIERED, ACTIONABLE LHCb / BELLE II SEARCH TABLE. ... [7b5f0dd4ac]",
+    "verdict_class: HEAVY_MOBIUS_BARYON_SEARCH_TABLE_SHARPENED"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "history_action_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "additivity.conclusion: the additive functional carries the branch sign but is nowhere stationary; the s... [1019dc06b2]",
+    "degeneracy.conclusion: critical-set agreement does not select S_H",
+    "ledger[].status: chosen",
+    "ledger[].status: derived",
+    "ledger[].status: not used",
+    "ledger[].status: open",
+    "radial.conclusion: a single symplectic construction yields the additive geometric phase theta, whic... [8cc52dbe9d]",
+    "verdicts.A_action: HOLONOMY_TRACE_IS_A_STATIONARY_FUNCTIONAL_NOT_A_DERIVED_ACTION",
+    "verdicts.B_sectors: NO_IDENTIFIED_SYMMETRY_FORCES_EQUAL_SECTOR_MEASURE",
+    "verdicts.C_readout: NO_BAM_DETECTOR_COUPLING_CURRENTLY_DEFINES_THE_READOUT",
+    "verdicts.D_compatibility: HISTORY_ACTION_INDEPENDENTLY_POSTULATED",
+    "verdicts.E_causality: SETTING_INFORMATION_IS_PRESENT_AT_SOURCE_READOUT_DYNAMICS_OPEN",
+    "verdicts.headline: NOT MET — no field of the pre-registered conjunction holds"
+   ],
+   "flags": 100,
+   "false": {
+    "discrete.is_a_classification_of_all_symmetries": 1,
+    "gate.bam_couplings_shown_even_in_x": 1,
+    "gate.odd_full_distributions_are_blind": 1,
+    "gate.operational_readout_constructed": 1,
+    "homogeneity.any_linear": 1,
+    "kappa.1 (hbar=1).odd_multiple_of_pi_over_4": 1,
+    "kappa.1 (hbar=1).phase_factor_is_real": 1,
+    "kappa.pi/2.odd_multiple_of_pi_over_4": 1,
+    "kappa.pi/2.phase_factor_is_real": 1,
+    "orbits.forced_at_any_chsh_angle": 1,
+    "orbits.rows[].r_forced": 4,
+    "radial.S_H_is_a_one_form_integral": 1,
+    "radial.theta_has_critical_points": 1
+   }
+  },
+  "history_throat_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 42,
+   "false": {
+    "parameters.blocked": 12
+   }
+  },
+  "hopf_helicity_transport_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: Q DERIVED. The polarization factor Q(x, c) = x² + x·(1−x)²/(1+c²) decomposes int... [1c09e11796]",
+    "verdict_class: Q_DERIVED"
+   ],
+   "flags": 17,
+   "false": {
+    "tests[T5_alternative_flip_amplitudes_rejected].rows[].matches_target": 4
+   }
+  },
+  "hopf_transport_cp_phase_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: QUARK_CP_FROM_HOPF_TRANSPORT_TRIANGLE_PREDICTED_PI_OVER_K5_CANDIDATE",
+    "verdict: THE QUARK CP PHASE LIVES IN THE HOPF-FIBER TRANSPORT OF THE SAME-PARTITION SHELL... [fbb76ceca4]",
+    "verdict_class: QUARK_CP_FROM_HOPF_TRANSPORT_TRIANGLE_PREDICTED_PI_OVER_K5_CANDIDATE"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "hopf_vector_exchange_kernel_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: HOPF-BUNDLE VECTOR EXCHANGE KERNEL DERIVED. The QED photon propagator in its ful... [9e61a168e2]",
+    "verdict_class: VECTOR_KERNEL_FROM_HOPF_BUNDLE"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "hyperspherical_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "checks[the bearing as the blown-up direction space].detail.this_is_an_interpretation_not_a_result: PR #268's bearing stands on its own geometry; this section only says what the co... [3e94dfa20b]"
+   ],
+   "flags": 77,
+   "false": {
+    "checks[*** orientability flips with parity; two quotients ***].detail.determinants[].orientable": 3,
+    "checks[*** orientability flips with parity; two quotients ***].detail.rows[].exchange_orientable": 2,
+    "checks[*** orientability flips with parity; two quotients ***].detail.rows[].spatial_orientable": 3,
+    "checks[the peak is the ball's, and it needs a unit].detail.radius_scan[].hit_the_search_ceiling": 4
+   }
+  },
+  "inner_boundary_derivation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **Negative result.** The enumerated closed-form candidates do not include any ex... [42712ecd73]"
+   ],
+   "flags": 9,
+   "false": {
+    "best_candidate.compton_clean": 1,
+    "near_clean_misses[].compton_clean": 4,
+    "top_10_by_eps_match[].compton_clean": 4
+   }
+  },
+  "israel_junction_weyl_split_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T6_braneworld_weyl_split].status: consistent-with; necessary conditions met; 5D derivation pending",
+    "tests[T8_assessment].classification: THROAT_IS_TIDAL_CHARGE_BULK_WEYL_FORM_NECESSARY_CONDITIONS_MET_5D_PENDING",
+    "verdict: CONSISTENT-WITH, NOT PROVEN — the program's narrowest, most closable gap to date... [aa11641b96]",
+    "verdict_class: THROAT_IS_TIDAL_CHARGE_BULK_WEYL_FORM_NECESSARY_CONDITIONS_MET_5D_PENDING"
+   ],
+   "flags": 22,
+   "false": {
+    "tests[T3_nec_wec_status].WEC_satisfied": 1,
+    "tests[T6_braneworld_weyl_split].proven": 1
+   }
+  },
+  "k1_zero_mode_index_mechanism_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: K1_ZERO_MODE_IS_INDEX_PROTECTED_THE_PIN_DIRAC_STRUCTURE_SUPPLIES_THE_MECHANISM_T... [bd8305dafd]",
+    "verdict: MECHANISM FOUND — #194's question is answered YES, with no new ingredients. THE ... [6840338a1f]",
+    "verdict_class: K1_ZERO_MODE_IS_INDEX_PROTECTED_THE_PIN_DIRAC_STRUCTURE_SUPPLIES_THE_MECHANISM_T... [bd8305dafd]"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "k5_origin_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: k_5 = 5 = D_bulk = dim(S³) + 2. The BAM bulk decomposes as time × radial × S³, w... [11c1cc21e6]",
+    "verdict_class: K_5_FROM_BULK_DIMENSION"
+   ],
+   "flags": 21,
+   "false": {
+    "tests[T4_D5_minimal_squared_metric].rows[].is_BAM": 3
+   }
+  },
+  "lattice_validation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T9_assessment].classification: LATTICE_VALIDATION_DISCRETE_MATCHES_CONTINUUM",
+    "verdict: HIGH-RESOLUTION LATTICE VALIDATION: THE DISCRETE SOFTWARE REPRODUCES THE CONTINU... [5b90a0b63b]",
+    "verdict_class: LATTICE_VALIDATION_DISCRETE_MATCHES_CONTINUUM"
+   ],
+   "flags": 20,
+   "false": {}
+  },
+  "lepton_o1_coefficient_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T9_assessment].assessment: The #210 register item is executed: the remaining O(1) is no longer a fit band. ... [0822fa6a51]",
+    "verdict: ESTABLISHED (the argument is in docs/lepton_o1_coefficient.md). THE COEFFICIENT.... [3719e96a9b]",
+    "verdict_class: THE_QUARTER_WAVE_INVARIANT_IS_DERIVED_PI_OVER_2_PLUS_THROAT_SHIFT_AND_THE_ME_OVE... [6f91e9082b]"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "lepton_o1_identifiability_audit_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].assessment: The quarter-wave number is validated as a robust cavity invariant, but the origi... [e101db9c21]",
+    "verdict: The quarter-wave number is validated as a robust cavity invariant, but the origi... [e101db9c21]",
+    "verdict_class: QUARTER_WAVE_INVARIANT_VALIDATED_BUT_LEPTON_COEFFICIENT_NOT_IDENTIFIABLE_UNTIL_T... [39726d611d]"
+   ],
+   "flags": 16,
+   "false": {
+    "tests[T1_definition_ledger].definitions_identical_by_assumption": 1,
+    "tests[T4_cross_sector_nonuniqueness].unique_coefficient_selected": 1,
+    "tests[T5_scale_weld_falsification].cross_sector_scale_fixed_by_existing_equation": 1,
+    "tests[T6_stability_role].stability_selects_normalization": 1
+   }
+  },
+  "lepton_qcd_ratio_legitimate_search_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T7_honest_scope_underived_plausibly_irreducible].ratio_status: UNDERIVED (PR #106 unchanged)",
+    "tests[T8_assessment].classification: LEPTON_QCD_RATIO_NO_PRINCIPLED_GEOMETRIC_SELECTION_STAYS_UNDERIVED",
+    "verdict: THE FIT-INDEPENDENT SEARCH COMES UP EMPTY — √σ/m_e ≈ 830 STAYS UNDERIVED. PR #10... [9a5ce9752a]",
+    "verdict_class: LEPTON_QCD_RATIO_NO_PRINCIPLED_GEOMETRIC_SELECTION_STAYS_UNDERIVED"
+   ],
+   "flags": 19,
+   "false": {
+    "tests[T2_s8_stability_automatic_for_geometric].npart_route_is_s8_stable": 1,
+    "tests[T3_principled_scan].any_principled_under_1pct": 1,
+    "tests[T7_honest_scope_underived_plausibly_irreducible].collapses_to_single_anchor": 1,
+    "tests[T7_honest_scope_underived_plausibly_irreducible].search_succeeded": 1
+   }
+  },
+  "majorana_bounce_action_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: MAJORANA_BOUNCE_IS_TORTOISE_LOG_S_OPEN_AS_TENSION_RATIO",
+    "verdict: MAJORANA BOUNCE IS THE NON-ORIENTABLE TORTOISE LOGARITHM; THE OPEN INPUT IS NOW ... [69de797d8d]",
+    "verdict_class: MAJORANA_BOUNCE_IS_TORTOISE_LOG_S_OPEN_AS_TENSION_RATIO"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "maslov_dimensional_bridge_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "b4_audit.verdict: irreducible by dimensional necessity",
+    "tests[T9_scaffold_final_assessment].barrier_status.B1_closure_quantum: CLOSED (winding θ-term)",
+    "tests[T9_scaffold_final_assessment].barrier_status.B2_antipodal_Z2: CLOSED (RP³ + spin structure)",
+    "tests[T9_scaffold_final_assessment].barrier_status.B3_hard_wall: CLOSED (T²=−I → Dirichlet; Maslov π reflection)",
+    "tests[T9_scaffold_final_assessment].barrier_status.B4_dimensional_bridge: IRREDUCIBLE (single m_e anchor, by scale-freeness)",
+    "tests[T9_scaffold_final_assessment].barrier_status.B5_reduction: CLOSED (C×S³ master integral)",
+    "verdict: B4 IRREDUCIBLE; MASLOV CLOSURE-LEDGER FORMALIZED. Two results in one probe: PART... [fd98d20603]",
+    "verdict_class: B4_IRREDUCIBLE"
+   ],
+   "flags": 37,
+   "false": {
+    "tests[T7_1054_does_not_close_b4].closed_form_found_in_search": 1,
+    "tests[T7_1054_does_not_close_b4].closing_1054_would_close_b4": 1
+   }
+  },
+  "master_integral_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: MASTER INTEGRAL COMPLETE. The S³ Hopf Q-channel is integrated into the bulk-boun... [4dad6022bb]",
+    "verdict_class: MASTER_INTEGRAL_COMPLETE"
+   ],
+   "flags": 29,
+   "false": {}
+  },
+  "maxwell_throat_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 2,
+   "false": {
+    "actual_support_constitutive_law_derived": 1,
+    "mouth_translation_or_collapse_derived": 1
+   }
+  },
+  "mbb_majorana_phase_prediction_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: MBB_FEW_MEV_PHI_ELL_EXACT_INVARIANT_GENERIC_MAJORANA_PHASES",
+    "verdict: m_ββ IS PREDICTED AT A FEW meV — MEDIAN # meV, 68% [#, #], 95% [#, #] — EXACTLY ... [b10c26ad26]",
+    "verdict_class: MBB_FEW_MEV_PHI_ELL_EXACT_INVARIANT_GENERIC_MAJORANA_PHASES"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "measured_fermi_eos_ensemble_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: MEASURED_FERMI_EOS_FROM_PAULI_FILLING_GAMMA_5_3_AND_4_3",
+    "verdict: MEASURED, NOT ASSUMED. The Fermi equation of state is extracted from a simulated... [09afdab33b]",
+    "verdict_class: MEASURED_FERMI_EOS_FROM_PAULI_FILLING_GAMMA_5_3_AND_4_3"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "measurement_sector_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: THE_MEASUREMENT_CHAIN_CLOSES_THE_KK_COUPLING_MAKES_THE_POINTER_FIBER_INTEGRATED_... [0c12e95ff1]",
+    "verdict: THE LAST OPEN OF THE ENTANGLED-SECTOR THREAD CLOSES (the argument is in docs/mea... [dfd8739c6f]",
+    "verdict_class: THE_MEASUREMENT_CHAIN_CLOSES_THE_KK_COUPLING_MAKES_THE_POINTER_FIBER_INTEGRATED_... [0c12e95ff1]"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "minimal_mixing_interaction_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T7.items[].status: NO -- the missing generator exists, is unique at first order (the second chi-har... [aa8fe2851e]",
+    "T7.items[].status: RETRACTED -- it breaks the winding of the throat subsystem treated as closed, wh... [32166cd6e0]",
+    "T7.items[].status: RETRACTED -- that combined an ideal projected-qubit CHSH with a separate leakage... [8ff12fd8ee]",
+    "T7.items[].status: STANDS -- the operational ceiling is # against #, so leakage costs about half th... [14cffa7af5]",
+    "T7.items[].status: WEAKENED BUT STILL REASONABLE -- not because the winding carrier costs a conserv... [d03aed8b54]",
+    "T8.verdict_class: THE_MINIMAL_MISSING_INTERACTION_IS_THE_SECOND_CHI_HARMONIC_AND_IT_WORKS_BUT_BOTH... [10477c42af]",
+    "summary.verdict_class: THE_MINIMAL_MISSING_INTERACTION_IS_THE_SECOND_CHI_HARMONIC_AND_IT_WORKS_BUT_BOTH... [10477c42af]"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "mobius_exchange_sign_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: SIGNS DERIVED FROM MÖBIUS THROAT TRANSPORT. The QED Wick / Pauli interference si... [a6a37d509c]",
+    "verdict_class: SIGNS_DERIVED"
+   ],
+   "flags": 16,
+   "false": {}
+  },
+  "mobius_exotic_sector_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "classification_scheme: flux-network topology = hadron taxonomy (+ Möbius Z₂ versions)",
+    "tests[T8_assessment].classification: MOBIUS_FLUX_GIVES_EXOTIC_JPC_OBSERVED_HYBRIDS_MATCH",
+    "verdict: THE NON-ORIENTABLE (MÖBIUS) FLUX TUBE CARRIES THE EXOTIC J^PC; THE OBSERVED HYBR... [7a2a1d60a6]",
+    "verdict_class: MOBIUS_FLUX_GIVES_EXOTIC_JPC_OBSERVED_HYBRIDS_MATCH"
+   ],
+   "flags": 29,
+   "false": {
+    "tests[T2_mobius_is_exotic_jpc_marker].1-+_allowed_for_ordinary_qqbar": 1,
+    "tests[T3_exotic_jpc_list].rows[].exotic": 2,
+    "tests[T3_exotic_jpc_list].rows[].ordinary_qqbar_allowed": 4,
+    "tests[T6_observability_contrast].glueballs_observed": 1
+   }
+  },
+  "mobius_identification_quantitative_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T6.verdict_class: THE_MOEBIUS_IDENTIFICATION_IS_QUANTITATIVE_IN_ITS_TOPOLOGICAL_HALF_THE_SCALE_IS_... [7e1e705033]",
+    "summary.verdict_class: THE_MOEBIUS_IDENTIFICATION_IS_QUANTITATIVE_IN_ITS_TOPOLOGICAL_HALF_THE_SCALE_IS_... [7e1e705033]"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "mouth_exchange_dynamics_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T9_assessment].assessment: All five requested quantities are delivered on the genuine two-level system of t... [8e942a62e2]",
+    "verdict: ESTABLISHED (the argument is in docs/mouth_exchange_dynamics.md). THE SYSTEM. Th... [5780624939]",
+    "verdict_class: THE_MOUTH_EXCHANGE_IS_A_TEXTBOOK_TWO_LEVEL_BEAT_WITH_PERIOD_PI_OVER_DW_ASYMMETRY... [1aaa6c23de]"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "moving_mouth_berry_phase_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "overall_falsification_status: PASS — all line-integral tests within smoothness-appropriate tolerance AND all l... [c0cf0da9dc]"
+   ],
+   "flags": 22,
+   "false": {}
+  },
+  "moving_mouth_pairs_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: SUPPORTED_FOR_THIS_EFFECTIVE_FAMILY"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "moving_mouth_review_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "status: POST_REVIEW_REPLICATION_NOT_PREREGISTERED"
+   ],
+   "flags": 0,
+   "false": {}
+  },
+  "multi_mouth_bridge_ghz_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: GHZ_IS_A_THREE_MOUTH_BRIDGE_MERMIN_4_MEASURED_CHARGED_GHZ_SUPERSELECTION_FORBIDD... [3ed691ace1]",
+    "verdict: THE GHZ SECTOR IS BRIDGE VALENCE (the argument is in docs/multi_mouth_bridge_ghz... [1a7080714b]",
+    "verdict_class: GHZ_IS_A_THREE_MOUTH_BRIDGE_MERMIN_4_MEASURED_CHARGED_GHZ_SUPERSELECTION_FORBIDD... [3ed691ace1]"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "multi_throat_exchange_kernel_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: MULTI_THROAT_EXCHANGE_KERNEL_FROM_GR_OVERLAP_TIMES_PIN_MINUS_SIGN_ANTISYMMETRIC_FERMI_PRESSURE",
+    "verdict: DERIVED — THE TWO-THROAT EXCHANGE KERNEL FROM GR. K_exchange(R) = (−1) × K(R): a... [771ef37ea6]",
+    "verdict_class: MULTI_THROAT_EXCHANGE_KERNEL_FROM_GR_OVERLAP_TIMES_PIN_MINUS_SIGN_ANTISYMMETRIC_FERMI_PRESSURE"
+   ],
+   "flags": 13,
+   "false": {}
+  },
+  "multipole_coupling_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: COUPLING STARTS AT L = 2. In the static Newtonian two-shell model the monopole m... [d8927d4099]",
+    "verdict_class: COUPLING_STARTS_AT_ELL_TWO"
+   ],
+   "flags": 47,
+   "false": {}
+  },
+  "network_cycle_pi1_class_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T6.verdict_class: THE_224_CYCLE_DOES_NOT_GENERATE_PI1_RP3_ITS_DECK_CLASS_IS_TRIVIAL_AND_ITS_HOLONO... [4d9462bd7c]",
+    "summary.verdict_class: THE_224_CYCLE_DOES_NOT_GENERATE_PI1_RP3_ITS_DECK_CLASS_IS_TRIVIAL_AND_ITS_HOLONO... [4d9462bd7c]"
+   ],
+   "flags": 17,
+   "false": {
+    "T3.rows[].is_generator": 1,
+    "T3.rows[].lift_closes": 1,
+    "T3.rows[].lift_is_antipodal": 1,
+    "T5.items[].bears_on_224_twist": 3
+   }
+  },
+  "neutrino_eps_n_overshoot_bracket_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: NEUTRINO_EPS_N_REQUIRED_PROFILE_PERCENT_BRACKETED_POWER_LAW_EXCLUDED",
+    "verdict: THE ε_n OVERSHOOT RESIDUAL IS NOW A SHARPLY LOCALIZED, DATA-BRACKETED NUMBER: TH... [166df92577]",
+    "verdict_class: NEUTRINO_EPS_N_REQUIRED_PROFILE_PERCENT_BRACKETED_POWER_LAW_EXCLUDED"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "neutrino_mev_scale_sharpening_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: NEUTRINO_MEV_PREDICTIONS_SHARPENED_SPECTRUM_PINNED_SIGMA_TESTABLE",
+    "verdict: THE meV-SCALE NEUTRINO PREDICTIONS, SHARPENED: THE SPECTRUM IS NOW PINNED, AND O... [ca896147fd]",
+    "verdict_class: NEUTRINO_MEV_PREDICTIONS_SHARPENED_SPECTRUM_PINNED_SIGMA_TESTABLE"
+   ],
+   "flags": 12,
+   "false": {
+    "tests[T6_reachability_honest].m_bb_reachable_soon": 1,
+    "tests[T6_reachability_honest].m_beta_reachable_soon": 1
+   }
+  },
+  "neutrino_quadrant_suppression_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: NEUTRINO_SUPPRESSION_IS_MAJORANA_SEESAW_SCALE_OPEN",
+    "verdict: NEUTRINO SUPPRESSION IS THE MAJORANA SEESAW; SCALE OPEN. PR #85 found the (k=0, ... [f487a456a4]",
+    "verdict_class: NEUTRINO_SUPPRESSION_IS_MAJORANA_SEESAW_SCALE_OPEN"
+   ],
+   "flags": 26,
+   "false": {
+    "tests[T3_charged_lepton_is_dirac_no_seesaw].rows[].gets_seesaw": 3,
+    "tests[T6_bam_scale_candidates_for_M_R].any_existing_bam_scale_matches": 1,
+    "tests[T6_bam_scale_candidates_for_M_R].candidates[].matches_TeV": 3
+   }
+  },
+  "nonlinear_antipodal_focusing_pde_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T5_focusing_threshold].scan[].outcome: concentrate",
+    "tests[T5_focusing_threshold].scan[].outcome: disperse",
+    "tests[T8_assessment].classification: CONTINUOUS_REACHES_DISCRETE_SECTOR_ONLY_THROUGH_ANTIPODAL_FOCUSING_SINGULARITY",
+    "verdict: YES — BUT ONLY THROUGH THE CAUSTIC. A continuous time-dependent geometry can ent... [1f6916f98d]",
+    "verdict_class: CONTINUOUS_REACHES_DISCRETE_SECTOR_ONLY_THROUGH_ANTIPODAL_FOCUSING_SINGULARITY"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "nonlinear_no_signaling_audit_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_scope_and_assessment].classification: NO_SIGNALING_SURVIVES_AUDIT_THE_ONLY_NONLINEAR_CHANNEL_IS_THE_RETARDED_GRAVITATI... [9cc751db00]",
+    "verdict: THE AUDIT RAN, THE EDGE FIRED WHERE IT SHOULD, AND THE THEORY SURVIVES IT (the a... [96133f3e26]",
+    "verdict_class: NO_SIGNALING_SURVIVES_AUDIT_THE_ONLY_NONLINEAR_CHANNEL_IS_THE_RETARDED_GRAVITATI... [9cc751db00]"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "nonorientable_er_link_z2_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T7.threshold_verdict: UNCHANGED: 2 m_e c^2 (#58/#166) stands",
+    "T9.verdict_class: ER_LINK_TWIST_IS_A_Z2_GAUGE_FIELD_THAT_FREEZES_MOUTH_EXCHANGE_AND_HALVES_THE_QUO... [52bbc72ffa]",
+    "summary.verdict_class: ER_LINK_TWIST_IS_A_Z2_GAUGE_FIELD_THAT_FREEZES_MOUTH_EXCHANGE_AND_HALVES_THE_QUO... [52bbc72ffa]"
+   ],
+   "flags": 22,
+   "false": {
+    "T8.junction_rule[].admissible": 2
+   }
+  },
+  "nonorientable_experimental_note_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: NONORIENTABLE_SECTOR_EXPERIMENTAL_NOTE_COMPILED",
+    "verdict: THE BAM NON-ORIENTABLE HADRON SECTOR, COMPILED INTO ONE COMPACT EXPERIMENTAL NOT... [7125c961cc]",
+    "verdict_class: NONORIENTABLE_SECTOR_EXPERIMENTAL_NOTE_COMPILED"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "normal_field_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THE NORMALS INTERSECT. Four rounds of this series established that a height fiel... [3141af093e]",
+    "verdict_class: THE_NORMALS_INTERSECT"
+   ],
+   "flags": 17,
+   "false": {}
+  },
+  "npart_dynamical_hierarchy_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: QUARK_HIERARCHY_DYNAMICAL_N_PART_COMPENSATES",
+    "verdict: THE QUARK HIERARCHY IS THE PROGRAM'S ONE DYNAMICAL SECTOR; n_part = 233 COMPENSA... [c806dae7d8]",
+    "verdict_class: QUARK_HIERARCHY_DYNAMICAL_N_PART_COMPENSATES"
+   ],
+   "flags": 17,
+   "false": {}
+  },
+  "null_throat_boundary_conditions_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: NULL_THROAT_BC_ANTIPODAL_L_PARITY_UNITARY_MIRROR",
+    "verdict: THE NULL THROAT IMPOSES THE ANTIPODAL, l-PARITY-GRADED BOUNDARY CONDITION, MAKIN... [3c48fece44]",
+    "verdict_class: NULL_THROAT_BC_ANTIPODAL_L_PARITY_UNITARY_MIRROR"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "odd_k_generation_survival_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ODD_K_GENERATION_SECTOR_SURVIVES_BULK_DEFORMATION_TOPOLOGICALLY_PROTECTED_CHANGE... [4efe788c6d]",
+    "verdict: SURVIVES — THE GENERATION SECTOR IS TOPOLOGICALLY PROTECTED. The odd-k {1, 3, 5}... [1928aecda9]",
+    "verdict_class: ODD_K_GENERATION_SECTOR_SURVIVES_BULK_DEFORMATION_TOPOLOGICALLY_PROTECTED_CHANGE... [4efe788c6d]"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "odd_k_ladder_rigidity_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ODD_K_LADDER_FORCED_RIGID_UNIQUE_TO_NON_ORIENTABLE_5D_GEOMETRY",
+    "verdict: FORCED, RIGID, UNIQUE. The cleanest discrete feature — the odd-k charged-lepton ... [312a81883a]",
+    "verdict_class: ODD_K_LADDER_FORCED_RIGID_UNIQUE_TO_NON_ORIENTABLE_5D_GEOMETRY"
+   ],
+   "flags": 19,
+   "false": {}
+  },
+  "odd_k_ladder_spectral_deformation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ODD_K_LADDER_SPECTRUM_DEFORMS_SMOOTHLY_OVER_A_FINITE_BERGER_WINDOW_BUT_THE_MU_E_... [4c38fee2ca]",
+    "verdict: SPECTRUM, NOT JUST ALGEBRA — with a sharp caveat the algebra could not see. THE ... [3078275a14]",
+    "verdict_class: ODD_K_LADDER_SPECTRUM_DEFORMS_SMOOTHLY_OVER_A_FINITE_BERGER_WINDOW_BUT_THE_MU_E_... [4c38fee2ca]"
+   ],
+   "flags": 26,
+   "false": {}
+  },
+  "one_surface_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "checks[*** the antipode is parity-dependent ***].detail.rows[].verdict: cancels",
+    "checks[*** the antipode is parity-dependent ***].detail.rows[].verdict: maximal"
+   ],
+   "flags": 82,
+   "false": {
+    "checks[*** the antipode is parity-dependent ***].detail.rows[].odd": 4,
+    "checks[*** the zonal optimum IS the antipode ***].detail.rows[].maximiser_is_unique": 4,
+    "checks[*** the zonal optimum IS the antipode ***].detail.rows[].odd": 5,
+    "checks[fixed energy is not fixed amplitude].detail.rows[].spans_the_gap_at_fixed_energy": 9
+   }
+  },
+  "pair_annihilation_crossing_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: TRIANGLE CLOSES. The same closed-form Compton vertex factor F²(x, c) = 4·x³·(x²+... [716be08991]",
+    "verdict_class: TRIANGLE_CLOSES"
+   ],
+   "flags": 6,
+   "false": {}
+  },
+  "pair_birth_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 6175,
+   "false": {
+    "runs[].alive[]": 3794,
+    "runs[].crossings[].head_on": 192,
+    "runs[].parameters.transverse": 11
+   }
+  },
+  "pair_creation_cobordism_capstone_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: PAIR_CREATION_COBORDISM_CONSTRUCTED_PAULI_CHAIN_COMPLETE_RELEASE_LEDGER_GREEN",
+    "verdict: THE MILESTONE (the construction and the ledger are in docs/pair_creation_cobordi... [a7114b893f]",
+    "verdict_class: PAIR_CREATION_COBORDISM_CONSTRUCTED_PAULI_CHAIN_COMPLETE_RELEASE_LEDGER_GREEN"
+   ],
+   "flags": 22,
+   "false": {}
+  },
+  "pair_creation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: PAIR CREATION IS A COLLISION, NOT A FOCUS — AND THE GEOMETRY THEN FORCES A SECON... [150e3c60cd]",
+    "verdict_class: THE_SECOND_INTERACTION_MUST_BE_ANTIPODAL"
+   ],
+   "flags": 60,
+   "false": {
+    "tests[T2_focusing_is_neither_sufficient_nor_necessary].crossed_rows[].above_threshold": 2
+   }
+  },
+  "pair_history_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T9_removing_an_equation_is_a_dimensionality_control].this_is_a_dimensionality_control_not_a_physics_result: deleting ANY one scalar equation from a square nondegenerate system drops the ra... [cdd67153e9]",
+    "verdict: WITH FIXED THROAT DATA, AND NOW BRANCH-COMPLETELY, TWO CLOSED HISTORIES SHARING ... [d2adde15ab]",
+    "verdict_class: BRANCH_COMPLETE_AND_STILL_DISCRETE"
+   ],
+   "flags": 70,
+   "false": {
+    "tests[T10_a_shared_throat_cannot_carry_the_pair].opposite_traversal_rows[].b_throat_is_feasible": 6
+   }
+  },
+  "pati_salam_throat_shell_bridge_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "four_pr_arc_plus_bridge_status: #77 → #80 + #82 bridge: structural foundation complete; three open extensions re... [43edb5a4cb]",
+    "tests[T5_missing_pieces_for_full_su4_ps].missing[].bam_status: PR #80's verdict: no BAM-derivable triplet in current scaffold",
+    "tests[T5_missing_pieces_for_full_su4_ps].missing[].bam_status: no explicit neutrino mode in current scaffold",
+    "tests[T5_missing_pieces_for_full_su4_ps].missing[].bam_status: v3 leptons use β·k² closure-winding (PR #71); PR #77 quarks use ω²(l, n) cavity ... [03f774d11a]",
+    "tests[T8_assessment].classification: PATI_SALAM_THROAT_SHELL_Z2_BUILT_FULL_SU4_REQUIRES_EXTENSIONS",
+    "tests[T8_assessment].closing_assessment: PR #82 contributes a clean Z₂ bridge between the throat lepton sector and the sh... [9e5b9c039b]",
+    "verdict: PATI-SALAM THROAT-SHELL Z₂ BRIDGE BUILT, FULL SU(4) REQUIRES THREE EXTENSIONS. P... [43711ddb41]",
+    "verdict_class: PATI_SALAM_THROAT_SHELL_Z2_BUILT_FULL_SU4_REQUIRES_EXTENSIONS"
+   ],
+   "flags": 20,
+   "false": {}
+  },
+  "pde_ring_eigenhistory_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T9_assessment].assessment: Every reduction is retired: the field is the PDE on the ring, the source is the ... [3271234c41]",
+    "verdict: ESTABLISHED (the argument is in docs/pde_ring_eigenhistory.md). THE SYSTEM. H = ... [d036053ea3]",
+    "verdict_class: THE_FULL_PDE_EIGENHISTORY_EXISTS_ITS_COMPLETE_MONODROMY_IS_UNIT_CIRCLE_SYMPLECTI... [2bb1660ad2]"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "phase_slip_topology_change_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: TOPOLOGY_CHANGE_OCCURS_ONLY_AT_AMPLITUDE_ZEROS_EACH_ELEMENTARY_SLIP_CHANGES_Q_BY_PLUS_MINUS_ONE",
+    "verdict: RESOLVED — THE INVARIANT CHANGES ONLY AT |q| = 0, BY ±1. The phase slip, dissect... [15bd682438]",
+    "verdict_class: TOPOLOGY_CHANGE_OCCURS_ONLY_AT_AMPLITUDE_ZEROS_EACH_ELEMENTARY_SLIP_CHANGES_Q_BY_PLUS_MINUS_ONE"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "phi_h_transport_derivation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: PHI_H_PI_OVER_K5_DERIVED_TRANSPORT_EXACT_ALTERNATIVES_EXCLUDED",
+    "verdict: φ_h = π/k₅ IS DERIVED BY EXPLICIT HOPF TRANSPORT — THE CONNECTION'S ½, THE C-SWA... [c8c64a1daa]",
+    "verdict_class: PHI_H_PI_OVER_K5_DERIVED_TRANSPORT_EXACT_ALTERNATIVES_EXCLUDED"
+   ],
+   "flags": 19,
+   "false": {
+    "tests[T4_alternative_sector_exclusion].rows[].passes_all_five": 5
+   }
+  },
+  "physical_gate_set_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T9_assessment].assessment: The gate set is physical. The one-qubit clock is the network's own tunneling bea... [ea4fa1560e]",
+    "verdict: ESTABLISHED (the argument is in docs/physical_gate_set.md). THE CLOCK. The #224 ... [ec1538256b]",
+    "verdict_class: THE_GATE_SET_IS_PHYSICAL_THE_BEAT_IS_THE_CLOCK_THE_TWIST_IS_THE_SWITCH_AND_THE_G... [8d733db4ba]"
+   ],
+   "flags": 17,
+   "false": {}
+  },
+  "physical_throat_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 34,
+   "false": {
+    "checks[*** there is no cavity ***].detail.vacuum_throat_has_resonances": 1,
+    "checks[*** where the Riccati solve stops resolving (PR #267) ***].detail.rows[].signs_agree": 2
+   }
+  },
+  "pin_rp2_fermi_statistics_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: PIN_MINUS_ON_RP2_DELIVERS_FERMI_EXCHANGE_SIGN_AND_EOS",
+    "verdict: DELIVERED. The Pin⁻ structure on the throat's RP² mouth yields the −1 exchange s... [bfcc00439e]",
+    "verdict_class: PIN_MINUS_ON_RP2_DELIVERS_FERMI_EXCHANGE_SIGN_AND_EOS"
+   ],
+   "flags": 16,
+   "false": {
+    "tests[T2_rp2_is_pin_minus].admits_pin_plus": 1,
+    "tests[T2_rp2_is_pin_minus].admits_spin": 1
+   }
+  },
+  "pinhole_origin_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **The SCALE of γ has a natural Tangherlini origin** but the PRECISE value # is c... [dbfa396cbd]"
+   ],
+   "flags": 276,
+   "false": {
+    "best_per_category.matrix_element.explains_lepton_within_5pct": 1,
+    "best_per_category.matrix_element.explains_quark_within_5pct": 1,
+    "candidates_per_category.barrier_sum[].explains_lepton_within_5pct": 7,
+    "candidates_per_category.barrier_sum[].explains_quark_within_5pct": 7,
+    "candidates_per_category.closure_quantum[].explains_lepton_within_5pct": 45,
+    "candidates_per_category.closure_quantum[].explains_quark_within_5pct": 46,
+    "candidates_per_category.matrix_element[].explains_lepton_within_5pct": 12,
+    "candidates_per_category.matrix_element[].explains_quark_within_5pct": 12,
+    "candidates_per_category.non_ground_mode[].explains_lepton_within_5pct": 45,
+    "candidates_per_category.non_ground_mode[].explains_quark_within_5pct": 47,
+    "candidates_within_5pct_of_lepton[].explains_quark_within_5pct": 3
+   }
+  },
+  "pmns_angle_extraction_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: PMNS_NATURAL_ONE_HIERARCHY_PERMITTED_CHARGED_ROTATION_E_ROW_PROTECTED",
+    "verdict: THE PMNS ANGLES EXTRACT NATURALLY FROM THE DERIVED CHANNEL-DOMINANT ANARCHY PLUS... [31ba02f388]",
+    "verdict_class: PMNS_NATURAL_ONE_HIERARCHY_PERMITTED_CHARGED_ROTATION_E_ROW_PROTECTED"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "positive_counting_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "global.conclusion: top degree is always odd, so no globally nonnegative polynomial solution exists",
+    "ledger[].status: chosen",
+    "ledger[].status: derived",
+    "ledger[].status: open",
+    "verdict.Q1_positivity_bound: NO_BOUND_ALGEBRAIC_MAXIMUM_REACHED",
+    "verdict.Q2_quantum_law: QUANTUM_LAW_ATTAINABLE_BY_POSITIVE_COUNTING",
+    "verdict.Q2_witness: Phi(D) = D^2 (1 - D/5)",
+    "verdict.remaining: nothing in the geometry selects Phi; and by sector_sum_identity, attaining the s... [86dc31a707]",
+    "verdict.withdrawn: round 6's 'the distance to quantum mechanics is exactly the distance from |D| to... [a32e268e6d]"
+   ],
+   "flags": 31,
+   "false": {
+    "global.rows[].top_degree_forced_zero": 5
+   }
+  },
+  "pr349_review_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 1,
+   "false": {
+    "bam_solution_established": 1
+   }
+  },
+  "program_synthesis_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: BAM_TWO_ANCHORS_LOCALIZED_RESIDUALS_DERIVED_GEOMETRY_TOPOLOGICAL_PREDICTIONS",
+    "verdict: PROGRAM-WIDE SYNTHESIS: TWO ANCHORS, LOCALIZED RESIDUALS, DERIVED GEOMETRY, AND ... [33055257cb]",
+    "verdict_class: BAM_TWO_ANCHORS_LOCALIZED_RESIDUALS_DERIVED_GEOMETRY_TOPOLOGICAL_PREDICTIONS"
+   ],
+   "flags": 15,
+   "false": {
+    "tests[T5_flavor_puzzle_universal].bam_specific_failing": 1
+   }
+  },
+  "psi_phi_q_soliton_hardening_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: PSI_PHI_Q_SOLITON_HARDENED_REAL_TIME_STATIONARY_SMOOTH_CONVERGENT_BRANCH_ROBUST_ATTRACTOR",
+    "verdict: HARDENED — A TRUSTWORTHY THROAT-SOLITON (and a correction to #179). PR #179's tw... [975d1bcddb]",
+    "verdict_class: PSI_PHI_Q_SOLITON_HARDENED_REAL_TIME_STATIONARY_SMOOTH_CONVERGENT_BRANCH_ROBUST_ATTRACTOR"
+   ],
+   "flags": 16,
+   "false": {}
+  },
+  "qcd_confinement_cornell_audit_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: CONFINEMENT_GEOMETRIC_STRING_BREAK_IS_SCHWINGER_SCALE_IS_QCD_ANCHOR",
+    "verdict: QCD CONFINEMENT IS BAM-NATIVE GEOMETRY; STRING BREAKING IS THE PR #58 SCHWINGER ... [cb388817a9]",
+    "verdict_class: CONFINEMENT_GEOMETRIC_STRING_BREAK_IS_SCHWINGER_SCALE_IS_QCD_ANCHOR"
+   ],
+   "flags": 14,
+   "false": {}
+  },
+  "qcd_shell_waveguide_scaffold_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: SHELL_WAVEGUIDE_SCAFFOLD_CONSTRUCTED",
+    "verdict: SHELL WAVEGUIDE SCAFFOLD CONSTRUCTED. Quarks are the wavefronts that resolve the... [2c6eaf4329]",
+    "verdict_class: SHELL_WAVEGUIDE_SCAFFOLD_CONSTRUCTED"
+   ],
+   "flags": 22,
+   "false": {}
+  },
+  "quark_beta_boundary_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **The cleanest structural reading is `m · k_5 + 1`** with the lepton sector exac... [3713b04616]"
+   ],
+   "flags": 75,
+   "false": {
+    "all_fits[].deltas_consistent_across_quark_and_gap": 8,
+    "all_fits[].deltas_in_natural_set": 5,
+    "all_fits[].deltas_zero_for_lepton": 8,
+    "ranked_fits_by_joint_cleanness[].deltas_consistent_across_quark_and_gap": 8,
+    "ranked_fits_by_joint_cleanness[].deltas_in_natural_set": 5,
+    "ranked_fits_by_joint_cleanness[].deltas_zero_for_lepton": 8
+   }
+  },
+  "quark_beta_decomposition_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **Cleanest joint structural reading**: `m_l = (k_5-1)·k_5` and `m_q = 2·k_5(k_5+... [044f54c67d]"
+   ],
+   "flags": 12,
+   "false": {
+    "boundary_origin_analysis[A_Z2_partition_residue].predicts_delta_lepton_zero": 1,
+    "boundary_origin_analysis[B_l_zero_s_wave_closure].predicts_delta_lepton_zero": 1
+   }
+  },
+  "quark_beta_origin_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: Principled-enumeration categories: `SU(3)_rep_dimensions`, `S²_harmonics`, `S³_e... [545458a2cb]"
+   ],
+   "flags": 1742,
+   "false": {
+    "all_candidates[].explains_gap": 740,
+    "all_candidates[].explains_quark": 735,
+    "best_per_category_for_366.SU(3)_rep_dimensions.explains_gap": 1,
+    "best_per_category_for_366.SU(3)_rep_dimensions.explains_quark": 1,
+    "best_per_category_for_366.S²_harmonics.explains_gap": 1,
+    "best_per_category_for_366.S²_harmonics.explains_quark": 1,
+    "best_per_category_for_366.S³_eigenvalues_l(l+2).explains_gap": 1,
+    "best_per_category_for_366.S³_eigenvalues_l(l+2).explains_quark": 1,
+    "best_per_category_for_366.S³_harmonics.explains_gap": 1,
+    "best_per_category_for_366.S³_harmonics.explains_quark": 1,
+    "best_per_category_for_366.composite_arithmetic.explains_gap": 1,
+    "best_per_category_for_366.composite_arithmetic.explains_quark": 1,
+    "best_per_category_for_366.tangherlini_barrier_integers.explains_gap": 1,
+    "best_per_category_for_366.tangherlini_barrier_integers.explains_quark": 1,
+    "best_per_category_for_366.torus_knot_invariants.explains_gap": 1,
+    "best_per_category_for_366.torus_knot_invariants.explains_quark": 1,
+    "best_per_category_for_466.SU(3)_rep_dimensions.explains_gap": 1,
+    "best_per_category_for_466.SU(3)_rep_dimensions.explains_quark": 1,
+    "best_per_category_for_466.S²_harmonics.explains_gap": 1,
+    "best_per_category_for_466.S²_harmonics.explains_quark": 1,
+    "best_per_category_for_466.S³_eigenvalues_l(l+2).explains_gap": 1,
+    "best_per_category_for_466.S³_eigenvalues_l(l+2).explains_quark": 1,
+    "best_per_category_for_466.S³_harmonics.explains_gap": 1,
+    "best_per_category_for_466.S³_harmonics.explains_quark": 1,
+    "best_per_category_for_466.composite_arithmetic.explains_gap": 1,
+    "best_per_category_for_466.tangherlini_barrier_integers.explains_gap": 1,
+    "best_per_category_for_466.tangherlini_barrier_integers.explains_quark": 1,
+    "best_per_category_for_466.torus_knot_invariants.explains_gap": 1,
+    "best_per_category_for_466.torus_knot_invariants.explains_quark": 1,
+    "exact_matches_466[].explains_gap": 5,
+    "near_matches_366_within_5pct[].explains_gap": 33,
+    "near_matches_366_within_5pct[].explains_quark": 33,
+    "near_matches_466_within_5pct[].explains_gap": 30,
+    "near_matches_466_within_5pct[].explains_quark": 25,
+    "principled_near_matches_366_within_5pct[].explains_gap": 31,
+    "principled_near_matches_366_within_5pct[].explains_quark": 31,
+    "principled_near_matches_466_within_5pct[].explains_gap": 18,
+    "principled_near_matches_466_within_5pct[].explains_quark": 18
+   }
+  },
+  "quark_cp_phase_calibration_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: QUARK_CP_CALIBRATED_J_CEILING_DECOMPOSES_TRIANGLE_SHAPE_OPEN",
+    "verdict: THE QUARK CP PHASE CALIBRATES ONTO THE LOCKED HAMILTONIAN WITHOUT DISTURBING |V|... [b3d07c9f95]",
+    "verdict_class: QUARK_CP_CALIBRATED_J_CEILING_DECOMPOSES_TRIANGLE_SHAPE_OPEN"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "quark_hierarchy_flavor_puzzle_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T1_recap_pr97].pr97_verdict: QUARK_HIERARCHY_DYNAMICAL_N_PART_COMPENSATES",
+    "tests[T8_assessment].classification: QUARK_HIERARCHY_IS_FLAVOR_PUZZLE_NOT_RG_RUNNING",
+    "verdict: THE QUARK HIERARCHY IS THE FLAVOR PUZZLE, NOT α_s RUNNING — REFINING #97. PR #97... [b3670a8d82]",
+    "verdict_class: QUARK_HIERARCHY_IS_FLAVOR_PUZZLE_NOT_RG_RUNNING"
+   ],
+   "flags": 12,
+   "false": {}
+  },
+  "quark_npart_origin_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: PHENOMENOLOGICAL_COMPENSATOR",
+    "verdict: N_PART IS PHENOMENOLOGICAL COMPENSATOR. n_part = 233 at the v3 baseline is one r... [984b8c9c08]",
+    "verdict_class: N_PART_IS_PHENOMENOLOGICAL_COMPENSATOR"
+   ],
+   "flags": 29,
+   "false": {
+    "surviving_exact_matches[].survives_section_8_drift": 2,
+    "tests[T3_fibonacci_F13_coincidence_under_drift].drift_in_fibonacci.216": 1,
+    "tests[T3_fibonacci_F13_coincidence_under_drift].drift_in_fibonacci.220": 1,
+    "tests[T3_fibonacci_F13_coincidence_under_drift].drift_in_fibonacci.237": 1,
+    "tests[T3_fibonacci_F13_coincidence_under_drift].drift_in_fibonacci.238": 1,
+    "tests[T3_fibonacci_F13_coincidence_under_drift].drift_in_fibonacci.241": 1,
+    "tests[T3_fibonacci_F13_coincidence_under_drift].drift_in_fibonacci.247": 1,
+    "tests[T3_fibonacci_F13_coincidence_under_drift].drift_in_fibonacci.255": 1,
+    "tests[T3_fibonacci_F13_coincidence_under_drift].fibonacci_survives_drift": 1,
+    "tests[T4_v3_Hamiltonian_is_lepton_shaped].quark_clean_form_exists": 1,
+    "tests[T6_n_part_drifts_across_section_8].is_topological_invariant": 1,
+    "tests[T7_honest_scope_b4].topological_invariant": 1
+   }
+  },
+  "quartic_vertex_bounded_interaction_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: QUARTIC_VERTEX_LEDGER_Z2_SELECTION_POSITIVE_OVERLAP_BOUNDED_STABLE_VACUUM",
+    "verdict: THE QUARTIC VERTEX CARRIES THE SAME ANTIPODAL Z₂ SELECTION RULE, AND ITS POSITIV... [e299ccfe15]",
+    "verdict_class: QUARTIC_VERTEX_LEDGER_Z2_SELECTION_POSITIVE_OVERLAP_BOUNDED_STABLE_VACUUM"
+   ],
+   "flags": 36,
+   "false": {
+    "tests[T3_quartic_angular_selection_rule].rows[].common_channel": 1,
+    "tests[T3_quartic_angular_selection_rule].rows[].even": 2,
+    "tests[T3_quartic_angular_selection_rule].rows[].nonzero": 2
+   }
+  },
+  "quotient_flash_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 10,
+   "false": {
+    "[].lower_closed": 3,
+    "bam_solution_established": 1,
+    "bands[].lower_closed": 3,
+    "exact_original_maxwell_flash_closure": 1
+   }
+  },
+  "radial_reduction_bridge_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T7_b5_assessment].scaffold_status.B1: closed (PR #49 winding θ-term)",
+    "tests[T7_b5_assessment].scaffold_status.B2: closed (PR #49 RP³ + spin structure)",
+    "tests[T7_b5_assessment].scaffold_status.B3: closed (hard-wall from spin structure)",
+    "tests[T7_b5_assessment].scaffold_status.B4: open (dimensional bridge, m_e anchor)",
+    "tests[T7_b5_assessment].scaffold_status.B5: substantially reduced (3-channel factorization; residual = master integral)",
+    "verdict: BRIDGE FACTORIZED. The 5D → 4D radial reduction of the Tangherlini bulk action f... [ec1ceea47a]",
+    "verdict_class: BRIDGE_FACTORIZED"
+   ],
+   "flags": 17,
+   "false": {}
+  },
+  "radion_stabilization_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T9_assessment].assessment: The open dynamical problem #225 named is executed, and the answer has a clean sh... [768cc42c3a]",
+    "verdict: ESTABLISHED (the argument is in docs/radion_stabilization.md). THE CAP. The #55 ... [d986e5548e]",
+    "verdict_class: THE_HOPF_CHARGE_STABILIZES_THE_RADION_V_EFF_HAS_A_MINIMUM_WITH_ALPHA_STAR_EQUALS... [9050fab689]"
+   ],
+   "flags": 14,
+   "false": {}
+  },
+  "ratio_832_npart_recycling_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T7_ledger_unchanged].ratio_status: UNDERIVED (PR #106 unchanged)",
+    "tests[T8_assessment].classification: RATIO_832_RECYCLES_N_PART_NOT_INDEPENDENT",
+    "verdict: WE ARE RECYCLING n_part — 832 IS NOT AN INDEPENDENT SELECTION OF THE LEPTON/QCD ... [5ad7093fd6]",
+    "verdict_class: RATIO_832_RECYCLES_N_PART_NOT_INDEPENDENT"
+   ],
+   "flags": 17,
+   "false": {
+    "tests[T3_npart_is_phenomenological_compensator].derived": 1,
+    "tests[T4_s8_drift_decisive_test].is_stable_selection": 1
+   }
+  },
+  "regularized_center_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 65,
+   "false": {
+    "checks[*** intersection becomes overlap on the bearing ***].detail.rows[].they_meet": 4,
+    "checks[*** one Dirichlet form -- and it is a q = 2 statement ***].detail.by_angular_dimension[].they_coincide": 2
+   }
+  },
+  "residual_bracket_synthesis_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T6_the_input_budget_ledger].ledger[].status: (0, #–#] two-sided",
+    "tests[T6_the_input_budget_ledger].ledger[].status: RG-invariant ⟹ not running; no theory derives it",
+    "tests[T6_the_input_budget_ledger].ledger[].status: [#, #]/step, ~#%; power laws excluded",
+    "tests[T6_the_input_budget_ledger].ledger[].status: derived constant, not a knob",
+    "tests[T6_the_input_budget_ledger].ledger[].status: doubling topological (APS); value compensator",
+    "tests[T6_the_input_budget_ledger].ledger[].status: mandatory (B4), relocatable",
+    "tests[T6_the_input_budget_ledger].ledger[].status: one-G repackaging derived; value scan-excluded",
+    "tests[T6_the_input_budget_ledger].ledger[].status: order-of-mag derived; window [2π, k₅√(2π)]",
+    "tests[T6_the_input_budget_ledger].ledger[].status: structure AND value derived",
+    "tests[T6_the_input_budget_ledger].ledger[].status: structure/running derived; value scan-excluded",
+    "tests[T8_assessment].classification: INPUT_BUDGET_ONE_ANCHOR_FOUR_RESIDUALS_TWO_BRACKETED_ZERO_NEW_KNOBS",
+    "verdict: THE INPUT BUDGET IS CATEGORIZED, KEYSTONED, AND CONSTANT: ONE GRAVITATIONAL ANCH... [481a3bfbee]",
+    "verdict_class: INPUT_BUDGET_ONE_ANCHOR_FOUR_RESIDUALS_TWO_BRACKETED_ZERO_NEW_KNOBS"
+   ],
+   "flags": 20,
+   "false": {
+    "tests[T3_universal_residuals_scans].alpha_scan[].ad_hoc": 4,
+    "tests[T3_universal_residuals_scans].sigma_scan[].ad_hoc": 3
+   }
+  },
+  "resistance_disambiguation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_lines[]: ",
+    "verdict_lines[]: **closure-quantum reading PREFERRED.** Both readings close the loop at high cros... [bc65885b0f]",
+    "verdict_lines[]: Cross-species agreement — locked: #%, closure: #%, eig: #%.",
+    "verdict_lines[]: R*-match to locked baseline — closure: #%, eig: #%.",
+    "verdict_lines[]: γ at R* vs canonical # — closure: #%, eig: #%."
+   ],
+   "flags": 0,
+   "false": {}
+  },
+  "rigid_soliton_exchange_kernel_hardening_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: RIGID_SOLITON_EXCHANGE_KERNEL_HARDENED_NORMALIZED_OVERLAP_CONVERGED_DIRECT_TERM_CONTROLLED",
+    "verdict: HARDENED — A TRUSTWORTHY RIGID-SOLITON EXCHANGE KERNEL. NORMALIZED. The orbital ... [45062ddf26]",
+    "verdict_class: RIGID_SOLITON_EXCHANGE_KERNEL_HARDENED_NORMALIZED_OVERLAP_CONVERGED_DIRECT_TERM_CONTROLLED"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "ring_and_fold_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THE RING REACHES ACROSS, BUT ONLY A FOLD CROSSES. The converging ring really doe... [a62a5b7aa5]",
+    "verdict_class: THE_RING_REACHES_BUT_ONLY_A_FOLD_CROSSES"
+   ],
+   "flags": 47,
+   "false": {
+    "tests[T3_it_reaches_across].rows[].spans": 3
+   }
+  },
+  "ring_caustic_defect_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THE WHOLE RING FOCUSES AT ONE POINT. Not every source folds the same way, and th... [8ec4563628]",
+    "verdict_class: WHOLE_RING_FOCUSES_AT_ONE_POINT"
+   ],
+   "flags": 11,
+   "false": {
+    "tests[T2_point_does_not_fold_in_a_flat_bulk].detected_folds": 1
+   }
+  },
+  "rp3_dirac_eta_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T7.items[].status: ARTEFACT -- the genuine 3D operator has h = 0 for both spin structures (|lambda|... [dc11f61325]",
+    "T7.items[].status: NOT A DISCRIMINATOR -- on the genuine 3D operator the two spin structures have i... [b84b79dbf4]",
+    "T7.items[].status: PARTLY VINDICATED, differently -- they ARE distinguished by a spectral invariant... [42a9aaf626]",
+    "T8.verdict_class: THE_RP3_SPIN_STRUCTURES_HAVE_h_EQUALS_ZERO_AND_IDENTICAL_DETERMINANT_MODULUS_AND... [90bd3ab7f0]",
+    "summary.verdict_class: THE_RP3_SPIN_STRUCTURES_HAVE_h_EQUALS_ZERO_AND_IDENTICAL_DETERMINANT_MODULUS_AND... [90bd3ab7f0]"
+   ],
+   "flags": 26,
+   "false": {}
+  },
+  "rp3_spin_lift_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T6.verdict_class: BOTH_LIFTS_SQUARE_TO_PLUS_ONE_B2_SELECTS_J_PLUS_VIA_T_SQUARED_AND_B2_IS_INDEPEND... [c08c9ce4d8]",
+    "summary.verdict_class: BOTH_LIFTS_SQUARE_TO_PLUS_ONE_B2_SELECTS_J_PLUS_VIA_T_SQUARED_AND_B2_IS_INDEPEND... [c08c9ce4d8]"
+   ],
+   "flags": 19,
+   "false": {}
+  },
+  "rp3_spin_structure_on_223_ring_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T6.verdict_class: ON_THE_223_RING_THE_LABELS_COINCIDE_AND_THE_MODING_SHIFT_IS_REAL_BUT_NOTHING_SEL... [fc2c5b7104]",
+    "summary.verdict_class: ON_THE_223_RING_THE_LABELS_COINCIDE_AND_THE_MODING_SHIFT_IS_REAL_BUT_NOTHING_SEL... [fc2c5b7104]"
+   ],
+   "flags": 20,
+   "false": {
+    "T4.mechanisms[].selects": 3,
+    "T5.rows[].has_exchange_freeze": 1,
+    "T5.rows[].has_mouth_doublet": 1,
+    "T5.rows[].labels_coincide": 1
+   }
+  },
+  "s3_maxwell_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "[].result.scope: Vacuum observation worldtube, no absorption/reflection law or mouth recoil"
+   ],
+   "flags": 58,
+   "false": {
+    "[].partial.focus_inside": 4,
+    "[].whole.focus_inside": 4,
+    "s2_dispersion_obstruction_applies_to_s3": 1,
+    "strict_router_modified": 1
+   }
+  },
+  "s_bam_loop_measure_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: LOOP MEASURE IDENTIFIED. The 1/(2π) in the Schwinger anomaly a = α/(2π) is ident... [b7db7288b3]",
+    "verdict_class: LOOP_MEASURE_IDENTIFIED"
+   ],
+   "flags": 19,
+   "false": {}
+  },
+  "s_bam_path_integral_measure_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T1_goal_and_status].pr74_result: 1/(2π) = per-loop-dimension measure factor",
+    "tests[T7_hard_analytic_core_open].normalization_status: regularization-dependent — not yet rigorously constructed",
+    "tests[T8_assessment].classification: S_BAM_PATH_INTEGRAL_MEASURE_STRUCTURALLY_DEFINED_ANALYTIC_CORE_OPEN",
+    "verdict: THE LOOP-MEASURE FORMALISM CONSTRUCTS THE S_BAM PATH-INTEGRAL MEASURE STRUCTURAL... [9a6b1d4eb0]",
+    "verdict_class: S_BAM_PATH_INTEGRAL_MEASURE_STRUCTURALLY_DEFINED_ANALYTIC_CORE_OPEN"
+   ],
+   "flags": 20,
+   "false": {
+    "tests[T5_odd_k_is_orientation_anomaly_condition].rows[].closes_mobius": 3
+   }
+  },
+  "s_bam_vertex_generation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: S_BAM_VERTICES_FROM_ACTION_EXPANSION_Z2_WARD_SELECTION_MEASURE_POSITIVITY",
+    "verdict: THE ANTIPODAL MATTER VERTICES ARE GENERATED BY THE S_BAM ACTION; THEIR SELECTION... [ff55838809]",
+    "verdict_class: S_BAM_VERTICES_FROM_ACTION_EXPANSION_Z2_WARD_SELECTION_MEASURE_POSITIVITY"
+   ],
+   "flags": 21,
+   "false": {
+    "tests[T4_selection_rule_is_antipodal_ward_identity].ward_vs_integral[].A_invariant": 2,
+    "tests[T4_selection_rule_is_antipodal_ward_identity].ward_vs_integral[].S3_integral_nonzero": 2
+   }
+  },
+  "scalar_operator_audit_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "checks[*** the ledger: invariant / shifted / reinterpreted ***].detail.entries[].verdict: EXACTLY INVARIANT",
+    "checks[*** the ledger: invariant / shifted / reinterpreted ***].detail.entries[].verdict: INTERPRETATION CHANGED",
+    "checks[*** the ledger: invariant / shifted / reinterpreted ***].detail.entries[].verdict: NUMERICALLY SHIFTED"
+   ],
+   "flags": 30,
+   "false": {}
+  },
+  "scale_bridge_regularization_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "self_consistent_sweep[].bracket_status: ok"
+   ],
+   "flags": 0,
+   "false": {}
+  },
+  "scale_count_anchors_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: M_E_SQRT_SIGMA_NOT_INDEPENDENT_ONE_G_PLUS_UNDERIVED_RATIO",
+    "verdict: m_e AND √σ ARE NOT INDEPENDENT — ONE BULK-GRAVITY SCALE G PLUS AN UNDERIVED DIME... [d51ff10d90]",
+    "verdict_class: M_E_SQRT_SIGMA_NOT_INDEPENDENT_ONE_G_PLUS_UNDERIVED_RATIO",
+    "verdict_on_independence: NOT independent — one G + one open dimensionless ratio"
+   ],
+   "flags": 16,
+   "false": {
+    "tests[T2_common_gravitational_origin].two_independent_kinds": 1,
+    "tests[T4_ratio_underived].clean_match": 1,
+    "tests[T5_not_independent_anchors].independent_anchors": 1
+   }
+  },
+  "seam_scale_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THE GLUING SETS THE SCALE, BUT NOT THE TOPOLOGY. How the seam is glued was a fre... [6140fd2007]",
+    "verdict_class: THE_GLUING_SETS_THE_SCALE_BUT_NOT_THE_TOPOLOGY"
+   ],
+   "flags": 22,
+   "false": {
+    "tests[T3_whether_the_radius_survives].conformal_goes_nonpositive": 1,
+    "tests[T5_the_winding_is_still_zero].rows[].hit_a_nonpositive_radius": 2
+   }
+  },
+  "seesaw_scale_nucleation_compliance_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: SEESAW_SUPPRESSION_IS_THROAT_ANTITHROAT_TUNNELING_S_OPEN",
+    "verdict: SEESAW SUPPRESSION IS THROAT ↔ ANTITHROAT TUNNELLING; THE BOUNCE ACTION S IS OPE... [11d92ba635]",
+    "verdict_class: SEESAW_SUPPRESSION_IS_THROAT_ANTITHROAT_TUNNELING_S_OPEN"
+   ],
+   "flags": 24,
+   "false": {
+    "tests[T3_selection_rule_from_sigma_c1_zero].rows[].single_state_majorana_allowed": 3,
+    "tests[T4_barrier_height_hypothesis_falsified].barrier_height_matches_TeV": 1,
+    "tests[T5_boundary_compliance_reading].literal_heavy_partner_observed": 1
+   }
+  },
+  "self_consistent_network_loop_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].assessment: The loop is solved, not sampled: the full two-mouth transfer system resolves to ... [d755df04f9]",
+    "verdict: DERIVED (the argument is in docs/self_consistent_network_loop.md). THE SYSTEM. B... [e1f3039708]",
+    "verdict_class: THE_LOOP_SOLVED_SELF_CONSISTENTLY_G_EFF_DERIVED_COMPLETED_TRANSACTIONS_SIT_ON_TH... [25a9354b3a]"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "self_consistent_throat_radius_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: SELF-CONSISTENT THROAT EQUILIBRIUM. The remaining BAM scale anchor — the throat ... [8123074fc5]",
+    "verdict_class: SELF_CONSISTENT_THROAT_EQUILIBRIUM"
+   ],
+   "flags": 23,
+   "false": {
+    "tests[T8_assessment].absolute_value_derived": 1
+   }
+  },
+  "self_consistent_two_throat_hf_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: SELF_CONSISTENT_TWO_THROAT_HF_RELAXATION_CONVERGES_LOWERS_ENERGY_ORBITALS_DEFORM... [191bc349d7]",
+    "verdict: RELAXED — A SELF-CONSISTENT TWO-THROAT HARTREE–FOCK VARIATIONAL FIXED POINT. The... [9a240bda02]",
+    "verdict_class: SELF_CONSISTENT_TWO_THROAT_HF_RELAXATION_CONVERGES_LOWERS_ENERGY_ORBITALS_DEFORM... [191bc349d7]"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "self_gravitating_axisymmetric_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T4_gravitational_threshold].scan[].outcome: collapse",
+    "tests[T4_gravitational_threshold].scan[].outcome: disperse",
+    "tests[T8_assessment].classification: REAL_SELF_GRAVITY_REPRODUCES_THE_FOCUSING_THRESHOLD_CRITICAL_MASS_SCALES_AS_INVERSE_G",
+    "verdict: REAL GR BACKS IT UP. Past the 1D ring proxy: a semi-dynamical, axisymmetric self... [cae73d2a2e]",
+    "verdict_class: REAL_SELF_GRAVITY_REPRODUCES_THE_FOCUSING_THRESHOLD_CRITICAL_MASS_SCALES_AS_INVERSE_G"
+   ],
+   "flags": 14,
+   "false": {}
+  },
+  "self_gravity_driven_order_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: SELF_GRAVITY_DRIVES_THROAT_ORDER_ABOVE_A_CRITICAL_CONCENTRATION_NOT_MERELY_BINDING",
+    "verdict: DRIVES ORDER — NOT MERELY BINDING. Coupling the #176/#177 self-gravity solver to... [b422cebfcf]",
+    "verdict_class: SELF_GRAVITY_DRIVES_THROAT_ORDER_ABOVE_A_CRITICAL_CONCENTRATION_NOT_MERELY_BINDING"
+   ],
+   "flags": 18,
+   "false": {}
+  },
+  "self_gravity_threshold_hardening_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: SELF_GRAVITY_THRESHOLD_HARDENED_GRAVITATIONAL_INVERSE_G_TO_1PCT_ENERGY_VALIDATED_CONVERGED",
+    "verdict: HARDENED — A TRUSTWORTHY PDE BENCHMARK. PR #176's promising self-gravity proxy n... [99e23dcfb0]",
+    "verdict_class: SELF_GRAVITY_THRESHOLD_HARDENED_GRAVITATIONAL_INVERSE_G_TO_1PCT_ENERGY_VALIDATED_CONVERGED"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "sensitivity_jacobian_audit_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T9_assessment].classification: JACOBIAN_AUDIT_FORCED_CORE_4_CKM_UNITARITY_MASSES_FITTED_REDUNDANCY_10",
+    "verdict: MEASURED, NOT ASSERTED. The Jacobian of the live observables with respect to the... [01f44c7314]",
+    "verdict_class: JACOBIAN_AUDIT_FORCED_CORE_4_CKM_UNITARITY_MASSES_FITTED_REDUNDANCY_10"
+   ],
+   "flags": 10,
+   "false": {}
+  },
+  "shell_junction_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: CONNECTED MEANS EXOTIC. Deriving the orientation from the gluing rather than set... [d8628ec375]",
+    "verdict_class: CONNECTED_MEANS_EXOTIC"
+   ],
+   "flags": 54,
+   "false": {
+    "tests[T8_the_three_observables_disagree].observable_1_shell_is_exotic": 1
+   }
+  },
+  "shell_mass_ordering_audit_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_honest_scope_assessment].classification: SHELL_BASIS_STRUCTURALLY_BETTER_N_PART_NOT_YET_RESOLVED",
+    "verdict: SHELL BASIS STRUCTURALLY BETTER, N_PART NOT YET RESOLVED. The PR #77 shell waveg... [f0f87f41c7]",
+    "verdict_class: SHELL_BASIS_STRUCTURALLY_BETTER_N_PART_NOT_YET_RESOLVED"
+   ],
+   "flags": 48,
+   "false": {
+    "tests[T2_coverage_gap_shell_vs_observed].shell_kinetic_alone_sufficient": 1,
+    "tests[T3_uniform_chi_cannot_invert].scan_results[].all_correct": 8,
+    "tests[T3_uniform_chi_cannot_invert].scan_results[].block_correct.l1n3": 4,
+    "tests[T3_uniform_chi_cannot_invert].scan_results[].block_correct.l1n4": 4,
+    "tests[T3_uniform_chi_cannot_invert].scan_results[].block_correct.l1n5": 4,
+    "tests[T3_uniform_chi_cannot_invert].uniform_chi_can_reproduce_all_blocks": 1,
+    "tests[T4_signflipping_chi_n_existence].global_ordering_correct": 1,
+    "tests[T7_comparison_with_v3_lepton_shaped_baseline].pr_78_alone_resolves_n_part": 1
+   }
+  },
+  "shell_to_qcd_match_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: SHELL MODES REPRODUCE QCD STRUCTURE. The shell-saturated radial modes identified... [707a994b4e]",
+    "verdict_class: SHELL_REPRODUCES_QCD_STRUCTURE"
+   ],
+   "flags": 20,
+   "false": {}
+  },
+  "sigma_z_readout_capstone_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T7_classification].classification.additional_detector_structure.content: the OCCUPATION: a coherent n_bar ~ 16 condensate of the even winding-2 mode at t... [00deb90b0a]",
+    "tests[T7_classification].classification.derived_geometry.anchors.closed_form: (2 - sqrt2) eps e^{i phi0}",
+    "tests[T7_classification].classification.derived_geometry.content: the OPERATOR: the even-parity winding-2 sector with mouth support (the #202 theo... [1015dc6bda]",
+    "tests[T7_classification].classification.imported_measurement_freedom.content: the ORIENTATION: exactly one U(1) - the ellipse angle / condensate phase. |coeff... [20c48b2992]",
+    "tests[T9_assessment].assessment: The capstone question has a sharp answer. The precise geometric object behind si... [25cf9f9b42]",
+    "verdict: ESTABLISHED (the argument is in docs/sigma_z_readout_capstone.md). THE REQUIREME... [d367e2e330]",
+    "verdict_class: THE_OBJECT_IS_AN_ELLIPTIC_MOUTH_THE_QUADRUPOLE_IS_DERIVED_GEOMETRY_ITS_OCCUPATIO... [3dbe399661]"
+   ],
+   "flags": 13,
+   "false": {}
+  },
+  "single_throat_mouth_doublet_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T6.items[].status: NO -- and not because the doublet is missing. The doublet is there (T2); the TWI... [0143cb9277]",
+    "T6.items[].status: SHARPENED -- it is the ORDER OF THE CYCLIC TRANSLATION. That equals the throat c... [09010b544a]",
+    "T6.items[].status: STILL EXISTS -- #233's quarter-circle two-throat ring. It needs two throats for ... [8e3648b1e5]",
+    "T6.items[].status: TOO NARROW -- true of the channel ladder, but a STRUCTURED channel does give two... [b3a41d0de0]",
+    "T7.verdict_class: ONE_THROAT_GIVES_TWO_MOUTH_LOCALIZED_STATES_AT_DECK_CLASS_ONE_BUT_NEVER_A_TWIST_... [cb05c01252]",
+    "summary.verdict_class: ONE_THROAT_GIVES_TWO_MOUTH_LOCALIZED_STATES_AT_DECK_CLASS_ONE_BUT_NEVER_A_TWIST_... [cb05c01252]"
+   ],
+   "flags": 21,
+   "false": {
+    "T5.rings[].sectors[].frozen": 3
+   }
+  },
+  "sn_phenomenology_audit_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_scope_and_assessment].classification: PHI_SOURCES_THE_ACTUAL_CONFIGURATION_SN_SIGNATURES_PREDICTED_NULL_BMV_ENTANGLEME... [77df791140]",
+    "verdict: THE PROGRAM PICKED, IN WRITING - AND THE DYNAMICS DID THE PICKING (the argument ... [bb31b33928]",
+    "verdict_class: PHI_SOURCES_THE_ACTUAL_CONFIGURATION_SN_SIGNATURES_PREDICTED_NULL_BMV_ENTANGLEME... [77df791140]"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "spin2_tidal_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: A TENSOR WAVE CANNOT SIT ON ITS OWN FOCUS. Replacing the scalar with a spin-2 fi... [2df332394a]",
+    "verdict_class: A_TENSOR_WAVE_CANNOT_SIT_ON_ITS_OWN_FOCUS"
+   ],
+   "flags": 14,
+   "false": {}
+  },
+  "spin_wigner_rotation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: SPIN-½ WIGNER COVARIANT. The throat's Hopf-holonomy spin reproduces the relativi... [2212e72591]",
+    "verdict_class: SPIN_WIGNER_COVARIANT"
+   ],
+   "flags": 22,
+   "false": {
+    "tests[T7_b4_accounting].depends_on_mass_scale": 1
+   }
+  },
+  "stable_moving_throat_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: MOVING THROAT COVARIANT. The boosted throat behaves as a relativistic particle —... [a518260b1c]",
+    "verdict_class: MOVING_THROAT_COVARIANT"
+   ],
+   "flags": 23,
+   "false": {}
+  },
+  "strong_field_core_solve_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: COLLAPSE_READING_REFUTED_CRITICAL_SIGMA_OVER_RS_IS_O_FEW_NOT_88_THE_ANCHOR_RELOC... [c18d10fc91]",
+    "verdict: THE #203 NUMBER IS MEASURED, AND THE EDGE FIRED ON THE PRE-REGISTERED BRANCH (th... [6cd039d8bb]",
+    "verdict_class: COLLAPSE_READING_REFUTED_CRITICAL_SIGMA_OVER_RS_IS_O_FEW_NOT_88_THE_ANCHOR_RELOC... [c18d10fc91]"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "tangherlini_dynamics_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 41,
+   "false": {
+    "checks[*** a regular centre forbids a trapped surface ***].detail.rows[].trapped": 12,
+    "headline.a_trapped_surface_ever_appeared": 1,
+    "headline.spectrum_delivered": 1,
+    "headline.transfer_function_delivered": 1
+   }
+  },
+  "tangherlini_fluctuation_determinant_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T1_recap_pr115_open_core].pr115_status: measure structural; fluctuation determinant divergent (open)",
+    "tests[T8_assessment].classification: TANGHERLINI_FLUCTUATION_DETERMINANT_REGULARIZED_FINITE",
+    "verdict: THE DIVERGENT TANGHERLINI FLUCTUATION DETERMINANT IS REGULARIZED TO A FINITE, SC... [ad89f41b35]",
+    "verdict_class: TANGHERLINI_FLUCTUATION_DETERMINANT_REGULARIZED_FINITE"
+   ],
+   "flags": 13,
+   "false": {}
+  },
+  "tangherlini_j_quotient_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: J_QUOTIENT_CONSISTENT_BULK_RP3_ORIENTABLE_BRANE_RP2_NON_ORIENTABLE",
+    "verdict: CONSISTENT, AND IT EXPLAINS THE NON-ORIENTABLE THROAT. The antipodal (J) quotien... [385d123061]",
+    "verdict_class: J_QUOTIENT_CONSISTENT_BULK_RP3_ORIENTABLE_BRANE_RP2_NON_ORIENTABLE"
+   ],
+   "flags": 33,
+   "false": {
+    "tests[T5_dimension_parity_law].parity_table[].RP^n_orientable": 2
+   }
+  },
+  "tangherlini_omega_m_e_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "dimensional_verdict.one_line_verdict: Neither natural identification holds. The dimensional bridge is not present in t... [ff74a91982]",
+    "dimensional_verdict.open_subtargets[]: Identify the structural source of the lepton mass ladder. The ratios m_μ/m_e ≈ 2... [d5e339d964]",
+    "dimensional_verdict.open_subtargets[]: Sub-target #4: R_MID self-consistency. Determine R_MID as the equilibrium throat... [35f38c760c]"
+   ],
+   "flags": 6,
+   "false": {
+    "dimensional_verdict.can_predict_hbar_in_si": 1,
+    "q1_compton_identification.matches_within_1pct": 1,
+    "q1_compton_identification.matches_within_5pct": 1,
+    "q2_mass_ratio_test.matches_at_5pct": 1
+   }
+  },
+  "tensor_product_emergence_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T9_assessment].assessment: The decisive ontology question has a constructive answer with honest fences. The... [66a9143c4d]",
+    "verdict: ESTABLISHED (the argument is in docs/tensor_product_emergence.md). THE SECTOR. O... [c04891017c]",
+    "verdict_class: THE_2_TO_N_STATE_SPACE_IS_THE_N_QUANTUM_SECTOR_OF_ONE_FIELD_ON_THE_MOUTH_DOUBLET... [0334b7d1cd]"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "theta13_residual_alignment_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: THETA13_SUPPRESSED_BY_RESIDUAL_NEAREST_NEIGHBOUR_ALIGNMENT",
+    "verdict: θ13 IS SUPPRESSED BY A RESIDUAL NEAREST-NEIGHBOUR ALIGNMENT; THE PR #92 TENSION ... [d5f1c17163]",
+    "verdict_class: THETA13_SUPPRESSED_BY_RESIDUAL_NEAREST_NEIGHBOUR_ALIGNMENT"
+   ],
+   "flags": 18,
+   "false": {}
+  },
+  "three_generation_boundary_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THREE GENERATIONS PINNED. The sharp k ≤ 5 charged-lepton boundary is the join of... [632f995919]",
+    "verdict_class: THREE_GENERATIONS_PINNED"
+   ],
+   "flags": 41,
+   "false": {
+    "tests[T1_beta_uplift_quadratic_growth].rows[].activates": 2,
+    "tests[T6_combined_mechanism_pins_k_le_5].rows[].is_charged_lepton": 1,
+    "tests[T6_combined_mechanism_pins_k_le_5].rows[].throat_localized": 1
+   }
+  },
+  "three_throat_modes_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: #GENERATIONS = (k_5+1)/2 = 3. The three observed charged-lepton generations foll... [260912736e]",
+    "verdict_class: THREE_GENERATIONS_FROM_K5"
+   ],
+   "flags": 22,
+   "false": {
+    "tests[T4_k5_dependence].rows[].is_BAM": 3
+   }
+  },
+  "throat_action_derivation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: BOTH EQUAL-ACTION POSTULATES DERIVED. From the single BAM throat action function... [58b84c59f0]",
+    "verdict_class: ACTIONS_DERIVED"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "throat_antithroat_nucleation_rate_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: THROAT_ANTITHROAT_NUCLEATION_REGULAR_CIGAR_LOG_EPSILON_BOUNCE",
+    "verdict: THE THROAT ↔ ANTITHROAT NUCLEATION ON THE HORIZON-REGULAR BACKGROUND IS THE ODD ... [9ec48b0733]",
+    "verdict_class: THROAT_ANTITHROAT_NUCLEATION_REGULAR_CIGAR_LOG_EPSILON_BOUNCE"
+   ],
+   "flags": 11,
+   "false": {
+    "tests[T2_smooth_euclidean_cigar].deficit_rows[].smooth": 2
+   }
+  },
+  "throat_apparatus_pointer_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T7.items[].status: ALREADY RETRACTED (in #239, under review) -- it was a prescribed external potential.",
+    "T7.items[].status: CORRECTED -- winding on a discrete fiber is Z_8, so the conserved operator is ex... [bd89790ee4]",
+    "T7.items[].status: NO -- every cost attributed to the winding carrier has turned out to be an artif... [b9a0f48259]",
+    "T7.items[].status: ONE STRUCTURAL REQUIREMENT -- a winding-2 carrier must exist at the mouth and be... [b0f7fb0933]",
+    "T7.items[].status: RETRACTED HERE -- the leaked channels are k = +/-3, which a winding Stern-Gerlac... [abdd362d36]",
+    "T8.verdict_class: THE_APPARATUS_IS_CHARGE_CONSERVING_UNDER_THE_Z8_OPERATOR_AND_THE_COMPLETE_POINTE... [e6b186c3aa]",
+    "summary.verdict_class: THE_APPARATUS_IS_CHARGE_CONSERVING_UNDER_THE_Z8_OPERATOR_AND_THE_COMPLETE_POINTE... [e6b186c3aa]"
+   ],
+   "flags": 11,
+   "false": {}
+  },
+  "throat_boundary_condition_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **Converged BCs (ω spread < # over 3 orders of magnitude in ε):** 0 of 8. **No s... [83dbb742b4]"
+   ],
+   "flags": 8,
+   "false": {
+    "sweeps[].converged": 8
+   }
+  },
+  "throat_core_5d_solve_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: FIVE_D_THROAT_CORE_SOLVED_ODD_K_NODE_AT_THE_CROSS_CAP_SUPPRESSION_IS_A_POWER_LAW... [8ab526f6ac]",
+    "verdict: THE FITTED EXPONENT IS NOW A LAW (the argument is in docs/throat_core_5d_solve.m... [c8ba372edf]",
+    "verdict_class: FIVE_D_THROAT_CORE_SOLVED_ODD_K_NODE_AT_THE_CROSS_CAP_SUPPRESSION_IS_A_POWER_LAW... [8ab526f6ac]"
+   ],
+   "flags": 8,
+   "false": {}
+  },
+  "throat_dirac_spinor_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THROAT DIRAC SPINOR DERIVED. The 4-component throat Dirac spinor posited in PR #... [5956d662b9]",
+    "verdict_class: THROAT_DIRAC_DERIVED"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "throat_nucleation_caustic_derivation_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: DERIVATION COMPLETE. The closed-form Compton vertex factor F²(x, c) decomposes u... [b2329ea791]",
+    "verdict_class: DERIVATION_COMPLETE"
+   ],
+   "flags": 18,
+   "false": {
+    "tests[T8_alternative_throat_rate_candidates].alternatives[].is_polynomial_at_x_eq_minus_1": 3
+   }
+  },
+  "throat_operator_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: SELF-ADJOINTNESS BUYS CONSERVATION AND A REAL lambda; POSITIVITY IS A SEPARATE C... [0bc84e0d57]",
+    "verdict_class: SELF_ADJOINTNESS_IS_CONSERVATION_NOT_STABILITY"
+   ],
+   "flags": 78,
+   "false": {
+    "tests[T4_self_adjointness_makes_lambda_real_not_omega].rows[].stable": 2,
+    "tests[T5_the_stability_region_in_the_boundary_family].probes[].closed_form_stable": 3,
+    "tests[T5_the_stability_region_in_the_boundary_family].probes[].stable": 3,
+    "tests[T6_the_mouth_active_sector_is_rank_two].channel_endpoints[].antisymmetric_spans_the_whole_line": 1,
+    "tests[T6_the_mouth_active_sector_is_rank_two].first_gap_root_depends_on_alpha_minus_beta[].antisymmetric_root_in_gap_1": 2
+   }
+  },
+  "throat_order_field_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: THROAT_ORDER_FIELD_INTRODUCED_DEFECTS_ARE_THROATS_UNIFYING_THE_ARC",
+    "verdict: INTRODUCED — THE THROAT IS A DEFECT OF THE ORDER FIELD q(t,r,θ). A single comple... [6a897901a1]",
+    "verdict_class: THROAT_ORDER_FIELD_INTRODUCED_DEFECTS_ARE_THROATS_UNIFYING_THE_ARC"
+   ],
+   "flags": 19,
+   "false": {}
+  },
+  "throat_positivity_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: NON-NEGATIVE IF AND ONLY IF A >= Gamma(0), IN THE LOEWNER ORDER -- in the finite... [837da186f8]",
+    "verdict_class: THE_POSITIVE_SECTOR_IS_A_LIGHT_CONE_AT_GAMMA_ZERO"
+   ],
+   "flags": 196,
+   "false": {
+    "tests[T2_the_positive_sector_is_a_shifted_psd_cone].rows[].inside_the_cone": 23,
+    "tests[T2_the_positive_sector_is_a_shifted_psd_cone].rows[].predicted_non_negative": 23,
+    "tests[T2_the_positive_sector_is_a_shifted_psd_cone].rows[].scan_says_stable": 23,
+    "tests[T7_where_the_apex_sits].antipodal.indefinite": 1,
+    "tests[T7_where_the_apex_sits].rows[].indefinite": 1,
+    "tests[T7_where_the_apex_sits].rows[].negative_semidefinite": 7,
+    "tests[T7_where_the_apex_sits].rows[].zero_matrix_is_stable": 7
+   }
+  },
+  "throat_reflection_phase_formalization_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: The reflection-phase condition (*) is formalized as a **WKB-corrected BS quantiz... [dbf1c8332d]"
+   ],
+   "flags": 9,
+   "false": {
+    "R_dependence[].is_closure_R_star": 8
+   }
+  },
+  "throat_reflection_phase_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **Positive non-local reflection-phase identification.** The asymptotic phase Φ =... [3b62352bc6]"
+   ],
+   "flags": 18,
+   "false": {
+    "invariant_identification.candidates_ranked[10π / 9].within_0p5pct": 1,
+    "invariant_identification.candidates_ranked[γ_lepton (22.5) / (2π)].within_0p5pct": 1,
+    "invariant_identification.candidates_ranked[γ_{1..5} / (2π)].within_0p5pct": 1,
+    "invariant_identification.candidates_ranked[π].within_0p5pct": 1,
+    "phi_invariance[].is_closure_quantum": 9
+   }
+  },
+  "throat_shell_mass_operator_unification_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_honest_scope_assessment].classification: MASS_OPERATOR_UNIFIED_BOHR_SOMMERFELD",
+    "verdict: MASS OPERATOR UNIFIED VIA BOHR-SOMMERFELD. The lepton closure-winding mass β·k² ... [0f34d0290a]",
+    "verdict_class: MASS_OPERATOR_UNIFIED_BOHR_SOMMERFELD"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "throat_spectral_density_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].assessment: The flat bank is retired: the absorber's spectral density is now the throat's ow... [95c3bbaea2]",
+    "verdict: DERIVED (the argument is in docs/throat_spectral_density.md). THE SPECTRUM FROM ... [4fa37a46e8]",
+    "verdict_class: THE_BANK_RETIRED_THE_SPECTRAL_DENSITY_IS_THE_THROATS_GREYBODY_IR_TRANSPARENT_BY_... [ecc47ec2df]"
+   ],
+   "flags": 9,
+   "false": {}
+  },
+  "throat_thickness_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **ε-convergence not reached** in the small-spread (< #) sense. The thickness reg... [fa8002c35f]"
+   ],
+   "flags": 31,
+   "false": {
+    "convergence_tests[].converged": 4,
+    "limits_check[].matches_hardwall": 9,
+    "natural_candidates[].compton_clean": 12,
+    "near_clean_natural[].compton_clean": 6
+   }
+  },
+  "throat_to_shell_transition_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THROAT-TO-SHELL TRANSITION CONFIRMED. Higher odd-k fermionic excitations DO leav... [f72163a19f]",
+    "verdict_class: THROAT_TO_SHELL_TRANSITION_CONFIRMED"
+   ],
+   "flags": 22,
+   "false": {
+    "tests[T6_honest_assessment].is_sharp_cutoff": 1
+   }
+  },
+  "throat_transport_gauge_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: PASS — BAM symmetric gauge is gauge-equivalent to Bloch gauge under the multi-va... [0f67339132]"
+   ],
+   "flags": 16,
+   "false": {
+    "loop_holonomy_tests[].crosses_throat": 1
+   }
+  },
+  "throat_vertex_loop_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: SCHWINGER RECONSTRUCTED. The BAM throat-vertex loop reproduces the Schwinger ano... [39517b9549]",
+    "verdict_class: SCHWINGER_RECONSTRUCTED"
+   ],
+   "flags": 14,
+   "false": {}
+  },
+  "throat_wkb_uniform_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **The uniform-WKB matching equation tan(J + π/4) = (1/2)·exp(−2I) reproduces the... [b2cd03c504]"
+   ],
+   "flags": 0,
+   "false": {}
+  },
+  "topological_discrete_sector_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_promotion_assessment].promotions.B1_closure_quantum.status: PROMOTED",
+    "tests[T8_promotion_assessment].promotions.B2_antipodal_Z2.status: PROMOTED",
+    "verdict: PROMOTION SUCCEEDS. Both B1 (closure quantum) and B2 (antipodal Z₂) are promoted... [f28a7eea31]",
+    "verdict_class: PROMOTION_SUCCEEDS"
+   ],
+   "flags": 25,
+   "false": {}
+  },
+  "transfer_kernel_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "checks[the ledger].detail.entries[].verdict: NO",
+    "checks[the ledger].detail.entries[].verdict: NO -- ACAUSAL ARTIFACTS ONLY",
+    "checks[the ledger].detail.entries[].verdict: NO -- AND ANALYTICALLY SO",
+    "checks[the ledger].detail.entries[].verdict: NO -- AND IT WAS FOR ITS OWN",
+    "checks[the ledger].detail.entries[].verdict: NO -- IT WAS THE ESTIMATOR",
+    "checks[the ledger].detail.entries[].verdict: YES",
+    "checks[the ledger].detail.entries[].verdict: YES -- DIFFERENT PROBLEM",
+    "checks[the ledger].detail.entries[].verdict: YES, DELIVERED",
+    "checks[the ledger].detail.entries[].verdict: YES, NOW",
+    "checks[the ledger].detail.entries[].verdict: YES, TO #% PEAK / #% RMS at launch r* = 400",
+    "checks[the ledger].detail.entries[].verdict: YES, TO ~#"
+   ],
+   "flags": 49,
+   "false": {
+    "checks[only l = 1 has a rational barrier peak - proved, not checked].detail.small_cases.1.is_square": 1,
+    "checks[only l = 1 has a rational barrier peak - proved, not checked].detail.small_cases.3.is_square": 1
+   }
+  },
+  "transport_resistance_origin_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "report: **Transport.** Best candidate `4·2π` (`4_x_2pi`) at %Δ = #%. **Resistance.** Bes... [592367a68e]"
+   ],
+   "flags": 326,
+   "false": {
+    "candidates.resistance[].within_scale": 70,
+    "candidates.resistance[].within_tight": 75,
+    "candidates.transport[].within_scale": 62,
+    "candidates.transport[].within_tight": 64,
+    "within_scale.resistance[].within_tight": 5,
+    "within_scale.transport[].within_tight": 2
+   }
+  },
+  "tsirelson_ceiling_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T8.verdict_class: BAM_REACHES_TSIRELSON_EXACTLY_AND_NEVER_EXCEEDS_IT_BUT_THE_CEILING_IS_NOT_GEOMET... [d86c863dbb]",
+    "summary.verdict_class: BAM_REACHES_TSIRELSON_EXACTLY_AND_NEVER_EXCEEDS_IT_BUT_THE_CEILING_IS_NOT_GEOMET... [d86c863dbb]"
+   ],
+   "flags": 12,
+   "false": {}
+  },
+  "twist_sector_einstein_dirac_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T6.verdict_class: BACK_REACTION_IS_EXACTLY_DEGENERATE_BETWEEN_THE_TWIST_SECTORS_SO_GRAVITY_DOES_NO... [0ea37a2aa8]",
+    "summary.verdict_class: BACK_REACTION_IS_EXACTLY_DEGENERATE_BETWEEN_THE_TWIST_SECTORS_SO_GRAVITY_DOES_NO... [0ea37a2aa8]"
+   ],
+   "flags": 15,
+   "false": {
+    "T4.items[].differs_between_sectors": 4
+   }
+  },
+  "twist_sector_selection_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "T6.verdict_class: THE_TWIST_SECTOR_IS_SELECTED_ENERGETICALLY_AND_THEN_TOPOLOGICALLY_FROZEN_AT_NUCL... [b28b09908a]",
+    "summary.verdict_class: THE_TWIST_SECTOR_IS_SELECTED_ENERGETICALLY_AND_THEN_TOPOLOGICALLY_FROZEN_AT_NUCL... [b28b09908a]"
+   ],
+   "flags": 13,
+   "false": {}
+  },
+  "two_mouth_flux_action_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: PADÉ DERIVED. The caustic Padé factor K(x) = 2x/(1+x) is derived from a concrete... [b5f1909efa]",
+    "verdict_class: PADÉ_DERIVED"
+   ],
+   "flags": 14,
+   "false": {
+    "tests[T4_alternative_splittings_rejected].rows[].matches_Padé": 4
+   }
+  },
+  "two_regions_probe": {
+   "exit": 1,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: REGISTERED_GATE_FAILURE"
+   ],
+   "flags": 6,
+   "false": {
+    "gates.all_successive_field_differences": 1
+   }
+  },
+  "two_source_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THIS IS STATIC TWO-SOURCE THROAT TOMOGRAPHY, AND ITS DISCONNECTION DEFECT IS MIN... [513dc13d95]",
+    "verdict_class: STATIC_THROAT_TOMOGRAPHY_MEASURES_THE_MOUTH_MIXING"
+   ],
+   "flags": 73,
+   "false": {
+    "tests[T8_the_blind_spot].rows[].inside_the_cone": 2,
+    "tests[T8_the_blind_spot].rows[].real_field_compatible": 5,
+    "tests[T8_the_blind_spot].rows[].smaller_than_the_self_energies": 2,
+    "tests[T9_a_real_field_forces_beta_real].rows[].real_field_compatible": 1
+   }
+  },
+  "two_throat_coulomb_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: COULOMB LAW REPRODUCED. Two charged BAM throat mouths on S³, interacting through... [710caf02e3]",
+    "verdict_class: COULOMB_REPRODUCED"
+   ],
+   "flags": 15,
+   "false": {}
+  },
+  "two_throat_hartree_fock_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: TWO_THROAT_HARTREE_FOCK_OVERLAP_NORMALIZED_DIRECT_PLUS_EXCHANGE_FERMION_LOWER_FO... [19d59d2927]",
+    "verdict: ASSEMBLED — THE OVERLAP-NORMALIZED TWO-THROAT HARTREE–FOCK ENERGY. E±(R) = (J(R)... [b3b6c375fb]",
+    "verdict_class: TWO_THROAT_HARTREE_FOCK_OVERLAP_NORMALIZED_DIRECT_PLUS_EXCHANGE_FERMION_LOWER_FO... [19d59d2927]"
+   ],
+   "flags": 12,
+   "false": {}
+  },
+  "two_wave_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THE EXACT TWO-WAVE INVARIANT IS BRANCH-RESOLVED, AND THAT IS WHERE IT DEPARTS FR... [cc08bae590]",
+    "verdict_class: THE_TWO_WAVE_INVARIANT_IS_BRANCH_RESOLVED"
+   ],
+   "flags": 46,
+   "false": {
+    "tests[T4_the_stress_tensor_is_traceless].rows[].throat": 1
+   }
+  },
+  "two_wave_slice_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 43,
+   "false": {
+    "checks[*** the band covers what one graph cannot ***].detail.rows[].connected": 2
+   }
+  },
+  "two_way_psi_phi_q_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: TWO_WAY_PSI_PHI_Q_CONVERGES_TO_A_SELF_CONSISTENT_THROAT_SOLITON_BACK_REACTION_REAL",
+    "verdict: LOOP CLOSED — A SELF-CONSISTENT TWO-WAY THROAT-SOLITON. Closing #178's one-way c... [52cb40355d]",
+    "verdict_class: TWO_WAY_PSI_PHI_Q_CONVERGES_TO_A_SELF_CONSISTENT_THROAT_SOLITON_BACK_REACTION_REAL"
+   ],
+   "flags": 16,
+   "false": {}
+  },
+  "v4_library_migration_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: V4_LOCK_MIGRATED_LIBRARY_DEFAULT_OFF_MASSES_INHERITED_NINE_OBSERVABLES",
+    "verdict: THE v4 FLAVOR-CP LOCK IS MIGRATED INTO THE LIBRARY, ADDITIVELY OVER THE FROZEN v... [465f1c65ca]",
+    "verdict_class: V4_LOCK_MIGRATED_LIBRARY_DEFAULT_OFF_MASSES_INHERITED_NINE_OBSERVABLES"
+   ],
+   "flags": 12,
+   "false": {}
+  },
+  "v4_relock_realization_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: V4_LOCK_REALIZED_THREE_TARGETED_COUPLINGS_MINIMAL_LAW_NO_GO_PARTITION",
+    "verdict: THE #161 TARGETS ARE REALIZED AS THE v4 CANDIDATE LOCK: THE MINIMAL LAW FAILS BY... [bceea5cc23]",
+    "verdict_class: V4_LOCK_REALIZED_THREE_TARGETED_COUPLINGS_MINIMAL_LAW_NO_GO_PARTITION"
+   ],
+   "flags": 10,
+   "false": {
+    "tests[T7_staged_migration].library_touched_here": 1
+   }
+  },
+  "vacuum_polarization_running_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: VACUUM_POLARIZATION_WARD_MASSLESS_SCREENING_LOG_RUNNING_ALPHA_INPUT",
+    "verdict: THE ONE-LOOP PHOTON VACUUM POLARISATION ON THE ANTIPODAL CAVITY IS WARD-PROTECTE... [032ce18a83]",
+    "verdict_class: VACUUM_POLARIZATION_WARD_MASSLESS_SCREENING_LOG_RUNNING_ALPHA_INPUT"
+   ],
+   "flags": 18,
+   "false": {
+    "tests[T2_polarisation_bubble_construction].z2_selection[].allowed": 2,
+    "tests[T2_polarisation_bubble_construction].z2_selection[].even": 2
+   }
+  },
+  "warped_sphere_geometry_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: THE SURFACE ITSELF CARRIES THE WAVE. The archive's geometry is back, and this ti... [3e6830b867]",
+    "verdict_class: THE_SURFACE_ITSELF_CARRIES_THE_WAVE"
+   ],
+   "flags": 16,
+   "false": {}
+  },
+  "wave_constraints_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict: NOTHING MOVES EARLY, AND NOTHING EVER SETTLES. The causality objection is aimed ... [dabcc0671a]",
+    "verdict_class: NOTHING_MOVES_EARLY_AND_NOTHING_EVER_SETTLES"
+   ],
+   "flags": 21,
+   "false": {}
+  },
+  "winding_shell_quadrant_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: WINDING_SHELL_QUADRANT_IS_LEPTOQUARK_SECTOR",
+    "verdict: THE (k ≠ 0, n ≥ 3) QUADRANT IS THE LEPTOQUARK SECTOR. PR #83 unified the lepton ... [bb0cbe9baf]",
+    "verdict_class: WINDING_SHELL_QUADRANT_IS_LEPTOQUARK_SECTOR"
+   ],
+   "flags": 33,
+   "false": {
+    "tests[T1_four_quadrants].quadrants.k=0, n<3 (neutrino candidate).winds": 1,
+    "tests[T1_four_quadrants].quadrants.k=0, n≥3 (quark).winds": 1,
+    "tests[T1_four_quadrants].quadrants.k≠0, n=0..2 (charged lepton; n=0 ground).resolves_cavity": 1
+   }
+  },
+  "wormhole_ledger_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_the_ledger_closes_and_that_is_the_assumption].but_that_is_the_assumption_not_the_result: flux conservation through the throat is put in when the mouths are identified; t... [c8318b7be6]",
+    "verdict: ONE CONSERVED WAVE, AND LINEARITY IS WHY IT COSTS NOTHING. The scene's staging i... [e912378a4f]",
+    "verdict_class: ONE_WAVE_AND_LINEARITY_IS_WHY"
+   ],
+   "flags": 80,
+   "false": {
+    "tests[T10_two_local_events_one_conserved_wave].emitter_alone_conserves": 1,
+    "tests[T10_two_local_events_one_conserved_wave].receiver_alone_conserves": 1,
+    "tests[T3_the_arriving_shell_is_actually_collapsing].displaced_receiver.collapsing_all_the_way_in": 1,
+    "tests[T3_the_arriving_shell_is_actually_collapsing].refocused_receiver.expanding_all_the_way_in": 1,
+    "tests[T6_only_the_resonance_obstructs].rows[].iteration_converges": 3,
+    "tests[T9_the_delay_decides_the_story_and_nothing_conserved].rows[].receiver_before_emitter": 1
+   }
+  },
+  "wormhole_network_confirm_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].assessment: The advanced half of the Wheeler transaction now has a classical geometric mecha... [7d5b09e954]",
+    "verdict: DERIVED (the argument is in docs/wormhole_network_confirmation.md). THE MECHANIS... [3dbd439539]",
+    "verdict_class: THE_ADVANCED_HALF_IS_A_FUTURE_DIRECTED_NETWORK_TRAVERSAL_THE_CLOCK_OFFSET_MOUTH_... [c3140687c0]"
+   ],
+   "flags": 12,
+   "false": {}
+  },
+  "z2_graded_sector_sum_convergence_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: Z2_GRADED_SECTOR_SUM_CONVERGES_NONPERTURBATIVELY",
+    "verdict: THE Z₂-GRADED BAM SECTOR SUM CONVERGES NON-PERTURBATIVELY — THE WINDING SUM IS F... [4257ac405b]",
+    "verdict_class: Z2_GRADED_SECTOR_SUM_CONVERGES_NONPERTURBATIVELY"
+   ],
+   "flags": 17,
+   "false": {
+    "tests[T2_winding_sum_finite].rows[].physical": 1
+   }
+  },
+  "zeronubb_effective_mass_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "tests[T8_assessment].classification: ZERONUBB_OCCURS_NORMAL_ORDERING_M_BB_FEW_MEV",
+    "verdict: 0νββ OCCURS, IN NORMAL ORDERING, WITH m_ββ ≲ 8 meV — BELOW CURRENT REACH AND FAL... [05719cd8de]",
+    "verdict_class: ZERONUBB_OCCURS_NORMAL_ORDERING_M_BB_FEW_MEV"
+   ],
+   "flags": 14,
+   "false": {}
+  }
+ },
+ "exit_only": [
+  "alice_vcurve_probe"
+ ]
+}

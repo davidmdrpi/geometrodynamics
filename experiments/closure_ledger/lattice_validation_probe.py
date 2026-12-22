@@ -27,7 +27,7 @@ high lattice resolution, INCLUDING the generic twisted-holonomy sectors.
         (π/2)(1 − 2a) (principal branch) ⟹ det P_a = 2 sin(πa)·e^{i(π/2)(1−2a)}.
   - **det'(−∂_τ²) = L²** and **det(∂_τ)_antiperiodic = 2** (m → 0 limits).
   - **η = 0** EXACT at finite N for the symmetric (a = 0) centered ∂_τ.
-  - **Tangherlini Gel'fand–Yaglom** det(H)/det(H_free) → 1.574370 (PR #116).
+  - **Tangherlini Gel'fand–Yaglom** det(H)/det(H_free) → 1.586058.
 
 Structural/symmetry quantities match EXACTLY at finite N (η = 0, zero-mode
 count, the |det P_a| = 2 sin(πa) product identity); finite-difference
@@ -46,7 +46,7 @@ Tests:
       η(a) = 1 − 2a; branch convention phase (π/2)(1−2a).
   T6. det'(−∂_τ²) = L², det_antiperiodic = 2 (m → 0).
   T7. η = 0 EXACT at finite N + one zero mode (centered ∂_τ, odd N).
-  T8. Tangherlini Gel'fand–Yaglom → 1.574370 high-N.
+  T8. Tangherlini Gel'fand–Yaglom → 1.586058 high-N.
   T9. Assessment.
 
 Verdict:
@@ -403,7 +403,9 @@ def test_T7_eta_zero_exact() -> dict:
 # ---------------------------------------------------------------------------
 
 def test_T8_tangherlini_gy() -> dict:
-    target = 1.574370
+    # Scalar operator at wall offset 5e-4.  The pre-#271 operator gave 1.574370.
+    # The value moves with the offset (1.656 at 1e-4, 1.720 at 1e-5).
+    target = 1.586058
     rows = []
     for N in (2000, 8000, 32000, 128000):
         r = gelfand_yaglom(N)
@@ -412,7 +414,7 @@ def test_T8_tangherlini_gy() -> dict:
     return {
         'name': 'T8_tangherlini_gelfand_yaglom',
         'description': (
-            "Tangherlini Gel'fand–Yaglom det(H)/det(H_free) → 1.574370 "
+            "Tangherlini Gel'fand–Yaglom det(H)/det(H_free) → 1.586058 "
             "(PR #116) at high resolution, stable to ~1e-7 by N = 2000. "
             "Structural quantities exact; finite-difference O(1/N²)."
         ),
@@ -494,7 +496,7 @@ def run_probe() -> dict:
             'has eigenvalues (i/h)sin(2πk/N) symmetric under k ↔ N−k, so the '
             'η-invariant Σ sign = 0 EXACTLY at finite N, with one zero mode '
             'and a purely imaginary spectrum.\n\n'
-            'TANGHERLINI GEL\'FAND–YAGLOM. det(H)/det(H_free) → 1.574370 '
+            'TANGHERLINI GEL\'FAND–YAGLOM. det(H)/det(H_free) → 1.586058 '
             '(PR #116), stable to ~1e-7 by N = 2000.\n\n'
             'So the structural/symmetry quantities (η = 0, zero-mode count, '
             'spectrum symmetry, the |det P_a| = 2 sin(πa) product identity) '
@@ -522,7 +524,7 @@ def run_probe() -> dict:
         'ghost_antiperiodic': 'lattice → (2sinh)², (2cosh)², O(1/N²); m→0 ⟹ det\'=L², det_AP=2',
         'generic_holonomy': '|det P_a|=2sin(πa) EXACT; twisted eigenvalues/det O(1/N²); η(a)=1−2a; phase (π/2)(1−2a) (ζ(0)=0)',
         'eta': 'centered ∂_τ (odd N): η = 0 EXACT at finite N, 1 zero mode',
-        'tangherlini_gy': 'det(H)/det(H_free) → 1.574370 (PR #116)',
+        'tangherlini_gy': 'det(H)/det(H_free) → 1.586058',
         'convergence': 'finite-difference O(1/N²); structural/symmetry (incl. |det P_a|) EXACT at finite N',
         'tests': tests,
         'n_passed': sum(1 for t in tests if t['pass']),
@@ -569,7 +571,7 @@ def render_markdown(s: dict) -> str:
         'T5': 'generic holonomy: |det P_a|=2sin(πa) exact; η(a)=1−2a; phase (π/2)(1−2a)',
         'T6': 'm→0: det′(−∂_τ²)=L², det_AP=2',
         'T7': 'η = 0 EXACT at finite N + 1 zero mode',
-        'T8': 'Tangherlini GY → 1.574370 (PR #116)',
+        'T8': 'Tangherlini GY → 1.586058',
         'T9': 'LATTICE_VALIDATION_DISCRETE_MATCHES_CONTINUUM',
     }
     for t in s['tests']:

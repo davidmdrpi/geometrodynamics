@@ -2,7 +2,7 @@
 5D Tangherlini radial eigenmodes via Chebyshev spectral method.
 
 The Chebyshev grid is laid in tortoise-coordinate (r*) space on the
-interval [r*(R_MID + ε), r*(R_OUTER − ε)].  The effective potential
+interval [r*(R_MID + ε), r*(R_OUTER − ε)], ε = ``wall_offset``.  The effective potential
 V(r, l) uses physical r obtained by inverting the tortoise map.
 """
 
@@ -11,6 +11,12 @@ from scipy.optimize import brentq
 from scipy.linalg import eig as scipy_eig
 
 from geometrodynamics.constants import R_MID, R_OUTER
+
+# Distance of both hard walls from ``rs`` and ``r_outer``.  This is a CHOICE.
+# The tortoise coordinate runs to −∞ at the horizon, so the inner wall sets the
+# length of the box: eigenvalues, barrier sums on the grid, throat slopes and
+# determinants all depend on it (`docs/audits/2026-12-21_repository_audit.md`).
+WALL_OFFSET = 5e-4
 
 
 # ── Coordinate maps ─────────────────────────────────────────────────────────
@@ -27,12 +33,14 @@ def rstar_to_r(rstar: float, rs: float = R_MID, tol: float = 1e-12) -> float:
             return -1e30
         return r + rs / 2.0 * np.log(np.abs((r - rs) / (r + rs) + 1e-30)) - rstar
 
+    if not np.isfinite(rstar):
+        raise ValueError(f"rstar must be finite, got {rstar!r}")
     r_lo = rs + 1e-10
+    if f(r_lo) >= 0.0:
+        # Closer to the horizon than the bracket: leading near-horizon inverse.
+        return float(rs + 2.0 * rs * np.exp(2.0 * (rstar - rs) / rs))
     r_hi = max(abs(rstar) + rs + 10.0, 2.0 * rs)
-    try:
-        return brentq(f, r_lo, r_hi, xtol=tol)
-    except Exception:
-        return rs + 1e-8
+    return brentq(f, r_lo, r_hi, xtol=tol)
 
 
 # ── Effective potential ──────────────────────────────────────────────────────
@@ -140,6 +148,7 @@ def solve_radial_modes(
     n_modes: int = 4,
     rs: float = R_MID,
     r_outer: float = R_OUTER,
+    wall_offset: float = WALL_OFFSET,
 ) -> tuple[np.ndarray, list[dict], np.ndarray]:
     """Chebyshev eigenvalue solver for 5D Tangherlini radial modes.
 
@@ -151,6 +160,9 @@ def solve_radial_modes(
         Number of Chebyshev interior nodes.
     n_modes : int
         Number of lowest eigenfrequencies to return.
+    wall_offset : float
+        Distance of the Dirichlet walls from ``rs`` and ``r_outer``.  The
+        spectrum depends on it and has no hard-wall limit as it goes to zero.
 
     Returns
     -------
@@ -161,8 +173,10 @@ def solve_radial_modes(
     r_grid : ndarray
         Physical-r Chebyshev grid (outer half).
     """
-    rs_min = r_to_rstar(rs + 5e-4, rs)
-    rs_max = r_to_rstar(r_outer - 5e-4, rs)
+    if not 0.0 < wall_offset < (r_outer - rs) / 2.0:
+        raise ValueError("wall_offset must lie in (0, (r_outer - rs)/2)")
+    rs_min = r_to_rstar(rs + wall_offset, rs)
+    rs_max = r_to_rstar(r_outer - wall_offset, rs)
     x, D = _cheb_diff(N)
     D2 = D @ D
     L = (rs_max - rs_min) / 2.0
