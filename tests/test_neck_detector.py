@@ -45,7 +45,26 @@ def test_leading_wkb_misses_the_lowest_resonance():
     assert abs(found / neck.barrier_top_estimate(0) - 1) == pytest.approx(0.24, abs=0.005)
 
 
-def test_neck_disturbance_comes_back_with_negative_norm():
+@pytest.mark.parametrize("a,returned,centre", [(0.15, 0.99899, -0.445), (0.3, 0.96431, -0.620)])
+def test_closed_handle_returns_the_energy_after_half_a_period(a, returned, centre):
+    """Decay of the isolated neck does not describe the closed handle."""
+    start, middle, end = neck.closed_return(a, neck.gaussian_packet(a),
+                                            [0.0, math.pi / 2, math.pi])
+    assert start == (pytest.approx(1.0, abs=1e-6), pytest.approx(1.0))
+    assert middle[0] < 1e-6
+    assert end[0] == pytest.approx(returned, abs=1e-4)
+    assert end[1] == pytest.approx(centre, abs=2e-3)
+
+
+def test_sign_of_the_phase_correlation_depends_on_the_packet():
+    narrow, _ = neck.neck_packet_defect(0.1)
+    wide, _ = neck.neck_packet_defect(0.1, neck.wide_packet(0.1))
+    assert neck.phase_correlation(narrow) == pytest.approx(-0.5328, abs=1e-3)
+    assert neck.phase_correlation(wide) == pytest.approx(0.6945, abs=1e-3)
+    assert neck.phase_correlation(0.0) == 1.0
+
+
+def test_registered_packet_breaks_the_rule_and_the_outside_control_keeps_it():
     defect, mean = neck.neck_packet_defect(0.2)
     assert defect == pytest.approx(2.9205, abs=1e-3) and mean > 1
     finer, _ = neck.neck_packet_defect(0.2, refine=2)
@@ -98,6 +117,8 @@ def test_archives_keep_the_failed_gate_and_the_failed_predictions():
     first, last = json.loads(runs[0].read_text()), json.loads(runs[-1].read_text())
     assert first["verdict_class"] == "UNRESOLVED_GATE_FAILURE"
     assert all(t["pass"] for t in last["tests"][:3])
+    assert {"inside_bisected", "inside_cutoff_8", "outside_bisected",
+            "outside_cutoff_8"} <= set(last["g2_components"]["0.1"])
     assert first["failed_predictions"] == last["failed_predictions"] == [
         "N1_no_memory", "N2_wrong_phase"]
     assert last["verdict_class"] == "REGISTERED_PREDICTION_FAILED"

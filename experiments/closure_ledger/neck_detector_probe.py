@@ -4,6 +4,7 @@
 Protocol: docs/neck_detector_prereg.md (N1-N3, gates G1-G3).
 Results: docs/neck_detector.md.  The first archived run failed gate G1 because of rounding in
 the resonance solver.  The solver was replaced; predictions and thresholds were not changed.
+The closed-handle return, the wide packet and the outside part of G2 were added after review.
 
     python -m experiments.closure_ledger.neck_detector_probe
 """
@@ -27,6 +28,12 @@ ANGLES = (0.1, 0.15, 0.2, 0.3)
 RABI = 0.01
 
 
+def returns(a: float, profile) -> dict:
+    middle, end = neck.closed_return(a, profile, [math.pi / 2, math.pi])
+    return {"neck_energy_at_half_pi": middle[0], "neck_energy_at_pi": end[0],
+            "centre_field_ratio_at_pi": end[1]}
+
+
 def run_probe() -> dict:
     # N1: resonances, in units of 1/b
     wkb = [neck.barrier_top_estimate(k) for k in range(4)]
@@ -45,8 +52,20 @@ def run_probe() -> dict:
                for a in ANGLES}
     n2 = (all(1 < d < 3 for d, _ in inside.values())
           and all(d < 0.01 for a, d in outside.items() if a <= 0.2))
-    g2 = max(abs(neck.neck_packet_defect(a, **kw)[0] / inside[a][0] - 1)
-             for a in ANGLES for kw in ({"refine": 2}, {"cutoff": 8.0}))
+    g2_parts = {}
+    for a in ANGLES:
+        scale = 1.0 / handle_geometry(a)[0]
+        profile = det.gaussian_profile(0.35)
+        base = neck.packet_defect(*handle_couplings(a, profile, omega_max=6.0 * scale))
+        g2_parts[str(a)] = {
+            "inside_bisected": abs(neck.neck_packet_defect(a, refine=2)[0] / inside[a][0] - 1),
+            "inside_cutoff_8": abs(neck.neck_packet_defect(a, cutoff=8.0)[0] / inside[a][0] - 1),
+            "outside_bisected": abs(neck.packet_defect(*handle_couplings(
+                a, profile, omega_max=6.0 * scale, refine=2)) / base - 1),
+            "outside_cutoff_8": abs(neck.packet_defect(*handle_couplings(
+                a, profile, omega_max=8.0 * scale)) / base - 1),
+            "outside_quoted_cutoff_40": abs(outside[a] / base - 1)}
+    g2 = max(max(row.values()) for row in g2_parts.values())
 
     # N3: an internal oscillator, coupled at both mouths by a constant coupling
     omega, parity, h = handle_couplings(0.1, det.gaussian_profile(0.35, 0.0))
@@ -56,7 +75,10 @@ def run_probe() -> dict:
     for level in levels:
         centre, half = neck.detuning_half_width(omega, coupling, level, RABI)
         tuning[f"{omega[level]:.6f}"] = {"offset_over_rabi": (centre - omega[level]) / RABI,
-                                         "half_width_over_rabi": half / RABI}
+                                         "half_width_over_rabi": half / RABI,
+                                         "crossings_from_bare_mode_over_rabi": [
+                                             (centre - half - omega[level]) / RABI,
+                                             (centre + half - omega[level]) / RABI]}
     n3 = all(1.8 < row["half_width_over_rabi"] < 2.2 and abs(row["offset_over_rabi"]) < 1
              for row in tuning.values())
     g3 = max(det.symplectic_defect(S) for S in neck.static_exchange(
@@ -87,13 +109,22 @@ def run_probe() -> dict:
                         for a, (d, m) in inside.items()},
         "outside_packet_defect": {str(a): d for a, d in outside.items()},
         "tuning_a_0.1": tuning,
+        "g2_components": g2_parts,
         "after_registration": {
-            "reason_n1": "leading WKB is 24% off for k = 0; decay rates and survival are in range",
+            "reason_n1": ("leading WKB is 24% off for k = 0; decay rates are in range.  The survival "
+                          "figure extrapolates one pole of the isolated neck, not the closed handle"),
             "reason_n2": "defect above 3 at a = 0.1: the rule is broken more than predicted",
             "phases_a_0.1": {str(p): [{"omega_b": x, "re": z.real, "im": z.imag} for x, z in rows]
                              for p, rows in neck.transport_phases(
                                  0.1, (0.2, 0.4, 0.6, 0.8, 1.0, 1.5, 2.0, 3.0)).items()},
-            "packet_transported_norm": {str(a): 1 - d / 2 for a, (d, _) in inside.items()},
+            "phase_correlation": {str(a): neck.phase_correlation(d)
+                                  for a, (d, _) in inside.items()},
+            "closed_return_registered_packet": {
+                str(a): returns(a, neck.gaussian_packet(a)) for a in ANGLES},
+            "wide_packet_a_0.1": {
+                "phase_correlation": neck.phase_correlation(
+                    neck.neck_packet_defect(0.1, neck.wide_packet(0.1), cutoff=8.0)[0]),
+                **returns(0.1, neck.wide_packet(0.1))},
         },
         "tests": checks,
         "failed_predictions": failed,

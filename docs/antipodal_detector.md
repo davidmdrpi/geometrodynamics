@@ -130,8 +130,8 @@ detector's 3/2. So this is a driven device, not an autonomous absorber.
   local detectors have the same overlaps.
 - **No autonomous absorber.** Switching the contacts does work on the system.
 - **The detector is supplied.** So are the contact times and strengths. Something must carry it from x to −x in half a period, or connect
-  both places. The bare neck between BAM's mouths [cannot do it](neck_detector.md). A shared
-  internal oscillator could, but no such coupling has been derived.
+  both places. The bare neck between BAM's mouths [returns its state without the right
+  phase](neck_detector.md) in the cases tested. A shared internal oscillator could do it, but no such coupling has been derived.
 - **The frequency is chosen.** w_d = 3/2 (modulo 2) matches the field rule. Why a throat mode
   would have it is open.
 - **Free field, conformal coupling, static background, k = 0 on the handle.** These are the
@@ -140,9 +140,9 @@ detector's 3/2. So this is a driven device, not an autonomous absorber.
 
 ## Next test
 
-Can the throat replace the supplied detector? See [the neck of the handle](neck_detector.md). The bare
-neck cannot: it loses its state in a time of about two neck radii. An internal oscillator at the
-throat works only when tuned.
+Can the throat replace the supplied detector? See [the neck of the handle](neck_detector.md). The neck
+does not store a state. The universe returns it after half a period, but the packets tested do not
+come back with the required phase. An internal oscillator at the throat works only when tuned.
 
 ## Reproduce
 
