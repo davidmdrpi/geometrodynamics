@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Phase-plane widths and frequency mixing](docs/phase_width.md). Proved a
+  two-sided bound on the squared Hilbert–Schmidt norm of the conjugate block.
+  All four registered predictions passed at two held-out angles in the zonal
+  detector. The counterterm multiplier remains empirical.
+
 - [The wave returning to the neck can supply the detector's second
   quadrature](docs/neck_launch.md). The coupling follows from the action of a
   breathing throat with flux. Response error 0.042 to 0.066 out of 0.5. What

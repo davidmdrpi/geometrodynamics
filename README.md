@@ -165,6 +165,12 @@ in the neck, and its response follows the one-particle weight with an error of
 0.04 to 0.07 out of 0.5. The flux, the detector's frequency, a counterterm and
 the contact schedule are supplied. One of four registered predictions failed.
 
+[Phase-plane widths](docs/phase_width.md) bound positive and negative frequency
+mixing in the full canonical map. A counterterm multiplier fitted at one mouth
+angle reduced geometric excess by factors of 6.62 and 9.41 at two held-out angles.
+The calculation covers one angular sector at finite cutoff. Whether the throat
+action supplies this correction remains open.
+
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 
 The closure-ledger arc (`experiments/closure_ledger/`, PRs #11–#74)
