@@ -152,9 +152,24 @@ def run_probe(name: str, checkout: Path, timeout: float) -> dict:
         code, tail, out = done.returncode, done.stderr[-600:], done.stdout
     except subprocess.TimeoutExpired:
         code, tail = "timeout", ""
-    written = [p for p, state in snapshot(runs).items() if before.get(p) != state]
-    return {"exit": code, **signature(*read_outputs(written, out)),
-            "_seconds": round(time.time() - start, 1), "_stderr": tail}
+    after = snapshot(runs)
+    written = [p for p in after if before.get(p) != after[p]]
+    record = {"exit": code, **signature(*read_outputs(written, out)),
+              "_seconds": round(time.time() - start, 1), "_stderr": tail}
+    restore(checkout, written + [p for p in before if p not in after])
+    return record
+
+
+def restore(checkout: Path, files: list[Path]) -> None:
+    """Undo a probe's writes.  Some probes read the latest archive of another one, so
+    leftovers would make a result depend on the order of the run."""
+    for path in files:
+        original = ROOT / path.relative_to(checkout)
+        if original.is_file():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(original, path)
+        else:
+            path.unlink(missing_ok=True)
 
 
 def public(record: dict) -> dict:

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- The probe comparison resets its working copy after every probe, because some
+  probes read the latest archive of another. `physical_gate_set_probe` now
+  compares the twisted splitting with zero at the eigensolver's resolution. The
+  quoted freeze ratio 4.9e-11 and leakage time 3.8e13 were rounding noise and
+  are replaced by bounds.
+
 - [Antipodal complex structure](docs/antipodal_complex_structure.md). For a
   free conformal scalar on static R × S⁴, half-period evolution read at the
   antipode is the complex structure of the one-particle quantum theory: it

@@ -1526,9 +1526,9 @@ switch (`docs/physical_gate_set.md`). **THE CLOCK:** the #224 doublet
 IS the one-qubit sector — rails = the A/B basins (0.977), the beat is
 the X rotation (Δω = 1.714e-3, period 1833) — re-derived on the same
 builder at MACHINE agreement with the committed ledger. **THE
-SWITCH:** one twisted exterior link freezes the same beat by 4.9e-11
-(the #227 committed row re-derived exactly): a single topological bit
-toggles GATE mode ↔ MEMORY mode (leakage time 3.8e13); and the
+SWITCH:** one twisted exterior link makes the same pair exactly
+degenerate (#227; numerically the beat falls by more than 3e9): a single topological bit
+toggles GATE mode ↔ MEMORY mode (leakage time above 6e12); and the
 properly-rotated twisted basins (analytic degenerate-pair
 localization, 0.977) shift the dressing integral < 0.2% — **the twist
 kills the linear (leaky) channel and spares the density-density

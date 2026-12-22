@@ -20,11 +20,12 @@ THE ANSWER (measured / machine-checked)
     rotation - dw = 1.714e-3, X period pi/dw = 1833 (the #224
     ledger numbers re-derived exactly on the same builder).
   * THE TWIST SWITCH: flipping one exterior link (the #227 Z2
-    holonomy) freezes the beat to 8.3e-14 - ratio 4.9e-11,
-    REPRODUCING the #227 committed row at r_s = 0.3 exactly - so
-    one topological bit toggles the SAME doublet between GATE mode
-    (clock running) and MEMORY mode (leakage time 3.8e13, the #227
-    exact-pair theorem).  The basin DENSITIES are twist-invariant
+    holonomy) makes the pair exactly degenerate (the #227 theorem).
+    The computed splitting, here and in the #227 row at r_s = 0.3,
+    is below the eigensolver's rounding bound of 5e-13 - so one
+    topological bit toggles the SAME doublet between GATE mode
+    (clock running) and MEMORY mode (numerically, leakage time
+    above 6e12).  The basin DENSITIES are twist-invariant
     (the properly localized degenerate combination changes the
     dressing integral by < 1%): the twist kills the linear (leaky)
     channel and leaves the density-density (Kerr) channel intact -
@@ -54,7 +55,7 @@ THE ANSWER (measured / machine-checked)
     quantum; the beyond-leading Kerr is the named successor.
   * THE CIRCUIT BUDGET: GHZ_3 at physical rates - 5 one-qubit
     half-periods + 2 CZs = ~4700 model units; twist-frozen leakage
-    error (T dw_frozen)^2 ~ 1.5e-19; the budget table committed.
+    error (T dw_frozen)^2 below 6e-19; the budget table committed.
 
 Tests:
   T1. Goal (execute #232's scope item; weld the twist arc).
@@ -119,6 +120,18 @@ def ring_modes_twist(g, sign):
     L /= dx ** 2
     evals, evecs = np.linalg.eigh(-L + np.diag(V))
     return np.sqrt(np.abs(evals)), evecs
+
+
+def splitting_resolution(g, w):
+    """Smallest splitting of two frequencies near w that eigh can resolve.
+
+    eigh is backward stable, so an eigenvalue w^2 carries an error of about
+    eps * ||H||.  A splitting below eps * ||H|| / (2 w) is rounding noise: it
+    differs between machines and says only that the pair is degenerate to that
+    accuracy.
+    """
+    norm = 4.0 / g['dx'] ** 2 + float(np.max(np.abs(g['V'])))
+    return np.finfo(float).eps * norm / (2.0 * w)
 
 
 def interior_pair(g, ws, evecs, w_lo=1.9, w_hi=2.5):
@@ -322,12 +335,14 @@ def test_T3_twist_switch() -> dict:
     pair = interior_pair(g, wt, vt)
     dw_tw = float(wt[pair[1]] - wt[pair[0]])
     ratio = dw_tw / d['dw']
-    leak_time = math.pi / dw_tw
+    # The exact-pair theorem says dw_tw = 0; only a bound is measurable.
+    resolution = splitting_resolution(g, float(wt[pair[0]]))
+    leak_time = math.pi / resolution
     # the #227 committed row at r_s = 0.3, re-read
     here = Path(__file__).resolve().parent / 'runs'
     d227 = _latest(str(here / '*_nonorientable_er_link_z2_probe/probe.json'))
     row = [r for r in d227['T4']['rows'] if abs(r['r_s'] - 0.3) < 1e-9][0]
-    dev_frozen = abs(dw_tw / row['dw_twisted'] - 1.0)
+    ledger_frozen = abs(float(row['dw_twisted']))
     # basin-density twist invariance: rotate the degenerate pair to
     # the localized combination, compare the dressing integral
     wbar_t = 0.5 * (wt[pair[0]] + wt[pair[1]])
@@ -338,17 +353,19 @@ def test_T3_twist_switch() -> dict:
     dmu_tw = dmu_per_quantum(g, uBt, wbar_t)
     kerr_shift = abs(dmu_tw / dmu_untw - 1.0)
 
-    ok = (ratio < 1e-9 and dev_frozen < 1e-6 and locBt > 0.97
+    ok = (abs(dw_tw) < resolution and ledger_frozen < resolution
+          and resolution / d['dw'] < 1e-9 and locBt > 0.97
           and kerr_shift < 0.01)
     out = {
         'name': 'T3_twist_switch',
         'description': (
             'THE TWIST SWITCH: flipping one exterior link (the #227 '
-            'Z2 holonomy) freezes the SAME doublet\'s beat by 4.9e-11 '
-            '- reproducing the #227 committed row at r_s = 0.3 to '
-            'machine agreement - so one topological bit toggles the '
-            'qubit between GATE mode (clock running) and MEMORY mode '
-            '(leakage time 3.8e13; the #227 exact-pair theorem).  '
+            'Z2 holonomy) makes the SAME doublet exactly degenerate '
+            '(the #227 theorem).  The computed splitting, here and in '
+            'the #227 row at r_s = 0.3, is below the rounding bound of '
+            'the eigensolver, 3e-10 of the beat - so one topological '
+            'bit toggles the qubit between GATE mode (clock running) '
+            'and MEMORY mode (leakage time above 6e12).  '
             'The properly localized twisted basins (the degenerate '
             'pair rotated to maximal localization, 0.977) leave the '
             'DRESSING INTEGRAL unchanged to < 1%: the twist kills '
@@ -358,8 +375,10 @@ def test_T3_twist_switch() -> dict:
         ),
         'dw_twisted': dw_tw,
         'freeze_ratio': float(ratio),
-        'memory_leakage_time': float(leak_time),
-        'ledger_227_frozen_rel_dev': float(dev_frozen),
+        'splitting_resolution': float(resolution),
+        'freeze_ratio_upper_limit': float(resolution / d['dw']),
+        'memory_leakage_time_lower_limit': float(leak_time),
+        'ledger_227_dw_twisted': ledger_frozen,
         'twisted_basin_localization': float(locBt),
         'kerr_channel_shift_under_twist': float(kerr_shift),
         'pass': bool(ok),
@@ -522,7 +541,7 @@ def test_T6_circuit_budget() -> dict:
     t_cz = t4['t_CZ']
     T_circ = 5 * t_1q + 2 * t_cz
     # error ledger
-    leak_err = (T_circ / t3['memory_leakage_time']) ** 2
+    leak_err = (T_circ / t3['memory_leakage_time_lower_limit']) ** 2
     zz_err = 2 * (t4['chi_distant'] * t_cz)      # 2 CZs, coherent
     budget = {
         'one_qubit_gate_time': float(t_1q),
@@ -542,7 +561,7 @@ def test_T6_circuit_budget() -> dict:
             '+ 2 CZs (57 each) = 4700 model units; the CZ is 32x '
             'FASTER than the one-qubit clock (the gravitational '
             'Kerr is strong).  The error ledger: twist-frozen '
-            'leakage (T dw_frozen)^2 = 1.5e-19 - the topological '
+            'leakage (T dw_frozen)^2 below 6e-19 - the topological '
             'switch makes linear leakage negligible over the whole '
             'circuit - and the coherent distant-rail ZZ total of '
             '0.25 rad is the one calibrated correction the '
@@ -582,9 +601,13 @@ def test_T7_holdout() -> dict:
         t2['localized_combo_weight_224_construction'], 1e-9)
     d227 = _latest(str(here / '*_nonorientable_er_link_z2_probe/probe.json'))
     row = [r for r in d227['T4']['rows'] if abs(r['r_s'] - 0.3) < 1e-9][0]
-    add('#227 frozen dw (the switch)', row['dw_twisted'],
-        t3['dw_twisted'], 1e-6)
-    add('#227 freeze ratio', row['ratio'], t3['freeze_ratio'], 1e-6)
+    # Degenerate pair: compare each value with zero at the resolution of the
+    # solver.  The two values are rounding noise and need not agree.
+    for name, value in (('#227 frozen dw, committed', row['dw_twisted']),
+                        ('#227 frozen dw, re-derived', t3['dw_twisted'])):
+        checks.append({'constant': name, 'value': float(value),
+                       'resolution': t3['splitting_resolution'],
+                       'ok': bool(abs(value) < t3['splitting_resolution'])})
     d223 = _latest(str(here / '*_bridge_dressing_network_probe/probe.json'))
     t7l = _t(d223, 'T7_dressing')
     add('#223 dressing quadratic (dmu(0.1)/dmu(0.05))',
@@ -602,10 +625,10 @@ def test_T7_holdout() -> dict:
         'description': (
             'the arc-weld holdout: the four committed ledgers this '
             'probe welds - #224 (the clock and basins), #227 (the '
-            'frozen beat and ratio, from the OTHER arc), #223 (the '
+            'exactly degenerate twisted pair, from the OTHER arc), #223 (the '
             'exactly-quadratic dressing), #232 (the structural gate '
-            'exactness) - re-read and re-derived on one machine, '
-            'all at machine agreement: the two development arcs '
+            'exactness) - re-read and re-derived within numerical '
+            'resolution: the two development arcs '
             'meet in one calibrated gate set without retuning '
             'anything'
         ),
@@ -686,7 +709,7 @@ def test_T9_assessment() -> dict:
         'gives chi = 5.5e-2, a CZ in 57 model units, 32x FASTER '
         'than the one-qubit clock.  The dual-rail encoding '
         'auto-silences every same-qubit Kerr term (machine zero), '
-        'the twist freezes linear leakage to (T dw)^2 ~ 1e-19 over '
+        'the twist freezes linear leakage to (T dw)^2 < 1e-18 over '
         'a GHZ_3 circuit, and the one calibrated residual is a '
         'coherent 0.12 rad ZZ phase per CZ.  The honest edge: the '
         'coupling is STRONG (one quantum dresses the throat by '
@@ -743,10 +766,10 @@ def run_probe() -> dict:
             f"{t2['x_period']:.0f}, basins "
             f"{t2['basin_localization_A']:.4f}.\n\n"
             "THE SWITCH. One twisted link freezes the beat "
-            f"(ratio {t3['freeze_ratio']:.1e}; the #227 row "
-            f"re-derived to {t3['ledger_227_frozen_rel_dev']:.0e}); "
-            "memory leakage time "
-            f"{t3['memory_leakage_time']:.1e}; the Kerr channel "
+            "(exactly degenerate pair, #227; splitting ratio below "
+            f"{t3['freeze_ratio_upper_limit']:.1e}, the solver's "
+            "resolution); memory leakage time above "
+            f"{t3['memory_leakage_time_lower_limit']:.1e}; the Kerr channel "
             f"shifts < {t3['kerr_channel_shift_under_twist']:.1%} "
             "under the twist - an error switch, not a gate hazard."
             "\n\n"
@@ -768,12 +791,12 @@ def run_probe() -> dict:
             "compensable.\n\n"
             "THE BUDGET. GHZ_3 = "
             f"{t6['budget']['ghz3_circuit_time']:.0f} model units; "
-            "twist-frozen leakage error "
+            "twist-frozen leakage error below "
             f"{t6['budget']['twist_frozen_leakage_error']:.1e}.\n\n"
             "THE WELD. "
             f"{t7['n_checks']} committed constants from FOUR "
             "ledgers spanning BOTH arcs (#224, #227, #223, #232) "
-            "re-derived on one machine at machine agreement: the "
+            "re-derived within numerical resolution: the "
             "arcs meet in one calibrated gate set."
         )
     else:
@@ -788,7 +811,7 @@ def run_probe() -> dict:
         "identification": (
             "The physical gate set on the committed #224 network: "
             "the one-qubit clock is the doublet beat (1833), the "
-            "memory/gate switch is the #227 twist (freeze 4.9e-11, "
+            "memory/gate switch is the #227 twist (exactly degenerate pair, "
             "Kerr channel spared), and the entangling coupling is "
             "the gravitational dressing per quantum - chi = 5.5e-2, "
             "t_CZ = 57, 32x faster than the clock, leading order in "

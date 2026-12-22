@@ -136,6 +136,11 @@ its *structure* forced.
 > | 0.40 | 4.747e-03 | 2.4e-13 | 5.2e-11 | 662 → 1.3e+13 |
 > | 0.50 | 1.079e-02 | 2.4e-13 | 2.2e-11 | 291 → 1.3e+13 |
 >
+> *Note, December 2026: the twisted splittings are rounding noise. The
+> eigensolver resolves about 5e-13 here, so they support exact degeneracy and
+> are not measured values. The twisted exchange times are lower limits of
+> order 6e12.*
+>
 > **And it is a theorem, not a two-level accident.** The half-ring
 > translation `S` (which swaps mouth A with mouth B) squares to the ring
 > holonomy: `S² = W`. For `W = −1` the eigenvalues of `S` are `±i`, and

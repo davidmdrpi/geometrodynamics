@@ -142,3 +142,42 @@ def test_verdict_printed_as_json_is_read(tmp_path):
     (ledger / "runs").mkdir(parents=True)
     (ledger / "toy.py").write_text("print('{\"verdict\": \"PASS\"}')\n")
     assert checker.run_probe("toy", tmp_path, 60)["verdicts"] == ["verdict: PASS"]
+
+
+def test_each_probe_starts_from_the_committed_archives(tmp_path, monkeypatch):
+    """physical_gate_set_probe reads the latest archive of another probe."""
+    source, checkout = tmp_path / "source", tmp_path / "checkout"
+    for root in (source, checkout):
+        runs = root / "experiments" / "closure_ledger" / "runs"
+        (runs / "20260101_a").mkdir(parents=True)
+        (runs / "20260101_a" / "probe.json").write_text('{"verdict": "COMMITTED"}')
+    ledger = checkout / "experiments" / "closure_ledger"
+    (ledger / "writer.py").write_text(
+        "from pathlib import Path\n"
+        "runs = Path(__file__).parent / 'runs'\n"
+        "(runs / '20260101_a' / 'probe.json').unlink()\n"
+        "(runs / '20990101_a').mkdir()\n"
+        "(runs / '20990101_a' / 'probe.json').write_text('{\"verdict\": \"RERUN\"}')\n")
+    (ledger / "reader.py").write_text(
+        "from pathlib import Path\n"
+        "print(sorted((Path(__file__).parent / 'runs').glob('*_a/probe.json'))[-1].read_text())\n")
+    monkeypatch.setattr(checker, "ROOT", source)
+    assert checker.run_probe("writer", checkout, 60)["verdicts"] == ["verdict: RERUN"]
+    assert checker.run_probe("reader", checkout, 60)["verdicts"] == ["verdict: COMMITTED"]
+
+
+def test_gate_set_probe_treats_the_twisted_splitting_as_a_bound():
+    """The splitting is rounding noise around zero and differs between machines."""
+    from experiments.closure_ledger import physical_gate_set_probe as gates
+    network = gates.mx.build_two_throat(0.3)
+    w, vectors = gates.ring_modes_twist(network, -1.0)
+    low, high = gates.interior_pair(network, w, vectors)
+    resolution = gates.splitting_resolution(network, w[low])
+    assert abs(w[high] - w[low]) < resolution < 1e-12
+    row = [r for r in archived("nonorientable_er_link_z2_probe")["T4"]["rows"]
+           if abs(r["r_s"] - 0.3) < 1e-9][0]
+    assert abs(row["dw_twisted"]) < resolution
+    # The untwisted beat is far above it, so the bound still separates the two.
+    w, vectors = gates.ring_modes_twist(network, 1.0)
+    low, high = gates.interior_pair(network, w, vectors)
+    assert w[high] - w[low] > 1e9 * resolution
