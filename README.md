@@ -158,6 +158,13 @@ phase the rule requires. The neck
 is not ruled out: two of the three registered predictions failed on their
 numbers. An internal oscillator at the throat works only when tuned.
 
+The [returning wave can supply the second quadrature](docs/neck_launch.md) when
+the coupling is odd across the neck. Such a coupling follows from the action of
+a throat whose radius breathes while a flux threads it. The detector then stays
+in the neck, and its response follows the one-particle weight with an error of
+0.04 to 0.07 out of 0.5. The flux, the detector's frequency, a counterterm and
+the contact schedule are supplied. One of four registered predictions failed.
+
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 
 The closure-ledger arc (`experiments/closure_ledger/`, PRs #11–#74)

@@ -1,0 +1,128 @@
+{
+ "timestamp_utc": "2026-12-22T06:03:19.364481+00:00",
+ "protocol": "docs/neck_launch_prereg.md",
+ "flux_tau_2b": {
+  "0.06": {
+   "response_error": 0.04235869230806836,
+   "action_balance": 0.041456809536115545,
+   "symplectic": 7.216449660063518e-14
+  },
+  "0.08": {
+   "response_error": 0.05080347926770091,
+   "action_balance": 0.03479909206629866,
+   "symplectic": 7.127631818093505e-14
+  },
+  "0.1": {
+   "response_error": 0.06611252047885485,
+   "action_balance": 0.029225832879839243,
+   "symplectic": 6.972200594645983e-14
+  }
+ },
+ "uniform_tau_2b": {
+  "0.06": {
+   "response_error": 0.11870262329535158,
+   "action_balance": 0.06336375755674122,
+   "symplectic": 7.083222897108499e-14
+  },
+  "0.08": {
+   "response_error": 0.10977388131771676,
+   "action_balance": 0.06234214020265003,
+   "symplectic": 6.94999613415348e-14
+  },
+  "0.1": {
+   "response_error": 0.10763904544898831,
+   "action_balance": 0.0639019973918567,
+   "symplectic": 6.927791673660977e-14
+  }
+ },
+ "flux_a_0.06_by_tau_over_b": {
+  "1.0": {
+   "response_error": 0.08392571636998042,
+   "action_balance": 0.11171987339973724,
+   "symplectic": 6.994405055138486e-14
+  },
+  "2.0": {
+   "response_error": 0.04235869230806836,
+   "action_balance": 0.041456809536115545,
+   "symplectic": 7.216449660063518e-14
+  },
+  "4.0": {
+   "response_error": 0.0619894646199175,
+   "action_balance": 0.012214819481793166,
+   "symplectic": 8.781864124784988e-14
+  }
+ },
+ "g2_components": {
+  "flux_bisected": 4.769987960173694e-09,
+  "flux_cutoff_5": 0.00014348303021261,
+  "flux_half_step": 0.003574821424016772,
+  "uniform_bisected": 5.1477710982794633e-11,
+  "uniform_cutoff_5": 8.962918602861691e-06,
+  "uniform_half_step": 4.994884413278555e-05
+ },
+ "tests": [
+  {
+   "name": "G1_coupling_is_the_action_derivative",
+   "value": 9.875054551855555e-09,
+   "pass": true
+  },
+  {
+   "name": "G2_mesh_cutoff_step",
+   "value": 0.003574821424016772,
+   "pass": true
+  },
+  {
+   "name": "G3_symplectic",
+   "value": 8.781864124784988e-14,
+   "pass": true
+  },
+  {
+   "name": "L1_flux_coupling_reads_both_quadratures",
+   "value": [
+    [
+     0.04235869230806836,
+     0.041456809536115545
+    ],
+    [
+     0.05080347926770091,
+     0.03479909206629866
+    ],
+    [
+     0.06611252047885485,
+     0.029225832879839243
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "name": "L2_flux_beats_uniform",
+   "value": [
+    0.11870262329535158,
+    0.10977388131771676,
+    0.10763904544898831
+   ],
+   "pass": true
+  },
+  {
+   "name": "L3_longer_contacts_do_better",
+   "value": [
+    0.08392571636998042,
+    0.04235869230806836,
+    0.0619894646199175
+   ],
+   "pass": false
+  },
+  {
+   "name": "L4_controls_fail",
+   "value": [
+    0.4974233986286032,
+    1.4524675365126174
+   ],
+   "pass": true
+  }
+ ],
+ "failed_predictions": [
+  "L3_longer_contacts_do_better"
+ ],
+ "verdict_class": "REGISTERED_PREDICTION_FAILED"
+}
