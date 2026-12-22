@@ -115,6 +115,30 @@ def test_output_without_conclusion_is_declared_exit_only():
 
 def test_unreadable_output_changes_the_signature(tmp_path):
     (tmp_path / "probe.json").write_text('{"verdict": "PASS"}')
-    good = signature(*checker.read_outputs([tmp_path]))
+    good = signature(*checker.read_outputs([tmp_path / "probe.json"]))
     (tmp_path / "probe.json").write_text('{"verdict": ')
-    assert signature(*checker.read_outputs([tmp_path])) != good
+    assert signature(*checker.read_outputs([tmp_path / "probe.json"])) != good
+
+
+@pytest.mark.parametrize("folder", ["20260101_fixed", "20990101T000000Z_new_probe"])
+def test_output_is_found_wherever_the_probe_writes_it(tmp_path, folder):
+    """Some probes overwrite a fixed archive directory instead of making a new one."""
+    ledger = tmp_path / "experiments" / "closure_ledger"
+    (ledger / "runs" / "20260101_fixed").mkdir(parents=True)
+    (ledger / "runs" / "20260101_fixed" / "result.json").write_text('{"label": "OLD"}')
+    (ledger / "runs" / "20260101_fixed" / "other.json").write_text('{"label": "UNTOUCHED"}')
+    (ledger / "toy.py").write_text(
+        "from pathlib import Path\n"
+        f"out = Path(__file__).parent / 'runs' / '{folder}'\n"
+        "out.mkdir(exist_ok=True)\n"
+        "(out / 'result.json').write_text('{\"label\": \"REJECTED\"}')\n")
+    record = checker.run_probe("toy", tmp_path, 60)
+    assert record["exit"] == 0
+    assert record["verdicts"] == ["label: REJECTED"]
+
+
+def test_verdict_printed_as_json_is_read(tmp_path):
+    ledger = tmp_path / "experiments" / "closure_ledger"
+    (ledger / "runs").mkdir(parents=True)
+    (ledger / "toy.py").write_text("print('{\"verdict\": \"PASS\"}')\n")
+    assert checker.run_probe("toy", tmp_path, 60)["verdicts"] == ["verdict: PASS"]

@@ -33,6 +33,7 @@ import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from queue import Queue
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = Path("experiments") / "closure_ledger"
@@ -108,35 +109,51 @@ def signature(payloads: list, reports: list[str] = ()) -> dict:
             "false": dict(sorted(false.items()))}
 
 
-def read_outputs(directories: list[Path]) -> tuple[list, list[str]]:
+def read_outputs(files: list[Path], stdout: str = "") -> tuple[list, list[str]]:
+    """JSON payloads and text reports.  Standard output is used if no JSON was written."""
     payloads, reports = [], []
-    for directory in directories:
-        for path in sorted(directory.glob("*.json")):
+    for path in sorted(files):
+        if path.suffix == ".json":
             try:
                 payloads.append(json.loads(path.read_text()))
             except ValueError:
-                payloads.append({"unreadable": path.name, "status": "INVALID_JSON"})
-        reports += [path.read_text() for path in sorted(directory.glob("*.md"))]
-    return payloads, reports
+                payloads.append({"status": "INVALID_JSON"})
+        elif path.suffix == ".md":
+            reports.append(path.read_text())
+    if not payloads and "{" in stdout:
+        try:
+            payloads.append(json.loads(stdout[stdout.index("{"):]))
+        except ValueError:
+            pass
+    return payloads, reports or [stdout]
+
+
+def snapshot(directory: Path) -> dict[Path, tuple[int, int]]:
+    return {p: (p.stat().st_mtime_ns, p.stat().st_size)
+            for p in directory.rglob("*") if p.is_file()}
 
 
 def run_probe(name: str, checkout: Path, timeout: float) -> dict:
+    """Run one probe in ``checkout``, which no other probe may use meanwhile.
+
+    Its output is every file it created or rewrote under ``runs``.  Some probes make a
+    new time-stamped directory and others overwrite a fixed one.
+    """
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", MPLBACKEND="Agg",
                PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(checkout))
     runs = checkout / LEDGER / "runs"
-    before = {p.name for p in runs.iterdir()}
+    before = snapshot(runs)
     start = time.time()
+    out = ""
     try:
         done = subprocess.run([sys.executable, "-m", f"experiments.closure_ledger.{name}"],
                               cwd=checkout, env=env, timeout=timeout,
                               stdin=subprocess.DEVNULL, capture_output=True, text=True)
-        code, tail = done.returncode, done.stderr[-600:]
+        code, tail, out = done.returncode, done.stderr[-600:], done.stdout
     except subprocess.TimeoutExpired:
         code, tail = "timeout", ""
-    stem = name.removesuffix("_probe")
-    new = [p for p in runs.iterdir() if p.name not in before
-           and p.name.split("_", 1)[-1].removesuffix("_probe") == stem]
-    return {"exit": code, **signature(*read_outputs(new)),
+    written = [p for p, state in snapshot(runs).items() if before.get(p) != state]
+    return {"exit": code, **signature(*read_outputs(written, out)),
             "_seconds": round(time.time() - start, 1), "_stderr": tail}
 
 
@@ -165,12 +182,25 @@ def main() -> int:
         parser.error(f"no such probe: {', '.join(missing)}")
 
     with tempfile.TemporaryDirectory() as tmp:
-        checkout = Path(tmp) / "checkout"
-        shutil.copytree(ROOT, checkout,
-                        ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+        free: Queue = Queue()                    # one checkout per worker
+        for worker in range(args.jobs):
+            checkout = Path(tmp) / f"checkout{worker}"
+            shutil.copytree(ROOT, checkout, ignore=shutil.ignore_patterns(
+                ".git", "__pycache__", ".pytest_cache"))
+            free.put(checkout)
+
+        def job(name: str) -> dict:
+            checkout = free.get()
+            try:
+                record = run_probe(name, checkout, args.timeout)
+            finally:
+                free.put(checkout)
+            print(f"{name}: exit {record['exit']}, {record['basis']}, "
+                  f"{record['_seconds']} s", file=sys.stderr, flush=True)
+            return record
+
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            results = dict(zip(names, pool.map(
-                lambda n: run_probe(n, checkout, args.timeout), names)))
+            results = dict(zip(names, pool.map(job, names)))
 
     changed = 0
     for name, record in results.items():
