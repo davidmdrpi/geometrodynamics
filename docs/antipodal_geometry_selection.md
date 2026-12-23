@@ -152,7 +152,9 @@ confirmed by shooting.
 None of those match: 0 of 20, 0 of 37 and 0 of 19 in the three bands. That is a negative result for
 this channel in these bands. A detector that is not spherical is **open**. It could couple to
 grazing modes that enter the neck and still match. Neck share alone does not fix that coupling, and
-no such detector has been derived or tested.
+no such detector had been derived or tested when this was written. The
+[gauge holonomy](holonomy_detector.md) has since been tried at k = 20: grazing waves return in phase,
+but the charged background it needs radiates.
 
 These counts replace an earlier version of this section. It compared different populations and
 concluded wrongly that matching modes avoid the throat.
