@@ -22,7 +22,8 @@ error of 0.66.
   contacts themselves add errors too.
 - **The energy is not balanced without an outside agent. This is the main physical obstacle left.** Whatever moves
   the charges puts in 28 times the detector's energy gain at N = 8. It takes out 16 times that gain at N = 16, and
-  1.7 times for the longer contact.
+  1.7 times for the longer contact. *Added later:* [charges that move by themselves](charge_clock.md) close this
+  balance.
 - **All seven predictions passed, but the registered verdict is "unresolved"**, because one gate failed. The
   gate's reference was too coarse; the frequencies it was meant to check are right.
 
@@ -192,14 +193,15 @@ Z = 1 + gφ. The charges drive them and not the packet, so their size depends on
 | Share moved with the source | 22.1% | 23.5% | 45.7% | |
 | Share moved without it | 17.0% | 19.7% | 29.2% | 41.2% |
 | gφ in the even waves | −0.37 to 0.52 | −0.17 to 0.17 | 0.00 to 0.09 | 0.00 to 0.09 |
-| Energy left in them, over the detector's gain, at g\|φ\| = 1 | 12 | 3.2 | 5 × 10⁻⁶ | 4 × 10⁻⁶ |
+| Energy left in them, over the detector's gain, for the largest packet | 140 | 72 | 0.03 | 0.02 |
 
 - **The transfer does not need the source.** It gets smaller, and gain and loss still agree to 0.02 points.
 - **Part of the drop is timing.** The even field changes the loop integral and with it the detector's frequency.
   Shifting w_d once more recovers most of the drop for the longer contact.
 - **The flux does not radiate, but it can shake the neutral field.** Short contacts leave even waves behind, and
-  their energy does not come back to the charges. After long contacts almost nothing is left, because the even field
-  just follows the charges. The last row is a lower limit, for the same reason as the loan below.
+  their energy does not come back to the charges. After long contacts little is left, because the even field just
+  follows the charges. The last row is a lower limit. It uses the largest packet that keeps the detector in tune, as
+  for the loan below, and was corrected with it.
 
 For a slow contact the even field agrees with a direct static solution to 0.3%.
 
@@ -223,19 +225,26 @@ back when they recombine.
 | Net external work W | +28.2 | −16.4 | −1.66 |
 | Frequency gap, −(mean ω − w_d)/w_d | −16.9 | −16.9 | −1.67 |
 | Peak loan U, times g²J | 8.9 × 10⁻⁴ | 2.1 × 10⁻⁴ | 8.3 × 10⁻⁵ |
-| Peak loan U at g\|φ\| = 1, the lower limit | 14 | 3.4 | 0.0096 |
-| Peak loan U at g\|φ\| = 0.1 | 1400 | 340 | 0.96 |
+| Largest g²J that keeps the detector in tune | 5.5 × 10⁻⁶ | 2.7 × 10⁻⁶ | 1.4 × 10⁻⁶ |
+| g\|φ\| there | 0.30 | 0.21 | 0.013 |
+| Peak loan U there, the lower limit | 160 | 76 | 61 |
 
 - **Better contacts cannot remove the net work.** Moving a unit of action from a wave at ω to an oscillator at w_d
   frees ω − w_d, and whatever switches the contact must take it. At N = 16 and for the longer contact that is nearly
   all of W. Reading longer waves makes it smaller. At N = 8 the square also heats the field, by 45 times the
   detector's gain.
 - **The loan depends on the coupling.** The schedule fixes only g times the charge, so U is known up to g²J, where J
-  is the packet's action. Z = 1 + gφ must stay positive during a contact, and that gives the lower limit. For the
-  quadratic Hamiltonian to hold, g|φ| must be well below 1, and the loan grows as 1/(gφ)².
+  is the packet's action. The detector's own flux limits J: it sources a static even field, which lowers the
+  detector's frequency by w_d²g²J/16b². When that shift exceeds the angle per unit time, the detector falls out of
+  step. A smaller packet needs a larger loan, as 1/J.
 - **What this means for free charges.** Suppose U is all the energy their motion has, and the same charges make every
-  contact. Then they keep roughly the prescribed motion only if W is small compared with U. At g|φ| = 0.1 it is 2% of U
-  at N = 8 and 5% at N = 16, but 1.7 times U for the longer contact. To bring that to 10%, g|φ| must be below 0.024.
+  contact. Then they keep roughly the prescribed motion only if W is small compared with U. For the largest packet
+  above, W is 17% of U at N = 8, 22% at N = 16 and 3% for the longer contact. Smaller packets do better.
+  [Charges that move by themselves](charge_clock.md) test this.
+
+*Corrected with [charge_clock.md](charge_clock.md).* The first version limited the packet only by g|φ| < 1. It gave
+14, 3.4 and 0.0096 as lower limits of the loan, and said that the longer contact would need g|φ| below 0.024. It had
+missed the shift by the detector's own flux, which is stricter.
 
 The gap is not special to this model. A single weak triple with ζ = 0 shows it alone: the agent takes 38 and 17 times
 the detector's gain at a = 0.08 and 0.12, close to (mean ω − 5/2)/(5/2). In the [first detector](antipodal_detector.md)
@@ -305,7 +314,7 @@ of charge ±1, which brings back the charged background of the last test.
 ## Next test
 
 - **Charges with their own equation of motion.** They would have to lend and take back U, and absorb the frequency
-  gap. Then the energy budget is closed inside the model.
+  gap. Then the energy budget is closed inside the model. *Added later:* [done](charge_clock.md).
 - **Longer contacts at held-out mouth angles.** The frequency shift should be calculated from the softening of Π by the
   field, not searched for. The registered question would be whether the error falls below 0.2.
 

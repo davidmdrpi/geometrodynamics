@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- [Charges that move by themselves](docs/charge_clock.md). Two clouds of charge
+  circle the handle by their own equation of motion and make the flux detector's
+  contacts. They move 98% of a small packet's action into the holonomy, and total
+  energy is conserved. All gates and P1, P2, P6 and P7 passed; P3, P4 and P5
+  failed. Exploratory: the failures come from the clouds' mass, which lets the
+  ringing detector push them out of step. The start must be even to about 10⁻⁴,
+  the exchange is reversible, and at the Kaluza–Klein coupling the clouds are
+  probably too heavy for a rigid neck. Corrected with this: the lower limits of
+  the energy loan in [flux_detector.md](docs/flux_detector.md).
+
 - [A neutral field and a flux that cannot radiate](docs/flux_detector.md). With
   `Z(φ)F²` the spherical Gauss law is solved exactly, so the electric background
   no longer radiates. P1–P7 passed, but gate G1 compared with too coarse a

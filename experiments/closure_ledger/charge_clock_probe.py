@@ -31,9 +31,9 @@ FINER = {"half_step": {"dt": 0.0025}, "twice_the_shells": {"shells": 200}, "bise
 
 
 def simulate(a: float, size: float = 0.0, phase: float = 0.0, *, gamma=100.0, margin: float = 2.0,
-             refine: int = 1, length: float = 1.0, **options) -> dict:
+             refine: int = 1, length: float = 1.0, charge: float = 0.25, **options) -> dict:
     """One run over ``length`` times the calculated number of contacts."""
-    p = cc.plan(a, gamma=gamma, margin=margin, refine=refine)
+    p = cc.plan(a, gamma=gamma, margin=margin, refine=refine, charge=charge)
     run = cc.evolve(p, size * p["b"] ** 3, phase, round(length * p["contacts"]), **options)
     del run["system"]
     return run
@@ -87,9 +87,60 @@ def grid_shares(a: float, size: float, phase: float = 0.0, cells_per_b: int = 16
     return {"share": np.array(shares)}
 
 
+def uneven_start(a: float, gamma: float, *, margin: float = 2.0, late: float = 0.0, excess: float = 0.0) -> dict:
+    """No packet. The left-moving cloud starts ``late``, or has less charge and the other one more.
+
+    Returns the detector's action over b^3. Unequal clouds carry charge round the loop, so the detector
+    is measured by the whole flux in the neck and not by ``Pi`` alone.
+    """
+    p = cc.plan(a, gamma=gamma, margin=margin)
+    system = cc.ClosedSystem(p)
+    left, middle = system.way < 0, len(system.s) // 2
+    system.X[left] += late
+    factor = np.where(left, 1 - excess, 1 + excess)
+    system.charge, system.mass, system.P = factor * system.charge, factor * system.mass, factor * system.P
+    held = []
+    for _ in range(round(p["contacts"])):
+        system.round_trip()
+        flux = system.Pi + system.cloud_flux()[0][middle - 1:middle + 1].mean()
+        held.append((p["loop"] * flux ** 2 + system.spring * system.theta ** 2) / 2 / p["frequency"] / p["b"] ** 3)
+    return {"held": np.array(held)}
+
+
+class WithoutTheSquare(cc.ClosedSystem):
+    """``exp(-phi)`` replaced by ``1 - phi``, which removes the term ``Phi^2 phi^2``."""
+
+    def kick(self, h: float):
+        flux, shell, node, profile = self.cloud_flux()
+        total = self.Pi + flux + self.still
+        emf, force = total * (1 - self.field()) * self.density, total ** 2 * self.density / 2
+        half = len(force) // 2
+        for (_, shape, _, momentum, _), sign in zip(self.waves, (-1, 1)):
+            momentum += h * (shape.T @ (force[half:] + sign * force[:half][::-1]))
+        self.theta += h * (np.sum(emf) - self.p["loop"] * self.Pi)
+        self.P += h * self.charge * np.bincount(shell, emf[node % len(self.s)] * profile, len(self.P))
+
+
+def light_like_transfer(a: float, phase: float, square: bool) -> dict:
+    p = cc.plan(a, gamma=None)
+    system = (cc.ClosedSystem if square else WithoutTheSquare)(p, SMALL * p["b"] ** 3, phase)
+    share = []
+    for _ in range(round(p["contacts"])):
+        system.round_trip()
+        share.append(system.detector_energy() / p["frequency"] / SMALL / p["b"] ** 3)
+    return {"share": np.array(share)}
+
+
 def call(job):
     function, arguments, options = job
-    return {"simulate": simulate, "grid": grid_shares}[function](*arguments, **options)
+    return {"simulate": simulate, "grid": grid_shares, "uneven": uneven_start,
+            "light_like": light_like_transfer}[function](*arguments, **options)
+
+
+def run_all(work: dict, order=None) -> dict:
+    order = list(work) if order is None else order
+    with ProcessPoolExecutor(os.cpu_count()) as pool:
+        return dict(zip(order, pool.map(call, [work[k] for k in order])))
 
 
 def jobs(angles, grid_angle: float) -> dict:
@@ -117,8 +168,7 @@ def jobs(angles, grid_angle: float) -> dict:
 def run_probe(angles=ANGLES, grid_angle: float = 0.12) -> dict:
     work = jobs(angles, grid_angle)
     order = sorted(work, key=lambda k: (k != "grid", work[k][1][0]))     # longest first
-    with ProcessPoolExecutor(os.cpu_count()) as pool:
-        done = dict(zip(order, pool.map(call, [work[k] for k in order])))
+    done = run_all(work, order)
     plans = {a: cc.plan(a) for a in angles}
 
     def mean(*key):
@@ -213,8 +263,108 @@ def run_probe(angles=ANGLES, grid_angle: float = 0.12) -> dict:
             "tests": checks, "failed_predictions": failed, "verdict_class": verdict}
 
 
+def energy_scales(a: float) -> dict:
+    """What the clouds hold and lend, for J = b^3 moved completely, and a rough estimate of their gravity.
+
+    In five dimensions a mass E has the gravitational radius ``r^2 = 8 G E / (3 pi)``. Energies of the
+    model are in units of ``2 pi^2 / g^2``, with g the coupling to a canonical 5D field. The estimate
+    counts only what is inside ``|s| < b`` while the clouds meet. Kaluza-Klein reduction from six
+    dimensions gives ``g^2 = (8/3) 16 pi G``.
+    """
+    p = cc.plan(a)
+    gain, density = p["frequency"] * p["b"] ** 3, p["w"] / p["rho"] ** 3
+    electric = [float(np.sum(density * cc.passing_flux(p, p["s"], t) ** 2)) for t in (0.0, p["L"])]
+    clouds = 2 * p["q"] * p["energy_per_charge"]
+    inside = clouds * math.erf(p["b"] / math.sqrt(2) / p["width"])
+    radius = 8 / (3 * math.pi) * 2 * math.pi ** 2 * inside / p["b"] ** 2                    # times G / g^2
+    return {"clouds_over_gain": clouds / gain, "peak_loan_over_gain": (electric[0] - electric[1]) / gain,
+            "gravitational_radius_squared_over_b_squared": {
+                "times_g2_over_G": radius, "kaluza_klein": radius / (8 / 3 * 16 * math.pi)}}
+
+
+def earlier_runs() -> list:
+    """The packet size at which the flux detector's own flux puts it out of tune, and the loan there.
+
+    The limit is a shift ``w^2 g^2 J / (16 b^2)`` equal to the angle per unit time. ``flux_detector`` had
+    limited the packet only by ``g |phi| < 1``.
+    """
+    archive = json.loads((HERE / "runs" / "20261223T084636Z_flux_detector_probe" / "probe.json").read_text())
+    b, rows = handle_geometry(0.12)[0], []
+    for name, triples, w in (("registered_N8", 8, 2.5), ("registered_N16", 16, 2.5), ("longer_contact", 32, 2.5072)):
+        old = archive["after_registration"]["energy_a_0.12"][name]
+        limit = math.pi / 4 / (3 * math.pi * triples) / -cc.frequency_shift(b, w, 1.0)
+        loan = old["peak_loan_over_gain_times_g2J"] / limit
+        rows.append({"run": name, "largest_g2J": limit, "g_phi_there": old["packet_amplitude_over_sqrt_J"] * math.sqrt(limit),
+                     "loan_over_gain_there": loan, "work_over_loan_there": abs(old["external_work_over_gain"]) / loan})
+    return rows
+
+
+def after_registration() -> dict:
+    """Exploratory. Why P3, P4 and P5 failed, how even the start must be, and the energy scales."""
+    fine, coarse, work = min(ANGLES), max(ANGLES), {}
+    for a in ANGLES:
+        work["half_power", a] = ("simulate", (a,), {"margin": 0.5, "gamma": 1000.0})
+        work["runaway", a] = ("uneven", (a, 5.0), {"margin": 20.0, "late": 2e-7})
+    for phase in PHASES:
+        for size in (REFERENCE, 3.0):
+            work["packet", size, phase] = ("simulate", (fine, size, phase), {"gamma": 1000.0})
+        for charge in (0.5, 1.0):
+            work["charge", charge, phase] = ("simulate", (coarse, SMALL, phase), {"charge": charge, "length": 1.2})
+        for square in (True, False):
+            work["square", square, phase] = ("light_like", (coarse, phase, square), {})
+    for a in (fine, coarse):
+        for gamma in (100.0, 1000.0):
+            work["late", a, gamma] = ("uneven", (a, gamma), {"late": 1e-5})
+            work["excess", a, gamma] = ("uneven", (a, gamma), {"excess": 1e-4})
+    done = run_all(work, sorted(work, key=lambda k: work[k][1][0]))                       # longest first
+    plans = {a: cc.plan(a, gamma=1000.0) for a in ANGLES}
+
+    def mean(*key):
+        return np.mean([done[(*key, phase)]["share"] for phase in PHASES], axis=0)
+
+    def rate(held):
+        """Growth of the amplitude per contact, over the contacts between 1e-5 and 0.1 of b^(3/2)."""
+        n = np.flatnonzero((held > 1e-10) & (held < 1e-2) & (np.arange(len(held)) > len(held) // 4))
+        return float(np.polyfit(n, np.log(held[n]) / 2, 1)[0])
+
+    def half_way(share):
+        """Contacts to half the action, interpolated."""
+        i = int(np.argmax(share > 0.5))
+        return i + (0.5 - share[i - 1]) / (share[i] - share[i - 1])
+    lighter = {}
+    for size in (REFERENCE, 3.0):
+        seen, p = mean("packet", size), plans[fine]
+        lighter[str(size)] = {"best_share": float(seen.max()), "at_contact": int(seen.argmax()) + 1,
+                              "calculated": float(cc.calculated_shares(p, size * p["b"] ** 3, len(seen)).max())}
+    p = plans[coarse]
+    known = half_way(cc.calculated_shares(p, SMALL * p["b"] ** 3, round(p["contacts"])))
+    larger = {}
+    for x in (0.5, 1.0):
+        seen = mean("charge", x)
+        larger[str(x)] = {"calculated_contacts": cc.plan(coarse, charge=x)["contacts"],
+                          "best_share": float(seen.max()), "at_contact": int(seen.argmax()) + 1}
+    return {
+        "growth_per_contact": {str(a): {
+            **{f"calculated_gamma_{gamma:g}": cc.growth(cc.plan(a, gamma=gamma, margin=margin))
+               for gamma, margin in ((5.0, 20.0), (100.0, 2.0), (1000.0, 2.0))},
+            "simulated_gamma_5": rate(done["runaway", a]["held"])} for a in ANGLES},
+        "gamma_1000_packets_a_%g" % fine: lighter,
+        "gamma_1000_half_power": {str(a): {"stops_at": done["half_power", a]["stopped"],
+                                           "predicted": plans[a]["contacts"] / 2} for a in ANGLES},
+        "contacts_to_half_the_action_a_%g" % coarse: {
+            "calculated": known, "simulated": half_way(mean("square", True)),
+            "simulated_without_the_square": half_way(mean("square", False))},
+        "uneven_start_that_gives_the_detector_0.01_b3": {f"{kind}_a_{a:g}_gamma_{gamma:g}": float(
+            work[kind, a, gamma][2][kind] * math.sqrt(0.01 / done[kind, a, gamma]["held"].max()))
+            for kind in ("late", "excess") for a in (fine, coarse) for gamma in (100.0, 1000.0)},
+        "larger_charge_over_b_a_%g" % coarse: larger,
+        "energy_scales": {str(a): energy_scales(a) for a in ANGLES},
+        "flux_detector_runs_revisited": earlier_runs()}
+
+
 def main() -> int:
     result = run_probe()
+    result["after_registration"] = after_registration()
     folder = HERE / "runs" / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_charge_clock_probe")
     folder.mkdir(parents=True)
     (folder / "probe.json").write_text(json.dumps(result, indent=1) + "\n")

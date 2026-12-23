@@ -3,7 +3,9 @@
 Simulations here use mouth angles of 0.2 and more. The registered ones are 0.08, 0.10 and 0.12.
 """
 
+import json
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -11,6 +13,8 @@ import pytest
 from experiments.closure_ledger import charge_clock_probe as probe
 from geometrodynamics.waves import charge_clock as cc
 from geometrodynamics.waves import flux_detector as fd
+
+RUNS = Path(probe.__file__).parent / "runs"
 
 
 @pytest.fixture(scope="module")
@@ -189,3 +193,68 @@ def test_controls_fail_for_the_calculated_reasons(wide):
     late = cc.plan(0.25, gamma=5.0, margin=20.0)
     assert late["period"] > math.pi + 0.04
     assert cc.evolve(late, J)["share"].max() < 0.5
+
+
+def test_a_shift_of_the_clouds_grows_as_calculated():
+    """The detector's ringing pushes one cloud ahead and the other back. Contact by contact, no packet."""
+    p, late = cc.plan(0.2, gamma=5.0, margin=20.0), 1e-6
+    move, amplitude = cc.shift_map(p), []
+    state = np.r_[np.full(160, late), np.zeros(162)]
+    for _ in range(round(p["contacts"])):
+        state = move @ state
+        amplitude.append(math.sqrt((p["loop"] * state[-2] ** 2 + p["frequency"] ** 2 / p["loop"] * state[-1] ** 2) / 2))
+    held = probe.uneven_start(0.2, 5.0, margin=20.0, late=late)["held"]
+    seen = np.sqrt(held * p["frequency"] * p["b"] ** 3)
+    # Later the clouds' own field has changed their energies, which the linear map leaves out.
+    assert np.array(amplitude[:18]) == pytest.approx(seen[:18], abs=0.05 * seen.max())
+    assert amplitude[-1] == pytest.approx(seen[-1], rel=0.1)
+    assert np.prod(np.abs(np.linalg.eigvals(move))) == pytest.approx(1)
+    assert cc.growth(p) > 5 * cc.growth(cc.plan(0.2)) > 0
+    assert cc.growth(cc.plan(0.2, gamma=None)) == pytest.approx(0, abs=1e-6)
+
+
+def test_unequal_clouds_carry_charge_round_the_loop_without_filling_the_detector():
+    held = probe.uneven_start(0.3, None, excess=1e-3)["held"]
+    assert 0 < held[len(held) // 2:].max() < 2 * held[:len(held) // 2].max()
+
+
+def test_only_the_square_of_the_coupling_delays_the_transfer():
+    p = cc.plan(0.3, gamma=None)
+    known = cc.calculated_shares(p, probe.SMALL * p["b"] ** 3, 9)[-1]
+    full, linear = (np.mean([probe.light_like_transfer(0.3, phase, square)["share"][8] for phase in probe.PHASES])
+                    for square in (True, False))
+    assert linear == pytest.approx(known, abs=0.002)
+    assert full < known - 0.015
+
+
+def test_archived_runs_agree_and_keep_the_failed_predictions():
+    first, second = (json.loads(path.read_text()) for path in sorted(RUNS.glob("*_charge_clock_probe/probe.json")))
+    assert "after_registration" not in first
+    for run in (first, second):
+        passed = {t["name"].split("_")[0]: t["pass"] for t in run["tests"]}
+        assert len(passed) == 11 and [name for name, ok in passed.items() if not ok] == ["P3", "P4", "P5"]
+        assert run["verdict_class"] == "REGISTERED_PREDICTION_FAILED"
+    for a, row in first["by_mouth_angle"].items():
+        again, p = second["by_mouth_angle"][a], cc.plan(float(a))
+        assert again["share_by_contact"] == pytest.approx(row["share_by_contact"], rel=1e-6)
+        known = cc.calculated_shares(p, probe.SMALL * p["b"] ** 3, round(p["contacts"]))[-1]
+        assert row["calculated_share_there"] == pytest.approx(known, abs=1e-6)
+        assert row["share_at_calculated_contact"] > 0.977
+        assert abs(row["budget"]["total_over_gain"]) < 1e-3
+
+
+def test_lighter_clouds_follow_the_calculation_in_the_archive():
+    path = sorted(RUNS.glob("*_charge_clock_probe/probe.json"))[-1]
+    extra = json.loads(path.read_text())["after_registration"]
+    for row in extra["gamma_1000_packets_a_0.08"].values():
+        assert row["best_share"] == pytest.approx(row["calculated"], abs=0.003)
+    for row in extra["gamma_1000_half_power"].values():
+        assert row["stops_at"] == pytest.approx(row["predicted"], abs=1)
+    for a, row in extra["growth_per_contact"].items():
+        assert row["calculated_gamma_5"] == pytest.approx(cc.growth(cc.plan(float(a), gamma=5.0, margin=20.0)), rel=1e-6)
+        assert 1 < row["simulated_gamma_5"] / row["calculated_gamma_5"] < 1.15
+        assert row["calculated_gamma_1000"] < 0.003
+    for row in extra["energy_scales"].values():
+        assert 4 < row["gravitational_radius_squared_over_b_squared"]["kaluza_klein"] < 6
+    loans = [row["loan_over_gain_there"] for row in extra["flux_detector_runs_revisited"]]
+    assert loans == pytest.approx([162, 76, 61], abs=1)

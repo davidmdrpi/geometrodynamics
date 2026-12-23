@@ -115,6 +115,41 @@ def plan(a: float, *, charge: float = 0.25, width: float = 0.25, gamma: Optional
     return p
 
 
+def shift_map(p: Dict, places: int = 160) -> np.ndarray:
+    """Linear map, over one round trip, of a shift of the clouds along s. Added after the registered run.
+
+    The state is the shift ``u`` and the energy gain per charge at each place of the clouds, then ``Pi``
+    and ``theta``. Shifted clouds no longer cancel in the neck. Their flux ``-n u`` drives the detector,
+    and the detector's flux changes the charges' energies in later passages. With mass, energy changes
+    the arrival time, which closes the loop. The neck is a point with the softening of ``plan``, and the
+    energies of the unshifted clouds stay fixed.
+    """
+    y = np.linspace(-4, 4, places) * p["width"]
+    n = p["q"] * np.exp(-(y / p["width"]) ** 2 / 2) / math.sqrt(2 * math.pi) / p["width"]
+    slip = 0.0 if p["gamma"] is None else 2 * p["period"] / p["energy_per_charge"] / p["gamma"] ** 2
+    loop, w, dy = p["loop"], p["frequency"], y[1] - y[0]
+    soft = loop / (1 + SOFTENING * (2 * n / p["b"]) ** 2)
+    M = np.eye(2 * places + 2)
+    Pi, theta = 2 * places, 2 * places + 1
+
+    def turn(time):
+        cos, sin = math.cos(w * time), math.sin(w * time)
+        M[[Pi, theta]] = np.array([[cos, -w / loop * sin], [loop / w * sin, cos]]) @ M[[Pi, theta]]
+    turn(p["period"] / 2 + y[0])
+    for i in range(places):
+        flux = -n[i] * M[i]
+        M[places + i] += soft[i] * (M[Pi] + flux)
+        M[theta] += dy * (soft[i] * (M[Pi] + flux) - loop * M[Pi])
+        turn(dy if i < places - 1 else p["period"] / 2 - y[-1])
+    M[:places] += slip * M[places:2 * places]
+    return M
+
+
+def growth(p: Dict) -> float:
+    """Rate per round trip at which the fastest shift of the clouds grows. Zero for light-like charges."""
+    return math.log(np.max(np.abs(np.linalg.eigvals(shift_map(p)))))
+
+
 def frequency_shift(b: float, frequency: float, action: float) -> float:
     """Shift of the detector's frequency by its own flux, ``-w^2 J / (16 b^2)``, for ``b << 1``.
 
