@@ -6,8 +6,9 @@
   and velocity mixing from the conformal scalar in a fixed-mouth family.
   The scalar alone leaves negative radius inertia. R1–R3 passed. The separate
   Gaussian pulse prediction R4 failed for the shorter flux contact. After
-  review: with Einstein's equations imposed the central radius has no inertia
-  of its own, and a mode at 5/2 needs a support within 0.0011 of neutral.
+  review: Einstein's radial equation at the neck centre contains no free
+  inertia. With unit central lapse a mode at 5/2 needs a support response
+  within 0.0011 of neutral. The support itself is not derived.
 
 - [Which spaces allow the antipodal rule](docs/antipodal_geometry_selection.md).
   A proof note. A closed space that satisfies the rule exactly has finite

@@ -13,11 +13,13 @@ R1, R2 and R3 passed at both angles. **R4 failed** for the shorter flux pulse.
 All numerical gates passed. The physical support and gravitational action
 remain unspecified.
 
-**After review.** The throat radius itself moves at about 1.25/b, far above 5/2.
-[With Einstein's equations imposed](#after-review--einsteins-equations-imposed)
-the central radius has no inertia of its own, so the negative sign found here is
-not a physical obstacle. The support decides everything. A slow mode at 5/2
-requires it to be tuned to within 0.0003 to 0.0011 of neutral.
+**After review.** [Einstein's radial equation](#after-review--einsteins-equations-imposed)
+at the neck centre contains no free inertia, so the coefficient −L is a property of the
+prescribed metric family. This does not show that the reduced kinetic form of a complete
+throat is positive. How the support responds decides the central motion. With unit central
+lapse, a pole at 5/2 requires that response to be within 0.0003 to 0.0011 of neutral
+at the pole. In the diagnostic pencil the radius weight sits far above 5/2, at a place that
+depends on the trial inertia.
 
 ## Which motion is being varied?
 
@@ -134,7 +136,7 @@ The large inferred mass at 1/2 assumes no added stiffness. This frequency
 satisfies the same odd half-period phase rule as 5/2. The inverse calculation
 does not infer the true radius mass.
 
-### After review — where the radius actually moves
+### After review — where the radius weight sits
 
 The [review](https://github.com/davidmdrpi/geometrodynamics/pull/420#pullrequestreview-6467642118)
 asked for two controls. The first removes the radius. The second uses every mode
@@ -149,8 +151,9 @@ of the same diagnostic pencil with $I=2L$.
 
 - The mode near 5/2 is the free field mode. Its frequency says nothing about the
   throat, and the frequency half of R2 could hardly fail.
-- With this trial inertia the throat moves at about 1.25/b. This answers the
-  question left open in [#418](neck_launch.md#next-test).
+- The median is a property of this pencil and not a throat frequency. At I = 10L it
+  falls to 0.398/b and 0.435/b, while the lowest modes stay at 2.499899 and 2.499664.
+  The question left open in [#418](neck_launch.md#next-test) needs a physical support.
 - R3 repeats the stiffness result. The required inertia is $(C-P)/(\lambda L)$ to
   about one part in 10⁵, so passing a threshold of 100 was nearly certain.
 - The stiffness depends on the sources. Here they are fixed and linear. If the
@@ -207,13 +210,15 @@ $$
 \ddot B=-\frac{1+\dot B^2}{B}-\frac{8\pi G_5}{3}\,p_s\,B .
 $$
 
-Nothing is assumed about the matter. No inertia appears that could be chosen or could
-have the wrong sign. In spherical symmetry gravity has no radial wave of its own
-(Birkhoff), so the radius is not an independent oscillator. The coefficient −L above
-belongs to a calculation in which the metric family was prescribed.
+Nothing is assumed about the matter, and no inertia appears that could be chosen. In
+spherical symmetry gravity has no radial wave of its own (Birkhoff), so the radius is not
+an independent oscillator. The coefficient −L above belongs to a calculation in which the
+metric family was prescribed. A local equation cannot establish that the kinetic form
+left after solving the constraints is positive. That depends on the support.
 
 **The support decides stability.** A static neck needs $8\pi G_5p_s=-3/b^2$. Let the total
-tension at the centre respond as $|p_s|\propto B^{-n}$ for small slow changes. Then
+tension at the centre respond instantaneously as $|p_s|\propto B^{-n}$ for small changes.
+Then, in proper time at the centre,
 
 $$
 \ddot q=-\frac{n-2}{b^2}\,q,\qquad \Omega^2=\frac{n-2}{b^2} .
@@ -225,8 +230,18 @@ $$
 | Neutral: tension always balances the new radius | 2 | static at every radius |
 | Tension set by a conserved radial flux | 6 | oscillates at $2/b$ |
 
-**A slow throat is a nearly neutral throat.** A central mode at 5/2 needs
-$n-2=(5b/2)^2$, which is **0.00032** at a = 0.085 and **0.00108** at a = 0.115. An ordinary
+**A slow throat is a nearly neutral throat.** The detector's 5/2 is measured on the clock of
+the global return schedule. For a static central lapse $N_0$ a frequency $\omega_t$ on that
+clock is $\Omega=\omega_t/N_0$ at the centre, so
+
+$$
+n-2=\left(\frac{b\,\omega_t}{N_0}\right)^2 .
+$$
+
+At $\omega_t=5/2$ and the registered $N_0=1$ this is **0.00032** at a = 0.085 and
+**0.00108** at a = 0.115. A support with another lapse also has its own optical return time,
+which changes the target. If the response depends on frequency, this condition fixes it at
+the pole and not necessarily in the static limit. For $N_0$ of order one, an ordinary
 departure from neutrality gives a frequency or growth rate of order 1/b. Matching the
 detector therefore needs a reason for the support to be neutral, such as a symmetry
 under changes of scale. We have not found one.
@@ -248,9 +263,14 @@ $$
 $$
 
 The kernel is positive for $|s|<1.509\,b$ and negative beyond. The sign is thus a property
-of the motion chosen and not of the throat. The constrained motion also changes the slope
-at the mouth, which needs a surface layer there. Neither row is a physical mass, because
-the Hamiltonian constraint has not been solved.
+of the motion chosen and not of the throat. Neither row is a physical mass, because the
+Hamiltonian constraint has not been solved.
+
+The rows also differ at the mouth. With $N=\Lambda=1$ on the reference slice the proper slope
+$J=\rho'/\Lambda$ changes at the rate $\dot J=w'-\alpha\rho'$. The momentum constraint is the
+statement $\dot J=0$, so the constrained motion preserves the slope to first order and needs
+no added angular surface layer there. The prescribed motion has
+$\dot J(S)=-b/(S\sin a)$ and does change it. Other junction conditions remain to be checked.
 
 **What stays open.** The equation holds at the centre only. The response $n$ is a
 summary of a field problem along the whole neck, and it can depend on frequency. A static
@@ -263,9 +283,12 @@ support that does supply it is itself free of ghosts is the remaining obstacle. 
 
 The centered second difference caught a missing factor of $R$ in the initial
 implementation of the shell Hessian. Correcting the derivative to $R^3/S^3$
-left the registered protocol unchanged. The run made before that fix was not archived.
-Recomputing with $R^2/S^3$ in the shell term gives $C/P$ = −6.05 and −3.89, which fails G1
-and R1 and makes the stiffness indefinite. Final relative errors in $C$ were below
+left the registered protocol unchanged. The first attempt was not archived. Its author
+[reports](https://github.com/davidmdrpi/geometrodynamics/pull/420#pullrequestreview-6472765342)
+that it stopped on an indefinite stiffness matrix before the eigensolve. A diagnostic then
+showed $C/P$ = −6.05 and −3.89, so R1 was seen to fail under a failed gate. No R2 or R3
+outcome existed before the correction. Recomputing with $R^2/S^3$ in the shell term gives the
+same two ratios. Final relative errors in $C$ were below
 $7\times10^{-7}$ and in $P$ below $10^{-11}$. Bisection changed the first
 frequency by less than $10^{-9}$ relative. Both target poles were within
 $10^{-10}$ of 1/2. Pulse symplectic defects were below $6\times10^{-13}$.
@@ -273,8 +296,8 @@ Doubling time resolution changed $X$ and $E$ by less than 1.1%.
 
 The next test is to compute the response $n$ for a specific support action that
 holds the neck open, including its frequency dependence and its own kinetic sign.
-A result near 2 would make a slow throat possible. Any other value of order one puts
-the throat at 1/b or makes it unstable. Check the pole residue as well as its
+A response near 2 at the pole would make a slow throat possible, once the lapse and the
+optical return time of that support are included. Check the pole residue as well as its
 frequency before using it as a detector.
 
 ~~~sh

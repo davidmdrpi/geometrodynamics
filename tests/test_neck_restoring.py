@@ -137,6 +137,39 @@ def test_slow_mode_needs_an_almost_neutral_support():
         response = action.required_response(b, 2.5)
         assert response - 2 == pytest.approx(excess, rel=1e-4)
         assert action.center_frequency_squared(b, response) == pytest.approx(6.25, rel=1e-8)
+        # On the global clock a central lapse of one half doubles the proper frequency.
+        slow = action.required_response(b, 2.5, lapse=0.5)
+        assert slow - 2 == pytest.approx(4 * excess, rel=1e-4)
+        assert 0.25 * action.center_frequency_squared(b, slow) == pytest.approx(6.25, rel=1e-8)
+
+
+@pytest.mark.parametrize("a", [0.085, 0.115, 0.4])
+def test_constrained_motion_preserves_the_mouth_slope(a):
+    """Differentiate the areal velocity numerically, independently of the helper."""
+    b, length = action.handle_geometry(a)
+    step = 1e-5 * length
+
+    def w(s):
+        return b * (1 - (s / length) ** 2) / math.hypot(s, b)
+
+    slope = (w(length + step) - w(length - step)) / (2 * step)
+    rho_slope = length / math.hypot(length, b)
+    strain = {True: slope / rho_slope, False: -b / length ** 2}
+    for constrained, alpha in strain.items():
+        rate = slope - alpha * rho_slope
+        assert action.mouth_slope_rate(a, constrained) == pytest.approx(rate, abs=1e-6 * b / length ** 2)
+    assert abs(action.mouth_slope_rate(a, True)) < 1e-12
+    assert action.mouth_slope_rate(a, False) == pytest.approx(-b / (length * math.sin(a)))
+    # Direct limit of the strain used in the kinetic integral.
+    assert strain[True] == pytest.approx(-2 * b / length ** 2, rel=1e-6)
+
+
+def test_radius_median_depends_on_the_trial_inertia():
+    for a, median in ((0.085, 0.398), (0.115, 0.435)):
+        w, p, _ = action.radius_spectrum(a, extra_over_loss=10)
+        b = action.handle_geometry(a)[0]
+        assert w[np.searchsorted(np.cumsum(p), 0.5)] * b == pytest.approx(median, abs=1e-3)
+        assert w[0] == pytest.approx(2.4999, abs=3e-4)
 
 
 def test_momentum_constraint_reverses_the_einstein_kinetic_sign():

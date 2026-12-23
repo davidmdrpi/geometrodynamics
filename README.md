@@ -179,9 +179,10 @@ pulse explains much of the correction. The [breathing action](docs/neck_restorin
 gives positive relaxed stiffness but leaves a negative radius inertia in the
 scalar sector alone. After adding a diagnostic inertia the mode near 5/2
 carries a radius fraction below 10⁻⁶ at both tested angles. With Einstein's
-equations imposed the central radius has no inertia of its own. Its motion is
-set by how the supporting tension responds to the radius, and a slow mode needs
-that response to be almost exactly neutral. The supporting matter remains open.
+equations imposed no free inertia appears at the neck centre. The motion there is
+set by how the supporting tension responds to the radius. With unit central
+lapse, a mode at 5/2 needs that response to be almost exactly neutral. The
+supporting matter and the sign of its kinetic form remain open.
 
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 

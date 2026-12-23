@@ -175,17 +175,37 @@ def neck_acceleration(radius, speed, pressure):
 
 
 def center_frequency_squared(b, response):
-    """Linear frequency squared of a static neck whose tension varies as B^-response."""
+    """Proper-time frequency squared of a static neck with tension B^-response.
+
+    The response is taken as instantaneous.
+    """
     if not b > 0:
         raise ValueError("neck radius must be positive")
     return (response - 2) / b ** 2
 
 
-def required_response(b, frequency):
-    """Exponent the total radial tension must follow for a given centre frequency."""
-    if not b > 0:
-        raise ValueError("neck radius must be positive")
-    return 2 + (frequency * b) ** 2
+def required_response(b, frequency, lapse=1.0):
+    """Exponent the total radial tension must follow at a given pole.
+
+    ``frequency`` is measured on the global clock and ``lapse`` is the static
+    lapse at the centre, so the proper-time frequency there is their ratio.
+    """
+    if not b > 0 or not lapse > 0:
+        raise ValueError("neck radius and lapse must be positive")
+    return 2 + (frequency * b / lapse) ** 2
+
+
+def mouth_slope_rate(a, constrained):
+    """Rate of the proper slope rho'/Lambda at the mouth per unit dq/dt.
+
+    This is w' - alpha rho' for the motions of ``einstein_kinetic``. Zero means
+    that the angular extrinsic curvature of the mouth is kept to first order.
+    """
+    b, length = handle_geometry(a)
+    radius = math.hypot(length, b)
+    velocity_slope = -2 * b / (length * radius)
+    alpha = (-2 if constrained else -1) * b / length ** 2
+    return velocity_slope - alpha * length / radius
 
 
 def einstein_kinetic(a, constrained):
