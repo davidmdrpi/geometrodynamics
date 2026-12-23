@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Gauss–Bonnet and the breathing neck](docs/egb_neck_breathing.md). A
+  derivation. The coupling rescales the neck's inertia and changes neither the
+  static tension nor the neutral response. Two gravitational shear waves limit
+  it to a quarter of b² in size on the matched neck, so a stable neck there
+  moves at a rate of order 1/b unless its support is nearly neutral.
+
 - [Breathing neck action](docs/neck_restoring.md). Derived the static Hessian
   and velocity mixing from the conformal scalar in a fixed-mouth family.
   The scalar alone leaves negative radius inertia. R1–R3 passed. The separate
