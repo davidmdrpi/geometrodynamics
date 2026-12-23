@@ -2,6 +2,7 @@
 """Can a neutral field and a flux that cannot radiate make the holonomy a detector?
 
 Protocol: docs/flux_detector_prereg.md (P1-P7, gates G1-G3).
+Results: docs/flux_detector.md.  The section "after_registration" is exploratory.
 
     python -m experiments.closure_ledger.flux_detector_probe
 """
@@ -26,6 +27,9 @@ HERE = Path(__file__).resolve().parent
 ANGLES = (0.08, 0.1, 0.12)
 WEAK = 1e-3
 TRIPLES = tuple(2 ** n for n in range(10))
+# Found by a local search over the detector frequency and the spacing: tau / b, N, w_d, spacing / pi.
+RETUNED = ((2, 16, 2.5147, 1.00041), (4, 32, 2.5052, 1.00007), (8, 32, 2.5036, 0.99992),
+           (16, 32, 2.5072, 1.00003))
 
 
 def build(a: float, kind: str, *, cutoff: float = 4.0, refine: int = 1, steps: int = 20):
@@ -61,9 +65,10 @@ def coherence_mismatch(built, triples: int) -> float:
     return float(np.linalg.norm(off) / np.linalg.norm(A))
 
 
-def score(built, *, angle: float, zeta: float = 1.0, triples: int = 1) -> dict:
+def score(built, *, angle: float, zeta: float = 1.0, triples: int = 1,
+          spacing: float = math.pi) -> dict:
     one, frequency = built
-    S, v = fd.flux_contacts(one, frequency, zeta=zeta, angle=angle / triples)
+    S, v = fd.flux_contacts(one, frequency, zeta=zeta, angle=angle / triples, spacing=spacing)
     S = np.linalg.matrix_power(S, triples)
     size, ratio, overlap = mode_response(S, v)
     error, balance = nl.score(S, v, angle)
@@ -155,8 +160,51 @@ def run_probe() -> dict:
             "tests": checks, "failed_predictions": failed, "verdict_class": verdict}
 
 
+def after_registration() -> dict:
+    """Exploratory: what limits the transfer.  Nothing here changes the verdict."""
+    full, a = math.pi / 4, 0.12
+    b = handle_geometry(a)[0]
+
+    reference = 0.0
+    for angle in ANGLES:
+        limit = 0.5 / handle_geometry(angle)[0]
+        known = [w for w, p in handle_spectrum(angle, 0, omega_max=limit, refine=2) if p < 0]
+        omega = fd.spherical_modes(angle, -1, 8 * limit)["omega"][:len(known)]
+        reference = max(reference, float(np.max(np.abs(omega / known - 1))))
+
+    weak = {}
+    for angle in (0.08, 0.12):
+        odd = build(angle, "odd")
+        weak[str(angle)] = {str(zeta): score(odd, angle=WEAK, zeta=zeta) for zeta in (1.0, 0.5, 0.0)}
+
+    odd = build(a, "odd", steps=40)
+    ideal = (dict(odd[0], omega=2.5 + 2.0 * np.arange(len(odd[0]["omega"]))), 2.5)
+    curves = {"perfect_returns": {str(n): score(ideal, angle=full, triples=n) for n in TRIPLES},
+              "no_square": {str(n): score(odd, angle=full, zeta=0.0, triples=n) for n in TRIPLES}}
+
+    modes = fd.spherical_modes(a, -1, 4 / b)
+
+    def longer(x):                                    # same shells and largest separation 2b
+        return fd.contact(a, modes, x * b, steps=max(40, 10 * x), distance=2 / x)
+    slow = {}
+    for x, counts in ((2, (4, 8, 16)), (4, (16, 32, 64)), (8, (16, 32, 64)), (16, (32, 64, 128))):
+        one = longer(x)
+        v = fd.contact_vector(one, 2.5)[0]
+        slow[str(x)] = {"mean_frequency": float(v ** 2 @ one["omega"]),
+                        "modes_read": float(1 / np.sum(v ** 4)),
+                        "runs": {str(n): {**score((one, 2.5), angle=full, triples=n),
+                                          "dephasing_alone": fd.dephasing_error(one, 2.5, full, n)}
+                                 for n in counts}}
+    retuned = [{"duration_over_b": x, "triples": n, "frequency": w, "spacing_over_pi": spacing,
+                **score((longer(x), w), angle=full, triples=n, spacing=spacing * math.pi)}
+               for x, n, w, spacing in RETUNED]
+    return {"G1_against_bisected_reference": reference, "weak_by_zeta": weak,
+            "curves_a_0.12": curves, "longer_contacts_a_0.12": slow, "retuned_a_0.12": retuned}
+
+
 def main() -> int:
     summary = run_probe()
+    summary["after_registration"] = after_registration()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = HERE / "runs" / f"{stamp}_flux_detector_probe"
     out.mkdir(parents=True, exist_ok=True)

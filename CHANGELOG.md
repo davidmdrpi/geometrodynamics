@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- [A neutral field and a flux that cannot radiate](docs/flux_detector.md). With
+  `Z(φ)F²` the spherical Gauss law is solved exactly, so the electric background
+  no longer radiates. P1–P7 passed, but gate G1 compared with too coarse a
+  reference and failed, so the registered verdict is unresolved. Weak contacts
+  read the right vector to 9–12%. A finite transfer has an error of at least
+  0.66 with the registered contacts, because the returning waves dephase.
+  Exploratory: longer contacts do better. Also derived: a 5-plet Higgs gives the
+  Alice direction a mass but leaves it without a coupling to neutral fields.
+
 - [Gauge holonomy as a throat detector](docs/holonomy_detector.md). The handle
   is rigid and the detector is the gauge field's loop integral. H1 and H3 failed,
   H2 and H4 met their thresholds, and the absolute symplectic gate failed, so the

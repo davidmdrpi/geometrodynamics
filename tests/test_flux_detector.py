@@ -1,14 +1,19 @@
 """Holonomy detector for a neutral field, with the spherical Gauss law solved."""
 
+import json
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
+from scipy.interpolate import CubicSpline
 
 from geometrodynamics.waves import antipodal_detector as det
 from geometrodynamics.waves import flux_detector as fd
 from geometrodynamics.waves import neck_launch as nl
 from geometrodynamics.waves.antipodal_complex_structure import handle_geometry, handle_spectrum
+
+RUNS = Path(__file__).resolve().parents[1] / "experiments" / "closure_ledger" / "runs"
 
 
 @pytest.mark.parametrize("reflection", [-1, 1])
@@ -181,3 +186,113 @@ def test_five_plet_higgs_gives_the_alice_direction_a_mass_and_a_charge():
     # The charge-1 part of the 5-plet is exactly what the gauge field absorbs.
     for eaten in moved[:2]:
         assert bracket(T[2], bracket(T[2], eaten)) == pytest.approx(-eaten)
+
+
+def evolve_on_a_grid(a, modes, one, angle, amplitudes, *, zeta=1.0, per_b=16):
+    """Detector amplitude after three contacts from phi(s, t), Pi and theta on a grid.
+
+    Uses the modes only for the initial field. The loop integral is the closed form.
+    """
+    b, S = handle_geometry(a)
+    length = S + math.pi / 2 - a
+    n = round(length * per_b / b)
+    h, s = length / n, np.linspace(0, length, n + 1)
+
+    def cubed(x):
+        return np.where(x < S, np.hypot(x, b), np.sin(np.minimum(a + np.maximum(x - S, 0), math.pi / 2))) ** 3
+    here, between = cubed(s), cubed((s[1:] + s[:-1]) / 2)
+    potential = np.where(s < S, 0.0, 2.25)
+    loop = (2 * S / (b * b * math.sin(a)) + math.cos(a) / math.sin(a) ** 2 - math.log(math.tan(a / 2)))
+    tau, frequency, omega = 2 * b, 2.5, modes["omega"]
+    norm = fd.contact_vector(one, frequency)[1]
+    start = amplitudes * np.exp(4j * omega * tau)                                  # at t = -4 tau
+    nodes, first = np.unique(np.r_[0, modes["s"], length], return_index=True)
+    basis = CubicSpline(nodes, np.vstack([0 * omega, modes["phi"], 0 * omega])[first])(s)
+    phi, velocity = basis @ (start.real / np.sqrt(omega)), basis @ (start.imag * np.sqrt(omega))
+    flux_round, theta, t = 0.0, 0.0, -4 * tau
+    steps = math.ceil(3 * math.pi / (0.9 * h))
+    dt = 3 * math.pi / steps
+
+    def force():
+        f = np.zeros_like(phi)
+        f[1:-1] = np.diff(between * np.diff(phi)) / h ** 2 / here[1:-1] - potential[1:-1] * phi[1:-1]
+        k, drive = round(t / math.pi), 0.0
+        since = t - k * math.pi
+        if 0 <= k < 3 and abs(since) <= 4 * tau * (1 + 1e-9):
+            strength = (math.sin(angle) if k == 1 else math.tan(angle / 2)) / norm * math.sqrt(loop / frequency)
+            flux = strength * fd.shell_flux(s, tau * math.exp(-since ** 2 / 2 / tau ** 2), b / 4, -1)
+            f += (flux_round * flux - zeta * flux ** 2 * phi) / here ** 2
+            drive = 2 * h * np.sum(flux * phi / here)
+        return f, loop * flux_round - drive
+    f, g = force()
+    for _ in range(steps):
+        velocity += dt / 2 * f
+        theta += dt / 2 * g
+        phi += dt * velocity
+        flux_round -= dt * frequency ** 2 / loop * theta
+        t += dt
+        f, g = force()
+        velocity += dt / 2 * f
+        theta += dt / 2 * g
+    scale = math.sqrt(loop / frequency)
+    return (flux_round * scale - 1j * theta / scale) * np.exp(-4j * frequency * tau)
+
+
+def test_grid_evolution_without_modes_gives_the_same_detector_amplitude():
+    a, angle = 0.12, math.pi / 32                              # one triple of the N = 8 schedule
+    b = handle_geometry(a)[0]
+    modes = fd.spherical_modes(a, -1, 4 / b)
+    one = fd.contact(a, modes, 2 * b)
+    S, v = fd.flux_contacts(one, 2.5, angle=angle)
+    m = len(v)
+    row = S[:, :m] @ v
+    assert evolve_on_a_grid(a, modes, one, angle, v + 0j) == pytest.approx(
+        row[m] + 1j * row[2 * m + 1], rel=0.01)
+
+
+def test_a_massive_flux_has_waves_above_the_constant_one():
+    """mu in omega^2 = m^2 + mu^2 for spherical flux of a massive field round the whole loop."""
+    from scipy.linalg import eigh
+    a, n = 0.1, 800
+    b, S = handle_geometry(a)
+    half = S + math.pi / 2 - a
+    s = b * np.sinh(np.linspace(-1, 1, n + 1) * math.asinh(half / b))
+    middle = (s[1:] + s[:-1]) / 2
+
+    def cubed(x):
+        x = np.abs(x)
+        return np.where(x < S, np.hypot(x, b), np.sin(np.minimum(a + np.maximum(x - S, 0), math.pi / 2))) ** 3
+    gaps = np.r_[np.diff(middle), middle[0] + 2 * half - middle[-1]]
+    link = 1 / (cubed(s[1:]) * gaps)
+    matrix = np.diag(link + np.roll(link, 1))
+    for i in range(n):
+        j = (i + 1) % n
+        matrix[i, j] -= link[i]
+        matrix[j, i] -= link[i]
+    # Phi_tt = rho^3 (Phi' / rho^3)': weight 1 / rho^3
+    values = eigh(matrix, np.diag(np.diff(s) / cubed(middle)), eigvals_only=True, subset_by_index=[0, 3])
+    assert abs(values[0]) < 1e-6
+    assert np.sqrt(values[1:]) == pytest.approx([2.0, 3.16, 4.24], rel=0.01)
+
+
+def test_archived_runs_agree_and_keep_the_failed_gate():
+    first, second = (json.loads((RUNS / f"{stamp}_flux_detector_probe" / "probe.json").read_text())
+                     for stamp in ("20261223T072025Z", "20261223T073204Z"))
+    assert "after_registration" not in first
+    for run in (first, second):
+        passed = {t["name"].split("_")[0]: t["pass"] for t in run["tests"]}
+        assert passed == {"G1": False, "G2": True, "G3": True, **{f"P{i}": True for i in range(1, 8)}}
+        assert run["verdict_class"] == "UNRESOLVED_GATE_FAILURE"
+        assert run["best_triples"] == 8
+    for n, row in first["repeated_a_0.12"].items():
+        assert second["repeated_a_0.12"][n]["relative_error"] == pytest.approx(row["relative_error"], rel=1e-8)
+    assert second["after_registration"]["G1_against_bisected_reference"] < 1e-10
+
+
+def test_archived_weak_contact_is_reproduced():
+    archived = json.loads((RUNS / "20261223T072025Z_flux_detector_probe" / "probe.json").read_text())
+    b = handle_geometry(0.12)[0]
+    one = fd.contact(0.12, fd.spherical_modes(0.12, -1, 4 / b), 2 * b)
+    S, v = fd.flux_contacts(one, 2.5, angle=1e-3)
+    assert nl.score(S, v, 1e-3)[0] / math.sin(1e-3) ** 2 == pytest.approx(
+        archived["weak"]["odd"]["0.12"]["relative_error"], rel=1e-5)

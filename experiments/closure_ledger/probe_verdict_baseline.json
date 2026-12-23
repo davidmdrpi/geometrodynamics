@@ -1506,6 +1506,17 @@
    "flags": 9,
    "false": {}
   },
+  "flux_detector_probe": {
+   "exit": 1,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: UNRESOLVED_GATE_FAILURE"
+   ],
+   "flags": 10,
+   "false": {
+    "tests[G1_mode_frequencies].pass": 1
+   }
+  },
   "focal_refocus_probe": {
    "exit": 0,
    "basis": "verdict",
