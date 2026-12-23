@@ -79,13 +79,14 @@ def spherical_modes(a: float, reflection: int, omega_max: float, *, refine: int 
 def shell_flux(s, position: float, thickness: float, reflection: int) -> np.ndarray:
     """Flux between charge shells of Gaussian thickness that were moved apart to ``+-position``.
 
-    Odd: charge -2 stays at the centre, +1 goes to each side. Even: -1 and +1 go to
-    opposite sides. Both vanish at position 0 and tend to a unit flux between the shells.
+    With ``d_s Phi = charge``. Odd: charge -2 stays at the centre, +1 goes to each side.
+    Even: +1 and -1 go to opposite sides. Both vanish at position 0 and tend to a flux of
+    size 1 between the shells.
     """
     x = np.asarray(s) / (math.sqrt(2) * thickness)
     d = position / (math.sqrt(2) * thickness)
     if reflection < 0:
-        return erf(x) - (erf(x - d) + erf(x + d)) / 2
+        return (erf(x - d) + erf(x + d)) / 2 - erf(x)
     return (erf(x + d) - erf(x - d)) / 2
 
 
@@ -170,6 +171,30 @@ def flux_contacts(one: Dict, frequency: float, *, zeta: float = 1.0, angle: floa
     return rotate(S, -t[0]), v                               # from t = 0 to exactly 3 spacing
 
 
+def shell_energy(one: Dict, frequency: float, angle: float) -> float:
+    """``g^2 U``: electrostatic energy U of the shells at their largest separation.
+
+    For the strongest contact of a triple at ``angle``. A schedule fixes only the product of g
+    and the charge, so U itself is known up to ``g^2``. U is lent by whatever moves the shells
+    and comes back when they recombine.
+    """
+    norm = contact_vector(one, frequency)[1]
+    coupling = math.sin(angle) / norm * math.sqrt(one["loop"] / frequency)
+    return float(coupling ** 2 / 2 * np.max(one["flux"] ** 2 @ one["density"]))
+
+
+def packet_amplitude(one: Dict, frequency: float) -> float:
+    """Largest value of the scalar during a contact, for a free packet of unit action along v.
+
+    Over all places, times of the contact and phases. An action J scales it by ``sqrt(J)``.
+    ``Z = 1 + g phi`` must stay positive, so ``g sqrt(J)`` times this has to be below 1, and
+    well below 1 for the quadratic Hamiltonian to hold.
+    """
+    v, omega = contact_vector(one, frequency)[0], one["omega"]
+    waves = np.exp(-1j * np.outer(omega, one["t"])) * (v / np.sqrt(omega))[:, None]
+    return math.sqrt(2) * float(np.max(np.abs(one["phi"] @ waves)))
+
+
 def coherence(defect, triples: int) -> np.ndarray:
     """``(1/N) sum_n exp(-i n defect)`` for n = 0 ... N-1: what repetition does to one mode."""
     turn = np.exp(-1j * np.outer(np.arange(triples), np.asarray(defect, float)))
@@ -195,22 +220,28 @@ def first_order_response(one: Dict, frequency: float, triples: int = 1, *,
     return repeated(v, omega - frequency), repeated(conjugate, -(omega + frequency))
 
 
-def dephasing_error(one: Dict, frequency: float, angle: float, triples: int, *,
-                    spacing: float = math.pi) -> float:
-    """Relative action error if every triple were an ideal exchange by ``angle / triples``.
+def dephased_response(one: Dict, frequency: float, angle: float, triples: int, *,
+                      spacing: float = math.pi) -> np.ndarray:
+    """Row r with ``z_detector = r . z`` if every triple were an ideal exchange by ``angle / triples``.
 
-    Only the phases of the free modes over ``3 spacing`` are wrong. What the simulated error
-    has beyond this comes from the contacts.
+    Exchanges and free phases over ``3 spacing`` are multiplied in chronological order. Only the
+    phases of the free modes are wrong. What a simulation has beyond this comes from the contacts.
     """
-    v = contact_vector(one, frequency)[0]
     read = first_order_response(one, frequency, spacing=spacing)[0]
-    n, size = len(v), np.linalg.norm(read)
+    n, size = len(read), np.linalg.norm(read)
     unit, turn = read / size, angle / triples * size
     step = np.eye(n + 1, dtype=complex)
     step[:n, :n] += (math.cos(turn) - 1) * np.outer(unit.conj(), unit)
     step[n, :n], step[:n, n], step[n, n] = math.sin(turn) * unit, -math.sin(turn) * unit.conj(), math.cos(turn)
     free = np.r_[np.exp(-3j * spacing * (one["omega"] - frequency)), 1.0]
-    row = np.linalg.matrix_power(free[:, None] * step, triples)[n, :n]
+    return np.linalg.matrix_power(free[:, None] * step, triples)[n, :n]
+
+
+def dephasing_error(one: Dict, frequency: float, angle: float, triples: int, *,
+                    spacing: float = math.pi) -> float:
+    """Relative action error of ``dephased_response`` against the target."""
+    v = contact_vector(one, frequency)[0]
+    row = dephased_response(one, frequency, angle, triples, spacing=spacing)
     error = np.outer(row.conj(), row) - math.sin(angle) ** 2 * np.outer(v, v)
     return float(np.max(np.abs(np.linalg.eigvalsh(error)))) / math.sin(angle) ** 2
 

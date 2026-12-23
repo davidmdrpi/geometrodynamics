@@ -6,8 +6,9 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from scipy.interpolate import CubicSpline
+from scipy.linalg import solve_banded
 
+from experiments.closure_ledger import flux_detector_probe as probe
 from geometrodynamics.waves import antipodal_detector as det
 from geometrodynamics.waves import flux_detector as fd
 from geometrodynamics.waves import neck_launch as nl
@@ -58,7 +59,7 @@ def test_shells_start_neutral_and_leave_unit_flux(reflection):
     s = np.linspace(0, 1, 201)
     assert np.max(np.abs(fd.shell_flux(s, 0.0, 0.01, reflection))) < 1e-14
     flux = fd.shell_flux(s, 0.5, 0.01, reflection)
-    assert flux[(s > 0.05) & (s < 0.45)] == pytest.approx(1)
+    assert flux[(s > 0.05) & (s < 0.45)] == pytest.approx(reflection)        # -1 right of the charge -2
     assert np.max(np.abs(flux[s > 0.55])) < 1e-6
 
 
@@ -188,66 +189,104 @@ def test_five_plet_higgs_gives_the_alice_direction_a_mass_and_a_charge():
         assert bracket(T[2], bracket(T[2], eaten)) == pytest.approx(-eaten)
 
 
-def evolve_on_a_grid(a, modes, one, angle, amplitudes, *, zeta=1.0, per_b=16):
-    """Detector amplitude after three contacts from phi(s, t), Pi and theta on a grid.
-
-    Uses the modes only for the initial field. The loop integral is the closed form.
-    """
-    b, S = handle_geometry(a)
-    length = S + math.pi / 2 - a
-    n = round(length * per_b / b)
-    h, s = length / n, np.linspace(0, length, n + 1)
-
-    def cubed(x):
-        return np.where(x < S, np.hypot(x, b), np.sin(np.minimum(a + np.maximum(x - S, 0), math.pi / 2))) ** 3
-    here, between = cubed(s), cubed((s[1:] + s[:-1]) / 2)
-    potential = np.where(s < S, 0.0, 2.25)
-    loop = (2 * S / (b * b * math.sin(a)) + math.cos(a) / math.sin(a) ** 2 - math.log(math.tan(a / 2)))
-    tau, frequency, omega = 2 * b, 2.5, modes["omega"]
-    norm = fd.contact_vector(one, frequency)[1]
-    start = amplitudes * np.exp(4j * omega * tau)                                  # at t = -4 tau
-    nodes, first = np.unique(np.r_[0, modes["s"], length], return_index=True)
-    basis = CubicSpline(nodes, np.vstack([0 * omega, modes["phi"], 0 * omega])[first])(s)
-    phi, velocity = basis @ (start.real / np.sqrt(omega)), basis @ (start.imag * np.sqrt(omega))
-    flux_round, theta, t = 0.0, 0.0, -4 * tau
-    steps = math.ceil(3 * math.pi / (0.9 * h))
-    dt = 3 * math.pi / steps
-
-    def force():
-        f = np.zeros_like(phi)
-        f[1:-1] = np.diff(between * np.diff(phi)) / h ** 2 / here[1:-1] - potential[1:-1] * phi[1:-1]
-        k, drive = round(t / math.pi), 0.0
-        since = t - k * math.pi
-        if 0 <= k < 3 and abs(since) <= 4 * tau * (1 + 1e-9):
-            strength = (math.sin(angle) if k == 1 else math.tan(angle / 2)) / norm * math.sqrt(loop / frequency)
-            flux = strength * fd.shell_flux(s, tau * math.exp(-since ** 2 / 2 / tau ** 2), b / 4, -1)
-            f += (flux_round * flux - zeta * flux ** 2 * phi) / here ** 2
-            drive = 2 * h * np.sum(flux * phi / here)
-        return f, loop * flux_round - drive
-    f, g = force()
-    for _ in range(steps):
-        velocity += dt / 2 * f
-        theta += dt / 2 * g
-        phi += dt * velocity
-        flux_round -= dt * frequency ** 2 / loop * theta
-        t += dt
-        f, g = force()
-        velocity += dt / 2 * f
-        theta += dt / 2 * g
-    scale = math.sqrt(loop / frequency)
-    return (flux_round * scale - 1j * theta / scale) * np.exp(-4j * frequency * tau)
-
-
-def test_grid_evolution_without_modes_gives_the_same_detector_amplitude():
-    a, angle = 0.12, math.pi / 32                              # one triple of the N = 8 schedule
+def test_grid_evolution_of_all_24_contacts_gives_the_same_detector_amplitude():
+    """Complex amplitude at t = 24 pi for the packets v and iv, 32 cells per b."""
+    a, angle, triples = 0.12, math.pi / 4, 8
     b = handle_geometry(a)[0]
     modes = fd.spherical_modes(a, -1, 4 / b)
-    one = fd.contact(a, modes, 2 * b)
-    S, v = fd.flux_contacts(one, 2.5, angle=angle)
-    m = len(v)
-    row = S[:, :m] @ v
-    assert evolve_on_a_grid(a, modes, one, angle, v + 0j) == pytest.approx(
-        row[m] + 1j * row[2 * m + 1], rel=0.01)
+    one = fd.contact(a, modes, 2 * b, steps=40)
+    modal = probe.modal_amplitudes(one, 2.5, angle, triples, len(one["omega"]))
+    grid = probe.grid_run(a, modes, one, angle, triples, 32)["amplitudes"]
+    assert np.max(np.abs(grid - modal) / np.abs(modal)) < 0.01
+    assert np.mean(np.abs(grid) ** 2) == pytest.approx(0.22, abs=0.002)
+
+
+def test_even_field_of_a_slow_contact_is_the_static_solution():
+    """-(rho^3 u')'/rho^3 + V u = (g Phi)^2 / (2 rho^6), solved directly, without the balancing source."""
+    a, angle, duration, cells = 0.12, 1e-3, 16, 16
+    b, mouth = handle_geometry(a)
+    modes = fd.spherical_modes(a, -1, 4 / b)
+    one = fd.contact(a, modes, duration * b, steps=160, distance=2 / duration)
+    moving = probe.grid_run(a, modes, one, angle, 1, cells, duration=duration, balanced=False)
+    length = mouth + math.pi / 2 - a
+    n = round(length * cells / b)
+    s = np.linspace(0, length, n + 1)
+
+    def cubed(x):
+        return np.where(x < mouth, np.hypot(x, b), np.sin(np.minimum(a + np.maximum(x - mouth, 0), math.pi / 2))) ** 3
+    link, width = cubed((s[1:] + s[:-1]) / 2) / s[1], s[1] * np.r_[0.5, np.ones(n - 1), 0.5]
+    flux = math.sin(angle) / fd.contact_vector(one, 2.5)[1] * math.sqrt(one["loop"] / 2.5) * fd.shell_flux(
+        s, 2 * b, b / 4, -1)
+    diagonal = np.r_[link, 0] + np.r_[0, link] + width * cubed(s) * np.where(s < mouth, 0, 2.25)
+    static = solve_banded((1, 1), np.array([np.r_[0, -link], diagonal, np.r_[-link, 0]]),
+                          width * flux ** 2 / (2 * cubed(s)))
+    assert moving["g_phi_even"][1] == pytest.approx(np.max(static), rel=5e-3)
+
+
+def test_transfer_survives_without_the_balancing_source():
+    a, triples = 0.12, 8
+    b = handle_geometry(a)[0]
+    modes = fd.spherical_modes(a, -1, 4 / b)
+    one = fd.contact(a, modes, 2 * b, steps=40)
+    run = probe.grid_run(a, modes, one, math.pi / 4, triples, 12, balanced=False,
+                         project=fd.spherical_modes(a, -1, 8 / b))
+    share = np.mean(np.abs(run["amplitudes"]) ** 2)
+    assert share == pytest.approx(0.165, abs=0.01)                           # 0.17 on finer grids, 0.22 with it
+    assert 1 - run["field_action"] == pytest.approx(share, abs=1e-3)
+    assert run["g_phi_even"] == pytest.approx([-0.37, 0.51], abs=0.03)        # not a small correction
+
+
+def test_shell_charges_follow_from_the_flux():
+    """d_s Phi = charge: -2 at the centre and +1 on each side, or +1 and -1 on opposite sides."""
+    def charge(reflection, left, right):
+        return float(np.diff(fd.shell_flux(np.array([left, right]), 0.5, 0.01, reflection))[0])
+    assert [charge(-1, *x) for x in ((-0.6, -0.4), (-0.1, 0.1), (0.4, 0.6))] == pytest.approx([1, -2, 1])
+    assert [charge(1, *x) for x in ((-0.6, -0.4), (-0.1, 0.1), (0.4, 0.6))] == pytest.approx([1, 0, -1])
+
+
+def test_flipping_every_charge_changes_no_score():
+    b = handle_geometry(0.12)[0]
+    one = fd.contact(0.12, fd.spherical_modes(0.12, -1, 3 / b), 2 * b)
+    other = dict(one, flux=-one["flux"], load=-one["load"])
+    assert probe.score((other, 2.5), angle=math.pi / 4, triples=4) == pytest.approx(
+        probe.score((one, 2.5), angle=math.pi / 4, triples=4), rel=1e-12)
+
+
+def test_packet_transfer_of_an_ideal_exchange():
+    """A rotation by theta between the packet and the detector moves sin^2 of its action."""
+    v, theta, n = np.array([0.6, 0.0, 0.8]), 0.7, 4
+    turn = np.eye(n)
+    turn[:3, :3] += (math.cos(theta) - 1) * np.outer(v, v)
+    turn[3, :3], turn[:3, 3], turn[3, 3] = math.sin(theta) * v, -math.sin(theta) * v, math.cos(theta)
+    zero = np.zeros((n, n))
+    gain, loss = det.packet_transfer(np.block([[turn, zero], [zero, turn]]), 5 * v)
+    assert np.r_[gain, loss] == pytest.approx([math.sin(theta) ** 2] * 4)
+
+
+def test_eight_triples_move_a_finite_share_and_the_field_loses_as_much():
+    b = handle_geometry(0.12)[0]
+    built = fd.contact(0.12, fd.spherical_modes(0.12, -1, 4 / b), 2 * b, steps=40), 2.5
+    row = probe.score(built, angle=math.pi / 4, triples=8)
+    assert row["detector_action_gain"] == pytest.approx(0.2207, abs=1e-3)
+    assert row["field_action_loss"] == pytest.approx(row["detector_action_gain"], abs=2e-4)
+    assert row["gain_over_phase"] == pytest.approx([0.2190, 0.2223], abs=1e-3)
+    assert row["relative_error"] > 0.6                                       # the target share is 1/2
+    assert probe.direct_difference(built, 8) == pytest.approx(0.512, abs=0.01)
+    assert probe.direct_difference(built, 64) < 0.01
+
+
+def test_shell_energy_and_packet_amplitude():
+    b = handle_geometry(0.12)[0]
+    one = fd.contact(0.12, fd.spherical_modes(0.12, -1, 4 / b), 2 * b)
+    norm = fd.contact_vector(one, 2.5)[1]
+    s = np.linspace(-6 * b, 6 * b, 20001)                                     # rho is larger only outside
+    flux = fd.shell_flux(s, 2 * b, b / 4, -1)
+    field_energy = np.sum(flux ** 2 / np.hypot(s, b) ** 3) * (s[1] - s[0]) / 2
+    assert fd.shell_energy(one, 2.5, 0.1) == pytest.approx(
+        (math.sin(0.1) / norm) ** 2 * one["loop"] / 2.5 * field_energy, rel=1e-3)
+    ones = {"t": np.zeros(1) + np.array([0.0, 1.0]), "omega": np.array([2.5]), "phi": np.array([[3.0], [-4.0]]),
+            "load": np.array([[1.0], [1.0]])}
+    assert fd.packet_amplitude(ones, 2.5) == pytest.approx(4 * math.sqrt(2 / 2.5))
 
 
 def test_a_massive_flux_has_waves_above_the_constant_one():
@@ -276,17 +315,21 @@ def test_a_massive_flux_has_waves_above_the_constant_one():
 
 
 def test_archived_runs_agree_and_keep_the_failed_gate():
-    first, second = (json.loads((RUNS / f"{stamp}_flux_detector_probe" / "probe.json").read_text())
-                     for stamp in ("20261223T072025Z", "20261223T073204Z"))
-    assert "after_registration" not in first
-    for run in (first, second):
+    runs = [json.loads(path.read_text()) for path in sorted(RUNS.glob("*_flux_detector_probe/probe.json"))]
+    assert len(runs) == 3 and "after_registration" not in runs[0]
+    for run in runs:
         passed = {t["name"].split("_")[0]: t["pass"] for t in run["tests"]}
         assert passed == {"G1": False, "G2": True, "G3": True, **{f"P{i}": True for i in range(1, 8)}}
         assert run["verdict_class"] == "UNRESOLVED_GATE_FAILURE"
         assert run["best_triples"] == 8
-    for n, row in first["repeated_a_0.12"].items():
-        assert second["repeated_a_0.12"][n]["relative_error"] == pytest.approx(row["relative_error"], rel=1e-8)
-    assert second["after_registration"]["G1_against_bisected_reference"] < 1e-10
+        for n, row in runs[0]["repeated_a_0.12"].items():
+            assert run["repeated_a_0.12"][n]["relative_error"] == pytest.approx(row["relative_error"], rel=1e-8)
+    extra = runs[2]["after_registration"]
+    assert extra["G1_against_bisected_reference"] < 1e-10
+    cells = extra["grid_a_0.12_N8"]["by_cells_per_b"]
+    assert max(cells["64"]["against_cutoff_8"]) < 1e-3
+    free = extra["without_balancing_source_a_0.12"]
+    assert [round(free[name]["detector_action_gain"], 2) for name in free] == [0.17, 0.20, 0.29, 0.41]
 
 
 def test_archived_weak_contact_is_reproduced():

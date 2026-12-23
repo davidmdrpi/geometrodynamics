@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
+from scipy.interpolate import CubicSpline
 
 from geometrodynamics.waves import antipodal_detector as det
 from geometrodynamics.waves import flux_detector as fd
@@ -42,13 +43,22 @@ def build(a: float, kind: str, *, cutoff: float = 4.0, refine: int = 1, steps: i
     return one, fd.FREQUENCY[reflection]
 
 
-def energy(S, omega, v, frequency) -> dict:
-    """Energy budget for z = exp(i alpha) v of unit action, averaged over alpha."""
+def budget(S, omega, v, frequency) -> dict:
+    """Action and energy for z = exp(i alpha) v of unit action, averaged over alpha.
+
+    ``external_work`` is inferred from the two energy changes. For shells it is done by whatever
+    moves the charges, for the geometric control by whatever switches the coupling.
+    (The first two archived runs call it ``work_by_charges``.)
+    """
     zero = np.zeros_like(v)
     field, detector = np.mean([det.energy_change(S, omega, state, frequency)
                                for state in (np.r_[v, zero], np.r_[zero, v])], axis=0).tolist()
+    gain, loss = det.packet_transfer(S, v)
     return {"field_energy_change": field, "detector_energy_gain": detector,
-            "work_by_charges": field + detector}
+            "external_work": field + detector,
+            "detector_action_gain": float(gain.mean()), "gain_over_phase": gain.tolist(),
+            "field_action_loss": float(loss.mean()),
+            "largest_gain_of_any_packet": float(np.linalg.eigvalsh(det.response_form(S))[-1])}
 
 
 def coherence_mismatch(built, triples: int) -> float:
@@ -75,7 +85,7 @@ def score(built, *, angle: float, zeta: float = 1.0, triples: int = 1,
     scale = math.sin(angle) ** 2
     return {"relative_error": error / scale, "relative_balance": balance / scale,
             "relative_mixing": pw.measure(S)["B"] / scale,
-            **energy(S, one["omega"], v, frequency),
+            **budget(S, one["omega"], v, frequency),
             "size_over_angle": size / angle, "antilinear_over_linear": ratio, "overlap": overlap,
             "relative_symplectic": det.symplectic_defect(S) / float(np.max(np.abs(S))) ** 2}
 
@@ -160,6 +170,171 @@ def run_probe() -> dict:
             "tests": checks, "failed_predictions": failed, "verdict_class": verdict}
 
 
+def direct_difference(built, triples: int, angle: float = math.pi / 4) -> float:
+    """Largest difference of the simulated and the dephasing-only detector action, over sin^2.
+
+    Unlike the two errors against the target, it does not saturate. Proposed in review.
+    """
+    one, frequency = built
+    S, _ = fd.flux_contacts(one, frequency, angle=angle / triples)
+    row = fd.dephased_response(one, frequency, angle, triples)
+    ideal = np.array([np.r_[row.real, -row.imag], np.r_[row.imag, row.real]])
+    form = det.response_form(np.linalg.matrix_power(S, triples)) - ideal.T @ ideal
+    return float(np.max(np.abs(np.linalg.eigvalsh(form)))) / math.sin(angle) ** 2
+
+
+def modal_amplitudes(one, frequency: float, angle: float, triples: int, keep: int) -> np.ndarray:
+    """Final z = q + ip of the detector for the packets v and iv, cut to the first ``keep`` modes.
+
+    v is taken from the same basis as the map, because the signs of the modes are arbitrary.
+    """
+    S, v = fd.flux_contacts(one, frequency, angle=angle / triples)
+    S, m = np.linalg.matrix_power(S, triples), len(v)
+    v = np.where(np.arange(m) < keep, v, 0.0)
+    q, p = S[m], S[2 * m + 1]
+    return np.array([(q[k] + 1j * p[k]) @ v for k in (slice(0, m), slice(m + 1, 2 * m + 1))])
+
+
+def grid_run(a: float, modes, one, angle: float, triples: int, cells_per_b: int, *, frequency: float = 2.5,
+             duration: float = 2.0, spacing: float = math.pi, balanced: bool = True, project=None) -> dict:
+    """The packets v and iv through all 3 N contacts, from phi(s, t), Pi and theta on a uniform grid.
+
+    Leapfrog, for zeta = 1. The modes enter only through the initial field, and the loop integral is
+    the closed form. ``amplitudes`` is the final z = q + ip of the detector for the two packets.
+
+    ``balanced=False`` drops the source that cancels ``Phi^2`` in the scalar equation. The even field
+    ``u = g phi_even`` then obeys its own wave equation with Z = 1 + u + g phi_odd, driven by
+    ``(g Phi)^2 / (2 rho^3 Z^2)``, and the odd waves and the holonomy move on that background. u depends
+    on the schedule only, not on g or on the packet. ``project`` (modes) adds the field's final action.
+    """
+    b, S = handle_geometry(a)
+    length = S + math.pi / 2 - a
+    n = round(length * cells_per_b / b)
+    h, s = length / n, np.linspace(0, length, n + 1)
+
+    def cubed(x):
+        return np.where(x < S, np.hypot(x, b), np.sin(np.minimum(a + np.maximum(x - S, 0), math.pi / 2))) ** 3
+    here, link = cubed(s), cubed((s[1:] + s[:-1]) / 2) / h ** 2
+    right, left = np.r_[link, 0] / here, np.r_[0, link] / here
+    potential = np.where(s < S, 0.0, 2.25)
+    centre = right + left + potential                                         # odd: zero at both ends
+    even_right, even_left = right.copy(), left.copy()                         # even: no slope at both ends
+    even_right[0], even_left[-1] = 2 * right[0], 2 * left[-1]
+    even_centre = even_right + even_left + potential
+    weight = 2 * h * np.r_[0.5, np.ones(n - 1), 0.5]                           # trapezium rule for the full loop
+    loop = 2 * S / (b * b * math.sin(a)) + math.cos(a) / math.sin(a) ** 2 - math.log(math.tan(a / 2))
+    tau, omega = duration * b, modes["omega"]
+    v, norm = fd.contact_vector(one, frequency)
+    each, scale = angle / triples, math.sqrt(loop / frequency)
+    size = [x / norm * scale for x in (math.tan(each / 2), math.sin(each), math.tan(each / 2))]
+
+    def sample(basis):
+        nodes, first = np.unique(np.r_[0, basis["s"], length], return_index=True)
+        zero = 0 * basis["omega"]
+        return CubicSpline(nodes, np.vstack([zero, basis["phi"], zero])[first])(s)
+    start, shape = np.array([v, 1j * v]) * np.exp(4j * omega * tau), sample(modes)      # at t = -4 tau
+    phi, velocity = (start.real / np.sqrt(omega)) @ shape.T, (start.imag * np.sqrt(omega)) @ shape.T
+    u, u_velocity, reach = np.zeros(n + 1), np.zeros(n + 1), [0.0, 0.0]
+    flux_round, theta, t = np.zeros(2), np.zeros(2), -4 * tau
+    steps = math.ceil(3 * spacing * triples / (0.9 * h))
+    dt = 3 * spacing * triples / steps
+    near = slice(0, int(np.searchsorted(s, 4.5 * b)))                         # the shells stay inside
+    s_near, cube = s[near], here[near]
+
+    def force():
+        f, drive, inductance = np.zeros_like(phi), 0.0, loop
+        f[:, 1:-1] = right[1:-1] * phi[:, 2:] + left[1:-1] * phi[:, :-2] - centre[1:-1] * phi[:, 1:-1]
+        if not balanced:
+            drive = -even_centre * u
+            drive[:-1] += even_right[:-1] * u[1:]
+            drive[1:] += even_left[1:] * u[:-1]
+            inductance = loop + np.sum(weight * (1 / (1 + u) - 1) / here)
+        k = round(t / spacing)
+        since = t - k * spacing
+        if not (0 <= k < 3 * triples and abs(since) <= 4 * tau * (1 + 1e-9)):
+            return f, inductance * flux_round, drive
+        flux = size[k % 3] * fd.shell_flux(s_near, 2 * b * math.exp(-since ** 2 / 2 / tau ** 2), b / 4, -1)
+        z = 1 + u[near]
+        f[:, near] += (np.outer(flux_round, flux / z ** 2) - flux ** 2 / z ** 3 * phi[:, near]) / cube ** 2
+        if not balanced:
+            drive[near] += flux ** 2 / (2 * cube ** 2 * z ** 2)
+        return f, inductance * flux_round - 2 * h * phi[:, near] @ (flux / cube / z ** 2), drive
+    f, g, drive = force()
+    velocity, theta, u_velocity = velocity + dt / 2 * f, theta + dt / 2 * g, u_velocity + dt / 2 * drive
+    for step in range(steps):
+        phi += dt * velocity
+        flux_round = flux_round - dt * frequency ** 2 / loop * theta
+        t += dt
+        if not balanced:
+            u += dt * u_velocity
+            if step % 8 == 0:
+                reach = [min(reach[0], float(u.min())), max(reach[1], float(u.max()))]
+        f, g, drive = force()
+        kick = dt if step < steps - 1 else dt / 2
+        velocity += kick * f
+        theta = theta + kick * g
+        u_velocity = u_velocity + kick * drive
+    result = {"amplitudes": (flux_round * scale - 1j * theta / scale) * np.exp(-4j * frequency * tau)}
+    if not balanced:
+        result["g_phi_even"] = reach
+        result["g2_even_energy"] = float(np.sum(weight * here * (u_velocity ** 2 + potential * u ** 2)) / 2
+                                         + h * np.sum(link * np.diff(u) ** 2))
+    if project is not None:
+        root, onto = np.sqrt(project["omega"]), (weight * here)[:, None] * sample(project)
+        parts = (phi @ onto * root) ** 2 + (velocity @ onto / root) ** 2
+        result["field_action"] = float(np.mean(np.sum(parts, axis=1)))
+    return result
+
+
+def grid_check(cells=(16, 32, 64), triples: int = 8) -> dict:
+    """Relative difference of the complex detector amplitude after all contacts, |grid - modal| / |modal|."""
+    a, angle = 0.12, math.pi / 4
+    b = handle_geometry(a)[0]
+    modes = fd.spherical_modes(a, -1, 4 / b)
+    one = fd.contact(a, modes, 2 * b, steps=40)
+    fine = fd.contact(a, fd.spherical_modes(a, -1, 8 / b), 2 * b, steps=80)
+    modal = {name: modal_amplitudes(x, 2.5, angle, triples, len(one["omega"]))
+             for name, x in (("cutoff_4", one), ("cutoff_8", fine))}
+    rows = {}
+    for count in cells:
+        z = grid_run(a, modes, one, angle, triples, count)["amplitudes"]
+        rows[str(count)] = {"detector_action_gain": float(np.mean(np.abs(z) ** 2)),
+                            **{f"against_{name}": (np.abs(z - x) / np.abs(x)).tolist()
+                               for name, x in modal.items()}}
+    return {"contacts": 3 * triples, "packet": "v, at phases 0 and pi/2",
+            "metric": "|z_grid - z_modal| / |z_modal|, z = q + ip of the detector at t = 3 pi N",
+            "modal_detector_action_gain": {name: float(np.mean(np.abs(x) ** 2)) for name, x in modal.items()},
+            "by_cells_per_b": rows}
+
+
+def without_the_balancing_source() -> dict:
+    """The share moved when the even scalar waves evolve freely, and the energy left in them.
+
+    That energy is fixed by the schedule up to ``g^2``, like the electrostatic loan.
+    """
+    a, angle = 0.12, math.pi / 4
+    b = handle_geometry(a)[0]
+    modes, project = fd.spherical_modes(a, -1, 4 / b), fd.spherical_modes(a, -1, 8 / b)
+    short = fd.contact(a, modes, 2 * b, steps=40)
+    x, triples, w, spacing = RETUNED[-1]
+    longer = fd.contact(a, modes, x * b, steps=max(40, 10 * x), distance=2 / x)
+    rows = {}
+    for name, one, count, cells, kw in (
+            ("registered_N8", short, 8, 32, {}), ("registered_N16", short, 16, 32, {}),
+            ("longer_contact", longer, triples, 8, dict(frequency=w, duration=x, spacing=spacing * math.pi)),
+            ("longer_contact_retuned", longer, triples, 8,
+             dict(frequency=2.5144, duration=x, spacing=spacing * math.pi))):
+        frequency = kw.get("frequency", 2.5)
+        run = grid_run(a, modes, one, angle, count, cells, balanced=False, project=project, **kw)
+        share = float(np.mean(np.abs(run["amplitudes"]) ** 2))
+        loan = run["g2_even_energy"] / (frequency * share)
+        rows[name] = {"triples": count, "frequency": frequency, "cells_per_b": cells,
+                      "detector_action_gain": share, "field_action_loss": 1 - run["field_action"],
+                      "g_phi_even": run["g_phi_even"], "even_energy_over_gain_times_g2J": loan,
+                      "even_energy_over_gain_at_g_phi_1": loan * fd.packet_amplitude(one, frequency) ** 2}
+    return rows
+
+
 def after_registration() -> dict:
     """Exploratory: what limits the transfer.  Nothing here changes the verdict."""
     full, a = math.pi / 4, 0.12
@@ -198,8 +373,32 @@ def after_registration() -> dict:
     retuned = [{"duration_over_b": x, "triples": n, "frequency": w, "spacing_over_pi": spacing,
                 **score((longer(x), w), angle=full, triples=n, spacing=spacing * math.pi)}
                for x, n, w, spacing in RETUNED]
+
+    # Net external work and the electrostatic loan, both over the detector's energy gain.
+    energy = {}
+    x, n, w, spacing = RETUNED[-1]
+    for name, one, frequency, count, gap in (("registered_N8", odd[0], 2.5, 8, math.pi),
+                                             ("registered_N16", odd[0], 2.5, 16, math.pi),
+                                             ("longer_contact", longer(x), w, n, spacing * math.pi)):
+        row = score((one, frequency), angle=full, triples=count, spacing=gap)
+        gained, amplitude = row["detector_energy_gain"], fd.packet_amplitude(one, frequency)
+        loan = fd.shell_energy(one, frequency, full / count) / gained
+        v = fd.contact_vector(one, frequency)[0]
+        energy[name] = {
+            "detector_action_gain": row["detector_action_gain"],
+            "field_action_loss": row["field_action_loss"],
+            "packet_energy": float(v ** 2 @ one["omega"]),
+            "external_work_over_gain": row["external_work"] / gained,
+            "frequency_gap_over_gain": 1 - float(v ** 2 @ one["omega"]) / frequency,
+            "peak_loan_over_gain_times_g2J": loan,
+            "packet_amplitude_over_sqrt_J": amplitude,
+            "peak_loan_over_gain_at_g_phi_1": loan * amplitude ** 2}
     return {"G1_against_bisected_reference": reference, "weak_by_zeta": weak,
-            "curves_a_0.12": curves, "longer_contacts_a_0.12": slow, "retuned_a_0.12": retuned}
+            "curves_a_0.12": curves, "longer_contacts_a_0.12": slow, "retuned_a_0.12": retuned,
+            "direct_difference_a_0.12": {str(n): direct_difference(odd, n) for n in TRIPLES},
+            "energy_a_0.12": energy, "grid_a_0.12_N8": grid_check(),
+            "grid_a_0.12_N1": grid_check(cells=(16, 32), triples=1),
+            "without_balancing_source_a_0.12": without_the_balancing_source()}
 
 
 def main() -> int:
