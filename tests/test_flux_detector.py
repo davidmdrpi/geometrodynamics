@@ -248,8 +248,10 @@ def test_flipping_every_charge_changes_no_score():
     b = handle_geometry(0.12)[0]
     one = fd.contact(0.12, fd.spherical_modes(0.12, -1, 3 / b), 2 * b)
     other = dict(one, flux=-one["flux"], load=-one["load"])
-    assert probe.score((other, 2.5), angle=math.pi / 4, triples=4) == pytest.approx(
-        probe.score((one, 2.5), angle=math.pi / 4, triples=4), rel=1e-12)
+    scores, flipped = (probe.score((x, 2.5), angle=math.pi / 4, triples=4) for x in (one, other))
+    assert flipped.keys() == scores.keys()
+    for name in scores:
+        assert flipped[name] == pytest.approx(scores[name], rel=1e-12), name
 
 
 def test_packet_transfer_of_an_ideal_exchange():
