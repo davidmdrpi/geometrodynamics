@@ -138,10 +138,70 @@ def test_radiating_background_reads_the_wrong_vector_even_when_weak(grazing):
     assert free[1] > 0.2 and free[2] < 0.2
 
 
+def test_held_weak_contact_has_a_gain_error_from_the_turning_detector(grazing):
+    tau, row = grazing
+    S, v = nl.pulsed_contacts(row["omega"], row["h"], tau, angle=1e-3, detector_frequency=2.5)
+    size = hd.mode_response(S, v)[0] / 1e-3
+    assert size == pytest.approx(np.linalg.norm(v * hd.turning_factor(row["omega"], tau, 2.5)), rel=3e-3)
+    # The small antilinear part is not the accuracy.
+    assert nl.score(S, v, 1e-3)[0] / math.sin(1e-3) ** 2 == pytest.approx(0.350, abs=0.003)
+
+
+def first_order_response(row, tau, readout, reach=5.0):
+    """``(|A|, |B|/|A|, overlap)`` per unit angle from integrals over the coupling, no stepping."""
+    omega, even = row["omega"], row["even"]
+    t = np.linspace(-reach * tau, readout, 24001)
+    dt = t[1] - t[0]
+    pulse = sum(g * np.exp(-((t - i * math.pi) / tau) ** 2 / 2) for i, g in enumerate((0.5, 1, 0.5)))
+    pulse /= tau * math.sqrt(2 * math.pi)
+
+    def running(f):
+        return np.concatenate([np.zeros((len(f), 1)), np.cumsum((f[:, 1:] + f[:, :-1]) / 2, axis=1)], 1) * dt
+    phase = np.outer(even, t)
+    cos, sin = np.cos(phase), np.sin(phase)
+    # Retarded solution of r'' + e^2 r = e^2 static pulse.
+    r = (row["static"] * even)[:, None] * (sin * running(cos * pulse) - cos * running(sin * pulse))
+    coupling = np.outer(row["h"] - row["static"] @ row["cross"], pulse) + row["cross"].T @ r
+    coupling /= 2 * np.sqrt(omega)[:, None]              # the field is q = (z + conj z) / 2
+    ends = np.ones_like(t)
+    ends[[0, -1]] = 0.5
+    A = (coupling * np.exp(1j * np.outer(2.5 - omega, t))) @ ends * dt
+    B = (coupling * np.exp(1j * np.outer(2.5 + omega, t))) @ ends * dt
+    v = row["h"] / np.sqrt(omega) * np.exp(-(omega * tau) ** 2 / 2)
+    unit = np.linalg.norm(v)
+    size = np.linalg.norm(A)
+    return size / unit, np.linalg.norm(B) / size, abs(A @ v) / unit / size
+
+
+@pytest.mark.parametrize("late", [False, True])
+def test_weak_radiating_contact_against_a_first_order_integral(grazing, late):
+    tau, row = grazing
+    readout = 3 * math.pi if late else 3 * math.pi - 5 * tau
+    size, ratio, overlap = hd.mode_response(
+        *hd.radiating_contacts(row, tau, 2.5, angle=1e-3, readout=readout))
+    expected = first_order_response(row, tau, readout)
+    assert (size / 1e-3, ratio, overlap) == pytest.approx(expected, rel=5e-3)
+
+
+def test_fixed_readout_does_not_depend_on_the_pulse_truncation(grazing):
+    tau, row = grazing
+    short, long = (hd.mode_response(*hd.radiating_contacts(
+        row, tau, 2.5, angle=1e-3, reach=reach, readout=3 * math.pi)) for reach in (5.0, 7.0))
+    assert short == pytest.approx(long, rel=1e-3)
+    with pytest.raises(ValueError):
+        hd.radiating_contacts(row, tau, 2.5, readout=2 * math.pi)
+
+
 def test_archived_runs_agree_and_keep_the_failed_gate():
-    first, second = (json.loads((RUNS / f"{stamp}_holonomy_detector_probe" / "probe.json").read_text())
-                     for stamp in ("20261223T054750Z", "20261223T055159Z"))
-    assert all(first[key] == second[key] for key in first if key != "timestamp_utc")
+    first, second, third = (json.loads((RUNS / f"{stamp}_holonomy_detector_probe" / "probe.json").read_text())
+                     for stamp in ("20261223T054750Z", "20261223T055159Z", "20261223T060816Z"))
+    for other in (second, third):
+        assert other["verdict_class"] == first["verdict_class"]
+        assert [t["pass"] for t in other["tests"]] == [t["pass"] for t in first["tests"]]
+        for group in ("k20_x2", "k0_same_tau", "k20_x0.5", "k20_x2_radiating"):
+            for a, row in first[group].items():
+                for key in ("response_error", "action_balance"):
+                    assert other[group][a][key] == pytest.approx(row[key], rel=1e-8)
     passed = {t["name"].split("_")[0]: t["pass"] for t in first["tests"]}
     assert passed == {"G1": True, "G2": True, "G3": False,
                       "H1": False, "H2": True, "H3": False, "H4": True}

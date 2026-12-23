@@ -6,7 +6,8 @@
   is rigid and the detector is the gauge field's loop integral. H1 and H3 failed,
   H2 and H4 met their thresholds, and the absolute symplectic gate failed, so the
   registered verdict is unresolved. Exploratory checks trace H1 to the
-  gauge-fixed counterterm and H4 to radiation from the charged background.
+  gauge-fixed counterterm and H4 to radiation from the charged background. The
+  model keeps one gauge mode and does not solve the local Gauss constraint.
 
 - [Gauss–Bonnet and the breathing neck](docs/egb_neck_breathing.md). A
   derivation. The coupling rescales the neck's inertia and changes neither the

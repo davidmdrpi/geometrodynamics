@@ -19,7 +19,7 @@ An even background couples only to modes that are odd across the neck.
 from __future__ import annotations
 
 import math
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 import numpy as np
 from scipy.integrate import quad, solve_ivp
@@ -148,12 +148,16 @@ def loop_stiffness(a: float, k: int) -> float:
 
 def radiating_contacts(channel: Dict, duration: float, frequency: float, *,
                        angle: float = math.pi / 4, steps: int = 20, reach: float = 5.0,
-                       spacing: float = math.pi) -> Tuple[np.ndarray, np.ndarray]:
+                       spacing: float = math.pi,
+                       readout: Optional[float] = None) -> Tuple[np.ndarray, np.ndarray]:
     """``(S, v)`` when the source is pulsed and phi_0 obeys its own wave equation.
 
     The quasi-static contact is ``neck_launch.pulsed_contacts``. Here phi_0 also
     radiates, and what it leaves behind keeps acting on theta between and after
-    the contacts. Even modes above the cutoff follow the source.
+    the contacts, so the result depends on when the detector is read. ``readout`` is that
+    time. None means ``3 spacing - reach duration``, the end point of the registered
+    run, which moves with the truncation ``reach`` of the pulses.
+    Even modes above the cutoff follow the source.
     """
     omega, h, even = channel["omega"], channel["h"], channel["even"]
     bare = h / np.sqrt(omega)
@@ -162,7 +166,10 @@ def radiating_contacts(channel: Dict, duration: float, frequency: float, *,
     w = np.r_[omega, frequency]
     n = len(w)
     strengths = (math.tan(angle / 2), math.sin(angle), math.tan(angle / 2))
-    begin, end = -reach * duration, 3 * spacing - reach * duration
+    begin = -reach * duration
+    end = 3 * spacing - reach * duration if readout is None else readout
+    if end < 2 * spacing + reach * duration:
+        raise ValueError("readout must come after the last contact")
     count = int(round((end - begin) / (duration / steps)))
     dt = (end - begin) / count
     times = begin + dt * np.arange(count)
@@ -206,3 +213,12 @@ def mode_response(S: np.ndarray, v: np.ndarray) -> Tuple[float, float, float]:
     A, B = (qq + pp + 1j * (pq - qp)) / 2, (qq - pp + 1j * (pq + qp)) / 2
     size = float(np.linalg.norm(A))
     return size, float(np.linalg.norm(B)) / size, float(abs(A @ v)) / size
+
+
+def turning_factor(omega, duration: float, frequency: float) -> np.ndarray:
+    """What a weak Gaussian contact multiplies v by because the detector turns meanwhile.
+
+    The pulse selects ``exp(-(omega - w_d)^2 tau^2 / 2)``; the target v uses
+    ``exp(-omega^2 tau^2 / 2)``.
+    """
+    return np.exp((np.asarray(omega) * frequency - frequency ** 2 / 2) * duration ** 2)

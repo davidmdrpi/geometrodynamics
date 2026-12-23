@@ -81,13 +81,25 @@ def after_registration() -> dict:
                 "finite_value_ideal_phases": score(ideal, moved, finite_ideal)}
         tau = pulse_width(a, 2.0)
         channel = hd.holonomy_channel(a, HARMONIC, omega_max=5.0 / tau, background_modes=True)
-        for name, (S, v) in (
-                ("held", nl.pulsed_contacts(channel["omega"], channel["h"], tau, angle=WEAK,
-                                            detector_frequency=2.5)),
-                ("radiating", hd.radiating_contacts(channel, tau, 2.5, angle=WEAK))):
+        reads = {"held": None, "radiating": None, "radiating_3pi": 3 * math.pi,
+                 "radiating_after_last_contact": 2 * math.pi + 5 * tau, "radiating_4pi": 4 * math.pi}
+        for name, readout in reads.items():
+            if name == "held":
+                S, v = nl.pulsed_contacts(channel["omega"], channel["h"], tau, angle=WEAK,
+                                          detector_frequency=2.5)
+            else:
+                S, v = hd.radiating_contacts(channel, tau, 2.5, angle=WEAK, readout=readout)
+            target = det.target_form(np.ones(len(v)), v, WEAK)
             size, antilinear, overlap = hd.mode_response(S, v)
-            weak[f"{a}_{name}"] = {"size_over_angle": size / WEAK, "antilinear": antilinear,
-                                   "overlap": overlap}
+            gain = (size / WEAK) ** 2
+            weak[f"{a}_{name}"] = {
+                "size_over_angle": size / WEAK, "antilinear_over_linear": antilinear,
+                "overlap": overlap,
+                "relative_action_error": nl.score(S, v, WEAK)[0] / math.sin(WEAK) ** 2,
+                "gain_matched_error": float(np.max(np.abs(np.linalg.eigvalsh(
+                    det.response_form(S) - gain * target)))) / gain / math.sin(WEAK) ** 2}
+        weak[f"{a}_held"]["predicted_size"] = float(np.linalg.norm(
+            v * hd.turning_factor(channel["omega"], tau, 2.5)))
     return {"h1_causes_by_angle_and_x": causes, "weak_contact_x2": weak}
 
 

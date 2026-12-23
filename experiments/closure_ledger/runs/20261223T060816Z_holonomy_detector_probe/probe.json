@@ -1,0 +1,465 @@
+{
+ "timestamp_utc": "2026-12-23T06:07:29.973144+00:00",
+ "protocol": "docs/holonomy_detector_prereg.md",
+ "k20_x2": {
+  "0.2": {
+   "response_error": 0.4838110151654415,
+   "action_balance": 0.42116037570837206,
+   "symplectic": 6.7390537594747e-14,
+   "tau": 0.018920888647148686,
+   "passed_norm": 0.0004159224422736345,
+   "modes": 122,
+   "counterterm": 1.000000000003098,
+   "seagull_over_softening": 1.0000000000027924
+  },
+  "0.3": {
+   "response_error": 0.4307554421934676,
+   "action_balance": 0.4145696283567084,
+   "symplectic": 6.927791673660977e-14,
+   "tau": 0.028144781586794242,
+   "passed_norm": 0.0005041609131092719,
+   "modes": 79,
+   "counterterm": 1.000000000002846,
+   "seagull_over_softening": 1.0000000000025495
+  }
+ },
+ "k0_same_tau": {
+  "0.2": {
+   "response_error": 2903.1197401573468,
+   "action_balance": 2905.4216276323646,
+   "symplectic": 2.6339645253289326e-11,
+   "tau": 0.018920888647148686,
+   "passed_norm": 0.13803985143965736,
+   "modes": 131,
+   "counterterm": 39.61576745670341,
+   "seagull_over_softening": 39.61508444889604
+  },
+  "0.3": {
+   "response_error": 463.978049946944,
+   "action_balance": 465.4428048806629,
+   "symplectic": 2.473065007908722e-11,
+   "tau": 0.028144781586794242,
+   "passed_norm": 0.16877515671431317,
+   "modes": 87,
+   "counterterm": 18.955835703310168,
+   "seagull_over_softening": 18.955484621214985
+  }
+ },
+ "k20_x0.5": {
+  "0.2": {
+   "response_error": 0.23646395053145775,
+   "action_balance": 0.206672075381759,
+   "symplectic": 6.972200594645983e-14,
+   "tau": 0.004730222161787171,
+   "passed_norm": 0.006536874012036006,
+   "modes": 524,
+   "counterterm": 0.9999999999999962,
+   "seagull_over_softening": 0.9999999999999962
+  },
+  "0.3": {
+   "response_error": 0.3324494101012082,
+   "action_balance": 0.32918639010243816,
+   "symplectic": 6.972200594645983e-14,
+   "tau": 0.007036195396698561,
+   "passed_norm": 0.007945937308443118,
+   "modes": 349,
+   "counterterm": 1.000000000000005,
+   "seagull_over_softening": 1.000000000000005
+  }
+ },
+ "k20_x2_radiating": {
+  "0.2": {
+   "response_error": 24051311.38688541,
+   "action_balance": 407212927.6688479,
+   "symplectic": 7.868526115230629e-08,
+   "tau": 0.018920888647148686,
+   "passed_norm": 0.0004159224422736345,
+   "modes": 122,
+   "counterterm": 1.000000000003098,
+   "seagull_over_softening": 1.0000000000027924
+  },
+  "0.3": {
+   "response_error": 4816526.132503543,
+   "action_balance": 85765945.24269743,
+   "symplectic": 5.791711694500124e-08,
+   "tau": 0.028144781586794242,
+   "passed_norm": 0.0005041609131092719,
+   "modes": 79,
+   "counterterm": 1.000000000002846,
+   "seagull_over_softening": 1.0000000000025495
+  }
+ },
+ "gates": {
+  "quasi_static_bisected": 6.637709835111139e-07,
+  "quasi_static_cutoff_6": 0.012150763163448541,
+  "quasi_static_half_step": 0.03970060795613972,
+  "radiating_bisected": 1.0428897045944296e-07,
+  "radiating_cutoff_6": 0.0020518584570010656,
+  "radiating_half_step": 0.01902767310022746
+ },
+ "after_registration": {
+  "h1_causes_by_angle_and_x": {
+   "0.2_0.5": {
+    "mean_phase_defect": 0.25646154162696716,
+    "weight_that_enters": 0.9493622647333969,
+    "bare_over_passed": 1.4913919287252624,
+    "finite_pulse_multiplier": 0.7902382883391638,
+    "gauge_value": [
+     0.23646395053145775,
+     0.20667207538175889
+    ],
+    "finite_value": [
+     0.23942784184139385,
+     0.21144715624284482
+    ],
+    "gauge_value_ideal_phases": [
+     0.016686146949354552,
+     0.002127516398782883
+    ],
+    "finite_value_ideal_phases": [
+     0.008321831872201254,
+     0.0018715105124332688
+    ]
+   },
+   "0.2_1.0": {
+    "mean_phase_defect": 0.08217140940820741,
+    "weight_that_enters": 0.8855007372609848,
+    "bare_over_passed": 3.0237226258734253,
+    "finite_pulse_multiplier": 1.20939852505534,
+    "gauge_value": [
+     0.09765742013189041,
+     0.07281884068659383
+    ],
+    "finite_value": [
+     0.1000880745285504,
+     0.06953167104278463
+    ],
+    "gauge_value_ideal_phases": [
+     0.0455150946890202,
+     0.006558175734850966
+    ],
+    "finite_value_ideal_phases": [
+     0.02771703484189101,
+     0.004727619767613723
+    ]
+   },
+   "0.2_1.5": {
+    "mean_phase_defect": 0.031990241239586215,
+    "weight_that_enters": 0.7379491382280969,
+    "bare_over_passed": 7.470923871500475,
+    "finite_pulse_multiplier": 1.1705991745355049,
+    "gauge_value": [
+     0.13476125586214416,
+     0.03444535481988921
+    ],
+    "finite_value": [
+     0.058346801487323775,
+     0.018706024687912364
+    ],
+    "gauge_value_ideal_phases": [
+     0.12616630563252873,
+     0.03182862328378372
+    ],
+    "finite_value_ideal_phases": [
+     0.04997135830472219,
+     0.01068016986822402
+    ]
+   },
+   "0.2_2.0": {
+    "mean_phase_defect": 0.012164536192146988,
+    "weight_that_enters": 0.47170756769727284,
+    "bare_over_passed": 20.829987590436165,
+    "finite_pulse_multiplier": 1.0948026851170383,
+    "gauge_value": [
+     0.4838110152061291,
+     0.42116037575190146
+    ],
+    "finite_value": [
+     0.0618248722393779,
+     0.0405297599804343
+    ],
+    "gauge_value_ideal_phases": [
+     0.47471296905339766,
+     0.423369272196603
+    ],
+    "finite_value_ideal_phases": [
+     0.07179141383318315,
+     0.04622871410208762
+    ]
+   },
+   "0.2_3.0": {
+    "mean_phase_defect": 0.0006041237882819829,
+    "weight_that_enters": 0.06452508962789703,
+    "bare_over_passed": 163.06933590955404,
+    "finite_pulse_multiplier": 1.0408677441811365,
+    "gauge_value": [
+     7664.7039941684325,
+     7676.097312797669
+    ],
+    "finite_value": [
+     5.099412934078533,
+     5.058485905740948
+    ],
+    "gauge_value_ideal_phases": [
+     7636.017637086678,
+     7647.992442462044
+    ],
+    "finite_value_ideal_phases": [
+     5.034583384600241,
+     5.026319092010237
+    ]
+   },
+   "0.3_0.5": {
+    "mean_phase_defect": 0.4624849069019766,
+    "weight_that_enters": 0.9469768448307389,
+    "bare_over_passed": 1.4913257156525943,
+    "finite_pulse_multiplier": 0.7899727905408723,
+    "gauge_value": [
+     0.33244941010120815,
+     0.3291863901024383
+    ],
+    "finite_value": [
+     0.3390496525151523,
+     0.3383165955159584
+    ],
+    "gauge_value_ideal_phases": [
+     0.020199384765374362,
+     0.0030060881237986906
+    ],
+    "finite_value_ideal_phases": [
+     0.012369064843358262,
+     0.002782588364764355
+    ]
+   },
+   "0.3_1.0": {
+    "mean_phase_defect": 0.18944689094732292,
+    "weight_that_enters": 0.8812177321583599,
+    "bare_over_passed": 3.0213650003524344,
+    "finite_pulse_multiplier": 1.2093087830609839,
+    "gauge_value": [
+     0.20444923159415074,
+     0.16515838190369408
+    ],
+    "finite_value": [
+     0.19906803707136875,
+     0.1563527171532881
+    ],
+    "gauge_value_ideal_phases": [
+     0.05804834868449025,
+     0.009011282676946043
+    ],
+    "finite_value_ideal_phases": [
+     0.04134552404069665,
+     0.007070608558276686
+    ]
+   },
+   "0.3_1.5": {
+    "mean_phase_defect": 0.07604295416944037,
+    "weight_that_enters": 0.7319125999429192,
+    "bare_over_passed": 7.468431205493883,
+    "finite_pulse_multiplier": 1.1707329990958422,
+    "gauge_value": [
+     0.17489696529834317,
+     0.06619694807407327
+    ],
+    "finite_value": [
+     0.11191894761170987,
+     0.04969866657559728
+    ],
+    "gauge_value_ideal_phases": [
+     0.1473162924568636,
+     0.03756729328295336
+    ],
+    "finite_value_ideal_phases": [
+     0.07499410996573141,
+     0.015899263597087543
+    ]
+   },
+   "0.3_2.0": {
+    "mean_phase_defect": 0.029224670188365682,
+    "weight_that_enters": 0.46524693204948797,
+    "bare_over_passed": 20.77698331231363,
+    "finite_pulse_multiplier": 1.0953673609321501,
+    "gauge_value": [
+     0.43075544222693474,
+     0.41456962839484346
+    ],
+    "finite_value": [
+     0.07973800465746661,
+     0.052064958147517326
+    ],
+    "gauge_value_ideal_phases": [
+     0.41480546537924345,
+     0.42195438314315337
+    ],
+    "finite_value_ideal_phases": [
+     0.103357811592453,
+     0.06295262586997077
+    ]
+   },
+   "0.3_3.0": {
+    "mean_phase_defect": 0.0015405190881795162,
+    "weight_that_enters": 0.05752157774722468,
+    "bare_over_passed": 171.36110987866795,
+    "finite_pulse_multiplier": 1.0401468336081399,
+    "gauge_value": [
+     11563.47133916748,
+     11605.847847379731
+    ],
+    "finite_value": [
+     6.940257076533363,
+     6.4361354827429915
+    ],
+    "gauge_value_ideal_phases": [
+     11538.131568591067,
+     11577.33224775773
+    ],
+    "finite_value_ideal_phases": [
+     7.307022910148009,
+     6.724083910308394
+    ]
+   }
+  },
+  "weak_contact_x2": {
+   "0.2_held": {
+    "size_over_angle": 1.1023409062347207,
+    "antilinear_over_linear": 0.000778277805793492,
+    "overlap": 0.9996150928831691,
+    "relative_action_error": 0.21983275668660335,
+    "gain_matched_error": 0.028337637270226153,
+    "predicted_size": 1.1025405691779937
+   },
+   "0.2_radiating": {
+    "size_over_angle": 34.166565110275776,
+    "antilinear_over_linear": 0.30020530011766605,
+    "overlap": 0.1482280232397573,
+    "relative_action_error": 1923.6412426435145,
+    "gain_matched_error": 1.6146024756465158
+   },
+   "0.2_radiating_3pi": {
+    "size_over_angle": 35.271658019611586,
+    "antilinear_over_linear": 0.31773475777293164,
+    "overlap": 0.14296647316594369,
+    "relative_action_error": 2125.487008198429,
+    "gain_matched_error": 1.680058157762407
+   },
+   "0.2_radiating_after_last_contact": {
+    "size_over_angle": 26.45497857603314,
+    "antilinear_over_linear": 0.38863186712492415,
+    "overlap": 0.0931185974331879,
+    "relative_action_error": 1294.618896432703,
+    "gain_matched_error": 1.8250717541639363
+   },
+   "0.2_radiating_4pi": {
+    "size_over_angle": 26.44617405656101,
+    "antilinear_over_linear": 0.4233712748557402,
+    "overlap": 0.14971402308312634,
+    "relative_action_error": 1393.4303624631164,
+    "gain_matched_error": 1.9584995296537977
+   },
+   "0.3_held": {
+    "size_over_angle": 1.154930815140968,
+    "antilinear_over_linear": 0.0039008958914696244,
+    "overlap": 0.9982543189060893,
+    "relative_action_error": 0.349806092033784,
+    "gain_matched_error": 0.06226847094478838,
+    "predicted_size": 1.1561451825613371
+   },
+   "0.3_radiating": {
+    "size_over_angle": 31.71649191237782,
+    "antilinear_over_linear": 0.2908917150020834,
+    "overlap": 0.08308018595331357,
+    "relative_action_error": 1576.6220283408145,
+    "gain_matched_error": 1.5463991697783546
+   },
+   "0.3_radiating_3pi": {
+    "size_over_angle": 32.75730156487717,
+    "antilinear_over_linear": 0.30785240179137874,
+    "overlap": 0.04403583267982397,
+    "relative_action_error": 1759.0858142935574,
+    "gain_matched_error": 1.6259876889806533
+   },
+   "0.3_radiating_after_last_contact": {
+    "size_over_angle": 24.802160066566916,
+    "antilinear_over_linear": 0.3732631806454744,
+    "overlap": 0.05483766413238137,
+    "relative_action_error": 1065.1997720345942,
+    "gain_matched_error": 1.72041197636642
+   },
+   "0.3_radiating_4pi": {
+    "size_over_angle": 24.783242930483034,
+    "antilinear_over_linear": 0.4061687311211216,
+    "overlap": 0.03517979606335759,
+    "relative_action_error": 1158.0225812544722,
+    "gain_matched_error": 1.8687887902190345
+   }
+  }
+ },
+ "tests": [
+  {
+   "name": "G1_static_stiffness_by_transfer_matrix",
+   "value": 1.0775338843416193e-08,
+   "pass": true
+  },
+  {
+   "name": "G2_mesh_cutoff_step",
+   "value": {
+    "quasi_static_bisected": 6.637709835111139e-07,
+    "quasi_static_cutoff_6": 0.012150763163448541,
+    "quasi_static_half_step": 0.03970060795613972,
+    "radiating_bisected": 1.0428897045944296e-07,
+    "radiating_cutoff_6": 0.0020518584570010656,
+    "radiating_half_step": 0.01902767310022746
+   },
+   "pass": true
+  },
+  {
+   "name": "G3_symplectic",
+   "value": 7.868526115230629e-08,
+   "pass": false
+  },
+  {
+   "name": "H1_grazing_contact_reads_both_quadratures",
+   "value": [
+    [
+     0.4838110151654415,
+     0.42116037570837206
+    ],
+    [
+     0.4307554421934676,
+     0.4145696283567084
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "H2_spherical_background_fails",
+   "value": [
+    2903.1197401573468,
+    463.978049946944
+   ],
+   "pass": true
+  },
+  {
+   "name": "H3_contact_that_enters_the_neck_fails",
+   "value": [
+    0.23646395053145775,
+    0.3324494101012082
+   ],
+   "pass": false
+  },
+  {
+   "name": "H4_a_background_that_radiates_spoils_it",
+   "value": [
+    24051311.38688541,
+    4816526.132503543
+   ],
+   "pass": true
+  }
+ ],
+ "failed_predictions": [
+  "H1_grazing_contact_reads_both_quadratures",
+  "H3_contact_that_enters_the_neck_fails"
+ ],
+ "verdict_class": "UNRESOLVED_GATE_FAILURE"
+}

@@ -1,4 +1,4 @@
-# The gauge holonomy as a throat detector works only if its background is held
+# A gauge holonomy as the throat detector: held and radiating backgrounds
 
 23 December 2026. [Protocol](holonomy_detector_prereg.md) ·
 [module](../geometrodynamics/waves/holonomy_detector.py) ·
@@ -12,9 +12,16 @@ sign problem of the breathing neck: the inertia is positive. It does not yet giv
   and H3 failed. H2 and H4 met their thresholds, H2 for a different reason than the one given.
 - **The returning wave is not the problem.** For nonspherical waves that graze the mouths it comes back
   with the right phase, to about 0.01 to 0.03.
-- **The charged background is.** The holonomy feels the field only through a charged background. If that
-  background obeys its own wave equation, the detector reads a different field vector, 30% of it with
-  the wrong complex structure, even for a weak contact.
+- **The charged background is, in this model.** The holonomy feels the field only through a charged
+  background. If that background obeys its own wave equation, even a weak contact reads a vector nearly
+  orthogonal to the target. The part that reads complex-conjugate amplitudes is 0.3 times the size of the
+  part that reads the amplitudes themselves.
+
+*Scope.* The model is driven and projected: one gauge mode, prescribed sources and no local Gauss
+constraint. The negative conclusion is for this model only.
+
+*Corrected after review* (davidmdrpi/geometrodynamics#423): the accuracy of the held contact, the readout
+time and the gauge scope.
 
 ## Setup
 
@@ -32,7 +39,7 @@ fixes it. There are three contacts, at 0, π and 2π, with a pulse width τ = x 
 ## Registered test
 
 Protocol, module and probe were committed together in `c752bdc`, before any contact was simulated on the
-handle. E is the worst response error; the largest possible response is 0.5.
+handle. E is the worst response error; the largest *target* response is 0.5.
 
 | Prediction | a = 0.2 | a = 0.3 | Outcome |
 |---|---:|---:|---|
@@ -48,7 +55,8 @@ handle. E is the worst response error; the largest possible response is 0.5.
 | G3. Symplectic to 10⁻⁸, absolute | 5 × 10⁻⁸ in the radiating case | **failed** |
 
 The G3 failure comes from H4 only. Its maps have entries of order 10³, and relative to their square the
-defect is 10⁻¹⁴. I should have registered a relative gate. The verdict stays "unresolved".
+defect is 10⁻¹⁴. I should have registered a relative gate. Its value depends on rounding (4 to 8 × 10⁻⁸ in
+repeated runs). The verdict stays "unresolved".
 
 H2 met its threshold because the k = 0 counterterm is 19 to 40 times the softening. That
 leaves a large net stiffness, which throws the detector off. The reason I had given, waves crossing the
@@ -90,32 +98,76 @@ picks a value that is about 10 to 20% off.
 At x = 2, E is not fully converged in the time step: at a = 0.3 it is 0.431 with 20 steps per pulse width,
 as registered, and 0.452 with 80.
 
-## Why the radiating background fails
+## Weak contacts
 
-The huge E in H4 is runaway growth at full coupling, where neglecting the back-reaction on φ₀ is no
-longer justified. A weak contact (Θ = 10⁻³, x = 2) avoids both. The detector then ends with
-Σ(A_j z_j + B_j z̄_j) in the field amplitudes z. Reading one-particle amplitudes requires B = 0.
+At full coupling the radiating case runs away, so its huge E says little about the mechanism. A weak contact
+(Θ = 10⁻³, x = 2) isolates the leading order. The detector ends with Σ(A_j z_j + B_j z̄_j) in the field
+amplitudes z. Reading one-particle amplitudes requires B = 0 and A along the target v.
 
-| Background | a | size of A over Θ | \|B\|/\|A\| | overlap of A with the target |
-|---|---:|---:|---:|---:|
-| held | 0.2 | 1.1 | 0.0008 | 1.00 |
-| held | 0.3 | 1.2 | 0.004 | 1.00 |
-| radiating | 0.2 | 34 | 0.30 | 0.15 |
-| radiating | 0.3 | 32 | 0.29 | 0.08 |
+| Background | read at | a | ‖A‖/Θ | ‖B‖/‖A‖ | overlap of A with v |
+|---|---|---:|---:|---:|---:|
+| held | any later time | 0.2 | 1.102 | 0.0008 | 1.000 |
+| held | any later time | 0.3 | 1.155 | 0.0039 | 0.998 |
+| radiating | 3π − 5τ | 0.2 | 34.2 | 0.300 | 0.148 |
+| radiating | 3π − 5τ | 0.3 | 31.7 | 0.291 | 0.083 |
+| radiating | 3π | 0.2 | 35.3 | 0.318 | 0.143 |
+| radiating | 3π | 0.3 | 32.8 | 0.308 | 0.044 |
 
-The background and the measured field obey the same wave equation on the same handle, so they share a
-frequency band. A pulse slow enough for φ₀ to follow it is too slow to excite χ. A pulse that excites χ
-also launches φ₀ waves, and these keep driving the detector between the contacts and after the last.
+‖B‖/‖A‖ is a ratio of amplitudes. A ratio of 0.30 is about 8% of the squared norm.
+
+**The held contact is not accurate to 0.4%.** That is only its ‖B‖/‖A‖. Its worst action error, relative to
+the largest target response, is much larger:
+
+| Held contact | a = 0.2 | a = 0.3 |
+|---|---:|---:|
+| Relative worst action error | 22.0% | 35.0% |
+| After matching the target's gain to ‖A‖ | 2.8% | 6.2% |
+
+Most of it is a gain error with a known cause. The detector turns during the pulse, so the pulse selects
+exp(−(ω−w_d)²τ²/2) where v has exp(−ω²τ²/2). That multiplies v_j by exp(ω_j w_d τ² − w_d²τ²/2), which predicts
+‖A‖/Θ = 1.103 and 1.156. What remains after matching the gain is mostly the phase error of the waves.
+
+**The radiating result depends on when the detector is read.** The background keeps acting after the last
+contact. The registered run read it at 3π − 5τ, which was tied to where the pulses are cut off. That time is
+now a separate parameter. At a fixed readout of 3π, cutting the pulses at 5τ or 7τ gives the same numbers.
+At five times from 2π + 5τ to 4π the overlap stays below 0.17 and the ratio between 0.25 and 0.43, at both
+angles.
+
+A first-order integral of the coupling, without time stepping, gives the same three numbers. The check was
+suggested and first done in review.
+
+**Why it happens.** The background and the measured field obey the same wave equation on the same handle, so
+they share a frequency band. A pulse slow enough for φ₀ to follow it is too slow to excite χ. A pulse that
+excites χ also launches φ₀ waves, and these keep driving the detector between the contacts and after the last.
+
+## What the gauge treatment leaves out
+
+- **Projection.** Only the harmonic mode of A is kept. Its electric field has zero divergence. The charge
+  density at first order is φ₀χ̇ − χφ̇₀, and it is not zero locally. Odd parity makes the total charge vanish;
+  it does not satisfy Gauss's law at each point. The longitudinal field this charge needs is left out, and so
+  are the other photon modes.
+- **Sources.** A prescribed source for a charged field exchanges charge with it. The calculation assumes that
+  this charge stays at the mouths and is not fed through the handle. The two sources also have a fixed
+  relative phase. Both are supplied.
+- **Counterterm.** The spatial covariant derivative fixes the bare quadratic term D, nothing more.
+- **Frequency.** The free holonomy has no restoring force. The oscillator at 5/2 is a separate, supplied
+  ingredient.
+
+By power counting, the longitudinal field and the other photon modes act back on χ and θ at second order in φ₀,
+while the coupling read by a weak contact is first order. If so, they do not change the weak-contact table,
+but they could change every full-strength number. That is an argument, not a check: the constrained dynamics
+have not been solved.
 
 ## What this means
 
 | Ingredient | Status |
 |---|---|
 | Positive inertia, location in the neck, oddness | From the geometry, with the metric frozen |
-| Counterterm | From gauge invariance, at a value that pulsed contacts do not quite want |
+| Bare quadratic term | From the covariant derivative, at a value that pulsed contacts do not quite want |
 | Phase of the returning grazing waves | From the handle, to 0.01–0.03 at x = 2 |
-| A background that switches without radiating | **Missing.** It must be held from outside this model |
+| A background that switches without radiating | **Missing in this model.** It must be held from outside |
 | Detector frequency 5/2 | Supplied. The free holonomy has no restoring force |
+| Local Gauss law, longitudinal field, source currents | **Not solved** |
 | Rigid handle, matter that holds it, untwisted bundle | Supplied |
 | Discrete events, probabilities, ħ | **Not addressed.** The system is linear |
 
@@ -125,7 +177,8 @@ threaded. The variable sits in the throat, but it reads the field near the mouth
 
 ## Next test
 
-The failure is specific: φ₀ is made of the same waves as χ. A heavier or self-bound background would have a
+Two things are open. The first is the constrained gauge dynamics above. The second is the background: φ₀ is made
+of the same waves as χ. A heavier or self-bound background would have a
 frequency gap. If the gap is far above 1/τ, the background could follow the pulse without radiating. The
 question is whether the repository contains such a background, for example a localised
 charged state bound at the mouths, or whether it would be one more supplied ingredient.
@@ -140,5 +193,7 @@ python -m experiments.closure_ledger.holonomy_detector_probe
 python -m pytest -q tests/test_holonomy_detector.py
 ```
 
-The first archived run (`20261223T054750Z`) contains only the registered part. The second
-(`20261223T055159Z`) repeats it with identical numbers and adds the exploratory section.
+The first archived run (`20261223T054750Z`) contains only the registered part. Later runs repeat
+it with the same E, B and decisions up to rounding and add the exploratory section: `20261223T055159Z` as first
+published, and
+`20261223T060816Z` with the readout times and action errors added after review.
