@@ -20,6 +20,8 @@ import numpy as np
 from scipy.linalg import eigh
 from scipy.special import eval_gegenbauer
 
+from .antipodal_complex_structure import handle_spectrum, transport_eigenvalue
+
 FourierSeries = Sequence[Tuple[int, float, float]]
 
 
@@ -121,3 +123,34 @@ def hyperbolic_product_example(genus: int = 2) -> Tuple[float, float, float]:
     volume = (2 * np.pi * euler)**2
     yamabe = -4 * np.pi * np.sqrt(2 * (2 * euler**2))
     return float(conformal_coupling(5)) * (-4.0), float(yamabe), float(volume)
+
+
+def one_handle_product(length: float, omega_max: float) -> Tuple[np.ndarray, ...]:
+    """``(omega, defect, multiplicity)`` for S^1 of the given length times unit S^3.
+
+    A smooth closed space with one handle. P is half a turn of the circle and the
+    antipode of S^3. The defect is the distance of the half-period phase from i.
+    """
+    if not length > 0 or not omega_max > 0:
+        raise ValueError("length and omega_max must be positive")
+    top = int(omega_max * length / (2 * np.pi)) + 1
+    n = np.arange(-top, top + 1)[:, None]
+    k = np.arange(int(omega_max) + 1)[None, :]
+    # k(k+2) + (3/16) * 6 on S^3
+    omega = np.sqrt((2 * np.pi * n / length) ** 2 + (k + 1.0) ** 2 + 0.125)
+    parity = 1 - 2 * ((n + k) % 2)
+    defect = np.abs(parity * np.exp(-1j * np.pi * omega) - 1j)
+    keep = omega < omega_max
+    return omega[keep], defect[keep], np.broadcast_to((k + 1.0) ** 2, omega.shape)[keep]
+
+
+def mouth_filter(a: float, omega_max: float) -> Tuple[np.ndarray, ...]:
+    """``(omega, defect, multiplicity, impact)`` for every mode of BAM's handle.
+
+    ``impact`` is (k+1)/(omega sin a). Below one the ray reaches the mouth.
+    """
+    rows = [(omega, abs(transport_eigenvalue(omega, parity) - 1j), (k + 1) ** 2,
+             (k + 1) / (omega * np.sin(a)))
+            for k in range(int(omega_max) + 1)
+            for omega, parity in handle_spectrum(a, k, omega_max=omega_max)]
+    return tuple(np.array(rows, dtype=float).T)

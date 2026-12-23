@@ -142,10 +142,12 @@ The value of ħ, the Born rule, detection, interactions and many-particle
 states remain open.
 
 [Which spaces allow the rule?](docs/antipodal_geometry_selection.md) A closed
-space with a handle can never satisfy it exactly, so the finite-handle error is
-unavoidable. If the rule is exact and light first reaches the antipode at half
-a period, the space is the standard smooth S⁴. This assumes the rule rather
-than deriving it.
+space with a handle can never satisfy it on the whole field. Selected modes can
+still come close. Above 1/b on the computed handle these are almost all modes
+with enough angular momentum to miss the mouths, so they barely reach the
+throat. If the rule is exact and light first reaches the antipode at half a
+period, the space is the standard smooth S⁴. This assumes the rule rather than
+deriving it.
 
 The [antipodal detector](docs/antipodal_detector.md) puts the rule to use. A
 classical oscillator that touches the field at x and again at −x half a period

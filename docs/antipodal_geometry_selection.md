@@ -54,8 +54,9 @@ with a corner, which can be shortened, so no geodesic from p̃ is minimal beyond
 therefore has diameter at most π and is compact, and the fundamental group is finite. A handle,
 orientable or not, contributes a factor ℤ. ∎
 
-So the error found on [the finite handle](antipodal_complex_structure.md) cannot be tuned to
-zero by reshaping a smooth neck. It can only be made small for low modes.
+So no smooth metric on this handle can enforce the rule on the whole field. A selected set of
+modes can still approximate it, and [the next section](#after-review-which-modes-can-still-keep-the-rule)
+asks which.
 
 **Result 2, one point.** Suppose d(p, P(p)) = π for one p. Then every geodesic from p is
 minimal up to time π, and by the argument above none is minimal beyond. The cut locus of p is
@@ -71,6 +72,63 @@ gives the round metric of radius 1. ∎
 exactly with P = identity. Light returns to its starting point at time π, but the distance is
 zero, not π. No claim is made here about simply connected spaces that satisfy the rule without
 first arrival.
+
+## After review: which modes can still keep the rule?
+
+This section answers a [review](https://github.com/davidmdrpi/geometrodynamics/pull/421#pullrequestreview-6472768795),
+which supplied the density argument. The numbers are exploratory and were not registered.
+
+**The phases are dense.** Let the closed space be smooth, with L_g > 0, infinite fundamental
+group and an isometry P. Put A = P* exp(−iπ√L_g). It commutes with L_g.
+
+1. A moves wave packets by the time-π geodesic flow combined with an isometry. No power of
+   this map is the identity. Otherwise some multiple of π would refocus every direction and the
+   proof of result 1 would make the group finite. So for every m some packet f has m
+   successive images at different points of phase space.
+2. For |z| = 1 take the sum of z⁻ʲAʲf over j = 0, …, m − 1. At high frequency its terms are
+   nearly orthogonal, so its norm tends to √m. Applying A − z leaves two end terms of norm at
+   most 2. The ratio is at most about 2/√m.
+3. The same holds after any finite set of low modes is removed. So among modes above any
+   frequency the phases come arbitrarily close to every z on the unit circle. ∎
+
+There are therefore modes as close to `i` as desired at arbitrarily high frequency, and others as
+close to −i. The norm of A − i on the whole field is 2.
+
+**Density alone is not a mechanism.** S¹ × S³ is a smooth space with one handle and can be solved
+exactly. For a circle of length 2π, counting multiplicity:
+
+| Frequencies | Closest approach to `i` | Share of modes within 0.1 of `i` |
+|---|---:|---:|
+| 20 to 100 | 2.4 × 10⁻³ | 2.8% |
+| 100 to 500 | 4.1 × 10⁻⁴ | 3.0% |
+| 500 to 2000 | 1.0 × 10⁻⁴ | 3.1% |
+| Uniformly random phases | | 3.2% |
+
+Good modes appear at the rate expected by chance. Picking them out needs a physical filter.
+
+**BAM's handle has such a filter: angular momentum.** Its joins are only piecewise smooth, so the
+theorem does not cover it, but its spectrum can be computed. A mode with S³ harmonic k and
+frequency ω approaches the mouths no closer than sin χ = (k + 1)/ω. Modes between 40 and 80,
+well above 1/b, split at the mouth angle a:
+
+| (k + 1)/(ω sin a) | a = 0.3: share within 0.1 | largest defect | a = 0.4: share within 0.1 | largest defect |
+|---|---:|---:|---:|---:|
+| below 0.8: enters the mouth | 7% | 2.0 | 1% | 2.0 |
+| 0.8 to 1 | 100% | 0.063 | 88% | 0.17 |
+| 1 to 1.2 | 100% | 0.0021 | 100% | 0.0029 |
+| above 1.2 | 100% | below 2 × 10⁻⁴ | 100% | below 5 × 10⁻⁵ |
+
+Counting multiplicity, **98.9%** of these modes at a = 0.3 and **96.6%** at a = 0.4 are within 0.1
+of `i`. The share that enters the mouths is close to sin³a. The breakdown near 1/b reported in the
+[earlier note](antipodal_complex_structure.md) describes modes that see the mouth, not the whole
+field.
+
+**The trade-off.** The modes that keep the rule at high frequency are the ones that miss the
+throat. A detector in the neck couples to the others. In this geometry selective resonance
+protects the field from the throat and does not by itself supply a throat detector. A useful
+resonance has to enter the mouth and still return with phase `i`. At a = 0.3 the share of such
+modes falls from 7% between 40 and 80 to 1.7% between 75 and 150, so this test shows no lasting
+excess over chance.
 
 ## Result 3: the sign of ω²
 
@@ -141,10 +199,13 @@ If the curvature statements hold:
 - Result 3 says nothing about an exotic sphere with Y > 0. Whether one exists is not settled
   here. Such a space is excluded only by the exact rule with first arrival (result 2).
 
-**Spacetime does not decide it.** Smooth homotopy four-spheres are h-cobordant to S⁴, so
-X × ℝ is diffeomorphic to S⁴ × ℝ
-([Torres, Theorem 1](https://arxiv.org/abs/1407.2773)). The same smooth 5D spacetime can be
-sliced either way. The choice of space is a condition on fields and slices.
+**The smooth 5D manifold does not decide it, but the metric does.** Smooth homotopy
+four-spheres are h-cobordant to S⁴, so X × ℝ is diffeomorphic to S⁴ × ℝ
+([Torres, Theorem 1](https://arxiv.org/abs/1407.2773)). One smooth five-manifold can therefore
+carry two different globally hyperbolic metrics, one with slices X and one with slices S⁴. Within
+any single globally hyperbolic spacetime all smooth spacelike Cauchy surfaces are diffeomorphic
+([Bernal and Sánchez](https://arxiv.org/abs/gr-qc/0512095)), so one spacetime cannot be sliced
+both ways. The choice of space is a choice of spacetime metric.
 
 ## Scope
 

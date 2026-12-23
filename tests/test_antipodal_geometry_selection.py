@@ -10,6 +10,8 @@ from geometrodynamics.waves.antipodal_geometry_selection import (
     conformal_coupling,
     frequency_bound,
     hyperbolic_product_example,
+    mouth_filter,
+    one_handle_product,
     sphere_lowest_mode,
     torus_lowest_mode,
 )
@@ -88,3 +90,39 @@ def test_projective_space_obeys_the_rule_without_first_arrival():
     for ell in range(0, 12, 2):
         phase = np.exp(-1j * np.pi * float(conformal_frequency(ell, 4)))
         assert phase == pytest.approx(1j, abs=1e-12)
+
+
+def test_good_modes_on_a_smooth_handle_occur_at_the_chance_rate():
+    omega, defect, weight = one_handle_product(2 * np.pi, 600)
+    chance = 2 * np.arcsin(0.05) / np.pi
+    closest = []
+    for low, high in ((20, 100), (100, 600)):
+        band = (omega >= low) & (omega < high)
+        closest.append(defect[band].min())
+        share = weight[band & (defect < 0.1)].sum() / weight[band].sum()
+        assert share == pytest.approx(chance, rel=0.15)
+        assert defect[band].max() > 1.9999
+    assert closest[1] < closest[0] < 0.003
+    # Whole field: root mean square distance from i is that of random phases.
+    assert np.sqrt((weight * defect ** 2).sum() / weight.sum()) == pytest.approx(np.sqrt(2), rel=1e-2)
+
+
+def test_one_handle_product_obeys_weyl_law():
+    omega, _, weight = one_handle_product(2 * np.pi, 200)
+    # omega_4 V W^4 / (2 pi)^4 with V = 2 pi * 2 pi^2 and unit-ball volume pi^2/2
+    expected = (np.pi ** 2 / 2) * (4 * np.pi ** 3) * 200 ** 4 / (2 * np.pi) ** 4
+    assert weight.sum() == pytest.approx(expected, rel=0.01)
+
+
+@pytest.mark.parametrize("a, share", [(0.3, 0.989), (0.4, 0.966)])
+def test_modes_that_miss_the_mouth_keep_the_rule(a, share):
+    omega, defect, weight, impact = mouth_filter(a, 80)
+    high = omega > 40
+    assert 40 > 2 / np.sin(a) ** 2
+    assert defect[high & (impact > 1)].max() < 0.003
+    assert defect[high & (impact > 1.2)].max() < 2e-4
+    inside = high & (impact < 0.8)
+    assert defect[inside].max() > 1.99
+    assert (defect[inside] < 0.1).mean() < 0.1
+    assert weight[high & (impact < 1)].sum() / weight[high].sum() == pytest.approx(np.sin(a) ** 3, rel=0.03)
+    assert weight[high & (defect < 0.1)].sum() / weight[high].sum() == pytest.approx(share, abs=1e-3)
