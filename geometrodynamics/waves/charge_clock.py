@@ -213,17 +213,25 @@ class ClosedSystem:
         self.spring = p["frequency"] ** 2 / p["loop"]
         self.waves = []                                                 # [omega, shape, x, p, turn]
         for omega, shape in (p["odd"], p["even"]):
-            angle = omega * self.h
-            angle = np.where(omega < BAND, angle, 2 * np.arctan(angle / 2))
-            turn = np.cos(angle), np.sin(angle) / omega, np.sin(angle) * omega
-            self.waves.append([omega, shape, np.zeros_like(omega), np.zeros_like(omega), turn])
+            self.waves.append([omega, shape, np.zeros_like(omega), np.zeros_like(omega), self.turn(omega)])
         self.Pi = self.theta = 0.0
         if action:
             omega = p["odd"][0][:len(p["v"])]
             z = math.sqrt(action) * p["v"] * np.exp(1j * phase + 1j * omega * (p["period"] / 2 + delay))
             self.waves[0][2][:len(z)] = np.sqrt(2 / omega) * z.real
             self.waves[0][3][:len(z)] = np.sqrt(2 * omega) * z.imag
-        spread = math.sqrt(p["width"] ** 2 - thickness ** 2 / 7)        # a shell's own variance is 1/7
+        self.place_charges(shells)
+
+    def turn(self, omega, part: float = 1.0):
+        """Rotation of the waves during this part of a step."""
+        angle = omega * self.h
+        angle = part * np.where(omega < BAND, angle, 2 * np.arctan(angle / 2))
+        return np.cos(angle), np.sin(angle) / omega, np.sin(angle) * omega
+
+    def place_charges(self, shells: int):
+        """Two Gaussian clouds at the equator."""
+        p = self.p
+        spread = math.sqrt(p["width"] ** 2 - self.thickness ** 2 / 7)   # a shell's own variance is 1/7
         x = np.tile(np.linspace(-5, 5, shells), 2)
         self.way = np.repeat([1.0, -1.0], shells)                       # first the right-moving cloud
         self.charge = 2 * p["q"] * np.exp(-x ** 2 / 2) / np.sum(np.exp(-x ** 2 / 2))
@@ -232,10 +240,14 @@ class ClosedSystem:
         self.mass = 0 * energy if p["gamma"] is None else energy / p["gamma"]
         self.P = self.way * energy * p["speed"]
 
-    def cloud_flux(self):
-        """Flux of all shells on all nodes, and what the force needs: shells, nodes, profile."""
-        turns = np.floor(self.X / (2 * self.L) + 0.5)
-        place, size = self.X - 2 * self.L * turns, len(self.unrolled)
+    def flux(self, amount, X):
+        """Flux on all nodes if the shells sit at X and hold ``amount``, and the contacts of shells and nodes.
+
+        A contact is a shell, an unrolled node inside it, the part of the shell below that node, and the
+        profile there. Last comes the first node beyond each shell.
+        """
+        turns = np.floor(X / (2 * self.L) + 0.5)
+        place, size = X - 2 * self.L * turns, len(self.unrolled)
         first = np.searchsorted(self.unrolled, place - self.thickness)
         end = np.searchsorted(self.unrolled, place + self.thickness)
         count = end - first
@@ -244,10 +256,15 @@ class ClosedSystem:
         u = (self.unrolled[node] - place[shell]) / self.thickness
         square = u * u
         below = 0.5 + u * (15 - square * (10 - 3 * square)) / 16
-        flux = np.bincount(node, self.charge[shell] * below, size)
-        flux += np.cumsum(np.bincount(end, self.charge, size + 1))[:size]
-        total = flux.reshape(3, -1).sum(axis=0) - self.charge @ (1.5 + turns)
-        return total, shell, node % len(self.s), 15 / 16 / self.thickness * (1 - square) ** 2
+        flux = np.bincount(node, amount[shell] * below, size)
+        flux += np.cumsum(np.bincount(end, amount, size + 1))[:size]
+        total = flux.reshape(3, -1).sum(axis=0) - amount @ (1.5 + turns)
+        return total, (shell, node, below, 15 / 16 / self.thickness * (1 - square) ** 2, end)
+
+    def cloud_flux(self):
+        """Flux of all shells on all nodes, and what the force needs: shells, nodes, profile."""
+        total, (shell, node, _, profile, _) = self.flux(self.charge, self.X)
+        return total, shell, node % len(self.s), profile
 
     def field(self):
         """``phi`` on all nodes. Odd waves change sign with s and even ones do not."""
