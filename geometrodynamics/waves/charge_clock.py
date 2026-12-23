@@ -13,7 +13,8 @@ action here is ``g^2`` times the real one, and g drops out of the dynamics.
 Equal clouds run in opposite directions at almost the speed of light. A charge at rest, spread evenly
 over the volume, makes the total zero. The clouds meet in the neck once per round trip, and only then
 is there flux in the neck. A round trip takes ``2 L = pi - (4/3) a^3`` plus the delay of slower charges.
-Waves refocus after pi. So the clouds return in step with the waves because both circle the same space.
+Waves refocus after pi, exactly on the round sphere and up to small phase errors (``defects``) here. So
+the clouds return nearly in step with the waves because both circle the same space.
 """
 
 from __future__ import annotations

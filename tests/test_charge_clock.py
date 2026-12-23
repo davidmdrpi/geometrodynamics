@@ -228,19 +228,44 @@ def test_only_the_square_of_the_coupling_delays_the_transfer():
 
 
 def test_archived_runs_agree_and_keep_the_failed_predictions():
-    first, second = (json.loads(path.read_text()) for path in sorted(RUNS.glob("*_charge_clock_probe/probe.json")))
-    assert "after_registration" not in first
-    for run in (first, second):
+    runs = [json.loads(path.read_text()) for path in sorted(RUNS.glob("*_charge_clock_probe/probe.json"))]
+    assert len(runs) == 3 and "after_registration" not in runs[0]
+    for run in runs:
         passed = {t["name"].split("_")[0]: t["pass"] for t in run["tests"]}
         assert len(passed) == 11 and [name for name, ok in passed.items() if not ok] == ["P3", "P4", "P5"]
         assert run["verdict_class"] == "REGISTERED_PREDICTION_FAILED"
-    for a, row in first["by_mouth_angle"].items():
-        again, p = second["by_mouth_angle"][a], cc.plan(float(a))
-        assert again["share_by_contact"] == pytest.approx(row["share_by_contact"], rel=1e-6)
+    for a, row in runs[0]["by_mouth_angle"].items():
+        p = cc.plan(float(a))
+        for run in runs[1:]:
+            again = run["by_mouth_angle"][a]
+            assert again["share_by_contact"] == pytest.approx(row["share_by_contact"], rel=1e-6)
+            assert again["budget"] == pytest.approx(row["budget"], rel=1e-6)
         known = cc.calculated_shares(p, probe.SMALL * p["b"] ** 3, round(p["contacts"]))[-1]
         assert row["calculated_share_there"] == pytest.approx(known, abs=1e-6)
         assert row["share_at_calculated_contact"] > 0.977
         assert abs(row["budget"]["total_over_gain"]) < 1e-3
+
+
+def test_two_checks_that_passed_in_code_fail_as_written():
+    """The code of P2 subtracts the run without a packet. The code of P6 delays by half a return, not a quarter."""
+    run = json.loads(sorted(RUNS.glob("*_charge_clock_probe/probe.json"))[-1].read_text())
+    written = {t["name"]: t for t in run["as_written"]["tests"]}
+    assert not any(t["pass"] for t in written.values())
+    assert run["as_written"]["failed_predictions"] == ["P2", "P3", "P4", "P5", "P6"]
+    total = written["P2_total_energy_closes"]["value"]
+    assert [a for a, x in total.items() if abs(x) > 1e-3] == ["0.08"]
+    assert abs(run["as_written"]["with_half_the_step_a_0.08"]["total_over_gain"]) < 5e-4
+    late = written["P6_a_packet_a_quarter_return_out_of_step"]["value"]
+    assert [late[a]["best_share"] for a in ("0.12", "0.1", "0.08")] == pytest.approx([0.0446, 0.0475, 0.0532], abs=1e-4)
+    for a, row in run["by_mouth_angle"].items():
+        raw, empty, packet = row["raw_budget_over_gain"], row["empty_budget_over_gain"], row["budget"]
+        assert raw["total"] - empty["total"] == pytest.approx(packet["total_over_gain"], abs=1e-12)
+        assert raw["even"] == pytest.approx(0.1, abs=0.01) and empty["even"] == pytest.approx(0.1, abs=0.01)
+        # The delayed packet still overlaps the one that the contacts read, unless it is half a return late.
+        p = cc.plan(float(a))
+        overlap = [abs(np.sum(p["v"] ** 2 * np.exp(1j * p["odd"][0][:len(p["v"])] * delay))) ** 2
+                   for delay in (p["period"] / 4, math.pi / 2)]
+        assert overlap[0] == pytest.approx(0.06, abs=0.004) and overlap[1] < 2e-6
 
 
 def test_lighter_clouds_follow_the_calculation_in_the_archive():

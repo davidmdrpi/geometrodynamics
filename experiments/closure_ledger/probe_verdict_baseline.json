@@ -512,8 +512,11 @@
    "verdicts": [
     "verdict_class: REGISTERED_PREDICTION_FAILED"
    ],
-   "flags": 11,
+   "flags": 14,
    "false": {
+    "as_written.tests[P2_the_clouds_gain_the_frequency_gap].pass": 1,
+    "as_written.tests[P2_total_energy_closes].pass": 1,
+    "as_written.tests[P6_a_packet_a_quarter_return_out_of_step].pass": 1,
     "tests[P3_capacity_follows_the_calculated_curve].pass": 1,
     "tests[P4_half_the_energy_stalls_on_schedule].pass": 1,
     "tests[P5_slow_clouds_fail].pass": 1

@@ -6,21 +6,30 @@
 [tests](../tests/test_charge_clock.py)
 
 **Result.** Two clouds of charge circle the handle, and nothing steers them after the start. They move 98% of a small
-wave packet's action into the throat's holonomy in 78 to 169 round trips. Total energy is conserved, and the clouds take
-up the energy that needed an outside agent in the [last test](flux_detector.md). The registered verdict is still
-"prediction failed": three of seven predictions missed, all because the clouds have mass.
+wave packet's action (J = 0.03b³) into the throat's holonomy in 78 to 169 round trips. For a larger packet (J = b³) they
+also take up the energy difference that needed an outside agent in the [last test](flux_detector.md).
 
-- **The energy balance closes.** For each unit of energy the detector gains, the packet loses 2.28 to 2.31 and the
-  clouds gain 1.29 to 1.31. The sum is zero to 10⁻³.
-- **The clouds keep time because of the geometry.** They circle the same space as the waves, so they return with them.
-  In one round trip, which lasts π, every odd wave is multiplied by −i. That is the antipodal complex structure. The
-  detector turns by −i too, so the contacts read the packet's position and momentum in turn.
+The registered verdict is "prediction failed". By the text of the protocol two of seven predictions pass: P1, the
+transfer itself, and P7. P2 (the energy balance) and P6 (a control) pass only in the registered code, which tests
+something other than the text. Review of this work found that. Both versions are given below, and
+[what it means for the energy result](#where-the-code-and-the-protocol-differ).
+
+- **The energy stays inside the system.** At J = b³ the packet loses 2.28 to 2.31 units for each unit that the detector
+  gains. The clouds gain 1.19 to 1.24, and about 0.1 goes into even waves. The sum closes to 0.0004 and 0.0002 of
+  the gain at a = 0.12 and 0.10. At a = 0.08 it closes to 0.0015, which misses the limit of 0.001. Half the time step
+  gives 0.0003 there.
+- **The clouds keep time because of the geometry, approximately.** They circle the same space as the waves. A round trip
+  lasts 3.139 to 3.141, close to π, and multiplies the packet's waves by nearly the same factor −i. That is the
+  antipodal complex structure. The rms phase error is 0.010, 0.006 and 0.003 rad per trip, most of it a common
+  slip. The detector's frequency is calculated beforehand to make up for that slip and for the softening of the
+  detector by the clouds. So the contacts read the packet's position and momentum in turn.
 - **The charges must have very little mass.** Slow, massive clouds are unstable. The ringing detector pushes them out of
   step, and they fill it with their own energy. I had not foreseen this.
 - **The clouds hold a lot of energy. This is the main obstacle now.** They hold 24,000 to 146,000 times what the
   detector gains (J = b³). With the Kaluza–Klein coupling the part inside the neck would have a gravitational radius of
   2.1 to 2.4 b, so a rigid handle is not justified. Gravity is not in the model; this is an estimate.
-- **Nothing keeps the action in the detector.** After as many contacts again, 99% is back in the waves.
+- **Nothing keeps the action in the detector.** With light-like clouds, the limit that P7 tests, about 1% is left in it
+  after as many contacts again.
 
 *Scope.* Classical fields, a rigid handle, spherical waves (k = 0), an untwisted bundle. No discrete events, no
 probabilities, no ħ.
@@ -30,32 +39,74 @@ probabilities, no ħ.
 φ stands for gφ throughout, so energies and actions are in units of 1/g². J is the packet's action. M\* is the
 calculated number of contacts for a full transfer: 78, 110 and 169. All four gates passed.
 
-| | Predicted | a = 0.12 | 0.10 | 0.08 | |
-|---|---|---:|---:|---:|---|
-| P1. Share at M\*, J = 0.03b³ | ≥ 0.95 | 0.978 | 0.983 | 0.978 | passed |
-| — calculated beforehand | within 0.02 | 0.983 | 0.989 | 0.994 | |
-| P2. Loss of the waves minus gain, J = b³ | ≤ 0.01 | 0.0002 | 0.0008 | 0.0055 | passed |
-| — energy left over, over the detector's gain | ≤ 10⁻³ | 3 × 10⁻⁵ | 4 × 10⁻⁵ | 7 × 10⁻⁴ | |
-| — clouds' gain over the detector's | 1.27, 1.29, 1.30 | 1.29 | 1.30 | 1.31 | |
-| P3. Best share against the calculated curve | within 0.02 | 0.003 | 0.011 | 0.035 | **failed** |
-| P4. Half the energy: first stall, over M\*/2 | 1 ± 0.15 | 1.10 | 1.23 | 1.18 | **failed** |
-| P5. Slow clouds: best share | ≤ 0.1 | 1.1 | 10⁵ | 4 × 10⁵ | **failed** |
-| P6. Packet out of step: best share | ≤ 0.01 | 3 × 10⁻⁵ | 1 × 10⁻⁵ | 6 × 10⁻⁶ | passed |
-| P7. Light-like clouds: share left after 2M\* | ≤ 0.05 | 0.008 | 0.012 | 0.011 | passed |
-
-By the protocol's own table, P1 and P2 together mean that a closed classical system makes the transfer and the charges
-take the energy difference.
+| | Limit | a = 0.12 | 0.10 | 0.08 | In code | As written |
+|---|---|---:|---:|---:|---|---|
+| P1. Share at M\*, J = 0.03b³ | ≥ 0.95 | 0.978 | 0.983 | 0.978 | passed | passed |
+| — calculated beforehand | within 0.02 | 0.983 | 0.989 | 0.994 | passed | passed |
+| P2. Loss of the waves minus gain, J = b³ | ≤ 0.01 | 0.0002 | 0.0008 | 0.0055 | passed | passed |
+| — total energy left over, over the gain | ≤ 0.001 | 0.0004 | −0.0002 | 0.0015 | | **failed** |
+| — the same, minus the run without a packet | ≤ 0.001 | 0.00003 | 0.00004 | −0.0007 | passed | |
+| — clouds' gain against the frequency gap | within 5% | −6.1% | −6.7% | −4.9% | | **failed** |
+| — the same, minus the run without a packet | within 5% | +1.1% | +0.4% | +0.5% | passed | |
+| P3. Best share against the calculated curve | within 0.02 | 0.003 | 0.011 | 0.035 | **failed** | **failed** |
+| P4. Half the energy: first stall, over M\*/2 | 1 ± 0.15 | 1.10 | 1.23 | 1.18 | **failed** | **failed** |
+| P5. Slow clouds: best share | ≤ 0.1 | 1.1 | 10⁵ | 4 × 10⁵ | **failed** | **failed** |
+| P6. Packet a quarter of a return late: best share | ≤ 0.01 | 0.045 | 0.047 | 0.053 | | **failed** |
+| — half a return late | ≤ 0.01 | 3 × 10⁻⁵ | 1 × 10⁻⁵ | 6 × 10⁻⁶ | passed | |
+| P7. Light-like clouds: share left after 2M\* | ≤ 0.05 | 0.008 | 0.012 | 0.011 | passed | passed |
 
 A uniform-grid code without modes agrees with the main one to 0.0003 at every contact. Halving the step, doubling the
 shells or bisecting the mesh changes the share at M\* by less than 0.0001.
 
-**One small error in the calculation.** The transfer takes about 4% more contacts than calculated. The square of the
-coupling pushes the field out of the neck during a contact and weakens it. Without that term the simulation reaches half
-the action after 39.1 contacts, against 39.3 calculated and 41.0 with it (a = 0.12, exploratory).
+## Where the code and the protocol differ
 
-## Why three predictions failed
+*Found in review and in the check that followed.* The protocol and the code were pushed together, and I did not notice
+that they disagree.
 
-*Exploratory.* A charge with mass runs faster when it gains energy, so it returns a little earlier. That closes a loop:
+- **P2, total energy.** The text says that total energy closes. The code first subtracts the change in the run without
+  a packet, and with it that run's numerical drift. At a = 0.08 the drift alone is 0.0022 of the gain.
+- **P2, the clouds' gain.** The same subtraction. Even without a packet the clouds lose 0.07 to 0.09 of the gain, mostly
+  to even waves. I had left that out of the prediction. Without the subtraction the clouds gain 5 to 7% too little. At
+  a = 0.08 that is just inside the limit, and with half the time step just outside (−5.03%).
+- **P6.** The text says a quarter of a return. The code delays the packet by π/2, and a return lasts π. A quarter of a
+  return leaves a squared overlap of 0.06 with the packet that the contacts read, so some action still moves. Half a
+  return leaves 10⁻⁶.
+- **G2 and G3** use the packet phase 0 only, while the protocol speaks of averages over two phases. At the other phase
+  both pass as well, with 0.00006 and 0.0003 against 0.005 (checked once, not archived).
+
+**What this does to the reading.** If P1 passes and P2 fails, the protocol says that the energy accounting has an error
+and the result cannot be used. By the letter that covers this result. Such an error is present only at a = 0.08. It is
+numerical drift, and half the time step brings the total within the limit, but that is a follow-up and not the
+registered run. At a = 0.12 and 0.10 total energy closes as written. There P2 fails because the prediction left out the
+even waves. The transfer in P1 does not depend on this: its runs pass the same step, shell and mesh checks.
+
+## Where the energy goes
+
+Change from the start to contact M\* for J = b³, over the detector's gain:
+
+| | a = 0.12 | 0.10 | 0.08 |
+|---|---:|---:|---:|
+| Packet (odd waves) | −2.284 | −2.294 | −2.306 |
+| Detector | +1 | +1 | +1 |
+| Clouds | +1.194 | +1.203 | +1.240 |
+| Even waves | +0.098 | +0.103 | +0.092 |
+| Electric energy, without the detector's own | −0.008 | −0.012 | −0.025 |
+| **Sum** | +0.0004 | −0.0002 | +0.0015 |
+| Clouds, minus the run without a packet | +1.285 | +1.295 | +1.311 |
+| — predicted from the frequency gap | 1.271 | 1.289 | 1.304 |
+
+The even waves and the electric term hardly depend on the packet. For J = 0.03b³ the even waves alone hold about three
+times the detector's gain, and at a = 0.08 the numerical drift is 7% of it. So these runs test the energy balance at
+J = b³ and not for the small packet of P1.
+
+## The other errors
+
+**Contacts are slightly weaker than calculated.** The transfer takes about 4% more contacts than calculated. The square
+of the coupling pushes the field out of the neck during a contact and weakens it. Without that term the simulation
+reaches half the action after 39.1 contacts, against 39.3 calculated and 41.0 with it (a = 0.12, exploratory).
+
+**P3, P4 and P5 failed because the clouds have mass** (exploratory). A charge with mass runs faster when it gains
+energy, so it returns a little earlier. That closes a loop:
 
 1. One cloud is slightly early. The clouds no longer cancel in the neck, and the rest of their flux kicks the detector.
 2. The detector still rings when they come back. Its flux pushes one cloud forward and the other back.
@@ -111,8 +162,8 @@ phase errors limit those. A larger charge transfers less well: 0.95 and 0.79 at 
 
 | Ingredient | Status |
 |---|---|
-| Energy balance without an outside agent | **Closed in this model.** The clouds take up the difference |
-| Timing of the contacts | From the geometry. Clouds and waves circle the same space |
+| Energy balance without an outside agent | **Closed in this model.** The clouds take up the difference, and a little goes into even waves |
+| Timing of the contacts | From the geometry, to 0.01 rad per round trip. The detector's frequency is calculated to make up for the common slip and its own softening |
 | Source that balanced the scalar equation | Not used |
 | Transfer of a finite share | 98% of a small packet, 93 to 97% at J = b³ |
 | Stability | Only if the charges have very little mass |
@@ -139,5 +190,6 @@ OPENBLAS_NUM_THREADS=1 python -m experiments.closure_ledger.charge_clock_probe
 python -m pytest -q tests/test_charge_clock.py
 ```
 
-The first archived run, `20261223T182459Z`, contains only the registered part. The second repeats it and adds the
-exploratory checks. The probe takes about six minutes on four cores.
+The first archived run, `20261223T182459Z`, contains only the registered part. The second, `20261223T184704Z`, adds the
+exploratory checks. The third, `20261223T205306Z`, adds P2 and P6 as written. The registered numbers are the
+same in all three. The probe takes about seven minutes on four cores.

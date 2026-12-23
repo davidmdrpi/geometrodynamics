@@ -2,7 +2,8 @@
 """Can charges that move by themselves work the flux detector, and who pays for the energy?
 
 Protocol: docs/charge_clock_prereg.md (P1-P7, gates G1-G4).
-Results: docs/charge_clock.md.
+Results: docs/charge_clock.md. ``tests`` holds the checks as they were registered in code. In P2 and P6
+that code differs from the protocol's text; ``as_written`` holds the checks by the text.
 
     OPENBLAS_NUM_THREADS=1 python -m experiments.closure_ledger.charge_clock_probe
 """
@@ -192,6 +193,7 @@ def run_probe(angles=ANGLES, grid_angle: float = 0.12) -> dict:
         budget = {name: float(np.mean([change(done["budget", a, phase], name) for phase in PHASES])
                               - change(empty, name)) for name in empty["last"]}
         gain, final = budget["detector"], mean("budget", a)
+        idle = {name: float(change(empty, name)) / gain for name in budget}              # without a packet
         summary[str(a)] = {
             "b": b, "contacts": p["contacts"], "angle_per_contact": p["angle"], "frequency": p["frequency"],
             "round_trip_minus_pi": p["period"] - math.pi, "energy_per_charge": p["energy_per_charge"],
@@ -202,6 +204,8 @@ def run_probe(angles=ANGLES, grid_angle: float = 0.12) -> dict:
                        "share": float(final["share"][last]), "lost": float(final["lost"][last]),
                        "predicted_clouds_over_gain": float(p["v"] ** 2 @ p["odd"][0][:len(p["v"])] / p["frequency"] - 1),
                        "clouds_at_start_over_gain": empty["first"]["clouds"] / gain},
+            "empty_budget_over_gain": idle,
+            "raw_budget_over_gain": {name: x / gain + idle[name] for name, x in budget.items()},
             "empty_energy_error": empty["last"]["total"] / empty["first"]["total"] - 1,
             "half_power_stops_at": done["half_power", a]["stopped"], "half_power_predicted": p["contacts"] / 2,
             "slow_best_share": float(mean("slow", a)["share"].max()),
@@ -362,14 +366,54 @@ def after_registration() -> dict:
         "flux_detector_runs_revisited": earlier_runs()}
 
 
+def as_written(result: dict) -> dict:
+    """P2 and P6 by the text of the protocol, added after review.
+
+    P2: the text is about the energies themselves. The registered code subtracts the changes in the run
+    without a packet, which also removes that run's numerical drift and what the clouds always radiate.
+    P6: the text says a quarter of a return. The registered code delays by ``pi / 2``, half a return.
+    """
+    fine, rows = min(ANGLES), result["by_mouth_angle"]
+    work = {("half_step", phase): ("simulate", (fine, REFERENCE, phase), {"dt": 0.0025}) for phase in PHASES}
+    for a in sorted(ANGLES):
+        for phase in PHASES:
+            work["quarter", a, phase] = ("simulate", (a, SMALL, phase), {"delay": cc.plan(a)["period"] / 4})
+    done = run_all(work)
+    finer = {name: float(np.mean([done["half_step", phase]["last"][name] - done["half_step", phase]["first"][name]
+                                  for phase in PHASES])) for name in ("total", "clouds", "detector")}
+    late = {}
+    for a in ANGLES:
+        seen = np.mean([done["quarter", a, phase]["share"] for phase in PHASES], axis=0)
+        late[str(a)] = {"best_share": float(seen.max()), "at_contact": int(seen.argmax()) + 1}
+    total = {a: row["raw_budget_over_gain"]["total"] for a, row in rows.items()}
+    clouds = {a: row["raw_budget_over_gain"]["clouds"] / row["budget"]["predicted_clouds_over_gain"] - 1
+              for a, row in rows.items()}
+    checks = [
+        {"name": "P2_total_energy_closes", "value": total, "pass": max(map(abs, total.values())) <= 1e-3},
+        {"name": "P2_the_clouds_gain_the_frequency_gap", "value": clouds,
+         "pass": max(map(abs, clouds.values())) <= 0.05},
+        {"name": "P6_a_packet_a_quarter_return_out_of_step", "value": late,
+         "pass": max(row["best_share"] for row in late.values()) <= 0.01}]
+    for c in checks:
+        c["pass"] = bool(c["pass"])
+    failed = {c["name"][:2] for c in checks if not c["pass"]} | {name[:2] for name in result["failed_predictions"]}
+    return {"tests": checks, "failed_predictions": sorted(failed),
+            "with_half_the_step_a_%g" % fine: {
+                "total_over_gain": finer["total"] / finer["detector"],
+                "clouds_over_gain": finer["clouds"] / finer["detector"]}}
+
+
 def main() -> int:
     result = run_probe()
+    result["as_written"] = as_written(result)
     result["after_registration"] = after_registration()
     folder = HERE / "runs" / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_charge_clock_probe")
     folder.mkdir(parents=True)
     (folder / "probe.json").write_text(json.dumps(result, indent=1) + "\n")
     for check in result["tests"]:
         print("PASS" if check["pass"] else "FAIL", check["name"], check["value"])
+    for check in result["as_written"]["tests"]:
+        print("PASS" if check["pass"] else "FAIL", "as written:", check["name"], check["value"])
     print(result["verdict_class"])
     return 0 if result["verdict_class"].startswith("CLOSED_SYSTEM") else 1
 

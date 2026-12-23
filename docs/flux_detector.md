@@ -22,8 +22,8 @@ error of 0.66.
   contacts themselves add errors too.
 - **The energy is not balanced without an outside agent. This is the main physical obstacle left.** Whatever moves
   the charges puts in 28 times the detector's energy gain at N = 8. It takes out 16 times that gain at N = 16, and
-  1.7 times for the longer contact. *Added later:* [charges that move by themselves](charge_clock.md) close this
-  balance.
+  1.7 times for the longer contact. *Added later:* [charges that move by themselves](charge_clock.md) take up
+  this difference.
 - **All seven predictions passed, but the registered verdict is "unresolved"**, because one gate failed. The
   gate's reference was too coarse; the frequencies it was meant to check are right.
 
