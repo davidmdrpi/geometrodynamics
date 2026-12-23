@@ -9,6 +9,13 @@
   review: with Einstein's equations imposed the central radius has no inertia
   of its own, and a mode at 5/2 needs a support within 0.0011 of neutral.
 
+- [Which spaces allow the antipodal rule](docs/antipodal_geometry_selection.md).
+  A proof note. A closed space that satisfies the rule exactly has finite
+  fundamental group, so no space with a handle does. With first arrival at half
+  a period it is the standard smooth S⁴. A closed space with no metric of
+  scalar curvature R ≥ 0 gives every static conformal field a growing mode.
+  Consequences for exotic four-spheres are conditional on unrefereed work.
+
 - [Phase-plane widths and frequency mixing](docs/phase_width.md). Proved a
   two-sided bound on the squared Hilbert–Schmidt norm of the conjugate block.
   All four registered predictions passed at two held-out angles in the zonal

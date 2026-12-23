@@ -141,6 +141,12 @@ neck radius `b`, and the norm first turns negative near `1/b`.
 The value of ħ, the Born rule, detection, interactions and many-particle
 states remain open.
 
+[Which spaces allow the rule?](docs/antipodal_geometry_selection.md) A closed
+space with a handle can never satisfy it exactly, so the finite-handle error is
+unavoidable. If the rule is exact and light first reaches the antipode at half
+a period, the space is the standard smooth S⁴. This assumes the rule rather
+than deriving it.
+
 The [antipodal detector](docs/antipodal_detector.md) puts the rule to use. A
 classical oscillator that touches the field at x and again at −x half a period
 later responds in proportion to a squared one-particle amplitude, the
@@ -370,6 +376,7 @@ they have at least as many adjusted numbers as masses reproduced.
 | Quark CKM / flavor-CP realization (v4) | **Locally flexible realization, NOT a prediction (PR #273)** | `rank K = 4` where `K = J_F ker(J_M)`: the mass-preserving parameter freedom spans the *entire* physical flavor space, so the CKM agreement is not evidence for the Hamiltonian. Zero left-null vectors ⟹ no predicted relation. Holding the derived `φ_h = π/k₅` fixed leaves rank 4. See `docs/flavor_identifiability.md` |
 | Quark mass-response rank (v3) | **Measured (PR #272)** | `rank J = 4` over the four fitted masses, so the masses constrain four directions of the parameter space. The PR #271 operator correction moves the derived knobs with cosine `+0.873` toward the residual the earlier values left. See `docs/quark_response_jacobian.md` |
 | Complex structure of the free bulk field | **Derived for a conformal scalar on static R × S⁴** | Half-period evolution read at the antipode equals `i` on every positive-frequency mode, and its symplectic norm is positive. Fails for minimal coupling and with interactions; approximate on a finite handle. ħ and the Born rule are not supplied. See `docs/antipodal_complex_structure.md` |
+| Spaces that allow the exact antipodal rule | **Proved for smooth closed spaces, given the rule** | The fundamental group is finite, so no handle; with first arrival at half a period the space is the standard smooth S⁴. If no metric has scalar curvature R ≥ 0, every static conformal field has a growing mode. See `docs/antipodal_geometry_selection.md` |
 | Classical detector response with the one-particle weight | **Shown for a supplied antipodal detector** | Two contacts, at x and at −x half a period later, read both quadratures; many weak pairs, or three suitably weighted contacts, give the response `sin²Θ·\|⟨v,f⟩\|²/⟨v,v⟩`. Fails without the antipode. No discrete events, probabilities or ħ. See `docs/antipodal_detector.md` |
 | Closure measure on a closed Bell history | **Conditional** | The coarea density is derived only after a conditioning variable is chosen, and that choice is not fixed by the closure set (Borel's paradox). See `docs/closure_measurement_dependence.md` |
 | Quark v4 counting: "+3 parameters, +5 independent observables, net +2" | **REFUTED (PR #273)** | A unitary 3×3 CKM has exactly **four** physical parameters, so "+5 independent" exceeds the ceiling. Measured calibration dimension of the v4 additions (`φ_h` fixed) = **4**; net surplus **≤ 0**. The six diagonal-shift symbols measure flavor rank 2+2, not 3+3 — the trace of each triple is an exact CKM gauge |

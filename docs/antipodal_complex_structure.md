@@ -169,6 +169,9 @@ The handle has unit lapse and needs null-energy violation at the neck
   its correlation falls as 1/d³. A massless 4D field gives 1/d². A mechanism that
   localises the field on the brane would have to be added and may spoil the rule.
 
+The follow-up note on [which spaces allow the rule](antipodal_geometry_selection.md) proves that
+no smooth space with a handle satisfies it exactly.
+
 ## What is still missing
 
 | Ingredient of QFT | Status after this result |
