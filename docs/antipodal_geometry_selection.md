@@ -3,9 +3,9 @@
 23 December 2026. [Module](../geometrodynamics/waves/antipodal_geometry_selection.py) ·
 [tests](../tests/test_antipodal_geometry_selection.py)
 
-BAM's space is assumed to be a round S⁴. Recent work claims that a smooth space can have
-the topology of S⁴ without being smoothly equivalent to it. Topology would then not fix the
-space, and something else has to. This note asks how much the
+BAM's space is assumed to be a round S⁴. Recent machine-checked proofs say that a smooth space
+can have the topology of S⁴ without being smoothly equivalent to it. Topology then does not fix
+the space, and something else has to. This note asks how much the
 [antipodal rule](antipodal_complex_structure.md) fixes.
 
 **Results.**
@@ -20,8 +20,9 @@ space, and something else has to. This note asks how much the
 
 Results 1 and 2 do not use the exotic-sphere claims. Result 3 is a theorem about Y; applying
 it to an exotic sphere needs a theorem that the sphere has Y ≤ 0, and those are recent and
-unrefereed. This is a proof note, not a registered experiment. It assumes the rule and asks
-what follows. It does not derive the rule, and it is not evidence for BAM.
+unrefereed. Only the existence of exotic spheres has been machine-checked. This is a proof note,
+not a registered experiment. It assumes the rule and asks what follows. It does not derive the
+rule, and it is not evidence for BAM.
 
 ## Setting
 
@@ -123,12 +124,15 @@ space with Y ≤ 0.
 
 | Claim used | Source | Status |
 |---|---|---|
-| An exotic S⁴ exists | [Lean code](https://github.com/manolesc/ExoticFourSphere) | Machine-checked according to [an outside replay](https://math.mit.edu/~drew/exotic4sphere/), which we have not repeated |
-| That space, X_L, has no metric with R ≥ 0 | Corollary 26.2 of the manuscript in the same repository | Unrefereed. We found no Lean statement of it |
+| An exotic S⁴ exists | [Lean code](https://github.com/manolesc/ExoticFourSphere) giving a space X_L, and a separate [OpenAI Lean proof](https://github.com/openai/math) with no shared code | **Machine-checked.** [A. Sutherland's report](https://math.mit.edu/~drew/exotic4sphere/) (8 December 2026) rebuilt both. Several kernels accept them from Lean's three standard axioms. We have not repeated the checks |
+| X_L has no metric with R ≥ 0 | Corollary 26.2 of the manuscript in the same repository | Unrefereed. The report checks the existence theorem only and did not examine the manuscript. We found no Lean statement of the corollary |
 | The same for X_L by a second treatment | [Akbulut, Akhmedov and Yıldız](https://arxiv.org/abs/2612.24357) | Does not assume Corollary 26.2, but is conditional on hypotheses (H1) to (H5) |
-| Infinitely many smoothings with Y ≤ −8√2 π | [OpenAI preprint](https://raw.githubusercontent.com/openai/math/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf), Theorem 1.1 | Unrefereed; uses a companion paper |
+| Infinitely many smoothings with Y ≤ −8√2 π | [OpenAI preprint](https://raw.githubusercontent.com/openai/math/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf), Theorem 1.1 | Unrefereed; uses a companion paper. The checked Lean statements say that one exotic sphere exists. They do not give the bound on Y or infinitely many |
 
-If these hold:
+So the existence of an exotic S⁴ rests on machine-checked proofs, while the curvature statements
+that result 3 needs do not yet.
+
+If the curvature statements hold:
 
 - On X_L every static metric has a growing mode. On the preprint's family the bound is explicit:
   ω₀² ≤ −(3√2/2)π/√V. At the volume of the unit S⁴ that is ω₀² ≤ −1.30.

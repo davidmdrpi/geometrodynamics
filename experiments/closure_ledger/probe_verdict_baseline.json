@@ -2558,6 +2558,15 @@
    "flags": 10,
    "false": {}
   },
+  "phase_width_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: ALL_REGISTERED_PREDICTIONS_PASSED"
+   ],
+   "flags": 16,
+   "false": {}
+  },
   "phi_h_transport_derivation_probe": {
    "exit": 0,
    "basis": "verdict",

@@ -105,7 +105,7 @@ def couplings_by_finite_difference(a: float, background: str, step: float = 1e-4
 
 def pulsed_contacts(omega, coupling, duration: float, *, parity=None, detector_frequency=1.5,
                     angle: float = math.pi / 4, steps: int = 20, reach: float = 5.0,
-                    counterterm: bool = True, spacing: float = math.pi):
+                    counterterm: float = 1.0, spacing: float = math.pi):
     """``(S, v)`` for contacts around t = 0, spacing, 2 spacing with Gaussian time profile.
 
     Strengths are those of ``three_contact_matrix``, referred to the vector ``v`` that the
@@ -113,9 +113,12 @@ def pulsed_contacts(omega, coupling, duration: float, *, parity=None, detector_f
     middle contact to -x; None leaves the detector where it is.
 
     While the coupling is on, fast modes follow the detector and lower its stiffness by
-    ``sum h_j^2/omega_j^2``.  ``counterterm`` adds that stiffness back, so that
-    ``detector_frequency`` is the observed frequency (Caldeira and Leggett).
+    ``sum h_j^2/omega_j^2``.  The multiplier ``counterterm`` (True = 1, False = 0)
+    scales the restoring stiffness. At 1 it cancels the static softening. A finite
+    contact has a frequency-dependent response (see docs/phase_width.md).
     """
+    if not math.isfinite(counterterm) or counterterm < 0:
+        raise ValueError("counterterm multiplier must be finite and nonnegative")
     omega = np.asarray(omega, float)
     w = np.r_[omega, detector_frequency]
     n = len(w)
@@ -135,7 +138,7 @@ def pulsed_contacts(omega, coupling, duration: float, *, parity=None, detector_f
     for index, strength in enumerate((math.tan(angle / 2), math.sin(angle), math.tan(angle / 2))):
         sign = parity if parity is not None and index == 1 else 1.0
         u = np.r_[sign * bare / size, 0.0]
-        pull = float(np.sum(u[:-1] ** 2 / omega)) if counterterm else 0.0
+        pull = counterterm * float(np.sum(u[:-1] ** 2 / omega))
         for step, weight in enumerate(shape):
             if step:
                 S = rotate(S, dt)
