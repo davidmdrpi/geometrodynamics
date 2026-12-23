@@ -143,9 +143,9 @@ states remain open.
 
 [Which spaces allow the rule?](docs/antipodal_geometry_selection.md) A closed
 space with a handle can never satisfy it on the whole field. Selected modes can
-still come close. Above 1/b on the computed handle these are almost all modes
-with enough angular momentum to miss the mouths, so they barely reach the
-throat. If the rule is exact and light first reaches the antipode at half a
+still come close. Above 1/b on the computed handle most of these miss the
+mouths, but about half of the states that reach a mouth also come close. None do
+in the odd spherical channel of the flux detector, in the bands tested. If the rule is exact and light first reaches the antipode at half a
 period, the space is the standard smooth S⁴. This assumes the rule rather than
 deriving it.
 

@@ -20,7 +20,8 @@ import numpy as np
 from scipy.linalg import eigh
 from scipy.special import eval_gegenbauer
 
-from .antipodal_complex_structure import handle_spectrum, transport_eigenvalue
+from .antipodal_complex_structure import (_assemble_handle, handle_spectrum,
+                                          transport_eigenvalue)
 
 FourierSeries = Sequence[Tuple[int, float, float]]
 
@@ -144,13 +145,34 @@ def one_handle_product(length: float, omega_max: float) -> Tuple[np.ndarray, ...
     return omega[keep], defect[keep], np.broadcast_to((k + 1.0) ** 2, omega.shape)[keep]
 
 
-def mouth_filter(a: float, omega_max: float) -> Tuple[np.ndarray, ...]:
-    """``(omega, defect, multiplicity, impact)`` for every mode of BAM's handle.
+def mouth_filter(a: float, omega_max: float, refine: int = 1) -> Tuple[np.ndarray, ...]:
+    """``(omega, defect, multiplicity, impact, k, reflection)`` for BAM's handle.
 
-    ``impact`` is (k+1)/(omega sin a). Below one the ray reaches the mouth.
+    One row per radial mode of each S^3 harmonic k. A row stands for
+    ``multiplicity = (k+1)^2`` states. ``impact`` is (k+1)/(omega sin a), a ray
+    estimate: rays below one reach the mouth, but waves have no sharp edge.
+    ``reflection`` is +1 for modes even across the neck and -1 for odd ones.
     """
+    if not (np.isfinite(omega_max) and omega_max > 0):
+        raise ValueError("omega_max must be finite and positive")
     rows = [(omega, abs(transport_eigenvalue(omega, parity) - 1j), (k + 1) ** 2,
-             (k + 1) / (omega * np.sin(a)))
+             (k + 1) / (omega * np.sin(a)), k, parity * (-1) ** k)
             for k in range(int(omega_max) + 1)
-            for omega, parity in handle_spectrum(a, k, omega_max=omega_max)]
-    return tuple(np.array(rows, dtype=float).T)
+            for omega, parity in handle_spectrum(a, k, omega_max=omega_max, refine=refine)]
+    return tuple(np.array(rows, dtype=float).reshape(-1, 6).T)
+
+
+def neck_shares(a: float, k: int, reflection: int, omega_max: float,
+                refine: int = 1) -> Tuple[np.ndarray, np.ndarray]:
+    """Frequencies and the neck's share of each mode's field mass norm."""
+    if reflection not in (1, -1):
+        raise ValueError("reflection must be 1 or -1")
+    if not (np.isfinite(omega_max) and omega_max > 0):
+        raise ValueError("omega_max must be finite and positive")
+    stiff, mass, _, _, _, neck = _assemble_handle(a, k, omega_max, False, refine, 12)
+    keep = slice(0, None) if reflection == 1 else slice(1, -1)
+    values, vectors = eigh(mass[keep, keep], stiff[keep, keep],
+                           subset_by_value=(omega_max ** -2, np.inf))
+    share = np.einsum("im,ij,jm->m", vectors, neck[keep, keep], vectors) / values
+    order = np.argsort(-values)
+    return 1 / np.sqrt(values[order]), share[order]

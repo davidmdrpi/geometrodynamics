@@ -5,12 +5,17 @@ from fractions import Fraction
 import numpy as np
 import pytest
 
-from geometrodynamics.waves.antipodal_complex_structure import conformal_frequency
+from geometrodynamics.waves.antipodal_complex_structure import (
+    conformal_frequency,
+    handle_spectrum_by_shooting,
+    transport_eigenvalue,
+)
 from geometrodynamics.waves.antipodal_geometry_selection import (
     conformal_coupling,
     frequency_bound,
     hyperbolic_product_example,
     mouth_filter,
+    neck_shares,
     one_handle_product,
     sphere_lowest_mode,
     torus_lowest_mode,
@@ -114,15 +119,72 @@ def test_one_handle_product_obeys_weyl_law():
     assert weight.sum() == pytest.approx(expected, rel=0.01)
 
 
-@pytest.mark.parametrize("a, share", [(0.3, 0.989), (0.4, 0.966)])
-def test_modes_that_miss_the_mouth_keep_the_rule(a, share):
-    omega, defect, weight, impact = mouth_filter(a, 80)
-    high = omega > 40
-    assert 40 > 2 / np.sin(a) ** 2
-    assert defect[high & (impact > 1)].max() < 0.003
-    assert defect[high & (impact > 1.2)].max() < 2e-4
-    inside = high & (impact < 0.8)
-    assert defect[inside].max() > 1.99
-    assert (defect[inside] < 0.1).mean() < 0.1
-    assert weight[high & (impact < 1)].sum() / weight[high].sum() == pytest.approx(np.sin(a) ** 3, rel=0.03)
-    assert weight[high & (defect < 0.1)].sum() / weight[high].sum() == pytest.approx(share, abs=1e-3)
+def _share(defect, weight, rows):
+    good = rows & (defect < 0.1)
+    return good.sum(), rows.sum(), weight[good].sum() / weight[rows].sum()
+
+
+@pytest.mark.parametrize("a, low, high, whole, reach, deep, odd", [
+    (0.3, 40, 80, 0.9888, (180, 700, 0.5676), (38, 558, 0.1588), 20),
+    (0.3, 75, 150, 0.9863, (514, 2490, 0.4717), (34, 1992, 0.0126), 37),
+    (0.4, 40, 80, 0.9657, (175, 935, 0.4283), (9, 747, 0.0036), 19),
+])
+def test_handle_populations(a, low, high, whole, reach, deep, odd):
+    omega, defect, weight, impact, k, reflection = mouth_filter(a, high)
+    band = omega > low
+    assert low > 2 / np.sin(a) ** 2
+    assert defect[band & (impact > 1)].max() < 0.003
+    assert _share(defect, weight, band)[2] == pytest.approx(whole, abs=2e-4)
+    for cut, (good, total, states) in ((1, reach), (0.8, deep)):
+        found = _share(defect, weight, band & (impact < cut))
+        assert found[:2] == (good, total)
+        assert found[2] == pytest.approx(states, abs=2e-4)
+    assert weight[band & (impact < 1)].sum() / weight[band].sum() == pytest.approx(
+        np.sin(a) ** 3, rel=0.03)
+    # The spherical flux detector sees only k = 0 modes that are odd across the neck.
+    channel = band & (k == 0) & (reflection == -1)
+    assert channel.sum() == odd
+    assert not (channel & (defect < 0.1)).any()
+
+
+def test_matching_mode_with_weight_in_the_neck():
+    a, k, reflection = 0.3, 7, None
+    for sign in (1, -1):
+        omega, share = neck_shares(a, k, sign, 95, refine=2)
+        nearest = np.abs(omega - 90.50440653).argmin()
+        if abs(omega[nearest] - 90.50440653) < 1e-6:
+            reflection, found, weight = sign, omega[nearest], share[nearest]
+    parity = reflection * (-1) ** k
+    assert handle_spectrum_by_shooting(a, k, [(90.5044, parity)])[0] == pytest.approx(found, abs=1e-7)
+    assert abs(transport_eigenvalue(found, parity) - 1j) == pytest.approx(0.01384, abs=1e-5)
+    assert weight == pytest.approx(0.2814, abs=1e-4)
+
+
+@pytest.mark.parametrize("a, low, high, counts, states", [
+    (0.3, 40, 80, ((84, 604), (1, 149)), 0.339),
+    (0.3, 75, 150, ((232, 2208), (15, 509)), 0.249),
+    (0.4, 40, 80, ((91, 851), (9, 657)), 0.251),
+])
+def test_neck_share_populations(a, low, high, counts, states):
+    rows = []
+    # Modes whose rays miss the mouth by a margin have a negligible neck share.
+    for k in range(int(high * np.sin(a)) + 2):
+        for sign in (1, -1):
+            omega, share = neck_shares(a, k, sign, high)
+            defect = np.abs(sign * (-1) ** k * np.exp(-1j * np.pi * omega) - 1j)
+            rows += [(w, s, d, (k + 1) ** 2) for w, s, d in zip(omega, share, defect)]
+    omega, share, defect, weight = np.array(rows).T
+    for cut, expected in zip((0.1, 0.2), counts):
+        found = _share(defect, weight, (omega > low) & (share > cut))
+        assert found[:2] == expected
+        if cut == 0.1:
+            assert found[2] == pytest.approx(states, abs=1e-3)
+
+
+def test_mouth_filter_cutoffs():
+    assert [column.shape for column in mouth_filter(0.3, 0.1)] == [(0,)] * 6
+    for bad in (0, -1, np.inf, np.nan):
+        with pytest.raises(ValueError):
+            mouth_filter(0.3, bad)
+        with pytest.raises(ValueError):
+            neck_shares(0.3, 0, 1, bad)

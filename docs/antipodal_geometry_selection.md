@@ -76,7 +76,9 @@ first arrival.
 ## After review: which modes can still keep the rule?
 
 This section answers a [review](https://github.com/davidmdrpi/geometrodynamics/pull/421#pullrequestreview-6472768795),
-which supplied the density argument. The numbers are exploratory and were not registered.
+which supplied the density argument. A
+[second review](https://github.com/davidmdrpi/geometrodynamics/pull/420#pullrequestreview-6472996145)
+corrected the counts for BAM's handle. The numbers are exploratory and were not registered.
 
 **The phases are dense.** Let the closed space be smooth, with L_g > 0, infinite fundamental
 group and an isometry P. Put A = P* exp(−iπ√L_g). It commutes with L_g.
@@ -106,29 +108,54 @@ exactly. For a circle of length 2π, counting multiplicity:
 
 Good modes appear at the rate expected by chance. Picking them out needs a physical filter.
 
-**BAM's handle has such a filter: angular momentum.** Its joins are only piecewise smooth, so the
-theorem does not cover it, but its spectrum can be computed. A mode with S³ harmonic k and
-frequency ω approaches the mouths no closer than sin χ = (k + 1)/ω. Modes between 40 and 80,
-well above 1/b, split at the mouth angle a:
+**On BAM's handle angular momentum acts as a filter.** Its joins are only piecewise smooth, so the
+theorem does not cover it, but its spectrum can be computed. A mode with S³ harmonic k and frequency
+ω stands for (k + 1)² states. Its rays come no closer to the axis through the mouths than
+sin χ = (k + 1)/ω, so with u = (k + 1)/(ω sin a) they reach the mouth when u < 1. This is a ray
+estimate. The waves have no sharp edge there. All bands lie well above 1/b.
 
-| (k + 1)/(ω sin a) | a = 0.3: share within 0.1 | largest defect | a = 0.4: share within 0.1 | largest defect |
-|---|---:|---:|---:|---:|
-| below 0.8: enters the mouth | 7% | 2.0 | 1% | 2.0 |
-| 0.8 to 1 | 100% | 0.063 | 88% | 0.17 |
-| 1 to 1.2 | 100% | 0.0021 | 100% | 0.0029 |
-| above 1.2 | 100% | below 2 × 10⁻⁴ | 100% | below 5 × 10⁻⁵ |
+Share of **states** (weighted by (k + 1)²) within 0.1 of `i`:
 
-Counting multiplicity, **98.9%** of these modes at a = 0.3 and **96.6%** at a = 0.4 are within 0.1
-of `i`. The share that enters the mouths is close to sin³a. The breakdown near 1/b reported in the
-[earlier note](antipodal_complex_structure.md) describes modes that see the mouth, not the whole
-field.
+| Population | a = 0.3, ω 40–80 | a = 0.3, ω 75–150 | a = 0.4, ω 40–80 |
+|---|---:|---:|---:|
+| all | 98.9% | 98.6% | 96.6% |
+| u > 1: rays miss the mouth | 100% | 100% | 100% |
+| u < 1: rays reach the mouth | **56.8%** | **47.2%** | **42.8%** |
+| u < 0.8: deep entry only | 15.9% | 1.3% | 0.4% |
 
-**The trade-off.** The modes that keep the rule at high frequency are the ones that miss the
-throat. A detector in the neck couples to the others. In this geometry selective resonance
-protects the field from the throat and does not by itself supply a throat detector. A useful
-resonance has to enter the mouth and still return with phase `i`. At a = 0.3 the share of such
-modes falls from 7% between 40 and 80 to 1.7% between 75 and 150, so this test shows no lasting
-excess over chance.
+The same shares counting each radial mode of each harmonic **once**:
+
+| Population | a = 0.3, ω 40–80 | a = 0.3, ω 75–150 | a = 0.4, ω 40–80 |
+|---|---:|---:|---:|
+| u < 1 | 180/700 = 25.7% | 514/2490 = 20.6% | 175/935 = 18.7% |
+| u < 0.8 | 38/558 = 6.8% | 34/1992 = 1.7% | 9/747 = 1.2% |
+
+Most states match because they miss the mouth. States that reach it make up a share close to sin³a,
+and about half of those match too. The breakdown near 1/b in the
+[earlier note](antipodal_complex_structure.md) describes modes that go deep into the mouth.
+
+**Weight in the neck is a more direct test than u.** For each mode take the share of its field mass
+norm that lies in the neck.
+
+| Neck share above | a = 0.3, ω 40–80 | a = 0.3, ω 75–150 | a = 0.4, ω 40–80 |
+|---|---:|---:|---:|
+| 0.1, states within 0.1 of `i` | 33.9% | 24.9% | 25.1% |
+| 0.1, modes counted once | 84/604 | 232/2208 | 91/851 |
+| 0.2, modes counted once | 1/149 | 15/509 | 9/657 |
+
+Matching modes with a sizeable neck share therefore exist. One found in review has a = 0.3, k = 7,
+ω = 90.50440653 and u = 0.299. Its neck share is 28.1% and its defect 0.0138. The frequency was
+confirmed by shooting.
+
+**What this means for a throat detector.** The spherical flux detector of
+[the launch test](neck_launch.md) couples only to modes with k = 0 that are odd across the neck.
+None of those match: 0 of 20, 0 of 37 and 0 of 19 in the three bands. That is a negative result for
+this channel in these bands. A detector that is not spherical is **open**. It could couple to
+grazing modes that enter the neck and still match. Neck share alone does not fix that coupling, and
+no such detector has been derived or tested.
+
+These counts replace an earlier version of this section. It compared different populations and
+concluded wrongly that matching modes avoid the throat.
 
 ## Result 3: the sign of ω²
 
