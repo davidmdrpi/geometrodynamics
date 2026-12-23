@@ -5,12 +5,15 @@
 - [Breathing neck action](docs/neck_restoring.md). Derived the static Hessian
   and velocity mixing from the conformal scalar in a fixed-mouth family.
   The scalar alone leaves negative radius inertia. R1–R3 passed. The separate
-  Gaussian pulse prediction R4 failed for the shorter flux contact.
+  Gaussian pulse prediction R4 failed for the shorter flux contact. After
+  review: with Einstein's equations imposed the central radius has no inertia
+  of its own, and a mode at 5/2 needs a support within 0.0011 of neutral.
 
 - [Phase-plane widths and frequency mixing](docs/phase_width.md). Proved a
   two-sided bound on the squared Hilbert–Schmidt norm of the conjugate block.
   All four registered predictions passed at two held-out angles in the zonal
-  detector. The counterterm multiplier remains empirical.
+  detector. The fitted counterterm multiplier is mostly explained by the finite
+  pulse length.
 
 - [Boomerang cycle animation](docs/boomerang_animation.html). Replays the
   archived two-mouth cycle, including the head-on reflection that amplifies

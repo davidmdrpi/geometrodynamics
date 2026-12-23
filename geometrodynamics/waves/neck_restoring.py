@@ -143,3 +143,69 @@ def radius_probe(a, refine=1):
                 residual_over_L=float(residual / loss), required_over_L=float(required / loss),
                 target_check=check[0], frequencies=frequencies, fractions=fractions,
                 first_five=sum(fractions))
+
+
+def radius_spectrum(a, extra_over_loss=2.0, refine=1):
+    """Every mode of the pencil: frequencies, radius fractions and the free field.
+
+    Added after review. ``free`` is the lowest odd field mode with the radius
+    held fixed. It shows which part of a frequency match is due to the field.
+    """
+    terms = direct_terms(a)
+    k, m, h, c = field_blocks(a, refine)
+    extra = extra_over_loss * terms["L"]
+    full_k = np.block([[k, -h[:, None]], [-h[None, :], np.array([[terms["C"]]])]])
+    full_m = np.block([[m, c[:, None]], [c[None, :], np.array([[terms["M"] + extra]])]])
+    weight = terms["M"] - c @ solve(m, c, assume_a="pos") + extra
+    lam, vecs = eigh(full_k, full_m)
+    free = eigh(k, m, eigvals_only=True, subset_by_index=[0, 0])[0]
+    return np.sqrt(lam), weight * vecs[-1] ** 2, float(math.sqrt(free))
+
+
+def neck_acceleration(radius, speed, pressure):
+    """Proper acceleration of the areal radius at the centre of a symmetric neck.
+
+    ``pressure`` is 8 pi G_5 times the total radial pressure there. This is the
+    radial Einstein equation at a point where the areal radius is extremal along
+    the neck. Lapse, radial metric and matter are otherwise arbitrary.
+    """
+    if not radius > 0:
+        raise ValueError("radius must be positive")
+    return -(1 + speed ** 2) / radius - pressure * radius / 3
+
+
+def center_frequency_squared(b, response):
+    """Linear frequency squared of a static neck whose tension varies as B^-response."""
+    if not b > 0:
+        raise ValueError("neck radius must be positive")
+    return (response - 2) / b ** 2
+
+
+def required_response(b, frequency):
+    """Exponent the total radial tension must follow for a given centre frequency."""
+    if not b > 0:
+        raise ValueError("neck radius must be positive")
+    return 2 + (frequency * b) ** 2
+
+
+def einstein_kinetic(a, constrained):
+    """Integral of K_ij K^ij - K^2 over the neck per unit solid angle and dq/dt^2.
+
+    The areal velocity is that of the registered family, b(1-x^2)/r. If
+    ``constrained`` the radial strain rate obeys the momentum constraint with
+    no matter momentum, alpha = w'/r'. Otherwise it is the family's -b/S^2.
+    """
+    b, length = handle_geometry(a)
+    top = math.asinh(length / b)
+    t, weights = np.polynomial.legendre.leggauss(96)
+    z = (t + 1) * top / 2
+    s, r = b * np.sinh(z), b * np.cosh(z)
+    ds = weights * top * r
+    w = b * (1 - (s / length) ** 2) / r
+    if constrained:
+        # w'/r' with r' = s/r. The factor s cancels.
+        alpha = -b * (2 / length ** 2 + (1 - (s / length) ** 2) / r ** 2)
+    else:
+        alpha = -b / length ** 2
+    v = w / r
+    return float(ds @ (-6 * v * (v + alpha) * r ** 3))

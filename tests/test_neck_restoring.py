@@ -92,3 +92,65 @@ def test_bad_pencil_is_unresolved(monkeypatch):
     monkeypatch.setattr(action, "radius_probe", fail)
     monkeypatch.setattr(probe, "PULSES", ())
     assert probe.run_probe()["verdict_class"] == "UNRESOLVED_GATE_FAILURE"
+
+
+def test_free_field_control_and_radius_weight():
+    for a, free, median in ((0.085, 2.500034, 1.250), (0.115, 2.500114, 1.280)):
+        b = action.handle_geometry(a)[0]
+        w, p, alone = action.radius_spectrum(a)
+        assert p.sum() == pytest.approx(1, abs=1e-9)
+        assert alone == pytest.approx(free, abs=1e-6)
+        assert abs(w[0] - alone) < 5e-4
+        assert w[np.searchsorted(np.cumsum(p), 0.5)] * b == pytest.approx(median, abs=1e-3)
+        assert p[w < 2.6].sum() < 1e-6
+
+
+def test_neck_equation_on_exact_solutions():
+    """5D Tangherlini interior, and the equator of closed-slicing de Sitter."""
+    m = 1.7
+    for radius in (0.3, 0.8, 1.2):
+        speed = -math.sqrt(m / radius ** 2 - 1)
+        assert action.neck_acceleration(radius, speed, 0) == pytest.approx(-m / radius ** 3)
+    hubble = 0.9
+    for time in (-0.7, 0, 1.3):
+        radius, speed = math.cosh(hubble * time) / hubble, math.sinh(hubble * time)
+        pressure = -6 * hubble ** 2
+        assert action.neck_acceleration(radius, speed, pressure) == pytest.approx(
+            hubble ** 2 * radius)
+
+
+@pytest.mark.parametrize("response", [0, 1.5, 2, 2.3, 6])
+def test_linear_response_of_a_static_neck(response):
+    b, dq = 0.013, 1e-6
+    static = -3 / b ** 2
+    assert action.neck_acceleration(b, 0, static) == pytest.approx(0, abs=1e-10)
+    slope = sum(sign * action.neck_acceleration(b + sign * dq, 0,
+                                                static * (1 + sign * dq / b) ** -response)
+                for sign in (1, -1)) / (2 * dq)
+    assert -slope == pytest.approx(action.center_frequency_squared(b, response),
+                                   abs=1e-4 / b ** 2)
+
+
+def test_slow_mode_needs_an_almost_neutral_support():
+    for a, excess in ((0.085, 3.2469e-4), (0.115, 1.08353e-3)):
+        b = action.handle_geometry(a)[0]
+        response = action.required_response(b, 2.5)
+        assert response - 2 == pytest.approx(excess, rel=1e-4)
+        assert action.center_frequency_squared(b, response) == pytest.approx(6.25, rel=1e-8)
+
+
+def test_momentum_constraint_reverses_the_einstein_kinetic_sign():
+    for a, prescribed, constrained in ((0.085, -25.9645, 6.27547), (0.115, -22.3684, 6.45822)):
+        b, length = action.handle_geometry(a)
+        assert action.einstein_kinetic(a, False) / b ** 2 == pytest.approx(prescribed, rel=1e-5)
+        value = action.einstein_kinetic(a, True)
+        assert value / b ** 2 == pytest.approx(constrained, rel=1e-5)
+
+        def kernel(s):
+            r = math.hypot(s, b)
+            w = b * (1 - (s / length) ** 2) / r
+            dw = -b * s * (2 / length ** 2 + (1 - (s / length) ** 2) / r ** 2) / r
+            return -2 * w * dw * (r - s * math.asinh(s / b)) / s
+
+        assert value == pytest.approx(
+            6 * b ** 2 * quad(kernel, 0, length, epsabs=1e-14, limit=200)[0], rel=1e-8)

@@ -172,8 +172,10 @@ The calculation covers one angular sector at finite cutoff. A finite Gaussian
 pulse explains much of the correction. The [breathing action](docs/neck_restoring.md)
 gives positive relaxed stiffness but leaves a negative radius inertia in the
 scalar sector alone. After adding a diagnostic inertia the mode near 5/2
-carries a radius fraction below 10⁻⁶ at both tested angles.
-The supporting matter and gravitational response remain open.
+carries a radius fraction below 10⁻⁶ at both tested angles. With Einstein's
+equations imposed the central radius has no inertia of its own. Its motion is
+set by how the supporting tension responds to the radius, and a slow mode needs
+that response to be almost exactly neutral. The supporting matter remains open.
 
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 
