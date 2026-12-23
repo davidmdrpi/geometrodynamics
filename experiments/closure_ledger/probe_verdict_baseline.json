@@ -1899,6 +1899,19 @@
     "parameters.blocked": 12
    }
   },
+  "holonomy_detector_probe": {
+   "exit": 1,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: UNRESOLVED_GATE_FAILURE"
+   ],
+   "flags": 7,
+   "false": {
+    "tests[G3_symplectic].pass": 1,
+    "tests[H1_grazing_contact_reads_both_quadratures].pass": 1,
+    "tests[H3_contact_that_enters_the_neck_fails].pass": 1
+   }
+  },
   "hopf_helicity_transport_probe": {
    "exit": 0,
    "basis": "verdict",

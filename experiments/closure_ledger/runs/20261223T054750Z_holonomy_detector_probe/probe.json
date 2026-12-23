@@ -1,0 +1,167 @@
+{
+ "timestamp_utc": "2026-12-23T05:47:50.773343+00:00",
+ "protocol": "docs/holonomy_detector_prereg.md",
+ "k20_x2": {
+  "0.2": {
+   "response_error": 0.4838110151653823,
+   "action_balance": 0.4211603757083799,
+   "symplectic": 6.850076061937216e-14,
+   "tau": 0.018920888647148686,
+   "passed_norm": 0.0004159224422736343,
+   "modes": 122,
+   "counterterm": 1.000000000003098,
+   "seagull_over_softening": 1.0000000000027924
+  },
+  "0.3": {
+   "response_error": 0.43075544219346973,
+   "action_balance": 0.4145696283567114,
+   "symplectic": 6.838973831690964e-14,
+   "tau": 0.028144781586794242,
+   "passed_norm": 0.0005041609131092714,
+   "modes": 79,
+   "counterterm": 1.000000000002846,
+   "seagull_over_softening": 1.0000000000025495
+  }
+ },
+ "k0_same_tau": {
+  "0.2": {
+   "response_error": 2903.1197401573477,
+   "action_balance": 2905.421627632366,
+   "symplectic": 3.187729685782878e-11,
+   "tau": 0.018920888647148686,
+   "passed_norm": 0.1380398514396574,
+   "modes": 131,
+   "counterterm": 39.615767456703345,
+   "seagull_over_softening": 39.61508444889604
+  },
+  "0.3": {
+   "response_error": 463.9780499469444,
+   "action_balance": 465.4428048806631,
+   "symplectic": 3.6538465575636045e-11,
+   "tau": 0.028144781586794242,
+   "passed_norm": 0.16877515671431317,
+   "modes": 87,
+   "counterterm": 18.95583570331018,
+   "seagull_over_softening": 18.955484621214985
+  }
+ },
+ "k20_x0.5": {
+  "0.2": {
+   "response_error": 0.23646395053146424,
+   "action_balance": 0.20667207538177765,
+   "symplectic": 6.961098364399732e-14,
+   "tau": 0.004730222161787171,
+   "passed_norm": 0.006536874012036006,
+   "modes": 524,
+   "counterterm": 0.9999999999999962,
+   "seagull_over_softening": 0.9999999999999962
+  },
+  "0.3": {
+   "response_error": 0.33244941010121565,
+   "action_balance": 0.32918639010243667,
+   "symplectic": 6.983302824892235e-14,
+   "tau": 0.007036195396698561,
+   "passed_norm": 0.007945937308443118,
+   "modes": 349,
+   "counterterm": 1.000000000000005,
+   "seagull_over_softening": 1.000000000000005
+  }
+ },
+ "k20_x2_radiating": {
+  "0.2": {
+   "response_error": 24051311.38683279,
+   "action_balance": 407212927.6673376,
+   "symplectic": 3.682965863161745e-08,
+   "tau": 0.018920888647148686,
+   "passed_norm": 0.0004159224422736343,
+   "modes": 122,
+   "counterterm": 1.000000000003098,
+   "seagull_over_softening": 1.0000000000027924
+  },
+  "0.3": {
+   "response_error": 4816526.132520625,
+   "action_balance": 85765945.2431003,
+   "symplectic": 5.078660657907377e-08,
+   "tau": 0.028144781586794242,
+   "passed_norm": 0.0005041609131092714,
+   "modes": 79,
+   "counterterm": 1.000000000002846,
+   "seagull_over_softening": 1.0000000000025495
+  }
+ },
+ "gates": {
+  "quasi_static_bisected": 6.637710014967269e-07,
+  "quasi_static_cutoff_6": 0.01215076316343855,
+  "quasi_static_half_step": 0.03970060795614172,
+  "radiating_bisected": 1.0429307262249665e-07,
+  "radiating_cutoff_6": 0.0020518584539792606,
+  "radiating_half_step": 0.019027673100225462
+ },
+ "tests": [
+  {
+   "name": "G1_static_stiffness_by_transfer_matrix",
+   "value": 1.0775338843416193e-08,
+   "pass": true
+  },
+  {
+   "name": "G2_mesh_cutoff_step",
+   "value": {
+    "quasi_static_bisected": 6.637710014967269e-07,
+    "quasi_static_cutoff_6": 0.01215076316343855,
+    "quasi_static_half_step": 0.03970060795614172,
+    "radiating_bisected": 1.0429307262249665e-07,
+    "radiating_cutoff_6": 0.0020518584539792606,
+    "radiating_half_step": 0.019027673100225462
+   },
+   "pass": true
+  },
+  {
+   "name": "G3_symplectic",
+   "value": 5.078660657907377e-08,
+   "pass": false
+  },
+  {
+   "name": "H1_grazing_contact_reads_both_quadratures",
+   "value": [
+    [
+     0.4838110151653823,
+     0.4211603757083799
+    ],
+    [
+     0.43075544219346973,
+     0.4145696283567114
+    ]
+   ],
+   "pass": false
+  },
+  {
+   "name": "H2_spherical_background_fails",
+   "value": [
+    2903.1197401573477,
+    463.9780499469444
+   ],
+   "pass": true
+  },
+  {
+   "name": "H3_contact_that_enters_the_neck_fails",
+   "value": [
+    0.23646395053146424,
+    0.33244941010121565
+   ],
+   "pass": false
+  },
+  {
+   "name": "H4_a_background_that_radiates_spoils_it",
+   "value": [
+    24051311.38683279,
+    4816526.132520625
+   ],
+   "pass": true
+  }
+ ],
+ "failed_predictions": [
+  "H1_grazing_contact_reads_both_quadratures",
+  "H3_contact_that_enters_the_neck_fails"
+ ],
+ "verdict_class": "UNRESOLVED_GATE_FAILURE"
+}

@@ -191,3 +191,18 @@ def radiating_contacts(channel: Dict, duration: float, frequency: float, *,
         S = np.vstack([cos_w * S[:n] + sin_w * S[n:], -sin_w * S[:n] + cos_w * S[n:]])
         e, p = cos_e * e + sin_e * p, -sin_e * e + cos_e * p
     return S, passed / size
+
+
+def mode_response(S: np.ndarray, v: np.ndarray) -> Tuple[float, float, float]:
+    """``(size, antilinear, overlap)`` of the detector's final amplitude.
+
+    The detector ends with ``sum_j A_j z_j + B_j conj(z_j)`` of the field amplitudes
+    ``z = q + i p``. A reading of one-particle amplitudes has B = 0. Returned are
+    ``|A|``, ``|B|/|A|`` and ``|<v, A>|/|A|`` for the unit target v.
+    """
+    m = len(S) // 2 - 1
+    q, p = S[m], S[2 * m + 1]
+    qq, qp, pq, pp = q[:m], q[m + 1:2 * m + 1], p[:m], p[m + 1:2 * m + 1]
+    A, B = (qq + pp + 1j * (pq - qp)) / 2, (qq - pp + 1j * (pq + qp)) / 2
+    size = float(np.linalg.norm(A))
+    return size, float(np.linalg.norm(B)) / size, float(abs(A @ v)) / size

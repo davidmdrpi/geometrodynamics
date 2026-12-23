@@ -2,6 +2,7 @@
 """Can the gauge holonomy of a rigid handle be the throat detector?
 
 Protocol: docs/holonomy_detector_prereg.md (H1-H4, gates G1-G3).
+Results: docs/holonomy_detector.md.  The section "after_registration" is exploratory.
 
     python -m experiments.closure_ledger.holonomy_detector_probe
 """
@@ -18,10 +19,12 @@ import numpy as np
 from geometrodynamics.waves import antipodal_detector as det
 from geometrodynamics.waves import holonomy_detector as hd
 from geometrodynamics.waves import neck_launch as nl
+from geometrodynamics.waves.neck_restoring import pulse_multiplier
 
 HERE = Path(__file__).resolve().parent
 ANGLES = (0.2, 0.3)
 HARMONIC = 20
+WEAK = 1e-3          # contact angle for the exploratory linear response
 
 
 def pulse_width(a: float, x: float) -> float:
@@ -48,6 +51,44 @@ def run(a: float, k: int, x: float, *, radiating: bool = False, cutoff: float = 
                 * np.exp(-(channel["omega"] * tau) ** 2 / 2))),
             "modes": len(channel["omega"]), "counterterm": channel["multiplier"],
             "seagull_over_softening": channel["seagull"] / channel["softening"]}
+
+
+def after_registration() -> dict:
+    """Why H1 failed, and what each background delivers for a weak contact."""
+    causes, weak = {}, {}
+    for a in ANGLES:
+        for x in (0.5, 1.0, 1.5, 2.0, 3.0):
+            tau = pulse_width(a, x)
+            channel = hd.holonomy_channel(a, HARMONIC, omega_max=5.0 / tau)
+            omega, h = channel["omega"], channel["h"]
+            ideal = 2.5 + 2.0 * np.round((omega - 2.5) / 2.0)    # frequencies obeying the rule
+            moved = h * np.sqrt(ideal / omega)
+            weight = h ** 2 / omega * np.exp(-(omega * tau) ** 2)
+            defect = np.abs(np.exp(-1j * math.pi * omega) - np.exp(-2.5j * math.pi))
+
+            def score(w, coupling, multiplier):
+                return nl.score(*nl.pulsed_contacts(
+                    w, coupling, tau, detector_frequency=2.5, counterterm=multiplier))
+            finite, finite_ideal = pulse_multiplier(omega, h, tau), pulse_multiplier(ideal, moved, tau)
+            causes[f"{a}_{x}"] = {
+                "mean_phase_defect": float(weight @ defect / weight.sum()),
+                "weight_that_enters": float(weight[omega * math.sin(a) > HARMONIC + 1].sum()
+                                            / weight.sum()),
+                "bare_over_passed": float(math.sqrt(np.sum(h ** 2 / omega) / weight.sum())),
+                "finite_pulse_multiplier": finite,
+                "gauge_value": score(omega, h, 1.0), "finite_value": score(omega, h, finite),
+                "gauge_value_ideal_phases": score(ideal, moved, 1.0),
+                "finite_value_ideal_phases": score(ideal, moved, finite_ideal)}
+        tau = pulse_width(a, 2.0)
+        channel = hd.holonomy_channel(a, HARMONIC, omega_max=5.0 / tau, background_modes=True)
+        for name, (S, v) in (
+                ("held", nl.pulsed_contacts(channel["omega"], channel["h"], tau, angle=WEAK,
+                                            detector_frequency=2.5)),
+                ("radiating", hd.radiating_contacts(channel, tau, 2.5, angle=WEAK))):
+            size, antilinear, overlap = hd.mode_response(S, v)
+            weak[f"{a}_{name}"] = {"size_over_angle": size / WEAK, "antilinear": antilinear,
+                                   "overlap": overlap}
+    return {"h1_causes_by_angle_and_x": causes, "weak_contact_x2": weak}
 
 
 def run_probe() -> dict:
@@ -100,7 +141,8 @@ def run_probe() -> dict:
             "protocol": "docs/holonomy_detector_prereg.md",
             "k20_x2": table(main), "k0_same_tau": table(spherical),
             "k20_x0.5": table(entering), "k20_x2_radiating": table(radiating),
-            "gates": g2, "tests": checks,
+            "gates": g2, "after_registration": after_registration(),
+            "tests": checks,
             "failed_predictions": failed, "verdict_class": verdict}
 
 

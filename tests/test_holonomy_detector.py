@@ -1,6 +1,8 @@
 """The gauge holonomy of a rigid handle as a detector variable."""
 
+import json
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -9,6 +11,9 @@ from geometrodynamics.waves import antipodal_detector as det
 from geometrodynamics.waves import holonomy_detector as hd
 from geometrodynamics.waves import neck_launch as nl
 from geometrodynamics.waves.antipodal_complex_structure import handle_geometry
+from geometrodynamics.waves.neck_restoring import pulse_multiplier
+
+RUNS = Path(__file__).resolve().parents[1] / "experiments" / "closure_ledger" / "runs"
 
 
 @pytest.mark.parametrize("a", [0.05, 0.1, 0.3])
@@ -87,3 +92,57 @@ def test_fast_background_reduces_to_the_held_one(factor, bound):
 def test_rejects_unknown_source():
     with pytest.raises(ValueError):
         hd.holonomy_channel(0.3, 2, source="nowhere", omega_max=10.0)
+
+
+def test_mode_response_of_known_maps():
+    v = np.array([0.6, 0.8])
+    turn = np.zeros((6, 6))                     # z_d = i v.z
+    turn[2, 3:5], turn[5, :2] = -v, v
+    assert hd.mode_response(turn, v) == pytest.approx((1, 0, 1), abs=1e-12)
+    single = np.zeros((6, 6))                   # reads one quadrature only
+    single[2, :2] = v
+    assert hd.mode_response(single, v)[1] == pytest.approx(1)
+
+
+def test_background_modes_add_up_to_the_static_background():
+    row = hd.holonomy_channel(0.3, 2, omega_max=200.0, background_modes=True)
+    low = row["omega"] < 50
+    total = row["static"] @ row["cross"]
+    assert np.max(np.abs(total - row["h"])[low]) < 1e-5 * np.max(np.abs(row["h"][low]))
+
+
+@pytest.fixture(scope="module")
+def grazing():
+    tau = 2 * math.sin(0.3) / 21
+    return tau, hd.holonomy_channel(0.3, 20, omega_max=5 / tau, background_modes=True)
+
+
+def test_pulse_wants_more_than_the_gauge_counterterm(grazing):
+    tau, row = grazing
+
+    def error(multiplier):
+        return nl.score(*nl.pulsed_contacts(row["omega"], row["h"], tau, detector_frequency=2.5,
+                                            counterterm=multiplier))[0]
+    calculated = pulse_multiplier(row["omega"], row["h"], tau)
+    assert calculated == pytest.approx(1.095, abs=0.005)
+    assert error(row["multiplier"]) > 0.4
+    assert error(calculated) < 0.1
+
+
+def test_radiating_background_reads_the_wrong_vector_even_when_weak(grazing):
+    tau, row = grazing
+    held = hd.mode_response(*nl.pulsed_contacts(row["omega"], row["h"], tau, angle=1e-3,
+                                                detector_frequency=2.5))
+    free = hd.mode_response(*hd.radiating_contacts(row, tau, 2.5, angle=1e-3))
+    assert held[1] < 0.01 and held[2] > 0.99
+    assert free[1] > 0.2 and free[2] < 0.2
+
+
+def test_archived_runs_agree_and_keep_the_failed_gate():
+    first, second = (json.loads((RUNS / f"{stamp}_holonomy_detector_probe" / "probe.json").read_text())
+                     for stamp in ("20261223T054750Z", "20261223T055159Z"))
+    assert all(first[key] == second[key] for key in first if key != "timestamp_utc")
+    passed = {t["name"].split("_")[0]: t["pass"] for t in first["tests"]}
+    assert passed == {"G1": True, "G2": True, "G3": False,
+                      "H1": False, "H2": True, "H3": False, "H4": True}
+    assert first["verdict_class"] == "UNRESOLVED_GATE_FAILURE"

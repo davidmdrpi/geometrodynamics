@@ -142,7 +142,8 @@ has frequencies up to about 1/τ. It is not a detector of particles at a point i
 ## Next test
 
 The [breathing action probe](neck_restoring.md) now computes the scalar
-contribution and measures the radius weight of the low modes.
+contribution and measures the radius weight of the low modes. With a [gauge holonomy](holonomy_detector.md) as the detector,
+gauge invariance fixes the counterterm, at a value that finite pulses do not quite want.
 
 The breathing radius is a dynamical variable in its own right. Its action fixes its frequency, its
 coupling strength and the q² term that the counterterm stands for. The next question is whether that

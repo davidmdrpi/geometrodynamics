@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Gauge holonomy as a throat detector](docs/holonomy_detector.md). The handle
+  is rigid and the detector is the gauge field's loop integral. H1 and H3 failed,
+  H2 and H4 met their thresholds, and the absolute symplectic gate failed, so the
+  registered verdict is unresolved. Exploratory checks trace H1 to the
+  gauge-fixed counterterm and H4 to radiation from the charged background.
+
 - [Gauss–Bonnet and the breathing neck](docs/egb_neck_breathing.md). A
   derivation. The coupling rescales the neck's inertia and changes neither the
   static tension nor the neutral response. Two gravitational shear waves limit
