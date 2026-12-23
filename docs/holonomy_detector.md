@@ -183,6 +183,11 @@ frequency gap. If the gap is far above 1/τ, the background could follow the pul
 question is whether the repository contains such a background, for example a localised
 charged state bound at the mouths, or whether it would be one more supplied ingredient.
 
+*Added later.* For a neutral field and spherical waves both have since been
+[addressed](flux_detector.md): the Gauss law is solved exactly and the electric flux does not radiate. That page also
+shows that a longitudinal field has no cross term with the holonomy in the plain Maxwell energy, which supports the
+power counting above.
+
 ## Reproduce
 
 ```bash

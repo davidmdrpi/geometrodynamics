@@ -139,6 +139,20 @@ def action_balance(S: np.ndarray) -> float:
     return _norm(field.T @ field + detector.T @ detector - np.eye(len(field)))
 
 
+def packet_transfer(S: np.ndarray, v: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """``(gain, loss)`` for a packet of unit action along v, detector initially at rest.
+
+    Each is the smallest and largest value over the packet's phase, as a share of its action:
+    what the detector gains and what the field loses. Their averages are the phase averages.
+    """
+    field, detector = _blocks(S)
+    zero = np.zeros_like(v)
+    packet = np.array([np.r_[v, zero], np.r_[zero, v]]).T / np.linalg.norm(v)
+    kept, gained = field @ packet, detector @ packet
+    return (np.linalg.eigvalsh(gained.T @ gained),
+            1 - np.linalg.eigvalsh(kept.T @ kept)[::-1])
+
+
 def norm_defect(S: np.ndarray) -> float:
     """Worst change of the total action, also for an initially excited detector."""
     return _norm(S.T @ S - np.eye(len(S)))

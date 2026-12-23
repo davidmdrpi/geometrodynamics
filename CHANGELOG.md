@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- [A neutral field and a flux that cannot radiate](docs/flux_detector.md). With
+  `Z(φ)F²` the spherical Gauss law is solved exactly, so the electric background
+  no longer radiates. P1–P7 passed, but gate G1 compared with too coarse a
+  reference and failed, so the registered verdict is unresolved. Weak contacts
+  read the right vector to 9–12%. Repeated contacts move 22–24% of the target
+  packet's action with balanced gain and loss, but miss the requested 50%
+  response with a worst-case error of at least 0.66. Exploratory: longer contacts
+  move 46%, and 17–29% still moves without the source that balances the scalar
+  equation. Whatever moves the charges supplies or takes 1.7 to 28 times the
+  detector's energy gain. Also derived: a 5-plet Higgs gives the Alice direction
+  a mass but leaves it without a coupling to neutral fields.
+
 - [Gauge holonomy as a throat detector](docs/holonomy_detector.md). The handle
   is rigid and the detector is the gauge field's loop integral. H1 and H3 failed,
   H2 and H4 met their thresholds, and the absolute symplectic gate failed, so the
