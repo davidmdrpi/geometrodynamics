@@ -35,11 +35,12 @@ FREQUENCY = {-1: 2.5, 1: 1.5}
 
 
 def spherical_modes(a: float, reflection: int, omega_max: float, *, refine: int = 1,
-                    order: int = 12) -> Dict[str, np.ndarray]:
+                    order: int = 12, complete: bool = False) -> Dict[str, np.ndarray]:
     """k = 0 modes that are odd (-1) or even (+1) across the neck and about the equator.
 
     ``phi[i, j]`` is mode j at node i of the half circle ``s >= 0``, normalised over the whole
-    circle with weight rho^3. ``w`` are weights for ds over the whole circle.
+    circle with weight rho^3. ``w`` are weights for ds over the whole circle. ``complete`` keeps
+    every mode of the mesh, also those above omega_max. A static response needs them.
     """
     b, S = handle_geometry(a)
     x, weight = np.polynomial.legendre.leggauss(order + 8)
@@ -68,7 +69,8 @@ def spherical_modes(a: float, reflection: int, omega_max: float, *, refine: int 
             radii.append(r)
             start += order
     keep = slice(1, -1) if reflection < 0 else slice(0, None)
-    values, vectors = eigh(M[keep, keep], K[keep, keep], subset_by_value=(omega_max ** -2, np.inf))
+    values, vectors = eigh(M[keep, keep], K[keep, keep],
+                           subset_by_value=None if complete else (omega_max ** -2, np.inf))
     up = np.argsort(-values)
     values, vectors = values[up], vectors[:, up]
     return dict(omega=1 / np.sqrt(values), s=np.concatenate(points), w=np.concatenate(lengths),
