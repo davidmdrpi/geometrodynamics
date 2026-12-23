@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Phase-plane widths and frequency mixing](docs/phase_width.md). Proved a
+  two-sided bound on the squared Hilbert–Schmidt norm of the conjugate block.
+  All four registered predictions passed at two held-out angles in the zonal
+  detector. The counterterm multiplier remains empirical.
+
 - [Boomerang cycle animation](docs/boomerang_animation.html). Replays the
   archived two-mouth cycle, including the head-on reflection that amplifies
   the packet 18.16 times, and marks each event as computed, assumed, or
