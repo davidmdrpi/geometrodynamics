@@ -2,17 +2,31 @@
 
 ## Unreleased
 
+- [Breathing neck action](docs/neck_restoring.md). Derived the static Hessian
+  and velocity mixing from the conformal scalar in a fixed-mouth family.
+  The scalar alone leaves negative radius inertia. R1–R3 passed. The separate
+  Gaussian pulse prediction R4 failed for the shorter flux contact. After
+  review: Einstein's radial equation at the neck centre contains no free
+  inertia. With unit central lapse a mode at 5/2 needs a support response
+  within 0.0011 of neutral. The support itself is not derived.
+
 - [Which spaces allow the antipodal rule](docs/antipodal_geometry_selection.md).
   A proof note. A closed space that satisfies the rule exactly has finite
   fundamental group, so no space with a handle does. With first arrival at half
   a period it is the standard smooth S⁴. A closed space with no metric of
   scalar curvature R ≥ 0 gives every static conformal field a growing mode.
   Consequences for exotic four-spheres are conditional on unrefereed work.
+  After review: on a smooth space with a handle the phases are dense on the
+  unit circle. On the computed handle above 1/b most states that keep the rule
+  miss the mouths, and about half of those that reach a mouth keep it too. The
+  odd spherical detector channel has none in the tested bands. Corrected the claim that one spacetime can be
+  sliced by either smooth four-sphere.
 
 - [Phase-plane widths and frequency mixing](docs/phase_width.md). Proved a
   two-sided bound on the squared Hilbert–Schmidt norm of the conjugate block.
   All four registered predictions passed at two held-out angles in the zonal
-  detector. The counterterm multiplier remains empirical.
+  detector. The fitted counterterm multiplier is mostly explained by the finite
+  pulse length.
 
 - [Boomerang cycle animation](docs/boomerang_animation.html). Replays the
   archived two-mouth cycle, including the head-on reflection that amplifies

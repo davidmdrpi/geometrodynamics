@@ -142,10 +142,12 @@ The value of ħ, the Born rule, detection, interactions and many-particle
 states remain open.
 
 [Which spaces allow the rule?](docs/antipodal_geometry_selection.md) A closed
-space with a handle can never satisfy it exactly, so the finite-handle error is
-unavoidable. If the rule is exact and light first reaches the antipode at half
-a period, the space is the standard smooth S⁴. This assumes the rule rather
-than deriving it.
+space with a handle can never satisfy it on the whole field. Selected modes can
+still come close. Above 1/b on the computed handle most of these miss the
+mouths, but about half of the states that reach a mouth also come close. None do
+in the odd spherical channel of the flux detector, in the bands tested. If the rule is exact and light first reaches the antipode at half a
+period, the space is the standard smooth S⁴. This assumes the rule rather than
+deriving it.
 
 The [antipodal detector](docs/antipodal_detector.md) puts the rule to use. A
 classical oscillator that touches the field at x and again at −x half a period
@@ -175,8 +177,14 @@ the contact schedule are supplied. One of four registered predictions failed.
 mixing in the full canonical map. A counterterm multiplier fitted at one mouth
 angle reduced geometric excess by factors of 6.62 and 9.41 at two held-out angles.
 The calculation covers one angular sector at finite cutoff. A finite Gaussian
-pulse explains much of the correction. The static restoring term and throat
-inertia still require an action.
+pulse explains much of the correction. The [breathing action](docs/neck_restoring.md)
+gives positive relaxed stiffness but leaves a negative radius inertia in the
+scalar sector alone. After adding a diagnostic inertia the mode near 5/2
+carries a radius fraction below 10⁻⁶ at both tested angles. With Einstein's
+equations imposed no free inertia appears at the neck centre. The motion there is
+set by how the supporting tension responds to the radius. With unit central
+lapse, a mode at 5/2 needs that response to be almost exactly neutral. The
+supporting matter and the sign of its kinetic form remain open.
 
 ## Where ℏ enters: scale-free closure ledger + one geometric anchor
 

@@ -141,6 +141,9 @@ has frequencies up to about 1/τ. It is not a detector of particles at a point i
 
 ## Next test
 
+The [breathing action probe](neck_restoring.md) now computes the scalar
+contribution and measures the radius weight of the low modes.
+
 The breathing radius is a dynamical variable in its own right. Its action fixes its frequency, its
 coupling strength and the q² term that the counterterm stands for. The next question is whether that
 action gives them the values used here. If the frequency comes out near 1/b, far from 5/2, the

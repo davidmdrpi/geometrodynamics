@@ -2280,6 +2280,17 @@
     "tests[L3_longer_contacts_do_better].pass": 1
    }
   },
+  "neck_restoring_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: REGISTERED_PREDICTION_FAILED"
+   ],
+   "flags": 16,
+   "false": {
+    "checks.flux_1.5b.R4": 1
+   }
+  },
   "network_cycle_pi1_class_probe": {
    "exit": 0,
    "basis": "verdict",
