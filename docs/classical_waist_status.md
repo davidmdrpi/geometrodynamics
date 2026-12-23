@@ -19,6 +19,10 @@ $$
 
 In the time coefficient the two complementary directions span an angular plane of curvature Z. In the spatial coefficient they span a time–angle plane of zero curvature at $r'=0$. This gives an imaginary angular frequency wherever NEC permits a strictly negative coefficient. At equality the spatial second derivative persists with no second time derivative. These are local obstructions to the requested causal evolution on a static slice. The code checks the aligned shear against all metric components at positive, zero and negative time coefficient. The negative-coupling background branch and its matter conditions are discussed by [Maeda and Nozawa](https://arxiv.org/abs/0803.1704).
 
+A positive coupling meets a second bound. The shear of the sphere moving along the neck has time
+coefficient $1+4\alpha Y$, so it needs $\alpha<r/(4r'')$. See
+[the breathing neck](egb_neck_breathing.md).
+
 ## Why periodic metric f(R) fails
 
 Let a dot denote affine differentiation on the radial ray and assume $r,F,\dot r,\dot F$ repeat after one spatial traverse. Time can stay unwrapped. The null field equation and spherical warped-product curvature give $-m\ddot r/r=\ddot F/F+\kappa T_{kk}/F$. Integration gives

@@ -294,6 +294,9 @@ frequency by less than $10^{-9}$ relative. Both target poles were within
 $10^{-10}$ of 1/2. Pulse symplectic defects were below $6\times10^{-13}$.
 Doubling time resolution changed $X$ and $E$ by less than 1.1%.
 
+[Gauss–Bonnet gravity](egb_neck_breathing.md) does not change the neutral point and cannot
+slow this neck by itself.
+
 The next test is to compute the response $n$ for a specific support action that
 holds the neck open, including its frequency dependence and its own kinetic sign.
 A response near 2 at the pole would make a slow throat possible, once the lapse and the
