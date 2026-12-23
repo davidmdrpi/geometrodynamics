@@ -17,8 +17,9 @@
   scalar curvature R ≥ 0 gives every static conformal field a growing mode.
   Consequences for exotic four-spheres are conditional on unrefereed work.
   After review: on a smooth space with a handle the phases are dense on the
-  unit circle. On the computed handle the modes that keep the rule above 1/b
-  are those that miss the mouths. Corrected the claim that one spacetime can be
+  unit circle. On the computed handle above 1/b most states that keep the rule
+  miss the mouths, and about half of those that reach a mouth keep it too. The
+  odd spherical detector channel has none in the tested bands. Corrected the claim that one spacetime can be
   sliced by either smooth four-sphere.
 
 - [Phase-plane widths and frequency mixing](docs/phase_width.md). Proved a
