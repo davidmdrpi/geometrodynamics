@@ -58,12 +58,32 @@ Gates: coupling against a numerical derivative of the action, 1e-8; mesh, cutoff
 The protocol says that if L1 and L4 pass, the returning wave supplies the second quadrature for this
 coupling. Both passed.
 
-**Why L3 failed.** Two errors compete. A longer contact filters out the high frequencies that break
-the half-period rule, but the detector also turns while it is coupled. With frequencies moved by
-hand to obey the rule exactly, this second error alone is 0.010, 0.027 and 0.062 for τ = b, 2b, 4b.
-At 4b it accounts for the whole error. I knew of it from the round sphere, but my estimate there was
-too small by a factor of two for this coupling. The action balance does improve steadily: 0.112,
-0.041, 0.012.
+**Why L3 failed** *(corrected after merging; exploratory).* The counterterm was set for a very slow
+contact. A pulse of finite length needs a different one. To second order in the coupling, a Gaussian
+pulse of width τ needs the counterterm multiplied by
+
+$$M=\frac{\sum_j (h_j^2/\omega_j)\,D(\omega_j\tau)}{\sum_j (h_j^2/\omega_j)\,/(2\omega_j\tau)},$$
+
+where D is the Dawson function. M tends to 1 for long contacts, and nothing in it is fitted. At
+a = 0.06, with 80 time steps per pulse width:
+
+| τ | M | E at M = 1 | E at calculated M |
+|---:|---:|---:|---:|
+| b | 0.955 | 0.084 | 0.084 |
+| 2b | 1.071 | 0.043 | 0.044 |
+| 4b | 1.051 | 0.067 | 0.039 |
+
+With the calculated value E falls along b, 2b, 4b, though only slightly in the last step. L3 still
+failed as registered. The registered run used 20 steps, too few at 4b: its 0.062 becomes 0.067 at
+80 and at 160 steps. The gate had checked the time step only at 2b.
+
+The first version of this page blamed the whole error at 4b on the detector turning while it is
+coupled. That was wrong. With frequencies moved by hand to obey the rule exactly, the error at 4b is
+0.066 at M = 1 and 0.038 at the calculated M, so the counterterm causes about 40% of it. The formula
+is not reliable at τ = b, where the M that minimises frequency mixing is about 1.17. Repeating the
+last column needs the counterterm multiplier in davidmdrpi/geometrodynamics#419.
+
+The action balance improves steadily even at M = 1: 0.112, 0.041, 0.012.
 
 ## Checks added after the run
 
@@ -98,7 +118,7 @@ higher frequency.
 0.10 or less. At 2.3 it is 0.15. The value 1/2, equivalent to 5/2 modulo 2, gives 0.035.
 
 **The counterterm matters.** While the coupling is on, fast field modes follow the detector and soften
-it. The counterterm restores the observed frequency. It is the usual prescription for an oscillator
+it. The counterterm cancels the static softening. It is the usual prescription for an oscillator
 coupled to a field, but here it is supplied and must be switched with the coupling. Without it
 E is 0.56.
 
