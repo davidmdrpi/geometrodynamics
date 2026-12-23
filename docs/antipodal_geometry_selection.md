@@ -1,0 +1,162 @@
+# Which spaces allow the antipodal rule?
+
+23 December 2026. [Module](../geometrodynamics/waves/antipodal_geometry_selection.py) ·
+[tests](../tests/test_antipodal_geometry_selection.py)
+
+BAM's space is assumed to be a round S⁴. Recent work claims that a smooth space can have
+the topology of S⁴ without being smoothly equivalent to it. Topology would then not fix the
+space, and something else has to. This note asks how much the
+[antipodal rule](antipodal_complex_structure.md) fixes.
+
+**Results.**
+
+1. If the exact rule holds on a closed space, its fundamental group is finite. **A space with
+   a handle can never satisfy the exact rule.** This is true for every smooth metric.
+2. If, in addition, light from one point cannot reach its antipode before half a period, the
+   space is the standard smooth S⁴. If that holds at every point, it is the round S⁴.
+3. On a closed space with Yamabe invariant Y ≤ 0, the conformal field of every static metric
+   has a mode with ω² ≤ 0. If the space has no metric with scalar curvature R ≥ 0, that mode
+   grows exponentially.
+
+Results 1 and 2 do not use the exotic-sphere claims. Result 3 is a theorem about Y; applying
+it to an exotic sphere needs a theorem that the sphere has Y ≤ 0, and those are recent and
+unrefereed. This is a proof note, not a registered experiment. It assumes the rule and asks
+what follows. It does not derive the rule, and it is not evidence for BAM.
+
+## Setting
+
+M is a closed connected four-dimensional space with static 5D metric −N(x)²dt² + h. All
+statements concern the **optical metric** g = h/N², whose geodesics are the light rays, not h.
+In five dimensions the conformal coupling is 3/16. After the rescaling φ → N^{3/2}φ the modes
+φ e^{−iωt} satisfy
+
+$$L_g u=\omega^2u,\qquad L_g=-\Delta_g+\tfrac{3}{16}R_g .$$
+
+The **exact rule** is: L_g > 0, and for some diffeomorphism P of M,
+
+$$P^*e^{-i\pi\sqrt{L_g}}=i .$$
+
+This is A = i of the earlier note, with time in units in which the half period is π.
+
+## Results 1 and 2: the exact rule
+
+**Refocusing.** The operator exp(−iπ√L_g) carries singularities along the geodesic flow for
+time π (propagation of singularities). By the rule it equals a constant times composition with
+P⁻¹, which carries them along P. So P is an isometry, and every unit-speed geodesic from p is
+at P(p) at time π. The argument uses only the principal symbol, so the value of the coupling
+does not matter here.
+
+**Result 1.** Lift to the universal cover. The unit directions at p form a connected S³, so all
+lifted geodesics from p̃ are at one point q̃ at time π. Two of them with different directions
+arrive at q̃ with different velocities. Following one to q̃ and then the other gives a path
+with a corner, which can be shortened, so no geodesic from p̃ is minimal beyond π. The cover
+therefore has diameter at most π and is compact, and the fundamental group is finite. A handle,
+orientable or not, contributes a factor ℤ. ∎
+
+So the error found on [the finite handle](antipodal_complex_structure.md) cannot be tuned to
+zero by reshaping a smooth neck. It can only be made small for low modes.
+
+**Result 2, one point.** Suppose d(p, P(p)) = π for one p. Then every geodesic from p is
+minimal up to time π, and by the argument above none is minimal beyond. The cut locus of p is
+the single point P(p). M is the union of a disc about p and a disc about P(p), so it is a
+twisted sphere. Every orientation-preserving diffeomorphism of S³ extends over the four-disc
+(Cerf), so M is diffeomorphic to the standard S⁴. ∎
+
+**Result 2, every point.** If d(p, P(p)) = π for all p, the injectivity radius and the diameter
+are both π. The Blaschke theorem for spheres (Berger, Kazdan and Weinstein in even dimensions)
+gives the round metric of radius 1. ∎
+
+**The first-arrival condition is needed.** On round RP⁴ only even l survive, and the rule holds
+exactly with P = identity. Light returns to its starting point at time π, but the distance is
+zero, not π. No claim is made here about simply connected spaces that satisfy the rule without
+first arrival.
+
+## Result 3: the sign of ω²
+
+Write Q(u) = ∫(6|du|² + R_g u²) dV for the Yamabe form, with
+Y(M,[g]) = inf Q(u)/‖u‖²_{L⁴} and Y(M) = sup over conformal classes.
+
+**R_g < 0 somewhere is not enough.** Gradient energy can outweigh a local dip in R_g. The
+Yamabe form uses the coupling 1/6, not 3/16, so the two must be compared:
+
+$$\int\left(|du|^2+\tfrac{3}{16}R_gu^2\right)dV=\tfrac{3}{16}\,Q(u)-\tfrac18\int|du|^2dV .$$
+
+The last term has the helpful sign because 6 × 3/16 = 9/8 > 1.
+
+**Bound.** Let Y(M) ≤ 0. Take u₀ to be the Yamabe minimiser of [g]. Then
+Q(u₀) = Y(M,[g])‖u₀‖²_{L⁴}, and ‖u₀‖²_{L²} ≤ V^{1/2}‖u₀‖²_{L⁴} for optical volume V. Hence
+
+$$\omega_0^2\le\frac{3}{16}\,\frac{Y(M,[g])}{\sqrt V}\le\frac{3}{16}\,\frac{Y(M)}{\sqrt V}\le0 .$$
+
+**When is it strict?** If Y(M) < 0 it is strict at once. If Y(M) = 0, equality needs u₀ constant
+and R_g ≡ 0. A scalar-flat metric need not be flat, so "M is not flat" does not exclude this.
+What does exclude it is the absence of any metric with R ≥ 0. Otherwise equality forces g to be
+Ricci-flat, because a scalar-flat metric that is not Ricci-flat can be deformed to positive
+scalar curvature.
+
+If ω₀² < 0 the static field has no positive energy, no positive-frequency splitting and no
+complex structure of the kind the rule supplies.
+
+**Positive Y is necessary, not sufficient.** The same term that helps above works against
+positivity. On the ordinary S⁴ with optical metric exp(2 cos kχ) times the round one:
+
+| k | 0 | 4 | 6 | 8 | 10 |
+|---|---:|---:|---:|---:|---:|
+| ω₀² | 0.305 | 0.479 | −0.151 | −1.248 | −2.702 |
+
+The k = 0 entry is the round sphere scaled by e: (9/4)e⁻².
+
+## Checks
+
+| Check | Result |
+|---|---|
+| Round S⁴ | ω₀² = 9/4 |
+| Flat T⁴, Y = 0 | ω₀² = 0, the equality case |
+| 40 random static metrics on T⁴ with varying N, 5D equation solved directly | ω₀² from −9.9 to −0.19, all negative |
+| Curved h, flat optical metric | ω₀² = 0: the optical metric decides |
+| Product of two hyperbolic surfaces, Y = −16π for genus 2 | ω₀² = −3/4, equal to the bound |
+
+No metric on an exotic sphere was computed. The torus and the hyperbolic product stand in for a
+space with Y ≤ 0.
+
+## What this says about exotic spheres
+
+| Claim used | Source | Status |
+|---|---|---|
+| An exotic S⁴ exists | [Lean code](https://github.com/manolesc/ExoticFourSphere) | Machine-checked according to [an outside replay](https://math.mit.edu/~drew/exotic4sphere/), which we have not repeated |
+| That space, X_L, has no metric with R ≥ 0 | Corollary 26.2 of the manuscript in the same repository | Unrefereed. We found no Lean statement of it |
+| The same for X_L by a second treatment | [Akbulut, Akhmedov and Yıldız](https://arxiv.org/abs/2612.24357) | Does not assume Corollary 26.2, but is conditional on hypotheses (H1) to (H5) |
+| Infinitely many smoothings with Y ≤ −8√2 π | [OpenAI preprint](https://raw.githubusercontent.com/openai/math/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf), Theorem 1.1 | Unrefereed; uses a companion paper |
+
+If these hold:
+
+- On X_L every static metric has a growing mode. On the preprint's family the bound is explicit:
+  ω₀² ≤ −(3√2/2)π/√V. At the volume of the unit S⁴ that is ω₀² ≤ −1.30.
+- A momentarily static slice with energy density ρ ≥ 0 and Λ ≥ 0 has R = 16πG₅ρ + 2Λ ≥ 0, so
+  neither space can be one. Expanding or contracting slices are not excluded.
+- Result 3 says nothing about an exotic sphere with Y > 0. Whether one exists is not settled
+  here. Such a space is excluded only by the exact rule with first arrival (result 2).
+
+**Spacetime does not decide it.** Smooth homotopy four-spheres are h-cobordant to S⁴, so
+X × ℝ is diffeomorphic to S⁴ × ℝ
+([Torres, Theorem 1](https://arxiv.org/abs/1407.2773)). The same smooth 5D spacetime can be
+sliced either way. The choice of space is a condition on fields and slices.
+
+## Scope
+
+- The rule selects the space only because it is imposed. Why nature would impose it is open.
+- Everything here is a free field on a fixed static background. No discrete quantum, ħ or
+  number-theoretic structure comes out.
+- BAM's handle with N = 1 is allowed by result 3, since its scalar curvature is nowhere
+  negative (a round exterior and a scalar-flat neck), but it satisfies the rule only approximately. How the smooth structure of a space with a handle
+  affects low modes is open, and secondary to the
+  [throat's radial inertia](https://github.com/davidmdrpi/geometrodynamics/pull/420).
+
+## References for the classical steps
+
+- Propagation of singularities: L. Hörmander, *The Analysis of Linear Partial Differential
+  Operators IV*, chapter 29.
+- J. Cerf, *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*, 1968.
+- A. L. Besse, *Manifolds All of Whose Geodesics Are Closed*, 1978, chapter 5 and appendix D.
+- J. M. Lee and T. H. Parker, *The Yamabe problem*, 1987.
+- C. LeBrun, *Four-manifolds without Einstein metrics*, 1996, for Y of Kähler–Einstein surfaces.

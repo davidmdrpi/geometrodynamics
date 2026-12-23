@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- [Which spaces allow the antipodal rule](docs/antipodal_geometry_selection.md).
+  A proof note. A closed space that satisfies the rule exactly has finite
+  fundamental group, so no space with a handle does. With first arrival at half
+  a period it is the standard smooth S⁴. A closed space with no metric of
+  scalar curvature R ≥ 0 gives every static conformal field a growing mode.
+  Consequences for exotic four-spheres are conditional on unrefereed work.
+
 - [Boomerang cycle animation](docs/boomerang_animation.html). Replays the
   archived two-mouth cycle, including the head-on reflection that amplifies
   the packet 18.16 times, and marks each event as computed, assumed, or
