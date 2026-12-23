@@ -1,0 +1,319 @@
+<title>Boomerang cycle status</title>
+<meta name="claude:search" content="An animated replay of the two-mouth boomerang cycle in a closed expanding and contracting universe, built from the archived runs. Two wormhole mouths split, trade a light pulse along a shortcut arm where a head-on reflection amplifies it, store energy across turnaround and reunite at the antipode. Each event is marked as computed, assumed, or tested without being derived, and a separate panel replays the angularly resolved throat squeezing and rebounding.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--band:light-dark(#0b1f4b,#070f26);--bandink:#fff;--bandsoft:light-dark(#b9c6e6,#9fb0d8);
+--bg:light-dark(#eef1f7,#0c1430);--panel:light-dark(#fff,#111c3d);--ink:light-dark(#0b1f4b,#e8ecf7);--soft:light-dark(#4a5878,#a3afcc);
+--line:light-dark(#d6dcea,#26335a);--accent:#e0115f;--comp:light-dark(#0b1f4b,#8fb0ff);--assume:light-dark(#8a94ab,#7d89a6);
+--ring:light-dark(#0b1f4b,#8fb0ff);--arm:light-dark(#c4cbe0,#3a4a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);padding-bottom:2rem}
+header h1{font-size:clamp(30px,4.4vw,50px);max-width:20ch}
+header p{color:var(--bandsoft);max-width:68ch;margin:.8rem 0 0;font-size:17px}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding-block:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.side{display:grid;gap:20px;align-content:start}
+#sky{width:100%;height:auto;display:block;aspect-ratio:1/1;max-height:600px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button{font:600 15px "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--band);color:#fff;border-color:var(--band)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=range]{flex:1 1 200px;accent-color:var(--accent);min-height:44px}
+.readout{font:600 15px "Red Hat Text",system-ui,sans-serif;color:var(--soft)}
+.slow{color:var(--accent)}
+.etabar{position:relative;height:16px;margin:10px 2px 0}
+.etabar .bar{position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:var(--line)}
+.etabar .store{position:absolute;top:6px;height:4px;background:var(--accent);opacity:.35}
+.etabar .now{position:absolute;top:0;width:2px;height:16px;background:var(--ink);margin-left:-1px}
+.etalbl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin:2px 2px 0}
+.stepper{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.stepper button{padding:0 2px;font-size:13px;border-width:2px;line-height:1.15}
+.stepper button[aria-current=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.s-computed{border-color:var(--comp)}.s-assumed{border-color:var(--assume);border-style:dashed}.s-tested{border-color:var(--accent)}
+.chip{display:inline-block;font:600 13px "Red Hat Text",sans-serif;padding:2px 10px;border-radius:99px;border:1.5px solid currentColor}
+.c-computed{color:var(--comp)}.c-assumed{color:var(--assume)}.c-tested{color:var(--accent)}
+#ev h3{font-size:24px;margin:.5rem 0 .2rem}
+#ev .meta{color:var(--soft);font-size:15px}
+#ev p{margin:.7rem 0 0}
+#ev .found{border-left:4px solid var(--accent);padding:.2rem 0 .2rem .8rem;margin-top:.9rem}
+#ev .found b{color:var(--accent)}
+.optic h3{font-size:19px}
+.optic .sub{color:var(--soft);font-size:14px;margin-top:2px}
+#arm{width:100%;height:auto;display:block;margin-top:8px}
+.ebar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:6px}
+.ebar div{height:100%;background:var(--accent);width:0}
+.erow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.erow b{color:var(--ink);font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:14px;color:var(--soft)}
+section{padding-block:clamp(24px,4vw,48px)}
+section h2{font-size:clamp(24px,3vw,34px);max-width:32ch}
+section .lead{color:var(--soft);max-width:72ch;margin:.6rem 0 1.2rem}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:44px}
+.step:hover{border-color:var(--ink)}
+.step .eta{font-weight:600;color:var(--soft)}
+.step b{font-family:"Red Hat Display",sans-serif}
+.throat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.neck svg{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fact .n{font:700 28px "Red Hat Display",sans-serif;color:var(--accent);line-height:1.1}
+.fact .n.k{color:var(--ink)}
+.tw{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--soft);font-weight:600}
+td.hi{color:var(--accent);font-weight:700}
+footer{color:var(--soft);font-size:14px;padding-block:24px 40px;border-top:1px solid var(--line)}
+footer code{font-size:13px}
+@media(max-width:900px){.stage,.throat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#cmp tr:first-child{display:none}#cmp tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}#cmp td{border:0;padding:2px 0;text-align:left;display:flow-root}#cmp td[data-l]::before{content:attr(data-l);float:left;width:7em;color:var(--soft)}#cmp td:first-child{font-weight:700}.step{grid-template-columns:5.2em minmax(0,1fr)}.step .chip{grid-column:2;justify-self:start}.stepper{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+
+<header class="pad"><div class="wrap">
+<h1>The boomerang closes only with its storage and release assumed</h1>
+<p>Two wormhole mouths split in a closed universe, swap a light pulse along a shortcut arm and reunite at the antipode. The replay below is the archived effective-model cycle. Later geometric studies tried to derive its conversion, storage and release from the throat itself, and have not.</p>
+</div></header>
+
+<div class="pad"><div class="wrap stage">
+<div class="card">
+<svg id="sky" viewBox="-300 -300 600 600" role="img" aria-label="Exterior great circle with both mouths, the optical arm and the packet"></svg>
+<div class="stepper" id="stepper"></div>
+<div class="ctl">
+<button class="main" id="play" type="button">Pause</button>
+<input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Playback position">
+</div>
+<div class="etabar" id="etabar"><div class="bar"></div></div>
+<div class="etalbl"><span>η = π/3</span><span id="clock" class="readout"></span><span>5π/3</span></div>
+<div class="legend">
+<span><span class="chip c-computed">Computed</span> local kinematics</span>
+<span><span class="chip c-assumed">Assumed</span> ideal interaction rule</span>
+<span><span class="chip c-tested">Tested, not derived</span> geometry did not supply it</span>
+</div>
+</div>
+<div class="side">
+<div class="card" id="ev" aria-live="polite"></div>
+<div class="card optic">
+<h3>On the shortcut arm</h3>
+<div class="sub" id="armsub"></div>
+<svg id="arm" viewBox="0 0 400 112" role="img" aria-label="Zoomed view of the arm with both ports and the packet"></svg>
+<div class="erow"><span id="armmsg"></span><span id="armscale"></span></div>
+<div class="erow"><span>Packet momentum <b id="kval"></b></span><span id="kgain"></span></div>
+<div class="ebar"><div id="ebar"></div></div>
+</div>
+</div>
+</div></div>
+
+<section class="pad"><div class="wrap">
+<h2>Each step, and what supports it</h2>
+<p class="lead">Only the two reflections are pure kinematics. The split and reunion are ideal vertices. The emission, catch and release need a converter and a receiver that the later studies tried to build out of the handle and throat geometry.</p>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<section class="pad" style="background:var(--panel)"><div class="wrap">
+<h2 id="throatHead"></h2>
+<p class="lead">The angularly resolved throat of #413, replayed with its own solver at the tightest setting it converged in time: 64 axial panels per piece, local tolerance 10⁻⁸, five harmonics per field. A four-cycle level-one pulse drives the rim. The throat keeps its own clock because no coupling to the exterior mouths has been derived, and it is held at its rims, so its radial impulse is not a mouth recoil.</p>
+<div class="throat">
+<div class="neck card"><svg id="nN" viewBox="0 0 400 425" role="img" aria-label="Free scalar waist"></svg></div>
+<div class="neck card"><svg id="nD" viewBox="0 0 400 425" role="img" aria-label="Fixed scalar waist"></svg></div>
+</div>
+<div class="ctl"><button id="tplay" type="button">Pause throat</button><input id="tscrub" type="range" min="0" max="1" value="0" aria-label="Throat time"><span class="readout" id="tclock"></span></div>
+<div class="tw"><table id="cmp"></table></div>
+<div class="facts" id="facts"></div>
+</div></section>
+
+<footer class="pad"><div class="wrap">
+Effective optical model: the arms are auxiliary circles with free null propagation; no Einstein equation was solved for them. Sources: <code>runs/20261202_two_mouth_boomerang</code> (vertices, trajectory, result), <code>runs/20261221_boomerang_animation</code> (#413 replay, checked against <code>runs/20261220_temporal_neck</code>) and <code>runs/20261219_nonlinear_waist</code> (N_1, D_1). Findings from docs/phase_matched_aperture.md, rim_force.md, launch_phase.md, passive_converter.md, source_only.md, converter_resonance.md, throat_inertia.md, stress_limit.md, canonical_neck.md, log_neck.md and temporal_neck.md. Built by <code>animate_boomerang.py</code>.
+</div></footer>
+
+<script>
+{
+const DATA=__DATA__;
+const E=DATA.events, P=DATA.path, PK=DATA.packet, RF=DATA.reflections;
+const RB=RF[0], RA=RF[1];
+const f3=x=>x.toFixed(3), f2=x=>x.toFixed(2);
+const TXT={
+"split":{s:"Split",t:"Parent splits",d:`A parent at rest splits into two counter-moving mouths. Most of the separation speed comes from this split: the largest optical impulse is ${(100*DATA.maxKick/DATA.split).toFixed(2)}% of the split momentum.`,f:""},
+"A emits":{s:"Emit",t:"A emits on expansion",d:"A drops to a lower mass level and sends a weak pulse down the shortcut arm. The internal transition and its unit efficiency are inputs.",f:"<b>#408.</b> Every pre-registered converter test failed. The only source-only history needs the resonance set to 4.002632 times the carrier, about 1.3×10⁻⁶ above the fold where solutions vanish. The handle rim gives the wrong sign or a slope at least 12.83 times too steep; matching it would need about 99.5% of the load as extra inertia. An exploratory throat-inertia model, with its stiffness and coupling fitted, has its first pole at 7.70; an independent throat resonance has not been derived."},
+"B reflects":{s:"Reflect",t:"B reflects head-on",d:`In the exterior B recedes from A, but on the shortcut arm B's port runs into the packet at ${f3(Math.abs(RB.velocity))} c. The approaching reflector hands kinetic energy to the packet: its momentum grows ${f2(RB.gain)} times, from ${RB.packet_in.toFixed(5)} to ${Math.abs(RB.packet_out).toFixed(3)}. This is the largest optical kick in the cycle.`,f:""},
+"A catches":{s:"Catch",t:"A catches and stores",d:"A absorbs the amplified pulse into an upper mass level and carries it across turnaround. No exterior photon survives the interval.",f:"<b>#402, #406.</b> No aperture shape reached 90% storage with both impulses within 5%. With the physical rim force, B's recoil reaches only 82.44% of target at speed 0.802. With physical forces at every contact, storage fails at every launch phase tested, and the converter turns unstable above a mouth speed of about 0.907."},
+"B emits":{s:"Release",t:"B releases at resonance",d:"On contraction, B's allowed emission momentum falls to the fixed comoving mode K and B releases its stored level as a strong pulse. The resonance and the stored level are inputs.",f:"<b>Same open converter.</b> The release needs the reciprocal resonance that #408 could not derive, and the stored level that #402 and #406 could not hold with physical forces. Detuning K by 2% leaves the pulse unfinished at reunion."},
+"A reflects":{s:"Reflect",t:"A reflects, receding",d:`The J-image of B's reflection. On the conjugate arm A's port moves with the packet at ${f3(Math.abs(RA.velocity))} c, so the reflection runs the exchange backwards: the packet leaves with 1/${(1/RA.gain).toFixed(2)} of its momentum, ${Math.abs(RA.packet_out).toFixed(5)}, and A takes the same signed kick B took.`,f:""},
+"B catches":{s:"Reunite",t:"Reunion at the antipode",d:"B catches the last, weak pulse as the mouths meet and fuse into a rest parent of the original mass. Catch and reunion agree to 3.6×10⁻¹² in conformal time.",f:""}
+};
+const LBL={computed:"Computed",assumed:"Assumed",tested:"Tested, not derived"};
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wrap=x=>((x+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+const t0=E[0].eta, t1=E[E.length-1].eta;
+const RMAX=255, ARM=58;
+const aOf=h=>1-Math.cos(h);
+function lerp(arr,x,i){let lo=0,hi=arr.length-1;if(x<=arr[0][0])return arr[0][i];if(x>=arr[hi][0])return arr[hi][i];while(hi-lo>1){const m=(lo+hi)>>1;if(arr[m][0]<=x)lo=m;else hi=m}const f=(x-arr[lo][0])/(arr[hi][0]-arr[lo][0]);return arr[lo][i]+f*(arr[hi][i]-arr[lo][i])}
+const pos=(r,ang)=>[r*Math.sin(ang),-r*Math.cos(ang)];
+function mk(tag,attr,parent){const e=document.createElementNS(NS,tag);for(const k in attr)e.setAttribute(k,attr[k]);parent.appendChild(e);return e}
+// playback schedule: dwell at each event, then travel to the next
+const DWELL=1.8, TRAVEL=[0,5,3.5,8,3.5,5];
+const SEG=[];let T=0;
+E.forEach((e,i)=>{SEG.push({i,a:e.eta,b:e.eta,s:T,d:DWELL});T+=DWELL;if(i<E.length-1&&TRAVEL[i]>0){SEG.push({i,a:e.eta,b:E[i+1].eta,s:T,d:TRAVEL[i]});T+=TRAVEL[i]}});
+const BASE=(E[4].eta-E[3].eta)/TRAVEL[3];
+const segAt=x=>{let g=SEG[0];for(const s of SEG)if(s.s<=x+1e-9)g=s;return g};
+const startOf=i=>SEG.find(s=>s.i===i).s;
+// exterior view
+const sky=$("sky"), S=(t,a)=>mk(t,a,sky);
+const ring=S("circle",{cx:0,cy:0,fill:"none",stroke:"var(--ring)","stroke-width":3});
+const ringLbl=S("text",{x:0,y:0,"text-anchor":"middle",fill:"var(--soft)","font-size":15});
+S("circle",{cx:0,cy:0,r:ARM,fill:"none",stroke:"var(--arm)","stroke-width":2.5,"stroke-dasharray":"5 5"});
+const armLbl=S("text",{x:0,y:5,"text-anchor":"middle",fill:"var(--soft)","font-size":13});
+const trailA=S("path",{fill:"none",stroke:"var(--ring)","stroke-width":7,"stroke-linecap":"round",opacity:.18});
+const trailB=S("path",{fill:"none",stroke:"var(--accent)","stroke-width":7,"stroke-linecap":"round",opacity:.18});
+const linkA=S("line",{stroke:"var(--arm)","stroke-width":1.5}), linkB=S("line",{stroke:"var(--arm)","stroke-width":1.5});
+const portA=S("circle",{r:5,fill:"var(--ring)"}), portB=S("circle",{r:5,fill:"var(--accent)"});
+const glowA=S("circle",{r:0,fill:"none",stroke:"var(--ring)","stroke-width":2,opacity:.5}), glowB=S("circle",{r:0,fill:"none",stroke:"var(--accent)","stroke-width":2,opacity:.5});
+const mA=S("circle",{fill:"var(--ring)",stroke:"var(--panel)","stroke-width":3}), mB=S("circle",{fill:"var(--accent)",stroke:"var(--panel)","stroke-width":3});
+const tA=S("text",{"font-size":18,"font-weight":700,fill:"var(--ink)","text-anchor":"start"});tA.textContent="A";
+const tB=S("text",{"font-size":18,"font-weight":700,fill:"var(--ink)","text-anchor":"end"});tB.textContent="B";
+const pkt=S("circle",{r:7,fill:"var(--accent)"});
+const flash=S("circle",{r:0,fill:"none",stroke:"var(--accent)","stroke-width":3,opacity:0});
+function arc(r,a0,a1){if(Math.abs(a1-a0)<1e-4)return"";const[x0,y0]=pos(r,a0),[x1,y1]=pos(r,a1);const big=Math.abs(a1-a0)>Math.PI?1:0,sw=a1>a0?1:0;return`M${x0.toFixed(1)} ${y0.toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 ${big} ${sw} ${x1.toFixed(1)} ${y1.toFixed(1)}`}
+function packetAt(h,i){const k=E[i].k;if(!k||h<PK[0][0]||h>PK[5][0])return null;const pts=h<PK[3][0]?[PK[0],PK[1],PK[2]]:[PK[3],PK[4],PK[5]];const s=h<=pts[1][0]&&i!==2&&i!==5?[pts[0],pts[1]]:[pts[1],pts[2]];const f=Math.min(1,Math.max(0,(h-s[0][0])/(s[1][0]-s[0][0])));return s[0][1]+f*(s[1][1]-s[0][1])}
+const velAt=(h,c)=>{const d=2e-3;return(lerp(P,Math.min(t1,h+d),c)-lerp(P,Math.max(t0,h-d),c))/(Math.min(t1,h+d)-Math.max(t0,h-d))};
+// stepper, eta bar and step list
+const col={computed:"var(--comp)",assumed:"var(--assume)",tested:"var(--accent)"};
+$("stepper").innerHTML=E.map((e,i)=>`<button type="button" class="s-${e.status}" data-i="${i}" title="${esc(TXT[e.name].t)}">${i+1}<br>${esc(TXT[e.name].s)}</button>`).join("");
+$("stepper").onclick=ev=>{const b=ev.target.closest("button");if(b)go(+b.dataset.i)};
+const frac=h=>(h-t0)/(t1-t0);
+const store=document.createElement("div");store.className="store";store.style.left=(100*frac(E[3].eta))+"%";store.style.width=(100*(frac(E[4].eta)-frac(E[3].eta)))+"%";$("etabar").appendChild(store);
+const now=document.createElement("div");now.className="now";$("etabar").appendChild(now);
+$("steps").innerHTML=E.map((e,i)=>`<button class="step" type="button" data-i="${i}"><span class="eta">${i+1} · η = ${e.eta.toFixed(3)}</span><span><b>${esc(TXT[e.name].t)}</b><br>${esc(TXT[e.name].d)}</span><span class="chip c-${e.status}">${LBL[e.status]}</span></button>`).join("");
+$("steps").onclick=ev=>{const b=ev.target.closest(".step");if(b){go(+b.dataset.i);$("sky").scrollIntoView({behavior:"smooth",block:"center"})}};
+let shown=-1;
+function card(i){if(shown===i)return;shown=i;const e=E[i],T=TXT[e.name];$("ev").innerHTML=`<span class="chip c-${e.status}">${LBL[e.status]}</span><h3>${i+1}. ${esc(T.t)}</h3><div class="meta">η = ${e.eta.toFixed(4)} · scale factor a = ${e.a.toFixed(3)} · m<sub>A</sub> ${e.mA.toFixed(4)}, m<sub>B</sub> ${e.mB.toFixed(4)}</div><p>${esc(T.d)}</p>${T.f?`<div class="found">${T.f}</div>`:`<p class="meta">Fixed by the model's own rules; no geometric test needed.</p>`}`;
+for(const b of $("stepper").children)b.setAttribute("aria-current",String(+b.dataset.i===i))}
+// arm inset
+const arm=$("arm"), A_=(t,a)=>mk(t,a,arm);
+A_("line",{x1:20,x2:380,y1:62,y2:62,stroke:"var(--arm)","stroke-width":3});
+const iA=A_("g",{}), iB=A_("g",{});
+for(const[g,c,l]of[[iA,"var(--ring)","A"],[iB,"var(--accent)","B"]]){mk("line",{x1:0,x2:0,y1:44,y2:80,stroke:c,"stroke-width":4},g);mk("text",{x:0,y:36,"text-anchor":"middle","font-size":15,"font-weight":700,fill:"var(--ink)"},g).textContent=l;g.arr=mk("path",{fill:c},g)}
+const iP=A_("circle",{r:8,cy:62,fill:"var(--accent)"});
+const iPa=A_("path",{fill:"var(--accent)"});
+let win=null;
+function arrow(dir,x,y,len){if(!dir)return"";const s=Math.sign(dir),tip=x+s*len;return`M${x} ${y-3}L${tip-s*7} ${y-3}L${tip-s*7} ${y-8}L${tip} ${y}L${tip-s*7} ${y+8}L${tip-s*7} ${y+3}L${x} ${y+3}Z`}
+function drawArm(h,i,y){
+const conj=h>=E[4].eta, cA=lerp(P,h,1), cB=lerp(P,h,2);
+let yA=conj?cA+DATA.d:cA, yB=conj?cB:cB+DATA.d;
+const ref=y==null?yA:y; yA=ref+wrap(yA-ref); yB=ref+wrap(yB-ref);
+const pts=[yA,yB].concat(y==null?[]:[y]);
+let lo=Math.min(...pts),hi=Math.max(...pts),span=Math.max(hi-lo,0.006);
+const tgt={c:(lo+hi)/2,w:span*1.5};
+if(win&&Math.abs(win.c-tgt.c)<1){win={c:win.c+0.25*(tgt.c-win.c),w:win.w*Math.pow(tgt.w/win.w,0.25)};const need=2*Math.max(...pts.map(v=>Math.abs(v-win.c)))/0.9;if(need>win.w)win.w=need}else win=tgt;
+const X=v=>200+360*(v-win.c)/win.w;
+const vA=velAt(h,1), vB=velAt(h,2);
+iA.setAttribute("transform",`translate(${X(yA).toFixed(1)},0)`);iB.setAttribute("transform",`translate(${X(yB).toFixed(1)},0)`);
+iA.arr.setAttribute("d",arrow(vA,0,88,8+22*Math.abs(vA)));iB.arr.setAttribute("d",arrow(vB,0,102,8+22*Math.abs(vB)));
+if(y!=null){const k=E[i].k;iP.setAttribute("cx",X(y).toFixed(1));iP.setAttribute("r",6+8*Math.sqrt(Math.abs(k)/0.025));iPa.setAttribute("d",arrow(k,X(y),62,30));$("armmsg").textContent=i===2||i===5?"Reflected":"In flight"}
+else{iP.setAttribute("r",0);iPa.setAttribute("d","");$("armmsg").textContent=h>=E[3].eta&&h<E[4].eta?"No packet: the energy sits in A's upper level":"No packet on the arm"}
+$("armscale").textContent=`window ${win.w<0.1?win.w.toFixed(3):win.w.toFixed(2)} rad`;
+$("armsub").textContent=(conj?"Conjugate arm":"First arm")+`: ports at y_A = χ_A${conj?" + d":""}, y_B = χ_B${conj?"":" + d"}. Arrows show port velocity. The window zooms to keep both ports in view.`;
+const k=y==null?0:E[i].k;
+$("kval").textContent=k?(k>0?"+":"−")+Math.abs(k).toFixed(5):"0";
+$("ebar").style.width=(100*Math.abs(k)/0.025)+"%";
+$("kgain").innerHTML=i===2&&k?`<span class="slow">×${f2(RB.gain)} at B's head-on reflection</span>`:i===5&&k?`<span class="slow">÷${f2(1/RA.gain)} at A's receding reflection</span>`:"";
+}
+let p=0, playing=!matchMedia("(prefers-reduced-motion: reduce)").matches, last=null, flashT=-1, prevI=-1;
+function draw(){
+const g=segAt(p), f=g.d?Math.min(1,(p-g.s)/g.d):0, h=g.a+f*(g.b-g.a), i=g.i;
+const a=aOf(h), R=RMAX*a/2;
+ring.setAttribute("r",R.toFixed(1));
+const cA=lerp(P,h,1), cB=lerp(P,h,2);
+const low=Math.cos((cA+cB)/2)<0||Math.abs(cA)>Math.PI/2;
+ringLbl.setAttribute("y",(low?-R-14:R+26).toFixed(1));ringLbl.textContent=`exterior great circle · a = ${a.toFixed(2)}`;
+trailA.setAttribute("d",arc(R,0,cA));trailB.setAttribute("d",arc(R,0,cB));
+const[ax,ay]=pos(R,cA),[bx,by]=pos(R,cB);
+const ma=E[i].mA, mb=E[i].mB;
+const conj=h>=E[4].eta, yA=conj?cA+DATA.d:cA, yB=conj?cB:cB+DATA.d;
+const[pax,pay]=pos(ARM,yA),[pbx,pby]=pos(ARM,yB);
+portA.setAttribute("cx",pax);portA.setAttribute("cy",pay);portB.setAttribute("cx",pbx);portB.setAttribute("cy",pby);
+for(const[l,x1,y1,x2,y2]of[[linkA,ax,ay,pax,pay],[linkB,bx,by,pbx,pby]]){l.setAttribute("x1",x1);l.setAttribute("y1",y1);l.setAttribute("x2",x2);l.setAttribute("y2",y2)}
+armLbl.textContent=conj?"conjugate arm":"shortcut arm";
+const rA=9+9*ma, rB=9+9*mb;
+mA.setAttribute("cx",ax);mA.setAttribute("cy",ay);mA.setAttribute("r",rA);mB.setAttribute("cx",bx);mB.setAttribute("cy",by);mB.setAttribute("r",rB);
+glowA.setAttribute("cx",ax);glowA.setAttribute("cy",ay);glowA.setAttribute("r",ma>0.99?rA+7:0);glowB.setAttribute("cx",bx);glowB.setAttribute("cy",by);glowB.setAttribute("r",mb>0.99?rB+7:0);
+tA.setAttribute("x",ax+rA+8);tA.setAttribute("y",ay+6);tB.setAttribute("x",bx-rB-8);tB.setAttribute("y",by+6);
+const y=packetAt(h,i);
+if(y!=null){const[x,yy]=pos(ARM,y);pkt.setAttribute("cx",x);pkt.setAttribute("cy",yy);pkt.setAttribute("r",5+6*Math.sqrt(Math.abs(E[i].k)/0.025))}else pkt.setAttribute("r",0);
+card(i);drawArm(h,i,y);
+if(prevI!==i){prevI=i;flashT=0;const n=E[i].name,at=n.startsWith("B")?[bx,by]:[ax,ay];flash.setAttribute("cx",at[0]);flash.setAttribute("cy",at[1])}
+if(flashT>=0&&flashT<1){flash.setAttribute("r",20+40*flashT);flash.setAttribute("opacity",(1-flashT).toFixed(2))}else flash.setAttribute("opacity",0);
+now.style.left=(100*frac(h))+"%";
+$("scrub").value=Math.round(1000*p/T);
+const rate=g.d&&g.b>g.a?(g.b-g.a)/g.d:null;
+$("clock").innerHTML=`η = ${h.toFixed(4)}`+(rate&&rate<BASE/1.5?` · <span class="slow">slow motion ×1/${Math.round(BASE/rate)}</span>`:g.a===g.b?" · paused at event":"");
+}
+function go(i){p=startOf(i)+1e-6;draw()}
+$("scrub").oninput=ev=>{p=T*ev.target.value/1000;draw()};
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play";if(playing&&p>=T)p=0};
+$("play").textContent=playing?"Pause":"Play";
+// throat
+const TH=DATA.throat, NR=TH.N.rows.length, AX=DATA.axisym, REST=DATA.rest, TMAX=TH.N.rows[TH.N.rows.length-1][0], EX=4;
+const pct=x=>(100*x).toFixed(2)+"%";
+$("throatHead").textContent=`The resolved throat contracts ${(100*(1-TH.N.min/REST)).toFixed(1)}% and still rebounds`;
+const neck={};
+for(const k of["N","D"]){
+const s=$("n"+k), r=TH[k], g=(t,a)=>mk(t,a,s), c=k==="N"?"var(--ring)":"var(--accent)";
+g("text",{x:200,y:24,"text-anchor":"middle","font-size":17,"font-weight":700,fill:"var(--ink)"}).textContent=k==="N"?"Free scalar waist (N)":"Fixed scalar waist (D)";
+g("circle",{cx:200,cy:158,r:95,fill:"none",stroke:"var(--line)","stroke-width":2,"stroke-dasharray":"5 5"});
+g("text",{x:200,y:280,"text-anchor":"middle","font-size":13,fill:"var(--soft)"}).textContent=`waist cross-section, windings 0 and 2, deviation drawn ${EX}×`;
+const shape=g("path",{fill:"var(--bg)",stroke:c,"stroke-width":3});
+const wt=g("text",{x:200,y:48,"text-anchor":"middle","font-size":14,fill:"var(--ink)"});
+const all=r.rows.map(x=>x[1]).concat(AX[k].map(x=>x[1])), lo=Math.min(...all), hi=Math.max(...all,REST);
+const X=t=>40+320*t/TMAX, Y=w=>408-92*(w-lo)/(hi-lo);
+g("line",{x1:40,x2:360,y1:Y(REST),y2:Y(REST),stroke:"var(--line)","stroke-width":1.5});
+g("text",{x:362,y:Y(REST)+4,"font-size":13,fill:"var(--soft)"}).textContent="rest";
+g("path",{d:"M"+AX[k].map(x=>`${X(x[0]).toFixed(1)} ${Y(x[1]).toFixed(1)}`).join("L"),fill:"none",stroke:"var(--soft)","stroke-width":1.5,"stroke-dasharray":"3 3",opacity:.8});
+g("path",{d:"M"+r.rows.map(x=>`${X(x[0]).toFixed(1)} ${Y(x[1]).toFixed(1)}`).join("L"),fill:"none",stroke:c,"stroke-width":2.5});
+g("text",{x:40,y:302,"font-size":13,fill:c,"font-weight":600}).textContent="#413 minimum radius";
+g("text",{x:360,y:302,"font-size":13,fill:"var(--soft)","text-anchor":"end"}).textContent="#408 waist, dashed";
+g("circle",{cx:X(r.minTime),cy:Y(r.min),r:4.5,fill:"var(--ink)"});
+g("text",{x:X(r.minTime)+8,y:Y(r.min)+4,"font-size":13,fill:"var(--ink)"}).textContent=`${r.min.toFixed(4)} at t = ${r.minTime.toFixed(2)}`;
+const cur=g("circle",{r:6,fill:c,stroke:"var(--panel)","stroke-width":2});
+neck[k]={shape,wt,cur,X,Y,r};
+}
+function drawThroat(tt){for(const k of["N","D"]){const n=neck[k],c0=lerp(n.r.rows,tt,2),c2=lerp(n.r.rows,tt,3),m=lerp(n.r.rows,tt,1);let d="";for(let j=0;j<=72;j++){const ph=2*Math.PI*j/72,rad=95*(1+EX*((c0+c2*Math.cos(2*ph))/REST-1));d+=(j?"L":"M")+(200+rad*Math.cos(ph)).toFixed(1)+" "+(158-rad*Math.sin(ph)).toFixed(1)}n.shape.setAttribute("d",d+"Z");n.wt.textContent=`waist mean ${c0.toFixed(4)}, winding two ${c2>=0?"+":"−"}${Math.abs(c2).toFixed(4)}`;n.cur.setAttribute("cx",n.X(tt));n.cur.setAttribute("cy",n.Y(m))}$("tclock").textContent=`t = ${tt.toFixed(2)}`;$("tscrub").value=Math.round((NR-1)*tt/TMAX)}
+const minAx=k=>AX[k].reduce((m,x)=>x[1]<m[1]?x:m,AX[k][0]);
+const cmp=[["Observable","N, #408","N, #413","D, #408","D, #413"],
+["Minimum radius",f3(minAx("N")[1]),TH.N.min.toFixed(5),f3(minAx("D")[1]),TH.D.min.toFixed(5)],
+["Contraction below rest",pct(1-minAx("N")[1]/REST),pct(1-TH.N.min/REST),pct(1-minAx("D")[1]/REST),pct(1-TH.D.min/REST)],
+["Time of minimum",f2(minAx("N")[0]),f2(TH.N.minTime),f2(minAx("D")[0]),f2(TH.D.minTime)],
+["What is measured","waist radius","minimum over throat","waist radius","minimum over throat"]];
+$("cmp").innerHTML=`<caption style="text-align:left;color:var(--soft);padding-bottom:6px">Two throat models under the same level-one drive</caption><tr>${cmp[0].map(x=>`<th>${x}</th>`).join("")}</tr>`+cmp.slice(1).map((r,j)=>`<tr>${r.map((x,c)=>`<td class="${j===1&&(c===2||c===4)?"hi":""}"${c?` data-l="${esc(cmp[0][c])}"`:""}>${esc(x)}</td>`).join("")}</tr>`).join("");
+const FACTS=[
+[pct(1-TH.N.min/REST)+" / "+pct(1-TH.D.min/REST),"deepest contraction in the #413 throat, N / D, about twice the #408 axisymmetric squeeze",""],
+[`${f3(TH.N.maxAfter)} / ${f3(TH.D.maxAfter)}`,`largest minimum radius after the low point, N / D, above the rest radius ${f3(REST)}: both rebound`,"k"],
+["≈10% / 20%","of delivered work in the largest sampled node: N at the waist, D off the waist near Z/h ≈ 0.17 (#411, #412). The free-waist concentration persists under time refinement but depends on axial resolution (#413).",""],
+["No pinch-off","observed during the accepted evolution intervals; only the square-root law stays causal (#410). Spatial convergence remains open.","k"]];
+$("facts").innerHTML=FACTS.map(([n,l,c])=>`<div class="fact"><div class="n ${c}">${esc(n)}</div>${esc(l)}</div>`).join("");
+let tt=0, tplay=playing;
+$("tscrub").max=NR-1;
+$("tscrub").oninput=ev=>{tt=TH.N.rows[+ev.target.value][0];drawThroat(tt)};
+$("tplay").onclick=()=>{tplay=!tplay;$("tplay").textContent=tplay?"Pause throat":"Play throat";if(tplay&&tt>=TMAX)tt=0};
+$("tplay").textContent=tplay?"Pause throat":"Play throat";
+function tick(ts){const dt=last==null?0:Math.min(0.1,(ts-last)/1000);last=ts;
+if(playing){p+=dt;if(p>=T){p=T;playing=false;$("play").textContent="Replay";setTimeout(()=>{if(!playing&&p>=T){p=0;playing=true;$("play").textContent="Pause"}},2500)}}
+if(flashT>=0)flashT+=dt*1.6;
+if(tplay){tt+=dt*TMAX/22;if(tt>=TMAX)tt=0}
+draw();drawThroat(tt);requestAnimationFrame(tick)}
+draw();drawThroat(0);requestAnimationFrame(tick);
+}
+</script>
