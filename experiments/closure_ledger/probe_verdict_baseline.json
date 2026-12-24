@@ -2092,6 +2092,53 @@
     "tests[T7_honest_scope_underived_plausibly_irreducible].search_succeeded": 1
    }
   },
+  "light_beams_checks_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "status: exploratory, not registered"
+   ],
+   "flags": 16,
+   "false": {
+    "no_layer.15.0.overflow": 1,
+    "no_layer.6.0.overflow": 1
+   }
+  },
+  "light_beams_limits_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "status: exploratory, not registered"
+   ],
+   "flags": 28,
+   "false": {
+    "means.100.0.overflow": 1,
+    "means.3.0.overflow": 1,
+    "small_neck.6.0.complete": 1,
+    "small_neck.6.0.overflow": 1,
+    "supports.10.overflow": 1,
+    "supports.11.overflow": 1,
+    "supports.13.overflow": 1,
+    "supports.20.overflow": 1,
+    "supports.4.5.overflow": 1,
+    "supports.5.complete": 1,
+    "supports.5.overflow": 1,
+    "supports.50.overflow": 1,
+    "supports.6.overflow": 1,
+    "supports.7.overflow": 1,
+    "supports.8.overflow": 1,
+    "supports.9.overflow": 1
+   }
+  },
+  "light_beams_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: LIGHT_BEAMS_TRANSFER_THE_ACTION_IN_THIS_MODEL"
+   ],
+   "flags": 10,
+   "false": {}
+  },
   "majorana_bounce_action_probe": {
    "exit": 0,
    "basis": "verdict",
@@ -3351,6 +3398,33 @@
    "flags": 21,
    "false": {
     "T5.rings[].sectors[].frozen": 3
+   }
+  },
+  "sliding_neck_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: THE_NECK_MUST_RESIST_SLIDING_IN_THIS_MODEL"
+   ],
+   "flags": 34,
+   "false": {
+    "by_mouth_angle.0.19.firm.overflow": 1,
+    "by_mouth_angle.0.19.flux.overflow": 1,
+    "by_mouth_angle.0.19.soft.complete": 1,
+    "by_mouth_angle.0.19.soft.overflow": 1,
+    "by_mouth_angle.0.19.untuned.overflow": 1,
+    "by_mouth_angle.0.22.firm.overflow": 1,
+    "by_mouth_angle.0.22.flux.overflow": 1,
+    "by_mouth_angle.0.22.soft.complete": 1,
+    "by_mouth_angle.0.22.soft.overflow": 1,
+    "by_mouth_angle.0.22.untuned.overflow": 1,
+    "by_mouth_angle.0.26.firm.overflow": 1,
+    "by_mouth_angle.0.26.flux.overflow": 1,
+    "by_mouth_angle.0.26.soft.complete": 1,
+    "by_mouth_angle.0.26.soft.overflow": 1,
+    "by_mouth_angle.0.26.untuned.overflow": 1,
+    "finer.half_step.overflow": 1,
+    "finer.twice_the_shells.overflow": 1
    }
   },
   "sn_phenomenology_audit_probe": {
