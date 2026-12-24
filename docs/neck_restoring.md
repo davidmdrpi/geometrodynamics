@@ -304,6 +304,12 @@ A response near 2 at the pole would make a slow throat possible, once the lapse 
 optical return time of that support are included. Check the pole residue as well as its
 frequency before using it as a detector.
 
+*Added later.* The response is now known for [one support](neck_support.md#the-inertia-of-the-radius),
+a brane of negative tension with a radial flux on a neck that is a mirror. For motion that
+is the same all over the S³ it is $n=6q^2/b^4$, and the inertia is positive once the
+constraints are solved. Slightly above $q^2=b^4/3$ the throat is slow. The pole residue
+has not been calculated.
+
 ~~~sh
 OPENBLAS_NUM_THREADS=1 python -m experiments.closure_ledger.neck_restoring_probe
 python -m pytest -q tests/test_neck_restoring.py

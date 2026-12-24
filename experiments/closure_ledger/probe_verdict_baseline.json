@@ -2378,6 +2378,24 @@
     "checks.flux_1.5b.R4": 1
    }
   },
+  "neck_support_limits_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "status: exploratory, not registered"
+   ],
+   "flags": 0,
+   "false": {}
+  },
+  "neck_support_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: THE_EXCHANGE_WORKS_ON_A_MIRROR_NECK_IN_THIS_MODEL"
+   ],
+   "flags": 9,
+   "false": {}
+  },
   "network_cycle_pi1_class_probe": {
    "exit": 0,
    "basis": "verdict",

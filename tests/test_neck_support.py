@@ -130,6 +130,13 @@ def test_only_the_antipodal_neck_has_growing_shapes():
     assert ns.growing_modes(FLUX, 2, "vector") == pytest.approx(0, abs=1e-6)
 
 
+@pytest.mark.parametrize("flux", [0.42, 0.47])
+def test_a_passage_with_this_brane_has_growing_shapes_of_even_degree(flux):
+    """The same condition for a brane between two different sides, where every degree can bend it."""
+    for k in (2, 4, 6):
+        assert ns.growing_modes(flux, k, "antipodal") == pytest.approx(2, abs=1e-6)
+
+
 def test_the_count_sees_a_mode_that_is_there():
     """The found mode is a zero, does not depend on the outer radius, and lies inside the counted region."""
     s = ns.bending_mode(FLUX, 3)
