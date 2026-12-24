@@ -89,13 +89,13 @@ def push(flux: float, light: float, way: int, trips: int = 8) -> dict:
 def run_probe() -> dict:
     jobs = {}
     for neck in NECKS:
-        jobs["growth", *neck] = growth, neck, {}
-        jobs["twice_as_long", *neck] = run, neck, {"trips": 2}
+        jobs[("growth", *neck)] = growth, neck, {}
+        jobs[("twice_as_long", *neck)] = run, neck, {"trips": 2}
         jobs.update({("resolution", *neck, name): (run, neck, change) for name, change in SHELLS.items()})
         jobs.update({("sizes", *neck, size): (run, (*neck, size), {}) for size in (0.03, 0.1)})
-        jobs["held_radius", *neck] = run, (*neck, LARGE), {"rigid": True}
+        jobs[("held_radius", *neck)] = run, (*neck, LARGE), {"rigid": True}
         jobs.update({("raised", *neck, part): (run, (*neck, LARGE), {"raised": part}) for part in RAISED})
-        jobs["phases", *neck, 0.25] = run, neck, {"phase": math.pi / 4}
+        jobs[("phases", *neck, 0.25)] = run, neck, {"phase": math.pi / 4}
         jobs.update({("pushes", *neck, way): (push, (*neck, way), {}) for way in (1, -1)})
         jobs.update({("uneven", *neck, part, seed): (uneven, (*neck, part, seed), {})
                      for part in (0.01, 0.03, 0.1) for seed in (1, 2)})
