@@ -100,12 +100,15 @@ def spherical():
 
 
 def test_first_order_load_solves_einsteins_equations(spherical):
-    """Any E(t, s) of light-like matter whose energy flow is ``-dE/dt``, with the support of the module."""
+    """Any E(t, s) of light-like matter whose energy flow is ``-dE/dt``, with the supports of the module."""
     (t, s, N, A, rho), G = spherical
     e, g = sp.symbols("e g", positive=True)
-    E = sp.Function("E")(t, s)
+    E, grip = sp.Function("E")(t, s), sp.Function("grip")(s)
     alpha = g * E / (2 * rho ** 2 * rho.diff(s))
-    slope = g * (E.diff(s) / (2 * rho ** 2 * rho.diff(s)) + E / rho ** 3 - rho.diff(s, 2) * E / (2 * rho ** 2 * rho.diff(s) ** 2))
+    slope = g * (E.diff(s) / (2 * rho ** 2 * rho.diff(s)) + E / rho ** 3
+                 - grip * rho.diff(s, 2) * E / (2 * rho ** 2 * rho.diff(s) ** 2))
+    lag = 1 + (1 - grip) * rho * rho.diff(s, 2) / (2 * rho.diff(s)) ** 2
+    assert sp.simplify(alpha.diff(s) - slope + 2 * g * E * lag / rho ** 3) == 0     # the delay of light
     nu = sp.Function("nu")(t, s)
 
     def first(expression):
@@ -114,17 +117,18 @@ def test_first_order_load_solves_einsteins_equations(spherical):
     beams = sp.Rational(3, 2) * g * E.diff(s) / rho ** 3
     stretched = 3 * rho.diff(s, 2) / rho * alpha                         # k times the support's change
     assert sp.simplify(-first(G[0, 0]) - beams - stretched) == 0
-    assert sp.simplify(first(G[1, 1]) - beams + stretched) == 0
+    assert sp.simplify(first(G[1, 1]) - beams + grip * stretched) == 0
     # G^t_s = k T^t_s, and T^t_s is the energy flow F / rho^3 in the units of ``beams``.
     assert sp.simplify(first(G[0, 1]) + sp.Rational(3, 2) * g * E.diff(t) / rho ** 3) == 0
 
 
-@pytest.mark.parametrize("fade", [0.0, 2.0])
-def test_full_load_solves_einsteins_equations(spherical, fade):
+@pytest.mark.parametrize("layer", [True, False])
+def test_full_load_solves_einsteins_equations(spherical, layer):
+    """The tt and ss equations inside every element. The mouth between two elements has its own test."""
     (t, s, N, A, rho), G = spherical
-    h = lb.handle(0.3, refine=2)
+    h = lb.handle(0.3, refine=2, layer=layer)
     energy, radius = lb.plan(0.3)["energy"], h["rho"]
-    stretch, clock, slope = lb.load(h, energy, fade=fade)
+    stretch, clock, slope = lb.load(h, energy)
     points = len(h["partial"])
     nodes = np.polynomial.legendre.leggauss(points)[0]
 
@@ -144,7 +148,7 @@ def test_full_load_solves_einsteins_equations(spherical, fade):
         for (f, _), name in zip(order, names):
             expression = expression.subs(f, name)
         return sp.lambdify(names, expression, "numpy")(*[value for _, value in order])
-    l, grip, unit = np.log(stretch), np.where(h["neck"], (h["b"] / radius) ** fade, 1.0), 3 * h["bend"] / radius
+    l, grip, unit = np.log(stretch), h["grip"], 3 * h["bend"] / radius
     # Work of stretching: d(energy) = -(energy + pressure) dl, integrated in small steps.
     work, steps = np.zeros_like(l), 2000
     for n in range(steps):
@@ -162,6 +166,53 @@ def test_full_load_solves_einsteins_equations(spherical, fade):
     assert pressure == pytest.approx(-given, abs=1e-6 * np.max(beams))
 
 
+@pytest.mark.parametrize("a, refine, jump", [(0.26, 1, 0.00415573), (0.26, 3, 0.00415573), (0.18, 1, 0.00088357)])
+def test_the_support_has_a_layer_at_the_mouth(a, refine, jump):
+    """Israel's conditions from the extrinsic curvature on both sides, with the normal along s.
+
+    The jump of ``K^theta_theta`` is the layer's energy, and here it vanishes. The jump of ``K^t_t`` is then
+    ``8 pi G_5`` times its pressure along the sphere.
+    """
+    p = lb.plan(a, ratio=5.0, refine=refine)
+    h = p["handle"]
+    A, N, slope = lb.load(h, p["energy"])
+    stretch, sphere = (lb.at_mouth(h, f) for f in (np.log(A), h["turn"] / (A * h["rho"])))
+    inside, outside = lb.at_mouth(h, slope / (A * N))
+    assert stretch[1] == pytest.approx(stretch[0], abs=1e-11) and sphere[1] == pytest.approx(sphere[0], abs=1e-10)
+    assert outside - inside == pytest.approx(p["layer"], abs=1e-10) and p["layer"] == pytest.approx(jump, abs=1e-8)
+    # The extra pressure along s jumps by 6 l exp(-2 l), and the layer balances it.
+    l = stretch[0]
+    assert 6 * l * math.exp(-2 * l) == pytest.approx(3 * sphere[0] * p["layer"], rel=1e-10)
+    # There is no other layer: dN / ds vanishes at the centre and at the equator.
+    points = len(h["partial"])
+    ends = np.polynomial.legendre.legfit(np.polynomial.legendre.leggauss(points)[0], slope.reshape(-1, points).T, points - 1)
+    assert [(-1.0) ** np.arange(points) @ ends[:, 0], ends[:, -1].sum()] == pytest.approx([0, 0], abs=1e-8 * np.max(slope))
+
+
+def test_a_support_without_a_layer_changes_little():
+    usual, other = (lb.plan(0.24, ratio=5.0, layer=layer) for layer in (True, False))
+    A, N, slope = lb.load(other["handle"], other["energy"])
+    inside, outside = lb.at_mouth(other["handle"], slope / (A * N))
+    assert outside == pytest.approx(inside, abs=1e-10) and other["layer"] == 0
+    assert 0.97 < other["energy"] / usual["energy"] < 1 < other["contacts"] / usual["contacts"] < 1.04
+    shares = [lb.calculated_shares(p, round(p["contacts"]))["share"][-1] for p in (usual, other)]
+    assert shares[1] == pytest.approx(shares[0], abs=0.002)
+
+
+def test_the_waves_see_the_layer_as_the_limit_of_a_smooth_support():
+    """If the extra pressure changes over a width d around the mouth, the frequencies differ by the order of d^2."""
+    a, h = 0.26, lb.handle(0.26, refine=4)
+    energy, mouth, change = 0.0147, math.sin(a) * math.cos(a), []
+    sharp = lb.waves(h, -1, energy)["omega"][:4]
+    for width in (0.04, 0.02):
+        x = np.clip((h["s"] - mouth + width) / (2 * width), 0, 1)
+        edge = h["b"] ** 2 / ((mouth - width) ** 2 + h["b"] ** 2) ** 2
+        smooth = np.where((x > 0) & (x < 1), edge - (1 + edge) * x, h["bend"] / h["rho"])
+        soft = dict(h, grip=smooth * h["rho"] / h["bend"])
+        change.append(np.max(np.abs(lb.waves(soft, -1, energy)["omega"][:4] - sharp)))
+    assert change[1] < 0.3 * change[0] < 3e-5
+
+
 def test_the_unloaded_handle_is_the_known_one():
     h = lb.handle(0.25)
     known = handle_spectrum(0.25, 0, omega_max=12.0, refine=2)
@@ -174,10 +225,10 @@ def test_the_unloaded_handle_is_the_known_one():
     assert gram[:20, :20] == pytest.approx(np.eye(20), abs=1e-8)
 
 
-@pytest.mark.parametrize("a", [0.3, 0.2])
-def test_two_ways_to_the_delay_of_the_waves_agree(a):
+@pytest.mark.parametrize("a, layer", [(0.3, True), (0.2, True), (0.3, False)])
+def test_two_ways_to_the_delay_of_the_waves_agree(a, layer):
     """The stress tensor of the waves in the beams' field, and the spectrum of the loaded optical geometry."""
-    h, small = lb.handle(a), 1e-6
+    h, small = lb.handle(a, layer=layer), 1e-6
     bare, loaded = lb.waves(h, -1), lb.waves(h, -1, small)
     omega = bare["omega"][:5]
     X, P = lb.pull(h, {k: bare[k][:, :5] for k in ("phi", "slope")})
@@ -311,10 +362,34 @@ def test_ripples_grow_only_with_mass(mass):
 
 def test_short_ripples_grow_as_the_closed_form_says():
     p = lb.plan(0.25, ratio=40.0, mass=math.sqrt(8 / 3))
-    h = p["handle"]
-    short = math.sqrt(4 * p["gravity"] * p["energy"] * np.sum(h["w"] / h["rho"] ** 3) * p["period"]) / p["gamma"]
-    assert lb.ripple_growth(p, 300.0) == pytest.approx(short, rel=0.01)
+    short = lb.ripple_growth(p, math.inf)
+    fine = dict(p, handle=lb.handle(0.25, refine=8))
+    assert lb.ripple_growth(fine, math.inf) == pytest.approx(short, rel=1e-10)
+    slip = p["period"] / p["gamma"] ** 2
+    for k in (90.0, 180.0, 360.0):                                      # resolved, and closer to the limit each time
+        assert (lb.ripple_growth(fine, k) / short) ** 2 == pytest.approx(1 - (short / slip / k) ** 2, abs=1e-4)
     assert lb.ripple_growth(p, 8.0) == 0                                # gravity's delay holds long ones together
+
+
+@pytest.mark.parametrize("a", [0.24, 0.18])
+def test_a_ripple_that_the_mesh_does_not_resolve_is_refused(a):
+    """The nodes give the integral over sin^2(k s) at k = 3000 wrong by 16 to 22 per cent."""
+    p = lb.plan(a, ratio=40.0, mass=math.sqrt(8 / 3))
+    h, b, mouth = p["handle"], p["b"], math.sin(a) * math.cos(a)
+
+    def integral(k, nodes):
+        out = 0.0
+        for left, right in ((0.0, mouth), (mouth, h["L"])):
+            s = left + (np.arange(nodes) + 0.5) / nodes * (right - left)
+            rho = np.where(s < mouth, np.hypot(s, b), np.sin(a + s - mouth))
+            out += np.sum(np.sin(k * s) ** 2 / rho ** 3) * (right - left) / nodes
+        return out
+    on_nodes = {k: np.sum(h["w"] * np.sin(k * h["s"]) ** 2 / h["rho"] ** 3) for k in (43.0, 3000.0)}
+    assert on_nodes[43.0] == pytest.approx(integral(43.0, 20000), rel=1e-5)
+    assert abs(on_nodes[3000.0] / integral(3000.0, 100000) - 1) > 0.15
+    assert lb.ripple_growth(p, 43.0) > 0
+    with pytest.raises(ValueError):
+        lb.ripple_growth(p, 3000.0)
 
 
 def test_a_mass_that_closes_the_gap_alone_is_refused():

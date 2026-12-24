@@ -15,8 +15,15 @@ holds the handle open is unknown. We assume that this support
 1. keeps every sphere at its place and at its radius ``rho(s)``;
 2. changes its own energy only by the work of stretching along s;
 3. answers a stretch by the factor ``exp(l)`` with the extra pressure ``(e + p) l exp(-2 l)`` along s,
-   where e and p are its energy density and pressure without the beams. At the centre of the neck
-   Einstein's equations leave no other choice.
+   where e and p are its energy density and pressure without the beams. At the centre of the neck and
+   at the equator Einstein's equations leave no other choice;
+4. has a thin layer at each mouth. ``e + p`` changes its sign there, so the extra pressure along s jumps.
+   The layer takes up the jump by the pressure ``2 tan(a) l exp(-l) / (8 pi G_5)`` along the sphere. It has
+   no energy. The sphere keeps its radius, so the layer does no work. When the neck slides, the layer
+   stays on its sphere and its pressure follows the stretch.
+
+Elsewhere the pressure along the spheres follows from the conservation law. ``layer=False`` is another
+support for comparison. Its extra pressure fades to nothing at the mouth, so it needs no layer.
 
 A closed space has no total energy, so the volume gives what the beams hold, evenly and as light-like
 matter. ``load`` solves Einstein's equations for even beams. During a run the beams become uneven. That
@@ -46,10 +53,12 @@ KALUZA_KLEIN = 1 / 8        # gravitational radius squared over energy at g^2 = 
 XI = 3 / 16                 # conformal coupling in five dimensions
 
 
-def handle(a: float, *, order: int = 12, refine: int = 1) -> Dict:
+def handle(a: float, *, order: int = 12, refine: int = 1, layer: bool = True) -> Dict:
     """Nodes on the half circle ``s >= 0``, with the shape functions ``V`` and their slopes ``D`` there.
 
-    ``w`` are weights for ds over the half circle, ``turn`` and ``bend`` are rho' and rho''.
+    ``w`` are weights for ds over the half circle, ``turn`` and ``bend`` are rho' and rho''. ``grip`` is the
+    support's extra pressure over ``(e + p) l exp(-2 l)``. It is 1 everywhere, or falls to 0 at the mouth if
+    there is no ``layer``. ``lag`` is the factor by which this changes the delay behind an uneven load.
     """
     b, S = handle_geometry(a)
     points = order + 8
@@ -72,11 +81,14 @@ def handle(a: float, *, order: int = 12, refine: int = 1) -> Dict:
         s[rows] = b * np.sinh(y) if index == 0 else S + y - a
         w[rows], rho[rows], V[rows, columns], D[rows, columns] = weight * ds, radius(y), value, slope / ds[:, None]
     neck = s < S
+    turn, bend = np.where(neck, s / rho, np.cos(a + s - S)), np.where(neck, b * b / rho ** 3, -rho)
+    fading = np.where(neck, (1 - rho ** 4 / b ** 2) / (1 - b * b), 1 - (turn / math.cos(a)) ** 2)
+    grip = np.ones_like(s) if layer else fading
     antiderivatives = np.polynomial.legendre.legint(np.eye(points), lbnd=-1, axis=0)
     partial = np.polynomial.legendre.legval(x, antiderivatives).T @ np.linalg.inv(
         np.polynomial.legendre.legvander(x, points - 1)) / weight
     return dict(a=a, b=b, L=S + math.pi / 2 - a, s=s, w=w, rho=rho, V=V, D=D, neck=neck, partial=partial,
-                turn=np.where(neck, s / rho, np.cos(a + s - S)), bend=np.where(neck, b * b / rho ** 3, -rho))
+                turn=turn, bend=bend, grip=grip, lag=1 + (1 - grip) * rho * bend / (2 * turn) ** 2)
 
 
 def integral(h: Dict, f: np.ndarray) -> np.ndarray:
@@ -88,7 +100,15 @@ def integral(h: Dict, f: np.ndarray) -> np.ndarray:
     return (starts[:, None] + np.einsum("mn,en...->em...", h["partial"], pieces)).reshape(f.shape)
 
 
-def load(h: Dict, energy: float, gravity: float = KALUZA_KLEIN, fade: float = 0.0) -> Tuple[np.ndarray, ...]:
+def at_mouth(h: Dict, f: np.ndarray) -> Tuple[float, float]:
+    """``f`` just inside and just outside the mouth, each from the polynomial on its own element."""
+    points, end = len(h["partial"]), np.count_nonzero(h["neck"])
+    x = np.polynomial.legendre.leggauss(points)[0]
+    fits = np.polynomial.legendre.legfit(x, f[end - points:end + points].reshape(2, -1).T, points - 1)
+    return float(fits[:, 0].sum()), float((-1.0) ** np.arange(points) @ fits[:, 1])
+
+
+def load(h: Dict, energy: float, gravity: float = KALUZA_KLEIN) -> Tuple[np.ndarray, ...]:
     """``(A, N, dN / ds)`` for ``-N^2 dt^2 + A^2 ds^2 + rho^2 dOmega`` with two even, static beams.
 
     ``energy`` is that of each beam per optical length. With ``l = ln A``, ``y = (1 - exp(-2 l)) / 2``
@@ -98,10 +118,9 @@ def load(h: Dict, energy: float, gravity: float = KALUZA_KLEIN, fade: float = 0.
 
     ``work`` is what stretching puts into the support, in units of ``3 rho'' / (k rho)``. ``given`` makes
     the total vanish. The ss equation then yields N, with ``N = A`` at the equator as the unit of time.
-    ``fade`` is for other supports, whose extra pull in the neck is ``(b / rho)^fade`` times as large.
+    dN / ds jumps at the mouth if the support has a layer there.
     """
-    w, rho, turn, bend = (h[key] for key in ("w", "rho", "turn", "bend"))
-    grip = np.where(h["neck"], (h["b"] / rho) ** fade, 1.0)
+    w, rho, turn, bend, grip = (h[key] for key in ("w", "rho", "turn", "bend", "grip"))
     log_A = log_N = np.zeros_like(rho)
     for _ in range(200):
         pull_back = grip * log_A * np.exp(-2 * log_A)
@@ -122,20 +141,20 @@ def load(h: Dict, energy: float, gravity: float = KALUZA_KLEIN, fade: float = 0.
     return np.exp(log_A), np.exp(log_N), slope * np.exp(log_N)
 
 
-def waves(h: Dict, parity: int, energy: float = 0.0, gravity: float = KALUZA_KLEIN,
-          fade: float = 0.0) -> Dict[str, np.ndarray]:
+def waves(h: Dict, parity: int, energy: float = 0.0, gravity: float = KALUZA_KLEIN) -> Dict[str, np.ndarray]:
     """All k = 0 waves of the mesh, odd (-1) or even (+1), on the handle that carries the even beams.
 
     Light and the conformal scalar see only the optical length ``dx = A ds / N`` and the optical radius
     ``rho / N``. ``x`` is the optical distance from the neck and ``dx`` its weights. ``phi`` is the scalar
     itself, normalised so that the conformal field ``N^(3/2) phi`` has norm 1 over the whole circle.
     """
-    A, N, slope = load(h, energy, gravity, fade)
+    A, N, slope = load(h, energy, gravity)
     keep = slice(1, -1) if parity < 0 else slice(0, None)
     dx, radius = h["w"] * A / N, h["rho"] / N
     turn = (h["turn"] - radius * slope) / A                     # d radius / dx
     V, D = h["V"][:, keep], h["D"][:, keep] * (N / A)[:, None]
-    # xi R phi^2 in the weak form, with the second derivative of the radius integrated by parts
+    # xi R phi^2 in the weak form, with the second derivative of the radius integrated by parts. So the
+    # curvature of the layer at the mouth is included.
     cross = 6 * XI * (V.T * (dx * radius ** 2 * turn)) @ D
     K = (D.T * (dx * radius ** 3)) @ D + 6 * XI * (V.T * (dx * radius * (1 + turn ** 2))) @ V + cross + cross.T
     values, vectors = eigh((V.T * (dx * radius ** 3)) @ V, K)
@@ -150,7 +169,7 @@ def pull(h: Dict, modes: Dict, gravity: float = KALUZA_KLEIN) -> Tuple[np.ndarra
     """``(X, P)``: energy ``sum_n E_n (X_nij x_i x_j + P_nij p_i p_j)`` of the odd waves in the field of E(s).
 
     To first order a load E gives ``A = 1 + alpha`` and ``N = 1 + alpha - psi`` with
-    ``alpha = gravity E / (2 rho^2 rho')`` and ``psi = 2 gravity int_s^L E / rho^3 ds``. The energy is
+    ``alpha = gravity E / (2 rho^2 rho')`` and ``psi = 2 gravity int_s^L E lag / rho^3 ds``. The energy is
     ``loop int ((alpha - psi) * energy density - alpha * pressure)`` with the conformal stress tensor of
     the waves. E_n is E at node n of the half circle, and both halves are counted.
     """
@@ -167,7 +186,7 @@ def pull(h: Dict, modes: Dict, gravity: float = KALUZA_KLEIN) -> Tuple[np.ndarra
     inside_x = integral(h, times(rho ** 3 / 2, dd) + times(XI * tt * rho ** 3, ff)) - times(XI * rho ** 3, fd)
     inside_p = integral(h, times(rho ** 3 / 2, ff))
     rest_x = XI * (times(tt - ss - 2 * XI * curvature, ff) - 2 * dd - times(3 * turn / rho, fd))
-    return tuple(times(2 * gravity * w, times(rho / (2 * turn), rest) - times(2 / rho ** 3, inside))
+    return tuple(times(2 * gravity * w, times(rho / (2 * turn), rest) - times(2 / rho ** 3 * h["lag"], inside))
                  for inside, rest in ((inside_x, rest_x), (inside_p, 2 * XI * ff)))
 
 
@@ -177,7 +196,7 @@ def window(beat, x):
 
 
 def plan(a: float, *, ratio: float = 6.0, scale: float = 1.0, mass: float = 0.0, gravity: float = KALUZA_KLEIN,
-         weightless: bool = False, fade: float = 0.0, count: int = 6, refine: int = 1) -> Dict:
+         weightless: bool = False, layer: bool = True, count: int = 6, refine: int = 1) -> Dict:
     """What the handle and the beams fix before a run. Nothing is searched and nothing is simulated.
 
     ``ratio`` is the energy per charge at the crest. The beams' energy is the one that closes the gap.
@@ -189,24 +208,27 @@ def plan(a: float, *, ratio: float = 6.0, scale: float = 1.0, mass: float = 0.0,
     - ``gap``: beat period of the two waves minus the time of light, on the bare handle;
     - ``weight``: gravitational radius squared of the energy inside ``|s| < b``, over b^2;
     - ``strain``: stretch along s at the centre of the neck, and the relative growth of its tension;
+    - ``layer``: pressure of the support's layer along the sphere at the mouth, times ``8 pi G_5``;
     - ``reads``, ``still_reads``: what one round trip of a unit charge and the charge at rest read;
     - ``v``, ``angle``: the pattern that one round trip reads, and the angle it turns the detector by;
     - ``defects``: what each wave gains on the detector per round trip, less whole turns.
     """
-    h = handle(a, refine=refine)
+    h = handle(a, refine=refine, layer=layer)
     speed = math.sqrt(1 - (mass / ratio) ** 2)
 
     def late(energy):
-        o = waves(h, -1, energy, gravity, fade)
+        o = waves(h, -1, energy, gravity)
         return 2 * math.pi / (o["omega"][1] - o["omega"][0]) - 2 * o["dx"].sum() / speed
     left = float(late(0.0))
     if left <= 0:
         raise ValueError("The mass alone delays the beams by more than the gap.")
     design = float(newton(late, 0.0, x1=1e-3, tol=1e-14))
     crest, energy, felt = design / ratio, scale * design, 0.0 if weightless else gravity
+    stretch = load(h, energy, gravity)[0]
+    edge = at_mouth(h, np.log(stretch))[0]
     p = dict(a=a, b=h["b"], handle=h, ratio=ratio, gamma=ratio / mass if mass else None, speed=speed,
              crest=crest, energy=energy, gravity=felt, gap=left + 2 * h["L"] * (1 / speed - 1),
-             strain=float(load(h, energy, gravity, fade)[0][0]) - 1)
+             strain=float(stretch[0]) - 1, layer=2 * math.tan(a) * edge * math.exp(-edge) if layer else 0.0)
 
     def seen(o):
         """The handle as beams and waves see it, and what the beams read there."""
@@ -217,13 +239,13 @@ def plan(a: float, *, ratio: float = 6.0, scale: float = 1.0, mass: float = 0.0,
         return dict(L=L, period=2 * L / speed, loop=loop, q=crest * L, s=x, w=w, rho=o["radius"], still=still, beat=beat,
                     reads=np.sum(drive * window(beat, x[:, None]), axis=0), still_reads=(still @ drive) * window(beat, L),
                     turns=2 * L / speed * omega - 2 * math.pi * np.arange(count))
-    p.update(seen(waves(h, -1, design, felt, fade)))
+    p.update(seen(waves(h, -1, design, felt)))
     read = reading(p, *profile(p, 400)[:2]).real
     p["angle"] = float(np.linalg.norm(read))
     p["v"], p["contacts"] = read / p["angle"], math.pi / 2 / p["angle"]
     softening = SOFTENING / 2 * (2 * crest / p["b"]) ** 2 * 3 / 8             # 3/8 is the mean of the profile squared
     p["frequency"] = float(p["v"] ** 2 @ p["turns"]) / p["period"] / (1 - softening)
-    odd, even, bare = (waves(h, *k, fade) for k in ((-1, energy, felt), (1, energy, felt), (-1, 0.0, felt)))
+    odd, even, bare = (waves(h, *k) for k in ((-1, energy, felt), (1, energy, felt), (-1, 0.0, felt)))
     p.update(seen(odd), odd=(odd["omega"], odd["phi"]), even=(even["omega"], even["phi"]))
     p["defects"] = p["turns"] - p["frequency"] * (1 - softening) * p["period"]
     p["weight"] = 4 * gravity * energy * float(np.interp(h["b"], h["s"], p["s"])) / h["b"] ** 2
@@ -300,12 +322,18 @@ def ripple_growth(p: Dict, k: float) -> float:
 
     With ``G = (8 gravity energy / k) int_0^L sin^2(k s) / rho^3 ds`` and ``D = period / gamma^2``, a shift
     xi and a relative gain q of energy change per round trip by ``i G xi + (D - G / k) q`` and
-    ``G k xi + i G q``. So the ripple turns by G and grows by ``sqrt(G (k D - G))``. For short ripples this
-    becomes ``sqrt(4 gravity energy D int_0^L ds / rho^3)``.
+    ``G k xi + i G q``. So the ripple turns by G and grows by ``sqrt(G (k D - G))``. The limit of short ripples
+    is ``sqrt(4 gravity energy D int_0^L ds / rho^3)``. Use ``k = math.inf`` for it: the nodes do not resolve
+    ``sin^2(k s)`` for large k, and such a k is refused.
     """
     if p["gamma"] is None:
         return 0.0
-    h = p["handle"]
+    h, points = p["handle"], len(p["handle"]["partial"])
+    if math.isinf(k):
+        whole = float(np.sum(h["w"] / h["rho"] ** 3))
+        return math.sqrt(4 * p["gravity"] * p["energy"] * p["period"] * whole) / p["gamma"]
+    if k * np.max(h["w"].reshape(-1, points).sum(axis=1)) > points:
+        raise ValueError("The mesh does not resolve such short ripples. Refine it, or use the limit k = math.inf.")
     G = 8 * p["gravity"] * p["energy"] / k * float(np.sum(h["w"] * np.sin(k * h["s"]) ** 2 / h["rho"] ** 3))
     return math.sqrt(max(G * (k * p["period"] / p["gamma"] ** 2 - G), 0.0))
 
@@ -329,7 +357,7 @@ class LightBeams(ClosedSystem):
         for wave in self.waves:
             wave[4] = self.turn(wave[0], 0.5)
         h, self.half, self.n = p["handle"], len(p["s"]), p["pull"][0].shape[1]
-        self.stiffness = 4 * p["gravity"] * h["w"] / h["rho"] ** 3
+        self.stiffness = 4 * p["gravity"] * h["w"] / h["rho"] ** 3 * h["lag"]
         self.pulls = [z.reshape(self.half, -1) for z in p["pull"]]
         self.even = np.sum(np.abs(self.P)) / 2 / self.L * p["s"]
 
@@ -418,7 +446,9 @@ def stiffness(power: float) -> float:
         gravity E (2 / rho^3 - (1 + power) b / (2 rho^4)).
 
     The first term is gravity. It sends still more energy through the neck. The second is the support's.
-    The result is the ratio of their integrals. Below 1, any difference between two beams runs away.
+    The result is the ratio of their integrals for a small neck. At a = 0.26 the mouths lower it by 1 per cent.
+    The way the support ends there can raise it by up to ``8 b tan(a) / (pi (1 + power))``, 0.6 per cent for
+    power 6. Below 1, any difference between two beams runs away.
     """
     return math.pi * (1 + power) / 16
 
@@ -455,7 +485,7 @@ class SlidingNeck(LightBeams):
         super().__init__(p, action, phase, **options)
         core = p["handle"]["w"] / p["handle"]["rho"] ** spread
         self.core, self.reply = core / core.sum(), stiffness(power) * self.stiffness.sum()
-        self.turns, self.gap, self.passed = np.floor(self.X / (2 * self.L) + 0.5), 0.0, 0.0
+        self.turns, self.gap, self.gap_rate, self.passed = np.floor(self.X / (2 * self.L) + 0.5), 0.0, 0.0, 0.0
         self.uneven(self.X, self.P)
         self.passed = float(self.core @ self.D)
 
@@ -501,6 +531,18 @@ class SlidingNeck(LightBeams):
         """Largest difference between two shells that mirror each other, over the mean energy."""
         energy = np.abs(self.P).reshape(2, -1)
         return float(np.max(np.abs(energy[0] - energy[1])) / np.mean(energy))
+
+    def pairs(self) -> Dict[str, Tuple[np.ndarray, np.ndarray]]:
+        """Canonical coordinates and momenta of the waves, the detector, and the beams with the neck.
+
+        For two weak disturbances of the same beams, ``sum(q1 p2 - p1 q2)`` is conserved and is a sum over the
+        parts. If two packets are a quarter period apart, half of it is the packet's action. So half of a part's
+        sum is the action of that part. The shells are followed through all their turns round the loop.
+        """
+        turns = self.way * self.turns
+        (_, _, x, p, _), (_, _, y, r, _) = self.waves
+        return dict(waves=(np.r_[x, y], np.r_[p, r]), detector=(np.r_[self.theta], np.r_[self.Pi]),
+                    beams=(np.r_[self.X - turns * self.gap, self.passed - turns @ self.P], np.r_[self.P, self.gap]))
 
 
 def tune(p: Dict, power: float, *, trips: int = 30, rounds: int = 4, modes: int = 6, **options) -> float:

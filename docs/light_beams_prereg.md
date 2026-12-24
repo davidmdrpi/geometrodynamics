@@ -137,3 +137,10 @@ If P3 fails, P1 cannot be used. If P4 fails while P1 passes, the transfer works 
 - That little energy is involved. The beams hold 7,000 to 22,000 times the energy that the detector gains.
 - Anything beyond the S³-symmetric motion of a classical model. The transfer is reversible, with no discrete events,
   probabilities or ħ.
+
+## Added after review
+
+24 December 2026. The three points above about the support imply something that I had not seen. Its extra pressure along s
+jumps at the mouth. Einstein's equations then need a thin layer on that sphere, with a pressure along the sphere and no
+energy. The probe always included it, so no number changes. [light_beams.md](light_beams.md) gives its size and compares a
+support without a layer.

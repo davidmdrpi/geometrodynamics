@@ -10,9 +10,14 @@
   makes the neck slide in its support. The second registered test includes it
   and passed (5 of 5): the beams break up if the support's tension falls as
   radius⁻², and a small packet loses 94 to 98% of its action if it falls as
-  radius⁻⁶ or radius⁻¹⁵. Exploratory: powers near 5 and from 7 to 10 fail, and
-  the charges need a mass of about 0.1 per charge or less, where Kaluza–Klein
-  particles have at least 1.63. The support is assumed, not derived.
+  radius⁻⁶ or radius⁻¹⁵. The detector responds strongly, but its exact share is
+  not known, because the beams take part in its motion. Exploratory: powers near
+  5 and from 7 to 10 fail, and the charges need a mass of about 0.09 per charge
+  or less (0.03 at a = 0.18), where Kaluza–Klein particles have at least 1.63.
+  The support is assumed, not derived. Corrected after review: it includes a thin
+  layer at each mouth, a break-up of the beams must be measured and not just
+  overflow, the detector's reading is much less exact than the packet's loss, and
+  the first limits on the mass came from ripples that the mesh does not resolve.
 
 - [Charges that move by themselves](docs/charge_clock.md). Two clouds of charge
   circle the handle by their own equation of motion and make the flux detector's

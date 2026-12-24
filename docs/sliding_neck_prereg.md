@@ -100,3 +100,15 @@ difference. In practice the detector alone showed 0.6 to 0.7 of J for n = 6 and 
 saw no result. A run can break up within one round trip, and the numbers then overflow. The code now ends such a run and
 counts the beams as broken up, with the round trips completed until then. This applies to every run: S2 and S3 fail if a
 run with n = 6 or n = 15 breaks up. No prediction, limit or setting has changed.
+
+## Added after review
+
+24 December 2026, 02:34 UTC. The [review](https://github.com/davidmdrpi/geometrodynamics/pull/426) found three gaps.
+
+- **S1.** An overflow alone counted as a break-up. The code now looks at the beams after every time step and records when
+  mirrored shells first differ by half their energy. An overflow without that crossing makes the verdict unresolved.
+- **S4.** A run that stopped early could pass. It now needs all M* round trips.
+- **The support.** Its extra pressure along s jumps at the mouth, so it includes a thin layer there.
+  [light_beams.md](light_beams.md) has the details.
+
+The probe was run again with these checks. No prediction, limit or setting has changed.
