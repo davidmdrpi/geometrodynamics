@@ -19,7 +19,7 @@ import math
 from typing import Dict
 
 import numpy as np
-from scipy.integrate import solve_ivp
+from scipy.integrate import solve_ivp, trapezoid
 from scipy.optimize import brentq
 
 from geometrodynamics.waves.light_beams import KALUZA_KLEIN
@@ -36,8 +36,9 @@ def fluid_response(sound2: float, end: float = 20.0) -> Dict[str, float]:
     """A neutral fluid of negative density and a source-free radial flux, in the neck rho'^2 = 1 - (b / rho)^4.
 
     At rest the fluid has no pressure and twice the flux's energy density with the other sign. Every element keeps its
-    own density at rest, and dp = sound2 de for it. ``xi`` is its displacement, held to zero at rho = ``end``, nu the
-    change of ln N and alpha that of the length along s. With b = 1 and e = 6 / rho^6 for the size of the density:
+    own density at rest, and dp = sound2 de for it. ``xi`` is its displacement, held to zero at the proper distance
+    s = ``end`` from the centre, nu the change of ln N and alpha that of the length along s. With b = 1 and
+    e = 6 / rho^6 for the size of the density:
 
         p' = e nu',   xi' = p / (sound2 e) - alpha - 3 rho' xi / rho,
         (rho^3 nu')' = rho^3 (2 p / sound2 - 2 xi 36 rho' / rho^7 + 4 p) / 3,
@@ -62,7 +63,7 @@ def fluid_response(sound2: float, end: float = 20.0) -> Dict[str, float]:
     y = run.sol(s)
     one, other = y[7, -1], -y[4, -1]                      # xi = 0 at the end
     flow = one * y[2] + other * y[5]
-    nu = np.trapezoid(flow / y[0] ** 3, s) + flow[0] * s0
+    nu = trapezoid(flow / y[0] ** 3, s) + flow[0] * s0
     return dict(lag=float(2 * nu / flow[-1]), slide=float(-other / flow[-1]), at_centre=float(flow[0] / flow[-1]))
 
 

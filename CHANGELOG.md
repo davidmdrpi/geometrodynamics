@@ -10,8 +10,10 @@
   flux and a negative-tension brane with a flux all fail: the beams run apart. With
   the constraints solved, the neck's radius has a positive inertia and the response
   n = 6q²/b⁴, a question that [the breathing neck](docs/neck_restoring.md) had left
-  open. BAM's antipodal neck has growing shapes of degree 3, 5 and 7 with this
-  brane, the mirror neck has none up to degree 9. Exploratory: larger packets need a
+  open. On an empty neck in flat space BAM's antipodal version has growing modes of
+  degree 3, 5 and 7 with this brane. For the mirror none was found in the registered
+  window (scalar degree 2 to 9, vector degree 2 to 6). Whether a neck with beams
+  keeps its shape during the exchange is open. Exploratory: larger packets need a
   detector that is tuned for them. Corrected with this: a conserved radial flux
   cannot push back when the neck slides, and the support assumed in
   [light_beams.md](docs/light_beams.md) could not consist of parts that move

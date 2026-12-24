@@ -33,6 +33,7 @@ from geometrodynamics.waves.light_beams import KALUZA_KLEIN
 LAMBDA = 3.0                     # the empty volume is half of a unit S^4 with its dust
 XI = 3 / 16                      # conformal coupling in five dimensions
 CELLS = (8, 5)                   # elements in the hole and in the volume
+LOST = 0.3                       # a run ends when the neck's radius has changed by more than this part of b
 
 
 def partial_sums(points: int) -> np.ndarray:
@@ -276,6 +277,20 @@ def reading(p: Dict, frequency: float = 2.5, count: int = 6) -> np.ndarray:
     return (moving + (p["still"] @ drive) * 2 * p["L"] * np.sinc(beat * p["L"] / math.pi)).real
 
 
+class RadiusLost(Exception):
+    """The neck has moved by more than ``LOST`` b. This is a result of the motion, not a numerical error.
+
+    ``change`` is y / b after the first step beyond the limit, and ``time`` the time of that step.
+    """
+
+    def __init__(self, change: float, time: float):
+        super().__init__(change, time)
+        self.change, self.time = change, time
+
+    def __str__(self):
+        return f"the neck's radius has changed by {self.change:+.3f} b at the time {self.time:.2f}"
+
+
 class MirrorNeck:
     """Shells of charged light, the radius of the neck, odd waves, and the detector, in Hamiltonian form.
 
@@ -312,7 +327,7 @@ class MirrorNeck:
         E = self.within(self.energy, near)
         self.even = E
         self.rest = gravity_inside(p, E[:self.inside], E[self.inside], 0.0, 0.0, 0 * p["R"])
-        self.y = kick * p["b"]
+        self.y, self.time = kick * p["b"], 0.0
         self.push = float(self.energy @ self.moving_layer(near, self.y)[0])
 
     def near(self, X):
@@ -388,6 +403,7 @@ class MirrorNeck:
         self.X = self.X + self.h / 2
 
     def step(self):
+        """One time step. A value that is not finite raises FloatingPointError."""
         self.drift()
         phi = self.phi @ self.q
         self.cosh, self.sinh, h = np.cosh(phi), np.sinh(phi), self.h
@@ -397,18 +413,22 @@ class MirrorNeck:
         self.X, self.energy, self.y, self.push = [a + h * r for a, r in zip(state, rate)]
         self.theta, self.k = self.theta + h * rate[4], self.k + h * rate[5]
         self.drift()
+        self.time += h
+        if not math.isfinite(self.y + self.push + self.flux + self.theta
+                             + float(self.X.sum() + self.energy.sum() + self.q.sum() + self.k.sum())):
+            raise FloatingPointError(f"a value is not finite at the time {self.time:.2f}")
 
     def round_trip(self) -> float:
-        """One round trip. Returns the largest change of the radius on the way, over b."""
+        """One round trip. Returns the largest change of the radius on the way, over b.
+
+        Raises ``RadiusLost`` if that exceeds ``LOST``. Numerical errors are not caught here.
+        """
         most = 0.0
         for _ in range(self.steps):
-            try:
-                self.step()
-            except (OverflowError, ValueError) as error:
-                raise FloatingPointError("the neck has left its radius") from error
+            self.step()
             most = max(most, abs(self.y))
-            if most > 0.3 * self.p["b"]:
-                raise FloatingPointError("the neck has left its radius")
+            if most > LOST * self.p["b"]:
+                raise RadiusLost(float(self.y / self.p["b"]), self.time)
         return float(most / self.p["b"])
 
     def detector_action(self) -> float:

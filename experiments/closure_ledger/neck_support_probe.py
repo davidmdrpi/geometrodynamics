@@ -30,7 +30,8 @@ KICK, KICK_TRIPS = 0.01, 8                            # a larger push at the pro
 FINER = {"half_step": {"dt": 0.015}, "twice_the_shells": {"shells": 128, "width": 0.08},
          "finer_mesh": {"cells": (12, 8)}, "other_layer": {"layer": 0.6}}
 SHAPES = {"antipodal": (3, 5, 7), "mirror": range(2, 10), "vector": range(2, 7)}
-SOUND2, ENDS = (0.01, 0.1, 0.5, 1.0), (6.0, 20.0)
+RUNS = ("small", "small_other_phase", "late", "large", "large_not_weighed", "weak_flux")      # judged for every neck
+SOUND2, ENDS = (0.01, 0.1, 0.5, 1.0), (6.0, 20.0)     # speed of sound squared, and proper distances over b
 LIMITS = {"G1_speed": 1e-9, "G1_force": 1e-5, "G2": 0.005, "P1": 0.95, "P2_radius": 0.005, "P2_energy": 0.25,
           "P3_action": 0.01, "P3_energy": 0.01, "P4": 0.25, "P5_weighed": 0.9, "P5_not_weighed": 0.98, "P6": 0.1,
           "P7": 0.01}
@@ -59,22 +60,27 @@ def other_size(flux: float, light: float, b: float, trips: int) -> float:
 
 def transfer(flux: float, light: float, given: dict, size: float, phase: float = 0.0, late: float = 0.0, *,
              cells=mn.CELLS, layer: float = 0.95, **options) -> dict:
-    """A packet for M* round trips. ``late`` is in round trips. ``left_after`` is set if the neck leaves its radius."""
+    """A packet for M* round trips. ``late`` is in round trips.
+
+    If the radius changes by more than ``mn.LOST`` b, the run ends. Then ``left_after`` is the number of full round
+    trips before that, and ``lost`` says by how much the radius had changed and when. Without a full round trip there
+    is no share. Numerical errors are not caught, so they end the probe without a verdict.
+    """
     p = mn.plan(flux, light, RATIO, b=given["b"], tuned=False, cells=cells, layer=layer)
     p["frequency"] = given["frequency"]
     s = mn.MirrorNeck(p, size * p["b"] ** 3, phase, delay=late * p["period"], **options)
-    first, share, waves, radius, uneven, left = s.energies(), [], [], 0.0, 0.0, None
+    first, share, waves, radius, uneven, left, lost = s.energies(), [], [], 0.0, 0.0, None, {}
     for n in range(given["trips"]):
         try:
             radius = max(radius, s.round_trip())
-        except FloatingPointError:
-            left = n
+        except mn.RadiusLost as crossing:
+            left, lost = n, {"lost": {"change_over_b": crossing.change, "round_trips": crossing.time / p["period"]}}
             break
         share.append(float(s.detector_action() / s.action))
         waves.append(float(s.wave_action() / s.action))
         uneven = max(uneven, s.unevenness())
-    out = dict(share=share[-1] if share else 0.0, waves=waves[-1] if waves else 1.0, best=max(share, default=0.0),
-               radius=radius, uneven=uneven, left_after=left, share_by_trip=share)
+    out = dict(share=share[-1] if share else None, waves=waves[-1] if waves else None, best=max(share, default=None),
+               radius=radius, uneven=uneven, left_after=left, share_by_trip=share, **lost)
     if left is None:
         last = s.energies()
         out["change"] = {name: float((last[name] - first[name]) / (s.w * s.action)) for name in first}
@@ -127,12 +133,31 @@ def call(job):
     return globals()[function](*arguments, **options)
 
 
+def label(neck) -> str:
+    return f"flux {neck[0]} light {neck[1]}"
+
+
+def not_as_registered(by_neck: dict, finer: dict, counted: dict) -> list:
+    """What the protocol asks for and these numbers lack, and what they have that it does not ask for."""
+    asked = {("neck", label(neck), run) for neck in NECKS for run in RUNS} | {("finer", name) for name in FINER} | {
+        ("shape", str(flux), kind, str(k)) for flux, _ in NECKS for kind, indices in SHAPES.items() for k in indices}
+    given = {("neck", neck, run) for neck, row in by_neck.items() for run in RUNS if run in row} | {
+        ("finer", name) for name in finer} | {("shape", flux, kind, k) for flux, by_kind in counted.items()
+                                              for kind, by_index in by_kind.items() for k in by_index}
+    return sorted(" ".join(x) for x in asked ^ given)
+
+
 def judge(by_neck: dict, finer: dict, counted: dict) -> dict:
-    """The gates, the predictions and the verdict, from the numbers in the archive."""
-    rows = list(by_neck.values())
+    """The gates, the predictions and the verdict, from the numbers in the archive. A partial run gets no verdict."""
+    differs = not_as_registered(by_neck, finer, counted)
+    if differs:
+        return {"tests": [], "failed_predictions": [], "verdict_class": "PARTIAL_RUN_WITHOUT_A_VERDICT",
+                "not_as_registered": differs}
+    rows, neck_a = [by_neck[label(neck)] for neck in NECKS], by_neck[label(NECKS[0])]
     small = [r[name] for r in rows for name in ("small", "small_other_phase")]
     stayed = all(x["left_after"] is None for x in small)
-    change = {name: abs(x["share"] - rows[0]["small"]["share"]) for name, x in finer.items()}
+    change = {name: abs(x["share"] - neck_a["small"]["share"]) if x["left_after"] is None else math.inf
+              for name, x in finer.items()}
     expected = {"antipodal": 2, "mirror": 0, "vector": 0}
     counts = [(kind, x["growing"]) for by_kind in counted.values() for kind, by_index in by_kind.items()
               for x in by_index.values()]
@@ -140,9 +165,9 @@ def judge(by_neck: dict, finer: dict, counted: dict) -> dict:
         {"name": "G1_the_neck_is_at_rest", "value": [[r["speed_error"], r["force"]] for r in rows],
          "pass": all(r["speed_error"] < LIMITS["G1_speed"] and r["force"] < LIMITS["G1_force"] for r in rows)},
         {"name": "G2_step_shells_mesh_and_layer", "value": change,
-         "pass": max(change.values()) < LIMITS["G2"] and all(x["left_after"] is None for x in finer.values())},
+         "pass": all(x < LIMITS["G2"] for x in change.values())},
         {"name": "P1_the_detector_takes_the_packet", "value": [x["share"] for x in small],
-         "pass": stayed and min(x["share"] for x in small) >= LIMITS["P1"]},
+         "pass": stayed and all(x["share"] >= LIMITS["P1"] for x in small)},
         {"name": "P2_the_neck_and_the_beams_hold", "value": [[x["radius"], x["uneven"]] for x in small],
          "pass": stayed and all(x["radius"] <= LIMITS["P2_radius"] and x["uneven"] <= LIMITS["P2_energy"]
                                 for x in small)},
@@ -154,7 +179,8 @@ def judge(by_neck: dict, finer: dict, counted: dict) -> dict:
          "pass": all(r["late"]["left_after"] is None and r["late"]["share"] <= LIMITS["P4"] for r in rows)},
         {"name": "P5_only_the_weight_of_the_field_limits_the_packet",
          "value": [[r["large"]["share"], r["large_not_weighed"]["share"]] for r in rows],
-         "pass": all(r["large"]["share"] <= LIMITS["P5_weighed"] and r["large_not_weighed"]["left_after"] is None
+         "pass": all(r["large"]["share_by_trip"] and r["large"]["share"] <= LIMITS["P5_weighed"]
+                     and r["large_not_weighed"]["left_after"] is None
                      and r["large_not_weighed"]["share"] >= LIMITS["P5_not_weighed"] for r in rows)},
         {"name": "P6_with_too_little_flux_the_radius_runs_away",
          "value": [[r["weak_flux"]["rate"], r["weak_flux"]["calculated"]] for r in rows],
@@ -178,7 +204,8 @@ def run_probe(necks=NECKS, kinds=SHAPES) -> dict:
         def run(work):
             return dict(zip(work, pool.map(call, work.values())))
         given = run({neck: ("design", neck, {}) for neck in necks})
-        work = {("finer", name): ("transfer", (*necks[0], given[necks[0]], SMALL), change)
+        first = NECKS[0] if NECKS[0] in given else necks[0]               # G2 is about neck A
+        work = {("finer", name): ("transfer", (*first, given[first], SMALL), change)
                 for name, change in FINER.items()}
         for neck in necks:
             g = given[neck]
@@ -196,7 +223,7 @@ def run_probe(necks=NECKS, kinds=SHAPES) -> dict:
                          for kind in kinds for k in kinds[kind]})
         work["supports"] = ("supports_of_a_passage", (), {})
         done = run(work)
-    by_neck = {f"flux {neck[0]} light {neck[1]}": {
+    by_neck = {label(neck): {
         **given[neck], **{name: value for (n, name), value in ((k, v) for k, v in done.items() if k[0] == neck)}}
         for neck in necks}
     counted = {str(neck[0]): {kind: {str(k): done["shape", neck[0], kind, k] for k in kinds[kind]} for kind in kinds}

@@ -16,9 +16,11 @@ seven registered predictions passed.
   to 0.92. A brane of negative tension with a radial flux stays below 1 as well.
 - **A mirror cannot slide.** Light turns round at the neck, so no net energy passes. BAM's antipodal neck, where (s,
   Ω) and (−s, −Ω) are the same point, has this property too.
-- **But BAM's antipodal neck does not keep its shape** with this brane. Its bumps of degree 3, 5 and 7 grow about 4 to
-  6-fold per round trip. A plain mirror, where (s, Ω) and (−s, Ω) are the same point, has no growing shape up to
-  degree 9.
+- **BAM's antipodal neck loses its shape** with this brane, at least if it is empty and alone in flat space. There its
+  bumps of degree 3, 5 and 7 grow. For a loaded neck I estimate a growth of 4 to 6-fold per round trip.
+- **For the empty mirror neck I found no growing mode** in the registered window, for scalar harmonics of degree 2 to
+  9 and vector harmonics of degree 2 to 6. On this neck (s, Ω) and (−s, Ω) are the same point. Whether it keeps its
+  shape with the beams, over the whole exchange, is open.
 - **The neck's radius has a positive inertia** once the constraints are solved. An [earlier report](neck_restoring.md)
   had left this open. For enough flux its stiffness is positive as well.
 - **The exchange is cleaner than before.** Waves and detector together keep the packet's action within 0.1%, so the
@@ -53,7 +55,8 @@ calculated.
   because R_tt = 0. The radius is unstable as well. It [runs away](focus_action_admission.md) by a factor e in the
   time 0.58 b.
 - **Fluid and flux.** This is the five-dimensional form of a [wormhole that is stable in four
-  dimensions](https://arxiv.org/abs/1312.6929). The two values of k are for a fluid that is held at 6 b and at 20 b.
+  dimensions](https://arxiv.org/abs/1312.6929). The two values of k are for a fluid that is held at the proper
+  distance 6 b and 20 b from the centre.
 - **Brane and flux.** After the energy Q has passed, the clock on the side where it came out runs slower. The
   difference is λQ/(fb²), with f at the brane and λ = r²/E. It always drives the beams apart.
 
@@ -121,8 +124,8 @@ The packet has the action J = 0.01 b³ if not said otherwise.
 | — without the weight of the electric fields | ≥ 0.98 | 0.996 | 0.994 | 0.997 |
 | **P6.** Too little flux: growth rate of a push, measured | within 10% | 3.58 | 3.35 | 3.25 |
 | — calculated | | 3.45 | 3.25 | 3.09 |
-| **P7.** Antipodal neck: growing shapes of degree 3, 5, 7 | 1 each | 1, 1, 1 | 1, 1, 1 | 1, 1, 1 |
-| — mirror neck: degree 2 to 9, and vector shapes 2 to 6 | none | none | none | none |
+| **P7.** Empty antipodal neck: growing modes of degree 3, 5, 7 | 1 each | 1, 1, 1 | 1, 1, 1 | 1, 1, 1 |
+| — empty mirror neck: scalar degree 2 to 9, vector degree 2 to 6 | none | none found | none found | none found |
 
 - **Gates.** At rest light has the speed 1 within 10⁻¹⁴, and the force on the brane is below 5·10⁻⁷. On neck A half
   the time step, twice the shells, a finer mesh and another layer change the share by at most 0.0031. The limit was
@@ -130,6 +133,12 @@ The packet has the action J = 0.01 b³ if not said otherwise.
 - **P6.** The rates are 3 to 5% above the calculation, which leaves out what the reflected light does on its way out.
 - **Both quadratures arrive.** On neck A the detector's energy ends at 0.90 wJ in the field and 0.09 wJ in the spring
   for one phase of the packet, and the other way round for the other phase.
+
+**Changed after the review.** The run that is reported here is the registered one. The code that judges it has become
+stricter. It now wants every neck, run, refinement and shape of the protocol, and a partial run gets no verdict. A
+neck counts as lost only if its radius was seen to change by more than 0.3 b, and without a full round trip there is
+no share. Numerical errors stop the probe. The registered run passes the stricter code as well, and a new run of the
+changed probe gives exactly the same numbers.
 
 **Where the energy goes.** Changes up to M\* for phase 0, over wJ. This is what the detector needs for all of the
 action.
@@ -170,7 +179,7 @@ without a packet grows by a factor of 1.8 to 2.3 during one exchange. In the las
 the waves have the rest.
 
 **A push of the radius.** Without charges, A, B and C recover from a push of 5 to 9% of b. After a push that is 7%
-larger the neck is lost.
+larger the neck opens, even if the push was inward. Its radius then grows by more than 0.3 b within five round trips.
 
 **Less flux.** The light on the brane weakens the hold. With u = b² the neck opens at q²/b⁴ = 0.36 during the second
 round trip. At 0.37 it holds, but the share is only 0.58. At 0.38, 0.40, 0.45 and 0.48 it is 0.854, 0.961, 0.993 and
@@ -180,15 +189,25 @@ round trip. At 0.37 it holds, but the share is only 0.58. At 0.38, 0.40, 0.45 an
 
 ## The shape of the neck
 
-The transfers keep everything the same all over the S³. A real neck can also get bumps. P7 looks for those that grow
-on an empty neck in flat space. The bumps of degree 1 are left out, because the neck can also drift as a whole there.
+The transfers keep everything the same all over the S³. A real neck can also get bumps. P7 looks for modes that grow
+as e^(σt) on an empty neck that is alone in flat space. It searches a finite window with σ above 0.005/b, which the
+[protocol](neck_support_prereg.md) gives in full. The bumps of degree 1 are left out, because the neck can also drift
+as a whole there.
 
 **BAM's antipodal neck has growing ones.** Under (s, Ω) → (−s, −Ω) bumps of odd degree have opposite signs on the two
-sides of the brane, so the brane bends. For degree 3, 5 and 7 this bending grows as e^(σt), with σ from 0.060/b to
-0.068/b. The likely reason is the negative tension. The brane's motion then has negative energy, and when it radiates
-it swings more.
+sides of the brane, so the brane bends. For degree 3, 5 and 7 this bending grows with σ from 0.060/b to 0.068/b. In
+the round-trip time of the loaded necks that would be 4 to 6-fold. This is only an estimate, because neither the beams
+nor the equator are in the calculation of σ. The likely reason for the growth is the negative tension. The brane's
+motion then has negative energy, and when it radiates it swings more.
 
-**On a mirror the brane cannot bend,** because both of its sides are the same place. No growing shape is left.
+**For the mirror neck I found none,** for scalar harmonics of degree 2 to 9 and vector harmonics of degree 2 to 6. The
+brane cannot bend there, because both of its sides are the same place.
+
+**What this leaves open.** The registered window starts too high for the exchange. A mode just below 0.005/b could
+still grow by 13 to 25 e-folds during M\* round trips. After the review I counted again from 0.0001/b, which is about
+half an e-fold at most (exploratory). The mirror neck has no growing mode there either, with the outer boundary at 14
+b and at 28 b. But all of this is for an empty neck in flat space. It does not show that a loaded neck in the closed
+space keeps its shape.
 
 **A way to keep BAM's map.** If Ω and −Ω are the same point as well, bumps of odd degree do not exist. The
 identification of (s, Ω) with (−s, −Ω) then holds too. But this would change the whole space and not only the neck,
@@ -215,7 +234,7 @@ On a passage with this brane the bumps of degree 2, 4 and 6 grow too (explorator
 | Support of the neck | **From an action:** a brane of negative tension and a radial flux. The brane itself is supplied |
 | Sliding | Cannot happen on a mirror |
 | Radius | Positive inertia. Stable for enough flux, with the beams too |
-| Shape | No growing shape found on the mirror neck, but calculated without the beams. BAM's antipodal neck has some |
+| Shape | **Open for the loaded neck.** On the empty mirror neck I found no growing mode. BAM's antipodal neck has some |
 | Transfer of the action | 98 to 99% of a small packet. A larger one needs a detector that is tuned for it |
 | Energy balance | Closes without an outside agent, to 0.0003 |
 | Matter in the volume | **Held at rest by assumption** |
@@ -227,6 +246,9 @@ On a passage with this brane the bumps of degree 2, 4 and 6 grow too (explorator
 
 ## Next test
 
+- **The shape of the loaded neck.** Do bumps grow while the beams run, in a space that ends at the equator? The cutoff
+  has to follow from the length of the exchange. One e-fold in M\* round trips is σ = 0.0002/b to 0.0004/b. This also
+  needs a model of how the beams and the volume's matter answer to bumps.
 - **A mirror without negative energy.** If a small extra circle closes smoothly at the neck, space ends there without
   a brane, and a flux can hold it open. [Topological stars](https://arxiv.org/abs/2011.08851) are made like this in
   one dimension less. Does the exchange work on such a neck?
@@ -249,5 +271,7 @@ OPENBLAS_NUM_THREADS=1 python -m experiments.closure_ledger.neck_support_limits_
 python -m pytest -q tests/test_neck_support.py tests/test_mirror_neck.py
 ```
 
-On four cores the first probe takes under two minutes and the second about five. The archived runs are
-`20261224T071112Z_neck_support_probe` and `20261224T073653Z_neck_support_limits_probe`.
+On four cores the first probe takes about two minutes and the second about six. The archived runs are
+`20261224T071112Z_neck_support_probe` and `20261224T093923Z_neck_support_limits_probe`. An older exploratory run is
+kept. `20261224T073653Z_neck_support_limits_probe` has the same numbers, without the radius at which a neck was lost
+and without the counts from 0.0001/b.

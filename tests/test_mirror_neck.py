@@ -3,6 +3,7 @@
 import copy
 import json
 import math
+import pickle
 import re
 from pathlib import Path
 
@@ -10,6 +11,7 @@ import numpy as np
 import pytest
 from scipy.integrate import solve_ivp
 
+from experiments.closure_ledger import neck_support_limits_probe as limits
 from experiments.closure_ledger import neck_support_probe as probe
 from geometrodynamics.bulk import neck_support as ns
 from geometrodynamics.bulk.gauss_bonnet import _riemann
@@ -183,48 +185,137 @@ def test_a_late_packet_is_calculated_to_fail(p):
 def test_a_neck_that_leaves_its_radius_is_reported():
     p = mn.plan(0.2, 1.0, b=0.1, tuned=False)
     s = mn.MirrorNeck(p, modes=2, charged=False, kick=0.05)
-    with pytest.raises(FloatingPointError):
+    with pytest.raises(mn.RadiusLost) as lost:
         for _ in range(4):
             s.round_trip()
+    crossing = pickle.loads(pickle.dumps(lost.value))                          # it has to survive a worker process
+    assert mn.LOST < abs(crossing.change) < 0.4 and crossing.change == s.y / p["b"]       # the last step was a long one
+    assert crossing.time == s.time and 0 < crossing.time < p["period"]
+
+
+A, B, C = map(probe.label, probe.NECKS)
+
+
+@pytest.mark.parametrize("error", [ValueError("bad shape"), FloatingPointError("nan"), OverflowError("too large")])
+def test_a_numerical_error_is_not_a_neck_that_left(monkeypatch, error):
+    def step(self):
+        raise error
+    monkeypatch.setattr(mn.MirrorNeck, "step", step)
+    given = archive("neck_support")["by_neck"][A]
+    with pytest.raises(type(error)):
+        probe.transfer(*probe.NECKS[0], given, probe.LARGE)
+    with pytest.raises(type(error)):
+        limits.push(*probe.NECKS[0], 1)
+
+
+@pytest.mark.parametrize("name, value", [("y", math.nan), ("flux", math.inf), ("energy", math.nan), ("k", math.nan)])
+def test_a_value_that_is_not_finite_stops_the_run(p, name, value):
+    s = mn.MirrorNeck(p, action=1e-6)
+    s.step()
+    setattr(s, name, getattr(s, name) * value if name == "energy" else getattr(s, name) + value)
+    with np.errstate(invalid="ignore"), pytest.raises((FloatingPointError, ValueError)):   # math.sqrt may refuse first
+        s.round_trip()
+
+
+def test_a_neck_that_is_lost_in_the_first_round_trip_gives_no_share(monkeypatch):
+    def round_trip(self):
+        raise mn.RadiusLost(0.31, 0.7 * self.p["period"])
+    monkeypatch.setattr(mn.MirrorNeck, "round_trip", round_trip)
+    by_neck, finer, counted = record()
+    row = probe.transfer(*probe.NECKS[0], archive("neck_support")["by_neck"][A], probe.LARGE)
+    assert row["share"] is None and row["left_after"] == 0 and row["share_by_trip"] == []
+    assert row["lost"] == {"change_over_b": 0.31, "round_trips": pytest.approx(0.7)}
+    for bad in (row, dict(row, share=0.0)):                                    # the second is what an old version gave
+        by_neck[A]["large"] = bad
+        assert probe.judge(by_neck, finer, counted)["failed_predictions"][0][:2] == "P5"
+    by_neck[A]["large"] = dict(row, left_after=1, share=0.05, share_by_trip=[0.05])       # one full trip counts
+    assert probe.judge(by_neck, finer, counted)["verdict_class"].startswith("THE_EXCHANGE_WORKS")
 
 
 def record():
     """The smallest archive that passes everything."""
-    good = dict(share=0.98, waves=0.02, radius=0.002, uneven=0.1, left_after=None, change={"total": 1e-4})
+    good = dict(share=0.98, waves=0.02, radius=0.002, uneven=0.1, left_after=None, change={"total": 1e-4},
+                share_by_trip=[0.98])
     neck = dict(speed_error=1e-14, force=1e-7, small=good, small_other_phase=dict(good), late=dict(good, share=0.15),
                 large=dict(good, share=0.5), large_not_weighed=dict(good, share=0.99),
                 weak_flux=dict(rate=3.3, calculated=3.2))
-    counted = {"0.42": {"antipodal": {"3": {"growing": 2.0}}, "mirror": {"3": {"growing": 0.0}},
-                        "vector": {"2": {"growing": 0.0}}}}
-    return {"A": neck, "B": copy.deepcopy(neck)}, {"half_step": dict(good)}, counted
+    counts = {kind: {str(k): {"growing": 2.0 * (kind == "antipodal")} for k in indices}
+              for kind, indices in probe.SHAPES.items()}
+    return ({name: copy.deepcopy(neck) for name in (A, B, C)}, {name: dict(good) for name in probe.FINER},
+            {str(flux): copy.deepcopy(counts) for flux, _ in probe.NECKS})
+
+
+@pytest.mark.parametrize("lacks, count", [
+    ("one harmonic", 1), ("all shapes", 48), ("all shapes of a neck", 16), ("one kind", 5), ("a refinement", 1),
+    ("all refinements", 4), ("a neck", 6), ("a run", 1)])
+def test_a_partial_run_gets_no_verdict(lacks, count):
+    by_neck, finer, counted = record()
+    assert probe.judge(by_neck, finer, counted)["verdict_class"].startswith("THE_EXCHANGE_WORKS")
+    if lacks.startswith("all") and lacks != "all shapes of a neck":
+        (counted if "shapes" in lacks else finer).clear()
+    else:
+        table, key = {"one harmonic": (counted["0.44"]["mirror"], "7"), "all shapes of a neck": (counted, "0.47"),
+                      "one kind": (counted["0.42"], "vector"), "a refinement": (finer, "finer_mesh"),
+                      "a neck": (by_neck, B), "a run": (by_neck[C], "late")}[lacks]
+        del table[key]
+    result = probe.judge(by_neck, finer, counted)
+    assert result["verdict_class"] == "PARTIAL_RUN_WITHOUT_A_VERDICT" and not result["tests"]
+    assert len(result["not_as_registered"]) == count
+
+
+def test_a_run_with_more_than_was_registered_gets_no_verdict():
+    by_neck, finer, counted = record()
+    counted["0.42"]["mirror"]["10"] = {"growing": 0.0}
+    assert probe.judge(by_neck, finer, counted)["not_as_registered"] == ["shape 0.42 mirror 10"]
+
+
+def test_the_second_gate_compares_with_neck_a_in_any_order():
+    by_neck, finer, counted = record()
+    for name in (B, C):
+        by_neck[name]["small"].update(share=0.999, waves=0.001)
+    turned = dict(reversed(by_neck.items()))
+    assert list(turned)[0] == C
+    result = probe.judge(turned, finer, counted)
+    assert result["verdict_class"].startswith("THE_EXCHANGE_WORKS") and result == probe.judge(by_neck, finer, counted)
+
+
+@pytest.mark.parametrize("name", list(probe.FINER))
+@pytest.mark.parametrize("wrong", [{"share": math.nan}, {"share": 0.974}, {"left_after": 100}])
+def test_every_refinement_can_fail_the_second_gate(name, wrong):
+    by_neck, finer, counted = record()
+    finer[name].update(wrong)
+    assert probe.judge(by_neck, finer, counted)["verdict_class"] == "UNRESOLVED_GATE_FAILURE"
 
 
 @pytest.mark.parametrize("place, value, failed", [
-    (("A", "small", "share"), 0.949, "P1"), (("B", "small_other_phase", "left_after"), 90, "P1"),
-    (("B", "small", "radius"), 0.0051, "P2"), (("A", "small", "uneven"), 0.26, "P2"),
-    (("B", "small", "change"), {"total": -0.011}, "P3"), (("A", "small", "waves"), 0.031, "P3"),
-    (("B", "late", "share"), 0.26, "P4"), (("A", "large", "share"), 0.91, "P5"),
-    (("B", "large_not_weighed", "share"), 0.97, "P5"), (("A", "large_not_weighed", "left_after"), 3, "P5"),
-    (("B", "weak_flux", "rate"), 2.87, "P6")])
+    ((A, "small", "share"), 0.949, "P1"), ((B, "small_other_phase", "left_after"), 90, "P1"),
+    ((C, "small_other_phase", "share"), math.nan, "P1"), ((C, "small", "radius"), math.nan, "P2"),
+    ((B, "small", "radius"), 0.0051, "P2"), ((A, "small", "uneven"), 0.26, "P2"),
+    ((B, "small", "change"), {"total": -0.011}, "P3"), ((A, "small", "waves"), 0.031, "P3"),
+    ((B, "late", "share"), 0.26, "P4"), ((A, "large", "share"), 0.91, "P5"),
+    ((B, "large_not_weighed", "share"), 0.97, "P5"), ((A, "large_not_weighed", "left_after"), 3, "P5"),
+    ((B, "weak_flux", "rate"), 2.87, "P6"), ((C, "weak_flux", "rate"), math.nan, "P6")])
 def test_every_prediction_can_fail(place, value, failed):
     by_neck, finer, counted = record()
     assert probe.judge(by_neck, finer, counted)["failed_predictions"] == []
     by_neck[place[0]][place[1]][place[2]] = value
-    if place[1:] == ("small", "share"):
-        finer["half_step"]["share"] = value                             # the gate compares with the first neck
+    if place == (A, "small", "share"):
+        for row in finer.values():
+            row["share"] = value                                        # the gate compares with this neck
     result = probe.judge(by_neck, finer, counted)
     assert result["verdict_class"] == "REGISTERED_PREDICTION_FAILED"
     assert [name[:2] for name in result["failed_predictions"]][0] == failed
 
 
-def test_the_shape_count_and_the_gates_can_fail():
-    for kind, wrong in (("mirror", 1.0), ("antipodal", 0.0), ("vector", 2.0)):
+def test_the_shape_count_and_the_first_gate_can_fail():
+    for flux, kind, k, wrong in (("0.42", "mirror", "9", 1.0), ("0.47", "antipodal", "7", 0.0),
+                                 ("0.44", "vector", "6", 2.0), ("0.42", "mirror", "2", math.nan)):
         by_neck, finer, counted = record()
-        next(iter(counted["0.42"][kind].values()))["growing"] = wrong
+        counted[flux][kind][k]["growing"] = wrong
         assert probe.judge(by_neck, finer, counted)["failed_predictions"][0][:2] == "P7"
-    for where, name, value in (("A", "speed_error", 1e-8), ("B", "force", 1e-4), (None, "share", 0.974)):
+    for where, name, value in ((A, "speed_error", 1e-8), (B, "force", 1e-4), (C, "force", math.nan)):
         by_neck, finer, counted = record()
-        (by_neck[where] if where else finer["half_step"])[name] = value
+        by_neck[where][name] = value
         assert probe.judge(by_neck, finer, counted)["verdict_class"] == "UNRESOLVED_GATE_FAILURE"
 
 
@@ -293,7 +384,7 @@ def test_the_archived_run_gives_the_numbers_of_the_report():
     for by_kind in run["shapes"].values():
         assert [(k, round(x["growing"])) for k, x in by_kind["antipodal"].items()] == [("3", 2), ("5", 2), ("7", 2)]
         assert [list(by_kind[kind]) for kind in ("mirror", "vector")] == [list("23456789"), list("23456")]
-    assert cells("The test", "**P7.** Antipodal neck: growing shapes of degree 3, 5, 7")[1:] == [[1.0] * 3] * 3
+    assert cells("The test", "**P7.** Empty antipodal neck: growing modes of degree 3, 5, 7")[1:] == [[1.0] * 3] * 3
     first, = [x for x in run["tests"] if x["name"].startswith("G2")]
     assert max(first["value"].values()) == pytest.approx(0.0031, abs=5e-5)
 
@@ -336,8 +427,11 @@ def test_the_exploratory_archive_gives_the_numbers_of_the_report():
     assert all(y["share"] < 0.001 and y["waves"] > 0.999 for y in run["twice_as_long"].values())
     pushes = run["pushes"].values()
     least, most = (round(100 * f(y["holds"] for y in pushes)) for f in (min, max))
-    assert f"recover from a push of {least} to {most}% of b. After a push that is 7% larger" in text
+    assert f"recover from a push of {least} to {most}% of b. After a push that is 7% larger the neck opens" in text
     assert all(y["fails"] / y["holds"] == pytest.approx(1.07, abs=5e-3) for y in pushes)
+    lost = [y["lost"] for y in pushes] + [run["flux"]["0.36"]["lost"]]          # each was seen to cross the limit
+    assert all(mn.LOST < y["change_over_b"] < 0.4 and 0 < y["round_trips"] < 5 for y in lost)
+    assert 1 < run["flux"]["0.36"]["lost"]["round_trips"] < 2
     flux = run["flux"]
     assert flux["0.36"]["left_after"] == 1 and f"{flux['0.37']['share']:.2f}" in text
     *some, last = [f"{flux[q]['share']:.3f}" for q in ("0.38", "0.4", "0.45", "0.48")]
@@ -345,3 +439,18 @@ def test_the_exploratory_archive_gives_the_numbers_of_the_report():
     finest = [f"{y['share']:.3f}" for k, y in run["resolution"].items() if k.endswith("256")]
     assert f"{finest[0]}, {finest[1]} and {finest[2]}" in text
     assert all(abs(y["share"] - x["small"]["share"]) < 2e-3 for y, x in zip(run["phases"].values(), first.values()))
+
+
+def test_the_report_says_how_slow_a_growth_the_counts_can_see():
+    slow, first = archive("neck_support_limits")["slow_shapes"], archive("neck_support")["by_neck"].values()
+    text = " ".join(REPORT.split())
+    asked = {f"{flux} {kind} {k}" for flux, _ in probe.NECKS for kind, indices in probe.SHAPES.items() for k in indices}
+    assert set(slow) == asked and len(asked) == 48
+    for name, counts in slow.items():
+        assert list(counts) == ["14.0", "28.0"]
+        assert list(counts.values()) == pytest.approx([2 * ("antipodal" in name)] * 2, abs=1e-5)
+    lasts = [x["trips"] * x["period"] / x["b"] for x in first]                  # M* round trips over b
+    folds = sorted(0.005 * t for t in lasts)
+    assert f"grow by {folds[0]:.0f} to {folds[-1]:.0f} e-folds during M\\* round trips" in text
+    assert limits.SLOWEST == 1e-4 and max(limits.SLOWEST * t for t in lasts) == pytest.approx(0.5, abs=0.01)
+    assert f"One e-fold in M\\* round trips is σ = {1 / max(lasts):.4f}/b to {1 / min(lasts):.4f}/b" in text

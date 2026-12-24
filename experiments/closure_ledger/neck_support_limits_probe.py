@@ -13,6 +13,7 @@ Results: docs/neck_support.md. Necks, packet and M* are those of neck_support_pr
 - ``phases``: a packet with a phase between the two of the registered test.
 - ``flux``: other necks, down to one that opens.
 - ``pushes``: how large a push of the radius does a neck without charges survive?
+- ``slow_shapes``: P7 again for the empty neck, down to a growth of half an e-fold during M* round trips.
 
     OPENBLAS_NUM_THREADS=1 python -m experiments.closure_ledger.neck_support_limits_probe
 """
@@ -25,12 +26,14 @@ from functools import lru_cache
 import numpy as np
 
 from experiments.closure_ledger.light_beams_limits_probe import explore, save
-from experiments.closure_ledger.neck_support_probe import LARGE, NECKS, RATIO, SMALL, design, transfer
+from experiments.closure_ledger.neck_support_probe import LARGE, NECKS, RATIO, SHAPES, SMALL, design, transfer
+from geometrodynamics.bulk import neck_support as ns
 from geometrodynamics.waves import mirror_neck as mn
 
 FLUXES = (0.36, 0.37, 0.38, 0.40, 0.45, 0.48)         # with u = b^2
 SHELLS = {"128": dict(shells=128, width=0.08), "256": dict(shells=256, width=0.04, dt=0.02)}
 RAISED = (0.0014, 0.0018, 0.0022, 0.0026, 0.003, 0.0034)
+SLOWEST = 1e-4                                        # per b
 
 given = lru_cache(None)(design)                       # once in every process
 
@@ -71,9 +74,12 @@ def growth(flux: float, light: float) -> list:
 
 
 def push(flux: float, light: float, way: int, trips: int = 8) -> dict:
-    """Two pushes of the radius over b, outward (way = 1) or inward (-1). After the larger one the neck is lost."""
+    """Two pushes of the radius over b, outward (way = 1) or inward (-1). After the larger one the neck is lost.
+
+    ``lost`` says by how much the radius had changed then, and after how many round trips.
+    """
     p = mn.plan(flux, light, RATIO, b=given(flux, light)["b"], tuned=False)
-    holds, fails = 0.005, 0.3
+    holds, fails, lost = 0.005, mn.LOST, None
     for _ in range(6):
         size = math.sqrt(holds * fails)
         s = mn.MirrorNeck(p, modes=2, charged=False, kick=way * size)
@@ -81,9 +87,14 @@ def push(flux: float, light: float, way: int, trips: int = 8) -> dict:
             for _ in range(trips):
                 s.round_trip()
             holds = size
-        except FloatingPointError:
-            fails = size
-    return dict(holds=holds, fails=fails)
+        except mn.RadiusLost as crossing:
+            fails, lost = size, {"change_over_b": crossing.change, "round_trips": crossing.time / p["period"]}
+    return dict(holds=holds, fails=fails, lost=lost)
+
+
+def slow_shapes(flux: float, kind: str, index: int) -> dict:
+    """The count of P7 from the growth SLOWEST, for two places of the outer boundary."""
+    return {str(far): ns.growing_modes(flux, index, kind, margin=SLOWEST, far=far) for far in (14.0, 28.0)}
 
 
 def run_probe() -> dict:
@@ -100,6 +111,8 @@ def run_probe() -> dict:
         jobs.update({("uneven", *neck, part, seed): (uneven, (*neck, part, seed), {})
                      for part in (0.01, 0.03, 0.1) for seed in (1, 2)})
     jobs.update({("flux", flux): (run, (flux, 1.0), {}) for flux in FLUXES})
+    jobs.update({("slow_shapes", flux, kind, k): (slow_shapes, (flux, kind, k), {})
+                 for flux, _ in NECKS for kind, indices in SHAPES.items() for k in indices})
     return explore(jobs)
 
 
