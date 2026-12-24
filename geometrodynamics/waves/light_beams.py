@@ -24,6 +24,9 @@ part acts to first order. With E(s) the energy between the neck and s, less that
 gravitational energy is ``-gravity loop int E^2 / rho^3 ds``. This is the electric energy with the
 opposite sign, so two shells with ``q q' = 2 gravity P P'`` do not push each other. Left out is the
 effect of the uneven part on the strength of the contacts, which is below one per cent.
+
+``LightBeams`` also leaves out the gravity of what one beam holds more than the other. ``SlidingNeck``
+adds it. Then net energy passes the neck, which a neck at rest does not allow: it slides in its support.
 """
 
 from __future__ import annotations
@@ -441,14 +444,16 @@ class SlidingNeck(LightBeams):
 
         - gravity loop int D^2 / rho^3 ds + stiffness gravity <D>^2 loop int ds / rho^3
 
-    with the mean <D> over the neck, weighted by ``rho^-4``. The net energy that has passed has a conjugate, the
-    time ``gap`` between the two ends of the loop. A shell that passes the equator is shifted by it. The weight of
-    the electric field between the beams is left out, as in ``LightBeams``.
+    with the mean <D> over the neck, weighted by ``rho^-spread``. For the same D all over the neck this is Einstein's
+    result for a support that slides as a whole. For another D the mean is a choice. The net energy that has passed
+    has a conjugate, the time ``gap`` between the two ends of the loop. A shell that passes the equator is shifted
+    by it. The weight of the electric field between the beams is left out, as in ``LightBeams``.
     """
 
-    def __init__(self, p: Dict, action: float = 0.0, phase: float = 0.0, *, power: float = 6.0, **options):
+    def __init__(self, p: Dict, action: float = 0.0, phase: float = 0.0, *, power: float = 6.0, spread: float = 4.0,
+                 **options):
         super().__init__(p, action, phase, **options)
-        core = p["handle"]["w"] / p["handle"]["rho"] ** 4
+        core = p["handle"]["w"] / p["handle"]["rho"] ** spread
         self.core, self.reply = core / core.sum(), stiffness(power) * self.stiffness.sum()
         self.turns, self.gap, self.passed = np.floor(self.X / (2 * self.L) + 0.5), 0.0, 0.0
         self.uneven(self.X, self.P)

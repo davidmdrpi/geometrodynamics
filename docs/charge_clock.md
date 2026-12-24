@@ -24,10 +24,12 @@ something other than the text. Review of this work found that. Both versions are
   slip. The detector's frequency is calculated beforehand to make up for that slip and for the softening of the
   detector by the clouds. So the contacts read the packet's position and momentum in turn.
 - **The charges must have very little mass.** Slow, massive clouds are unstable. The ringing detector pushes them out of
-  step, and they fill it with their own energy. I had not foreseen this.
+  step, and they fill it with their own energy. I had not foreseen this. *Added later:* the clouds of the registered
+  design have a mass of 0.23 to 0.29 per charge. Kaluza–Klein particles have at least 1.63.
 - **The clouds hold a lot of energy. This is the main obstacle now.** They hold 24,000 to 146,000 times what the
   detector gains (J = b³). With the Kaluza–Klein coupling the part inside the neck would have a gravitational radius of
-  2.1 to 2.4 b, so a rigid handle is not justified. Gravity is not in the model; this is an estimate.
+  2.1 to 2.4 b, so a rigid handle is not justified. Gravity is not in the model; this is an estimate. *Added later:*
+  [beams that fill the handle](light_beams.md) are light enough, but the neck's support must resist sliding.
 - **Nothing keeps the action in the detector.** With light-like clouds, the limit that P7 tests, about 1% is left in it
   after as many contacts again.
 
@@ -158,6 +160,9 @@ Kaluza–Klein value g² = (8/3)·16πG makes it 4.6 to 5.8. A rigid neck needs 
 design. The ratio is proportional to q/b and otherwise hardly depends on b. A smaller charge needs more contacts, and
 phase errors limit those. A larger charge transfers less well: 0.95 and 0.79 at best for q = b/2 and b (a = 0.12).
 
+*Added later.* With gravity included, clouds light enough for the neck fall behind the waves. [Another design](light_beams.md)
+uses that delay to keep in step.
+
 ## What this means
 
 | Ingredient | Status |
@@ -169,7 +174,7 @@ phase errors limit those. A larger charge transfers less well: 0.95 and 0.79 at 
 | Stability | Only if the charges have very little mass |
 | Even start, in step with the packet | Supplied |
 | Z(φ), the detector's frequency, the charges and their mass | Supplied |
-| Rigid neck under the clouds' weight | **Not justified** at the Kaluza–Klein coupling. The main obstacle now |
+| Rigid neck under the clouds' weight | **Not justified** at the Kaluza–Klein coupling. The main obstacle at this point; see [light_beams.md](light_beams.md) |
 | Keeping the action | **No.** The exchange is reversible |
 | The Alice twist | Not included. This holonomy does not exist with it |
 | Discrete events, probabilities, ħ | **Not addressed** |
@@ -177,7 +182,7 @@ phase errors limit those. A larger charge transfers less well: 0.95 and 0.79 at 
 ## Next test
 
 - **Weight.** Is there a design with r² < b² at the Kaluza–Klein coupling that still transfers a finite share? If so, the
-  neck should be allowed to respond.
+  neck should be allowed to respond. *Added later:* [tested](light_beams.md).
 - **Keeping the action.** A detector that passes the action on before the waves take it back.
 
 ## Reproduce

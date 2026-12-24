@@ -320,3 +320,38 @@ def test_short_ripples_grow_as_the_closed_form_says():
 def test_a_mass_that_closes_the_gap_alone_is_refused():
     with pytest.raises(ValueError):
         lb.plan(0.25, ratio=6.0, mass=math.sqrt(8 / 3))
+
+
+def test_the_archived_run_gives_the_numbers_of_the_report():
+    run = json.loads(sorted((probe.HERE / "runs").glob("*_light_beams_probe/probe.json"))[-1].read_text())
+    assert run["verdict_class"] == "LIGHT_BEAMS_TRANSFER_THE_ACTION_IN_THIS_MODEL" and not run["failed_predictions"]
+    assert len(run["tests"]) == 10 and all(t["pass"] for t in run["tests"])
+    report = (ROOT / "docs" / "light_beams.md").read_text()
+
+    def row(start):
+        cells = report.split(f"\n| {start}")[1].split("\n")[0].split("|")[1:4]
+        return [[float(x) for x in cell.replace("**", "").replace("−", "-").replace("→", "/").split("/")] for cell in cells]
+    for i, a in enumerate(("0.24", "0.21", "0.18")):
+        data = run["by_mouth_angle"][a]
+        main, change = data["main"][0], data["main"][0]["change_over_gain"]
+        rest = change["total"] - sum(change[x] for x in ("odd", "detector", "clouds", "gravity"))
+        for start, values in (
+                ("Neck radius b", [data["b"]]),
+                ("r²/b² of the energy inside the neck, start → most", [data["weight"], main["largest_weight"]]),
+                ("Round trips M\\*", [data["contacts"]]),
+                ("**P1, P2.** Detector's share at M\\*", [main["share"]]),
+                ("— calculated beforehand", [main["calculated"]]),
+                ("**P4.** Without the beams' gravity: best share", [data["weightless"]["best_share"]]),
+                ("**P5.** 10% too little / too much energy: best share",
+                 [data["energy"][x]["best_share"] for x in ("0.9", "1.1")]),
+                ("**P6.** Packet a quarter / half a round trip late: best share",
+                 [data["late"][x]["best_share"] for x in ("0.25", "0.5")]),
+                ("**P7.** Ripples with Kaluza–Klein mass: growth over calculation",
+                 [data["ripple"]["rate"] / data["ripple"]["calculated"]]),
+                ("Packet |", [change["odd"]]), ("Beams |", [change["clouds"]]),
+                ("Gravity of the uneven beams |", [change["gravity"]]),
+                ("Even waves, and electric energy without the detector's own |", [rest])):
+            places = 0 if "Round trips" in start else 4 if "radius" in start else 3
+            shown = row(start.rstrip("|").rstrip())[i]
+            assert shown == pytest.approx(values, abs=0.51 * 10.0 ** -places), (a, start)
+        assert abs(change["total"]) < 4e-4

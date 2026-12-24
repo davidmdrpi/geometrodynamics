@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- [Can the neck carry the charges?](docs/light_beams.md) Two light-like beams
+  fill the handle instead of two clouds of charge. At the Kaluza–Klein coupling
+  the energy inside the neck has r² = 0.06 to 0.13 b², and the beams' own weight
+  keeps them in step with the waves. The first registered test passed (7 of 7),
+  but its model left out the gravity of the difference between the beams. That
+  makes the neck slide in its support. The second registered test includes it
+  and passed (5 of 5): the beams break up if the support's tension falls as
+  radius⁻², and a small packet loses 94 to 98% of its action if it falls as
+  radius⁻⁶ or radius⁻¹⁵. Exploratory: powers near 5 and from 7 to 10 fail, and
+  the charges need a mass of about 0.1 per charge or less, where Kaluza–Klein
+  particles have at least 1.63. The support is assumed, not derived.
+
 - [Charges that move by themselves](docs/charge_clock.md). Two clouds of charge
   circle the handle by their own equation of motion and make the flux detector's
   contacts. They move 98% of a small packet's action into the holonomy. For a

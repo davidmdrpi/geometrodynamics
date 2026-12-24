@@ -1,5 +1,6 @@
 """The neck may slide in its support: Einstein's equations, the energy function, and the runaway below k = 1."""
 
+import json
 import math
 import re
 from pathlib import Path
@@ -13,6 +14,7 @@ from geometrodynamics.waves import light_beams as lb
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = (ROOT / "docs/sliding_neck_prereg.md").read_text()
+REPORT = (ROOT / "docs/light_beams.md").read_text()
 
 
 @pytest.fixture(scope="module")
@@ -148,3 +150,58 @@ def test_the_protocol_and_the_code_agree():
                        f"{q['contacts']:.0f}"]
     for n in (2, 6, 15):
         assert f"| {n} | {lb.stiffness(n):.2f} |" in PROTOCOL
+
+
+def archive(name):
+    return json.loads(sorted((probe.HERE / "runs").glob(f"*_{name}_probe/probe.json"))[-1].read_text())
+
+
+def row(start):
+    cells = REPORT.split("## Second test")[1].split(f"\n| {start}")[1].split("\n")[0].split("|")[1:4]
+    return [[float(x) for x in re.findall(r"\d+\.?\d*", cell)] for cell in cells]
+
+
+def test_the_archived_run_gives_the_numbers_of_the_report():
+    run = archive("sliding_neck")
+    assert run["verdict_class"] == "THE_NECK_MUST_RESIST_SLIDING_IN_THIS_MODEL" and not run["failed_predictions"]
+    assert len(run["tests"]) == 6 and all(t["pass"] for t in run["tests"])
+    for i, a in enumerate(("0.26", "0.22", "0.19")):
+        x = run["by_mouth_angle"][a]
+        soft, flux, firm = x["soft"], x["flux"], x["firm"]
+        percent = [100 * (n["frequency"] / x["frequency"] - 1) for n in (flux, firm)]
+        for start, values, slack in (
+                ("Neck radius b", [x["b"]], 6e-5),
+                ("Round trips M\\*", [x["contacts"]], 0.51),
+                ("**S1.** n = 2: growth rate, measured / calculated", [soft["rate"], soft["calculated"]], 6e-4),
+                ("— beams break up in round trip", [soft["trips"] + (soft["difference"] < 0.5)], 0),
+                ("**S2.** n = 6: action lost by the packet at M\\*", [flux["lost"]], 6e-4),
+                ("— n = 15", [firm["lost"]], 6e-4),
+                ("**S3.** Largest difference between the beams, n = 6 / 15", [flux["difference"], firm["difference"]], 6e-4),
+                ("— largest r²/b²", [max(flux["weight"], firm["weight"])], 6e-4),
+                ("**S4.** n = 15, detector not retuned: most action lost", [x["untuned"]["most_lost"]], 6e-4),
+                ("**S5.** Total energy left over, over the quantum wJ of the detector",
+                 [max(abs(n["energy_error"]) for n in (flux, firm))], 6e-4),
+                ("Detector's frequency raised by, n = 6 / 15", percent, 0.06),
+                ("Detector holds at M\\*, over J, n = 6 / 15", [flux["detector"], firm["detector"]], 6e-3)):
+            assert row(start)[i] == pytest.approx(values, abs=slack), (a, start)
+        assert soft["broken"] and not flux["broken"] and not firm["broken"]
+
+
+def test_the_exploratory_archive_gives_the_numbers_of_the_report():
+    run = archive("light_beams_limits")
+    lines = {line.split("|")[1].strip(): [c.strip() for c in line.strip("|").split("|")[1:]]
+             for line in REPORT.split("## Which supports work")[1].splitlines() if line.startswith("| ")}
+    powers, lost = lines["n"], lines["Action lost by the packet"]
+    assert [float(n) for n in powers] == [x["power"] for x in run["supports"].values()]
+    for shown, k, x in zip(lost, lines["k"], run["supports"].values()):
+        assert float(shown) == pytest.approx(x["lost"], abs=6e-3) and float(k) == pytest.approx(x["stiffness"], abs=0.02)
+    assert [x["power"] for x in run["supports"].values() if x["broken"]] == [5]
+    assert [round(x["lost"], 2) for x in run["means"].values()] == [0.97, 0.97]
+    assert run["small_neck"]["6.0"]["broken"] and run["small_neck"]["6.0"]["trips"] == 705
+    factors = {name: x["factor"] for name, x in run["growth"].items()}
+    assert factors == pytest.approx({"0.18 6.0 10.0": 700, "0.18 6.0": 6000, "0.24 6.0": 24}, rel=0.02)
+    for a in ("0.24", "0.18"):
+        smallest = {}
+        for x in run["carriers"][a]:
+            smallest[x["mass"]] = min(x["powers_of_e"], smallest.get(x["mass"], math.inf))
+        assert [float(x) for x in lines[f"a = {a}"]] == pytest.approx(list(smallest.values()), abs=0.51)
