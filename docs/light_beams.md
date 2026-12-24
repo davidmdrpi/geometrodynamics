@@ -28,7 +28,7 @@ gravitational radius of 0.25 to 0.36 b. For the charge clouds of the [last test]
 - **The charges must have almost no mass.** The limit is about 0.09 per charge at a = 0.24 and 0.03 at a = 0.18.
   Particles that get their charge from Kaluza–Klein reduction have at least 1.63.
 - **The assumed support includes a thin layer at each mouth,** with a pressure along the sphere and no energy. I had not
-  seen this. A support without it gives the same result.
+  seen this. A support without it gives almost the same result.
 
 *Corrected after [review](https://github.com/davidmdrpi/geometrodynamics/pull/426):* the layer, the way a break-up is
 counted, what the energies and the detector's reading say about the packet's action, and the limits on the mass.
@@ -152,11 +152,11 @@ checks. No limit has changed, and the results are the same.
 | | half the time step | 0.73 / 1.00 | 0.68 / 0.74 | 0.66 / 1.08 |
 | | twice the shells, half as wide, detector tuned again | 0.75 / 1.09 | 0.71 / 1.06 | 0.72 / 1.12 |
 
-The packet's loss changes by at most 0.024 and never falls below 0.93. The detector's reading is much less exact: for
-n = 15 at a = 0.22 it lies between 0.74 and 1.06. It also swings from trip to trip and can exceed 1, so it is no share of
-the packet's action. The gate G4 covers only the loss, and only for n = 6 at a = 0.19. With half the time step the
-detector is slightly out of tune. For n = 15 at a = 0.19 this lowers the loss to 0.933. Tuned again, the loss is 0.942 as
-before.
+All values are at M\*. The packet's loss there changes by at most 0.024 and is at least 0.93 in every run. The
+detector's reading is much less exact: for n = 15 at a = 0.22 it lies between 0.74 and 1.06. It also swings from trip to
+trip and can exceed 1, so it is no share of the packet's action. The gate G4 covers only the loss, and only for n = 6 at
+a = 0.19. With half the time step the detector is slightly out of tune. For n = 15 at a = 0.19 this lowers the loss to
+0.933. Tuned again, the loss is 0.942 as before.
 
 ## Where the energy and the action go
 
@@ -226,13 +226,13 @@ This is 0.0042 at a = 0.26 and 0.0009 at a = 0.18, for a volume of radius 1. Pre
 matter. Nor is the rest of the support in the neck, which has tension without energy. All results above include the
 layer: the waves' frequencies are the limit of those for a support that changes smoothly near the mouth.
 
-- **The design does not depend on it** (exploratory). Suppose that the support's extra pressure fades to nothing at the
+- **The design hardly depends on it** (exploratory). Suppose that the support's extra pressure fades to nothing at the
   mouth, so that there is no layer. The beams then need 1.5 to 2.6% less energy and 1.6 to 3.4% more round trips. The
   calculated share changes by at most 0.0012. In the second model, at a = 0.25, the packet loses 0.98 of its action
   for n = 6 and 0.97 for n = 15.
 - **When the neck slides,** a layer that stays on its sphere does no work, and its pressure just follows the stretch.
   If it moves along with the neck's support, the support's push changes by up to 0.6% (n = 6, a = 0.26). Almost all of
-  this comes from the support's end and less than a hundredth of it from the layer.
+  this comes from the support's end. The layer's own part is only about ln A = 0.008 of that (estimate).
 
 ## Other limits
 
