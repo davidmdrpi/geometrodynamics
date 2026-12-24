@@ -28,12 +28,13 @@ effect of the uneven part on the strength of the contacts, which is below one pe
 
 from __future__ import annotations
 
+import copy
 import math
 from typing import Dict, Tuple
 
 import numpy as np
-from scipy.linalg import eigh
-from scipy.optimize import newton
+from scipy.linalg import eigh, lstsq
+from scipy.optimize import brentq, newton
 
 from .antipodal_complex_structure import _segments, handle_geometry
 from .charge_clock import SOFTENING, ClosedSystem, neutral_flux
@@ -344,14 +345,23 @@ class LightBeams(ClosedSystem):
 
     def gravity_rates(self, X, P, x, p):
         """Rates of change of X and P of the shells and of x and p of the lowest odd waves."""
-        E, (shell, node, below, bump, end) = self.uneven(X, P)
+        E, contact = self.uneven(X, P)
         rate = self.pulls[0] @ np.outer(x, x).ravel() + self.pulls[1] @ np.outer(p, p).ravel() - self.stiffness * E
-        everywhere = np.tile(np.r_[-rate[::-1], rate] / 2, 3)
-        beyond = np.r_[np.cumsum(everywhere[::-1])[::-1], 0]
-        speed = beyond[end] + np.bincount(shell, everywhere[node] * below, len(X))
-        force = self.way * P * np.bincount(shell, everywhere[node] * bump, len(X))
+        speed, force = self.act(self.on_nodes(rate), contact, P)
         on_x, on_p = ((E @ z).reshape(self.n, self.n) for z in self.pulls)
         return self.way * speed, force, 2 * on_p @ p, -2 * on_x @ x
+
+    def on_nodes(self, rate):
+        """dH / d flux on all nodes, from dH / dE at the nodes ``s >= 0``."""
+        return np.r_[-rate[::-1], rate] / 2
+
+    def act(self, rate, contact, P):
+        """Speed (along each shell's way) and force of the shells if ``rate`` is dH / d flux on all nodes."""
+        shell, node, below, bump, end = contact
+        everywhere = np.tile(rate, 3)
+        beyond = np.r_[np.cumsum(everywhere[::-1])[::-1], 0]
+        speed = beyond[end] + np.bincount(shell, everywhere[node] * below, len(P))
+        return speed, self.way * P * np.bincount(shell, everywhere[node] * bump, len(P))
 
     def gravitate(self, h: float):
         if not self.p["gravity"]:
@@ -393,3 +403,124 @@ class LightBeams(ClosedSystem):
         out["gravity"], out["pull"] = -float(self.stiffness @ E ** 2) / 2, float(E @ rate)
         out["total"] += out["gravity"] + out["pull"]
         return out
+
+
+def stiffness(power: float) -> float:
+    """How firmly the support pushes the neck back, over the pull of gravity, if its tension is ``~ rho^-power``.
+
+    Let the net energy E pass the neck. The ts equation ``3 rho' dA/dt / (A rho) = flow`` has no solution at the
+    centre of a neck at rest, where ``rho' = 0``. So the neck slides in its support by ``d = gravity E / (2 b)``.
+    If the support moves by d as a whole, the light's delay changes along s by
+
+        gravity E (2 / rho^3 - (1 + power) b / (2 rho^4)).
+
+    The first term is gravity. It sends still more energy through the neck. The second is the support's.
+    The result is the ratio of their integrals. Below 1, any difference between two beams runs away.
+    """
+    return math.pi * (1 + power) / 16
+
+
+def runaway(p: Dict, power: float) -> float:
+    """Rate per time at which a difference between the two beams grows, for ``b * rate << 1``. Zero if it does not.
+
+    With the net energy Q that has passed, each passage changes the difference D of the two energy flows, over
+    ``energy``, by ``2 x Q / energy``, and ``dQ / dt = energy (D_in + D_out) / 2``. So
+    ``rate tanh(rate period / 2) = x``.
+    """
+    h = p["handle"]
+    x = 8 * p["gravity"] * p["energy"] * (1 - stiffness(power)) * float(np.sum(h["w"] / h["rho"] ** 3))
+    return brentq(lambda s: s * math.tanh(s * p["period"] / 2) - x, 0, x + 1 / p["period"] + 1) if x > 0 else 0.0
+
+
+class SlidingNeck(LightBeams):
+    """``LightBeams`` with the gravity of the difference between the two beams.
+
+    The detector takes energy from one beam while it gives energy to the other, so net energy passes the neck.
+    ``LightBeams`` leaves the gravity of that out. Let D(s) be the difference part of the energy between the neck
+    and s, less the net energy that has passed the neck. To first order Einstein's equations add the energy
+
+        - gravity loop int D^2 / rho^3 ds + stiffness gravity <D>^2 loop int ds / rho^3
+
+    with the mean <D> over the neck, weighted by ``rho^-4``. The net energy that has passed has a conjugate, the
+    time ``gap`` between the two ends of the loop. A shell that passes the equator is shifted by it. The weight of
+    the electric field between the beams is left out, as in ``LightBeams``.
+    """
+
+    def __init__(self, p: Dict, action: float = 0.0, phase: float = 0.0, *, power: float = 6.0, **options):
+        super().__init__(p, action, phase, **options)
+        core = p["handle"]["w"] / p["handle"]["rho"] ** 4
+        self.core, self.reply = core / core.sum(), stiffness(power) * self.stiffness.sum()
+        self.turns, self.gap, self.passed = np.floor(self.X / (2 * self.L) + 0.5), 0.0, 0.0
+        self.uneven(self.X, self.P)
+        self.passed = float(self.core @ self.D)
+
+    def uneven(self, X, P):
+        flux, contact = self.flux(self.way * P, X)
+        below, above = flux[:self.half][::-1], flux[self.half:]
+        self.D = (above + below) / 2 + (self.way * P) @ self.turns - self.passed
+        return (above - below) / 2 - self.even, contact
+
+    def on_nodes(self, rate):
+        more = self.reply * (self.core @ self.D) * self.core - self.stiffness * self.D
+        self.gap_rate = float(more.sum())
+        return super().on_nodes(rate) + np.r_[more[::-1], more] / 2
+
+    def act(self, rate, contact, P):
+        speed, force = super().act(rate, contact, P)
+        return speed - 1.5 * self.gap_rate, force
+
+    def drift(self, h: float):
+        ClosedSystem.drift(self, h / 2)
+        self.cross()
+        self.gravitate(h)
+        self.gap += h * self.gap_rate
+        ClosedSystem.drift(self, h / 2)
+        self.cross()
+
+    def cross(self):
+        """Shells that pass the equator carry their energy to the other end of the loop, where the clock differs."""
+        now = self.way * self.X > (2 * self.way * self.turns + 1) * self.L
+        if np.any(now):
+            self.passed += float(np.sum(self.P[now]))
+            self.X = np.where(now, self.X + self.gap, self.X)
+            self.turns = self.turns + np.where(now, self.way, 0)
+
+    def energies(self) -> Dict[str, float]:
+        out = super().energies()                                    # which also brings D up to date
+        more = float(self.reply * (self.core @ self.D) ** 2 - self.stiffness @ self.D ** 2) / 2
+        out["gravity"] += more
+        out["total"] += more
+        return out
+
+    def imbalance(self) -> float:
+        """Largest difference between two shells that mirror each other, over the mean energy."""
+        energy = np.abs(self.P).reshape(2, -1)
+        return float(np.max(np.abs(energy[0] - energy[1])) / np.mean(energy))
+
+
+def tune(p: Dict, power: float, *, trips: int = 30, rounds: int = 4, modes: int = 6, **options) -> float:
+    """The detector's own frequency that keeps it in step with the waves although the beams' difference loads it.
+
+    The beams first run for half a transfer, without a packet. Then the detector is excited weakly. Its phase per
+    round trip, from a fit of a few ``modes`` to ``trips`` round trips, is set to what the waves need.
+    """
+    beams = SlidingNeck(p, power=power, **options)
+    for _ in range(round(p["contacts"] / 2)):
+        beams.round_trip()
+    wanted, w, small = float(p["v"] ** 2 @ p["turns"]), p["frequency"], 1e-6 * p["b"] ** 3
+    for _ in range(rounds):
+        system = copy.deepcopy(beams)
+        system.p, system.spring = dict(p, frequency=w), w ** 2 / p["loop"]
+        system.Pi += math.sqrt(2 * small * w / p["loop"])
+        seen = []
+        for n in range(trips + 1):
+            if n:
+                system.round_trip()
+            seen.append(system.Pi + 1j * w / p["loop"] * system.theta)
+        seen = np.array(seen)
+        rows = np.array([seen[i:i + modes] for i in range(len(seen) - modes)])
+        roots = np.roots(np.r_[1, -lstsq(rows, seen[modes:])[0][::-1]])
+        parts = lstsq(np.vander(roots, len(seen), increasing=True).T, seen)[0]
+        turn = np.angle(roots[np.argmax(np.abs(parts))] * np.exp(-1j * wanted))
+        w -= float(turn) / p["period"]
+    return w
