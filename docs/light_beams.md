@@ -110,7 +110,13 @@ is no such growth.
 |---|---:|---:|---|---|
 | Tension does not respond | 0 | 0.20 | unstable | run apart |
 | Neutral | 2 | 0.59 | static at every radius | run apart |
-| Tension set by a conserved radial flux | 6 | 1.37 | oscillates at 2/b | stay together |
+| Tension falls as radius⁻⁶ | 6 | 1.37 | oscillates at 2/b | stay together |
+
+*Corrected on 24 December 2026.* The last row used to say "tension set by a conserved radial flux". That was wrong. Such a
+flux has e + p = 0 along s, so nothing in it can slide, and it cannot push back. There is also a problem with the assumed
+support itself. By its rules a stretch by l changes its energy density by −(e + p)l and its pressure by +(e + p)l. The
+square of its speed of sound is then −1. If its parts could move separately, it would fall apart. The
+[next test](neck_support.md) uses a support that follows from an action.
 
 ## Second test: the neck may slide
 
@@ -283,7 +289,7 @@ on all the time. There are no brief contacts any more. A charge at rest could re
 | Timing | From the geometry and the beams' weight. A 10% error in their energy costs 1 to 5% of the share |
 | Transfer of the action | A small packet of two waves loses 94 to 98% of it. The detector responds strongly and reads 0.65 to 1.13 of it by itself, but its exact share is not known |
 | Energy balance | Closes without an outside agent, to 0.002 |
-| Support that holds the neck open | **Assumed,** with a thin layer at each mouth. It must also resist sliding. The main obstacle now |
+| Support that holds the neck open | **Assumed,** with a thin layer at each mouth. It must also resist sliding. The main obstacle at this point, see the [next test](neck_support.md) |
 | Charges with almost no mass | **Supplied.** Kaluza–Klein particles are too heavy |
 | Z(φ), the detector's frequency, the beams' energy, the even start | Supplied |
 | Keeping the action | **No.** The exchange is reversible |
@@ -293,7 +299,8 @@ on all the time. There are no brief contacts any more. A charge at rest could re
 ## Next test
 
 - **The support.** Derive its answer to sliding from an action. Does anything that holds the neck open have k above 1,
-  outside the failing range? A support whose tension comes from a conserved radial flux is the natural candidate.
+  outside the failing range? *Added later:* [nothing that I tried](neck_support.md). But the exchange works on a neck
+  that is a mirror and so cannot slide.
 - **The charges.** Can short waves of a massless charged field take the place of the beams?
 
 ## Reproduce

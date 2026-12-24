@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- [What holds the neck open?](docs/neck_support.md) A brane of negative tension and
+  a radial flux, both from an action, but only on a neck that is a mirror. The
+  registered test passed (7 of 7). The neck's radius, the beams, the waves and the
+  detector all move, and the detector ends with 98.2 to 99.4% of a small packet's
+  action. On a neck that energy can pass, a ghost scalar, a negative fluid with a
+  flux and a negative-tension brane with a flux all fail: the beams run apart. With
+  the constraints solved, the neck's radius has a positive inertia and the response
+  n = 6q²/b⁴, a question that [the breathing neck](docs/neck_restoring.md) had left
+  open. On an empty neck in flat space BAM's antipodal version has growing modes of
+  degree 3, 5 and 7 with this brane. For the mirror none was found in the registered
+  window (scalar degree 2 to 9, vector degree 2 to 6). Whether a neck with beams
+  keeps its shape during the exchange is open. Exploratory: larger packets need a
+  detector that is tuned for them. Corrected with this: a conserved radial flux
+  cannot push back when the neck slides, and the support assumed in
+  [light_beams.md](docs/light_beams.md) could not consist of parts that move
+  separately.
+
 - [Can the neck carry the charges?](docs/light_beams.md) Two light-like beams
   fill the handle instead of two clouds of charge. At the Kaluza–Klein coupling
   the energy inside the neck has r² = 0.06 to 0.13 b², and the beams' own weight
