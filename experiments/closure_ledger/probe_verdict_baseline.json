@@ -2092,6 +2092,37 @@
     "tests[T7_honest_scope_underived_plausibly_irreducible].search_succeeded": 1
    }
   },
+  "light_beams_limits_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "status: exploratory, not registered"
+   ],
+   "flags": 14,
+   "false": {
+    "means.100.0.broken": 1,
+    "means.3.0.broken": 1,
+    "supports.10.broken": 1,
+    "supports.11.broken": 1,
+    "supports.13.broken": 1,
+    "supports.20.broken": 1,
+    "supports.4.5.broken": 1,
+    "supports.50.broken": 1,
+    "supports.6.broken": 1,
+    "supports.7.broken": 1,
+    "supports.8.broken": 1,
+    "supports.9.broken": 1
+   }
+  },
+  "light_beams_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: LIGHT_BEAMS_TRANSFER_THE_ACTION_IN_THIS_MODEL"
+   ],
+   "flags": 10,
+   "false": {}
+  },
   "majorana_bounce_action_probe": {
    "exit": 0,
    "basis": "verdict",
@@ -3351,6 +3382,22 @@
    "flags": 21,
    "false": {
     "T5.rings[].sectors[].frozen": 3
+   }
+  },
+  "sliding_neck_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: THE_NECK_MUST_RESIST_SLIDING_IN_THIS_MODEL"
+   ],
+   "flags": 15,
+   "false": {
+    "by_mouth_angle.0.19.firm.broken": 1,
+    "by_mouth_angle.0.19.flux.broken": 1,
+    "by_mouth_angle.0.22.firm.broken": 1,
+    "by_mouth_angle.0.22.flux.broken": 1,
+    "by_mouth_angle.0.26.firm.broken": 1,
+    "by_mouth_angle.0.26.flux.broken": 1
    }
   },
   "sn_phenomenology_audit_probe": {
