@@ -93,3 +93,10 @@ difference. In practice the detector alone showed 0.6 to 0.7 of J for n = 6 and 
 - That such a support exists, or that it moves through the neck as a whole. If it yields, k is another number.
 - That k above 1 is always enough.
 - Anything that the first protocol already excludes.
+
+## Added after the first run crashed
+
+24 December 2026, 00:23 UTC. The first run of the probe stopped with an overflow after four minutes and saved nothing. I
+saw no result. A run can break up within one round trip, and the numbers then overflow. The code now ends such a run and
+counts the beams as broken up, with the round trips completed until then. This applies to every run: S2 and S3 fail if a
+run with n = 6 or n = 15 breaks up. No prediction, limit or setting has changed.
