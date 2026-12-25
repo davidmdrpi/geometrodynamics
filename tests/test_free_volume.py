@@ -1,12 +1,15 @@
 """The volume that is free to change its size: its shape, its motion, and what the neck keeps."""
 
+import itertools
 import math
 
 import numpy as np
 import pytest
+from numpy.polynomial.legendre import leggauss
 
+from experiments.closure_ledger.kept_action_limits_probe import OneSize
 from geometrodynamics.bulk.gauss_bonnet import _riemann
-from geometrodynamics.bulk.smooth_neck import GRAVITY
+from geometrodynamics.bulk.smooth_neck import GRAVITY, LAMBDA, fields, static_neck
 from geometrodynamics.waves.flux_exchange import MovingNeck
 from geometrodynamics.waves.free_volume import FreeVolume
 
@@ -107,6 +110,7 @@ def test_a_wound_field_lets_an_empty_volume_coast(excess):
         expected = [-2 * square, -2 * square] + 4 * [square - 2 * square]
         assert einstein(size, math.sqrt(excess), 0.0) == pytest.approx(expected, abs=1e-4)
         assert 2 * square == pytest.approx((1 + excess) * 6 / size ** 2)                # the density in free_volume.py
+        assert expected[0] == pytest.approx(sum(expected) / 4)                          # R^t_t = 0, so it pulls nothing
     s = FreeVolume(*NECK, excess=excess)
     empty = s.start(0.0)
     end = s.follow(empty, 5.0).y[:, -1]
@@ -144,6 +148,115 @@ def test_an_empty_balanced_volume_is_at_rest_but_not_with_a_packet(s):
         FreeVolume(*NECK, excess=-0.01).start(0.1)
 
 
+# ---- what could balance the empty volume -----------------------------------------------------------------------------
+
+def test_in_the_hole_the_cosmological_constant_pushes_as_much_as_the_flux_pulls():
+    """Along the way out (N' R^3 W)' = -N R^3 W R^t_t. It is zero at the neck, at the mouth, and beyond."""
+    for neck in ((0.075, 0.50), (0.105, 0.64), (0.16, 0.66)):
+        p = static_neck(*neck)
+        l = np.linspace(1e-6, p["ends"][0], 20001)
+        x = fields(p, l)
+        weight = x["N"] * x["R"] ** 3 * x["W"] / p["circle"]
+        pull, push = (np.trapezoid(weight * y, l) for y in (2 * p["q2"] / x["R"] ** 6, LAMBDA / 2))
+        assert push == pytest.approx(pull, rel=1e-6) and pull == pytest.approx(neck[1] * neck[0] ** 2, rel=0.25)
+
+
+def weight(R, dR, slope):
+    """kappa times the energy inside the radius R, from the metric there. ``slope`` is that of ln W."""
+    return 1.5 * R ** 2 * (1 - dR ** 2) - R ** 3 * slope
+
+
+def test_the_weight_of_a_neck():
+    """In flat space it is (1 + 3 Q) b^2 / 2. With its shell the neck weighs as much as the matter that is missing,
+    and q^2 / R^2 more. That is at most 2%. In the last test the matter outside is thinner by just as much.
+    """
+    b, Q, R = 0.1, 0.6, 100.0
+    flux, hole = 1 - Q * b * b / R ** 2, 1 - b * b / R ** 2
+    assert weight(R, math.sqrt(flux * hole), b * b / R ** 3 / hole) == pytest.approx((1 + 3 * Q) * b * b / 2, rel=1e-4)
+    for neck in ((0.075, 0.50), (0.105, 0.64), (0.16, 0.66)):
+        p = static_neck(*neck)
+        _, slope, R, dR, _ = p["solutions"][1](p["ends"][1])
+        missing, more = 6 * R ** 4 / 4, p["q2"] / R ** 2
+        assert weight(R, dR, slope) == pytest.approx(missing + more, rel=1e-3)
+        assert more < 0.02 * missing and R == pytest.approx(p["outer"])
+
+
+def test_a_cosmological_constant_balances_the_volume_at_one_size():
+    """L and the weight M of the neck give speed^2 = excess' + L size^2 / 6 + M / (4 size^2), with excess' = -L / 3"""
+    s = OneSize(*NECK, detuned=0.8)
+    L, M = s.everywhere, (1 + 3 * NECK[1]) * NECK[0] ** 2 / 2
+    assert L == pytest.approx(1.5 * M)
+    empty = s.start(0.0)
+    assert s.speed(empty) == 0 and s.rates(0, empty)[-1] == 0
+    for size in (0.8, 1.3, 2.0):
+        square = -L / 3 + L * size ** 2 / 6 + M / (4 * size ** 2)
+        assert square == pytest.approx(L / 6 * (size - 1 / size) ** 2)
+        y = np.append(np.zeros(empty.size - 2), [size, -8 / GRAVITY * size ** 2 * math.sqrt(square)])
+        assert s.speed(y) == pytest.approx(math.sqrt(square)) and s.total(y) == pytest.approx(0, abs=1e-12)
+        matter = 6 * (1 - L / 3) / size ** 2 + L + 1.5 * M / size ** 4
+        assert -einstein(size, math.sqrt(square), 0.0)[0] == pytest.approx(matter, abs=1e-4)
+    y, h = some_state(s, 1.4, -0.3), 1e-5
+    up, down = (s.total(y + sign * h * np.eye(y.size)[-2]) for sign in (1, -1))
+    assert s.rates(0, y)[-1] == pytest.approx(-(up - down) / (2 * h), rel=1e-7)
+
+
+def points_on_the_sphere(count=7):
+    """Points and weights on S^4 that integrate polynomials exactly, up to the degree 2 count - 1"""
+    u, w = leggauss(count)
+    psi, phi = np.arange(1, count + 1) * np.pi / (count + 1), np.arange(2 * count) * np.pi / count
+    (x, p, z, f), (a, _, b, _) = (np.stack(np.meshgrid(*parts, indexing="ij")).reshape(4, -1)
+                                  for parts in ((u, psi, u, phi), (w, psi, w, phi)))
+    s, t = np.sqrt(1 - x * x), np.sqrt(1 - z * z)
+    points = x, s * np.cos(p), s * np.sin(p) * z, s * np.sin(p) * t * np.cos(f), s * np.sin(p) * t * np.sin(f)
+    weights = a * b * (1 - x * x) * np.sin(p) ** 2
+    return np.array(points).T, weights / weights.sum()
+
+
+def second_variation(parity):
+    """Eigenvalues of the second variation of (1/2) int |dn|^2 on S^4 around the wound field n(x) = x.
+
+    It is int |grad V|^2 - 3 |V|^2 for a tangent field V. Here V is the tangent part of a polynomial up to degree 2,
+    with V(-x) = V(x) for ``parity`` 0 and V(-x) = -V(x) for 1.
+    """
+    x, weights = points_on_the_sphere()
+    root, one = np.sqrt(weights)[:, None], np.eye(5, dtype=int)
+    turn, fields, slopes = one - x[:, :, None] * x[:, None, :], [], []
+    for p in itertools.product(range(3), repeat=5):
+        if sum(p) > 2 or sum(p) % 2 != parity:
+            continue
+        f = np.prod(x ** p, axis=1)
+        df = np.stack([p[k] * np.prod(x ** np.maximum(p - one[k], 0), axis=1) for k in range(5)], axis=1)
+        along = np.einsum("aij,aj->ai", turn, df)
+        for i in range(5):
+            fields.append((root * f[:, None] * turn[:, :, i]).ravel())
+            slope = turn[:, :, i, None] * along[:, None, :] - (f * x[:, i])[:, None, None] * turn
+            slopes.append((root * slope.reshape(len(x), -1)).ravel())
+    V, D = np.array(fields), np.array(slopes)
+    size, base = np.linalg.eigh(V @ V.T)
+    base = base[:, size > 1e-9] / np.sqrt(size[size > 1e-9])
+    return np.linalg.eigvalsh(base.T @ (D @ D.T - 3 * V @ V.T) @ base)
+
+
+def test_bams_rule_excludes_the_only_unstable_shape_of_the_wound_field():
+    """Gravity is left out. The known spectra k (k + 3) - 6 and (k + 1) (k + 2) - 6 for k = 1, 2, ... have only one
+    negative value, for the gradients of degree 1. They draw the field towards one point, and are even under x -> -x.
+    """
+    even, odd = (np.unique(second_variation(parity).round(8), return_counts=True) for parity in (0, 1))
+    assert even[0] == pytest.approx([-2, 6, 12]) and list(even[1]) == [5, 35, 30]
+    assert odd[0] == pytest.approx([0, 4]) and list(odd[1]) == [10, 14]                   # 0: the field is only turned
+
+
+def test_bams_map_at_one_neck_leaves_one_unstable_shape():
+    """This map turns the four directions around the line through both necks, and the field with them."""
+    turn, x = np.diag([1, -1, -1, -1, -1]), points_on_the_sphere(3)[0]
+
+    def allowed(c):
+        field = c - (x @ c)[:, None] * x
+        turned = c - (x @ turn @ c)[:, None] * (x @ turn)
+        return np.allclose(turned, field @ turn)
+    assert [allowed(c) for c in np.eye(5)] == [True, False, False, False, False]
+
+
 # ---- what the neck keeps ---------------------------------------------------------------------------------------------
 
 def test_the_neck_keeps_a_large_packet(s, run):
@@ -154,6 +267,15 @@ def test_the_neck_keeps_a_large_packet(s, run):
     assert kept[0] < 1e-9 and shares[0].waves[0] == pytest.approx(1) and kept[sizes > 1.8].min() > 0.9
     assert max(abs(s.total(run.sol(t))) for t in np.linspace(0, run.t[-1], 50)) < 1e-5 * s.frequency * s.b ** 3
     assert np.all(np.diff(sizes) > 0) and s.speed(run.y[:, -1]) < s.speed(run.y[:, 0]) / 2
+
+
+def test_nothing_is_hidden_between_the_steps_of_the_solver(s, run):
+    def radius(states):
+        return np.exp(s.tip @ np.asarray(states)[:len(s.swing)])
+    steps = radius(run.y)
+    between = radius(np.stack([run.sol(t) for a, b in zip(run.t, run.t[1:]) for t in np.linspace(a, b, 7)[1:-1]], 1))
+    assert steps.min() - between.min() < 2e-4 > between.max() - steps.max()
+    assert max(abs(s.total(run.sol(t))) for t in np.linspace(0, run.t[-1], 1500)) < 1e-5 * s.frequency * s.b ** 3
 
 
 def test_the_shape_of_the_volume_hardly_matters(s, run):
