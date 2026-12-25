@@ -42,12 +42,18 @@ def powers(text):
 
 
 @functools.lru_cache(None)
+def archives(name):
+    """All archived runs of a probe, in the order of time"""
+    return [json.loads(p.read_text()) for p in sorted((probe.HERE / "runs").glob(f"*_{name}_probe/probe.json"))]
+
+
 def archive(name="kept_action"):
-    return json.loads(sorted((probe.HERE / "runs").glob(f"*_{name}_probe/probe.json"))[-1].read_text())
+    """The registered run, which is the first one, or the latest exploratory one"""
+    return archives(name)[0 if name == "kept_action" else -1]
 
 
-def done():
-    return {tuple(name.split(" | ")): copy.deepcopy(x) for name, x in archive()["done"].items()}
+def done(run=None):
+    return {tuple(name.split(" | ")): copy.deepcopy(x) for name, x in (run or archive())["done"].items()}
 
 
 def failed(record):
@@ -57,12 +63,24 @@ def failed(record):
 
 # ---- the judge -------------------------------------------------------------------------------------------------------
 
-def test_the_archived_run_is_the_registered_one_and_passes():
-    run = archive()
-    again = json.loads(json.dumps(probe.judge(done())))
-    assert again == {name: run[name] for name in again}
-    assert run["verdict_class"] == KEPT and not run["failed_predictions"] and all(t["pass"] for t in run["tests"])
-    assert [t["name"][:2] for t in run["tests"]] == [f"G{i}" for i in range(1, 5)] + [f"P{i}" for i in range(1, 9)]
+def test_the_registered_run_passes_and_so_does_the_one_with_the_stricter_code():
+    assert [run["timestamp_utc"][:13] for run in archives("kept_action")] == ["2026-12-25T08", "2026-12-25T21"]
+    for run in archives("kept_action"):
+        again = json.loads(json.dumps(probe.judge(done(run))))
+        assert again == {name: run[name] for name in again}
+        assert run["verdict_class"] == KEPT and not run["failed_predictions"] and all(t["pass"] for t in run["tests"])
+        assert [t["name"][:2] for t in run["tests"]] == [f"G{i}" for i in range(1, 5)] + [f"P{i}" for i in range(1, 9)]
+
+
+def test_both_runs_have_the_same_numbers():
+    then, now = map(done, archives("kept_action"))
+    assert list(then) == list(now)
+    for name, x in now.items():
+        if name[0] in probe.ENDS:
+            assert set(x) - set(then[name]) == {"arrived", "detector_at_the_start", "detector_above_half"}
+            assert x["arrived"] and not x["opened"]
+            x = {entry: x[entry] for entry in then[name]}
+        assert x == then[name], name
 
 
 def test_the_code_still_gives_the_archived_numbers():
@@ -88,12 +106,30 @@ def test_a_partial_run_gets_no_verdict(lacks):
 
 
 SMALL, LARGE, NAN = ("small", A, "0"), ("large", B, "90"), math.nan
+
+
+@pytest.mark.parametrize("place, size", [
+    (("small", A, "90"), 1.99), (("turn", C), 1.3), (("next", B), 2.0), (("speed", A, "1.0"), NAN),
+    (("finer", "mesh"), 1.0), (("mass", B, "heavier"), None), (LARGE, None)])
+def test_a_passage_that_stops_early_leaves_it_unresolved(place, size):
+    record = done()
+    if size is None:
+        record[place] = {"opened": False, "arrived": False, "radius": [1.0, 1.0]}
+    else:
+        record[place]["at_the_end"][1] = size
+    result = probe.judge(record)
+    assert result["verdict_class"] == "UNRESOLVED_PASSAGE_STOPPED_EARLY" and not result["tests"]
+    assert result["stopped_early"] == [" ".join(place)]
+
+
 GATE = [
     ("G1", ("same", B), None, 1.1e-6), ("G1", ("same", A), None, NAN), ("G2", ("finer", "mesh"), "mean_kept", 0.9143),
     ("G2", ("finer", "accuracy"), "mean_kept", NAN), ("G2", ("finer", "modes"), "mean_kept", None),
     ("G3", SMALL, "einstein", dict(circle=0, sphere=0, momentum=0.0201, energy=0)),
     ("G3", LARGE, "einstein", dict(circle=NAN, sphere=0, momentum=0, energy=0)),
-    ("G4", ("turn", C), "constraint", 1.1e-4), ("G4", ("speed", A, "2.0"), "constraint", 1.0)]
+    ("G4", ("turn", C), "constraint", 1.1e-4), ("G4", ("speed", A, "2.0"), "constraint", 1.0),
+    ("G4", ("large", A, "0"), "constraint", NAN), ("G4", ("turn", A), "constraint", NAN),              # last and first
+    ("G4", ("next", B), "constraint", math.inf), ("G4", SMALL, "constraint", None)]
 PREDICTION = [
     ("P1", ("breathing", D, "0"), "most_in_the_breathing", 0.49), ("P1", ("breathing", E, "90"), "first_back", 1.51),
     ("P1", ("breathing", D, "90"), "half_back", None), ("P1", ("breathing", E, "0"), "half_back", 12.1),
@@ -128,6 +164,36 @@ def test_a_neck_that_opens_fails_the_predictions_about_this_run(place, names):
     record[place] = {} if place[0] == "held" else {
         "opened": True, **({} if place[0] == "breathing" else {"radius": record[place]["radius"]})}
     assert failed(record) == ("UNRESOLVED_GATE_FAILURE" if "G2" in names else "REGISTERED_PREDICTION_FAILED", names)
+
+
+def test_the_longest_time_has_no_break():
+    times = np.linspace(0, 20, 401)
+    assert probe.longest(times, (times < 1) | (times > 18.2)) == pytest.approx(1.75)              # and not 20
+    assert probe.longest(times, times > 5) == pytest.approx(14.95) and probe.longest(times, times >= 0) == 20
+    assert probe.longest(times, times < 0) == 0 == probe.longest(times, times == 3)
+
+
+def test_a_passage_neither_bridges_a_break_nor_skips_what_is_no_number(monkeypatch):
+    shares, total = FreeVolume.shares, FreeVolume.total
+
+    def two_bursts(self, state, modes=None):
+        x = shares(self, state, modes)
+        x.kept = x.detector = float(state[-2] < 1.1 or state[-2] > 1.9) * probe.LARGE
+        return x
+    monkeypatch.setattr(FreeVolume, "shares", two_bursts)
+    monkeypatch.setattr(FreeVolume, "total", lambda self, y: NAN if 1.4 < y[-2] < 1.6 else total(self, y))
+    x = probe.passage(*probe.NECKS[2], probe.LARGE)
+    assert 0.05 < x["time_above_half"] / x["duration"] < 0.3 and x["detector_above_half"] == x["time_above_half"]
+    assert x["arrived"] and math.isnan(x["constraint"]) and math.isfinite(x["energy"][1])
+
+
+def test_without_arrival_there_are_no_shares(monkeypatch):
+    follow, neck = FreeVolume.follow, probe.NECKS[2]
+    monkeypatch.setattr(FreeVolume, "follow", lambda self, y, until, *more: follow(self, y, min(until, 5.0), *more))
+    for x in (probe.passage(*neck, probe.LARGE), probe.passage(*neck, probe.MIDDLE, turn=probe.TURN),
+              limits.brief(*neck, probe.LARGE, alone=True), limits.one_size(*neck, 0.1, 0.0, 0.9),
+              limits.other(*neck, 0.1, part=0.1), limits.other(*neck, 0.1, inwards=True)):
+        assert (x["opened"], x["arrived"]) == (False, False) and not {"least_kept", "mean_kept", "at_the_end"} & set(x)
 
 
 # ---- the protocol ----------------------------------------------------------------------------------------------------
@@ -274,21 +340,48 @@ def test_the_table_of_the_second_swing():
     assert "has a fifth of the action back in less than one exchange time." in text()
 
 
+def test_the_headline_names_the_start_and_what_is_measured():
+    head, phases = text(), tuple(probe.PHASES)
+    entries = "least_kept", "least_detector"
+    small, large = ([got(kind, x, *phases) for x in entries] for kind in ("small", "large"))
+    small_wave, large_wave = ([alone(size, x) for x in entries] for size in (probe.SMALL, probe.LARGE))
+    for start, shares in (("**Registered:**", small), ("*Exploratory:*", small_wave)):
+        assert cells(start, 2) == [list(low([min(x) for x in rows])) for rows in shares]
+
+    def least(shares):
+        parts = [math.floor(100 * min(x)) for x in shares]
+        return f"{min(parts)} to {max(parts)}%"
+    assert (f"at least {least(large[0])} is kept from the registered start, and {least(large_wave[0])} from the wave "
+            "alone.") in head
+    first = [100 * x for kind in ("small", "large") for row in later_run(kind, "detector_at_the_start", *phases)
+             for x in row]
+    assert f"the detector alone already has {min(first):.0f} to {max(first):.0f}% of the action" in head
+    assert math.floor(1000 * min(map(min, small[0]))) == 994
+    for start, wave in (("0.1 b³: at least 99.4%", small_wave), (f"At least {least(large[0])}", large_wave)):
+        assert (f"| {start} kept from the common swing. From the wave alone {least(wave[0])}, and {least(wave[1])} in "
+                "the detector alone (exploratory) |") in REPORT
+
+
 def test_the_sentences_about_the_registered_run():
     head, how = text(), text("How it works")
-    small, large = (got(kind, "least_kept", *probe.PHASES) for kind in ("small", "large"))
-    assert math.floor(1000 * min(map(min, small))) == 994 and "at least 99.4% of a packet of 0.1 b³ stays" in head
-    parts = [math.floor(100 * min(x)) for x in large]
-    assert f"at least {min(parts)} to {max(parts)}% of a packet ten times larger" in head
-    assert f"| At least {min(parts)} to {max(parts)}% |" in REPORT and "| At least 99.4% of 0.1 b³ |" in REPORT
     masses = min(map(min, got("mass", "least_kept", *probe.OTHER_MASSES)))
-    assert f"still leaves at least {math.floor(100 * masses)}% on the neck" in head
+    wave = [x["least_kept"] for m in probe.OTHER_MASSES.values()
+            for x in explored("other_masses", probe.MIDDLE, m)]
+    assert (f"still leaves at least {math.floor(100 * masses)}% of 0.3 b³ on the neck from the registered start, and "
+            f"at least {math.floor(100 * min(wave))}% from the wave alone (exploratory)") in head
+    start = [100 * x for x, in later_run("small", "detector_at_the_start", "0")]
+    more = 100 * max(x for row in later_run("mass", "detector_at_the_start", *probe.OTHER_MASSES) for x in row)
+    assert "starts with {:.0f}, {:.0f} and {:.0f}% of the action for the phase 0, and".format(*start) in how
+    assert f"with up to {more:.0f}% for the larger mass of P4" in how
     off = max(abs(x[0] - 1 + math.exp(-n)) for n in probe.SLOWNESS for x in got("speed", "mean_kept", str(n)))
     assert 0.026 < off < 0.027 and "Landau and Zener within 0.027" in head
     back = [100 * x[0] for x in at_the_end("turn", 4)]
     assert f"the wave gets {min(back):.0f} to {max(back):.0f}% back" in head
     held = [x[0] for x in got("next", "time_above_half")]
-    assert f"for {min(held):.0f} to {max(held):.0f} exchange times" in head
+    assert f"for {min(held):.0f} to {max(held):.0f} exchange times, and so does the detector alone." in head
+    detector = [x for x, in later_run("next", "detector_above_half")]
+    assert (min(held) // 1, round(max(held))) == (min(detector) // 1, round(max(detector)))
+    assert "more than half of the action for {:.1f}, {:.1f} and {:.1f} T, without".format(*detector) in text("The test")
     assert f"for {min(held):.0f} to {max(held):.0f} T (0.3 b³), until the next wave comes" in REPORT
     later = [x[0] for x in got("design", "next_crossing")]
     assert np.mean(later) == pytest.approx(2.8, abs=0.05) and "about 2.8 times as large as at the start" in head
@@ -318,9 +411,20 @@ def low(values):
     return np.floor(1000 * np.asarray(values) + 1e-9) / 1000
 
 
+def later_run(kind, name, *names):
+    """Numbers that only the run with the stricter code has"""
+    record = archives("kept_action")[-1]["done"]
+    return [[record[" | ".join((kind, neck, *x))][name] for x in ([(n,) for n in names] or [()])] for neck in (A, B, C)]
+
+
+def alone(size, name):
+    """Exploratory numbers of the runs that start with the wave alone, for each neck and phase"""
+    return [list(row) for row in zip(*([x[name] for x in explored("alone", size, phase)] for phase in probe.PHASES))]
+
+
 def explored(question, *parts):
     """The exploratory numbers for A, B and C"""
-    run = archive("kept_action_limits")[question]
+    run = {**archive("kept_action_limits"), **archive("kept_action_start")}[question]
     return [run[" ".join(str(x) for x in (*neck, *parts))] for neck in probe.NECKS]
 
 
@@ -368,15 +472,8 @@ def test_the_other_exploratory_numbers():
     def least(question, *parts):
         return [x["least_kept"] for x in explored(question, *parts)]
 
-    masses = [x for m in limits.MASSES for x in least("masses", m)]
-    assert "at least {:.3f} to {:.3f} is kept".format(*low([min(masses), max(masses)])) in told
-    assert limits.MASSES == (0.6, 0.7, 0.95)
-    assert f"keep at least {math.floor(100 * min(masses))}% of b³ (exploratory)" in REPORT
     assert f"the least share kept of b³ is {list_of(least('strengths', 0.7))}." in told
     assert f"With twice the strength, 2.8, it is {list_of(least('strengths', 2.8))}." in told
-    alone = np.array([least("alone", phase) for phase in phases])
-    assert ("at least {:.3f} to {:.3f} on A, {:.3f} to {:.3f} on B, and {:.3f} to {:.3f} on C".format(
-        *low(np.sort(alone, axis=0).T.ravel()))) in told
     assert f"keeps at least {list_of(low(least('shrinking')))} of 0.3 b³" in told
     later = explored("later")
     assert f"for {list_of([x['time_above_half'] for x in later], 1)} T, and then" in told
@@ -392,6 +489,49 @@ def test_the_other_exploratory_numbers():
              if numbers(name)[0] == b] for b in limits.RADII]
     assert f"goes from {min(slow[0]):.1f} to {max(slow[-1]):.1f} when b goes from 0.04 to 0.2" in told
     assert np.all(np.diff(slow, axis=0) > 0) and np.shape(slow) == (5, 3)
+
+
+def test_every_exploratory_run_arrived_or_opened():
+    """Except for the necks with a second swing, which have no size to arrive at"""
+    for name, count, opened in (("kept_action_limits", 105, {"sizes"}), ("kept_action_start", 33, set())):
+        found = [(question, x) for question, rows in archive(name).items() if isinstance(rows, dict)
+                 for x in rows.values() if "arrived" in x]
+        assert len(found) == count and all(x["arrived"] != x["opened"] for _, x in found)
+        assert {question for question, x in found if x["opened"]} == opened
+        assert all(math.isfinite(x["constraint"]) and x["constraint"] < 1e-4 for _, x in found if "constraint" in x)
+
+
+def test_the_tables_of_the_wave_alone_and_of_other_masses():
+    told, sizes = text("Limits"), (probe.SMALL, probe.MIDDLE, probe.LARGE)
+    for label, name in (("Kept", "least_kept"), ("Detector alone", "least_detector")):
+        for size in sizes:
+            close(f"{label} | {size:.2g} |", alone(size, name))
+    for i, phase in enumerate(probe.PHASES):
+        part = [100 * x["kept_at_the_start"] for x in explored("alone", probe.SMALL, phase)]
+        assert "{:.0f}, {:.0f} and {:.0f}%".format(*part) in told.split("from the beginning: ")[1].split(". A small")[0]
+        lost = [100 - 100 * row[i] for row in alone(probe.SMALL, "least_kept")]
+        assert lost == pytest.approx(part, abs=0.8)
+    later = explored("alone", probe.MIDDLE, "0")
+    assert "half for {:.1f}, {:.1f} and {:.1f} T".format(*(x["time_above_half"] for x in later)) in told
+    assert "second wave gets {:.3f}, {:.3f} and {:.3f}.".format(*(x["at_the_end"][5] for x in later)) in told
+
+    heads, *rows = [line.split("|")[1:-1] for line in text_lines("**Another mass.**") if "---" not in line]
+    masses = [*probe.OTHER_MASSES.values(), *limits.MASSES]
+    assert numbers("|".join(heads[1:])) == pytest.approx(masses) and limits.MASSES == (0.6, 0.7, 0.95)
+    swing = np.array(list(zip(*got("mass", "least_kept", *probe.OTHER_MASSES)))
+                     + [[x["least_kept"] for x in explored("masses", m)] for m in limits.MASSES]).T
+    wave = np.array([[x["least_kept"] for x in explored("other_masses", *key)] for key in (
+        *((probe.MIDDLE, m) for m in probe.OTHER_MASSES.values()), *((probe.LARGE, m) for m in limits.MASSES))]).T
+    assert [row[0].strip() for row in rows] == [
+        f"{neck}, {start}" for start in ("common swing", "wave alone") for neck in "ABC"]
+    assert np.array([numbers("|".join(row[1:])) for row in rows]) == pytest.approx(np.vstack([swing, wave]), abs=5.1e-4)
+    start = [100 * x["detector_at_the_start"] for x in explored("masses", 0.95)]
+    assert f"At 0.95 the detector alone starts with {min(start):.0f} to {max(start):.0f}% of the action." in told
+    tuned = [[row[0] for row in alone(probe.LARGE, "least_kept")], [min(x) for x in got("large", "least_kept", "0")]]
+    least = [math.floor(100 * min(x)) for x in (*wave.T[2:4], tuned[0], wave.T[4])]
+    assert "at least {:.0f}% of b³ from the common swing.".format(
+        math.floor(100 * min(swing.T[2:].min(), *tuned[1]))) in REPORT
+    assert "From the wave alone it is {}, {}, {} and {}% (exploratory) |".format(*least) in REPORT
 
 
 def once(size, mass, phases=tuple(probe.PHASES)):
@@ -410,7 +550,7 @@ def test_a_balance_at_one_size():
     small, large = (np.floor(100 * once(size, 0.9).min(axis=1)) for size in (probe.SMALL, probe.LARGE))
     share = f"at least {min(small):.0f} to {max(small):.0f}%"
     assert f"keeps {share} of 0.1 b³, and {min(large):.0f} to {max(large):.0f}% of b³." in told
-    assert f"still keeps {share} of a small packet, with a mass 10% below the tuned one." in head
+    assert f"still keeps {share} of a small packet from the wave alone, with a mass 10% below the tuned one." in head
     late = [100 * x["kept_later"]["6.0"] for phase in probe.PHASES for x in explored("one_size", 0.1, 0.9, phase)]
     assert f"With this mass the neck still has {min(late):.0f} to {max(late):.0f}% of the 0.1 b³ at a = 6." in told
     surplus = np.array([[x["least_kept"] for x in explored("surplus", phase)] for phase in probe.PHASES]).min(axis=0)
@@ -440,12 +580,19 @@ def test_waves_of_odd_degree_stay_heavy():
 
 
 def test_the_claim_in_the_readme():
-    small, large = ([min(x) for x in got(kind, "least_kept", *probe.PHASES)] for kind in ("small", "large"))
+    phases = tuple(probe.PHASES)
+    small, large = ([min(x) for x in got(kind, "least_kept", *phases)] for kind in ("small", "large"))
+    detector = [min(x) for x in got("small", "least_detector", *phases)]
+    wave = [[min(x) for x in alone(probe.SMALL, name)] for name in ("least_kept", "least_detector")]
+    other = [x["least_kept"] for m in probe.OTHER_MASSES.values() for x in explored("other_masses", probe.MIDDLE, m)]
     back, onwards = ([x[0] for x in at_the_end(kind, i)] for kind, i in (("turn", 4), ("next", 5)))
     masses = [x for row in got("mass", "least_kept", *probe.OTHER_MASSES) for x in row]
     firsts = [x["first_back"] for name, x in archive()["done"].items() if name.startswith("breathing")]
     for words in (
-            "at least `{:.3f}, {:.3f}, {:.3f}` of the action stays on the neck for `J = 0.1 b³`".format(*low(small)),
+            "at least `{:.3f}, {:.3f}, {:.3f}` of the action for `J = 0.1 b³`".format(*low(small)),
+            "The detector alone has at least `{:.3f}, {:.3f}, {:.3f}` of `0.1 b³`.".format(*low(detector)),
+            "at least `{:.3f}, {:.3f}, {:.3f}` and `{:.3f}, {:.3f}, {:.3f}` (exploratory)".format(*low(wave).ravel()),
+            f"of `0.3 b³` from this start, and at least `{math.floor(100 * min(other)) / 100}` from the wave alone",
             "at least `{:.3f}, {:.3f}, {:.3f}` for `b³`".format(*low(large)), "Landau and Zener within `0.027`",
             f"leaves at least `{math.floor(100 * min(masses)) / 100}`",
             f"after {min(firsts):.1f} to {max(firsts):.1f} exchange times", "for 21 to 29 exchange times",

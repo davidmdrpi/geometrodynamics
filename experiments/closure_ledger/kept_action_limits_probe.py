@@ -1,13 +1,13 @@
 #!/usr/bin/env python
 """When does the neck keep the action, and when not? Exploratory: none of this was registered.
 
-Results: docs/kept_action.md. Necks and runs are those of kept_action_probe.py. Sizes of packets are over b^3.
+Results: docs/kept_action.md. Necks and runs are those of kept_action_probe.py. Sizes of packets are over b^3. Packets
+that start as the wave alone are in kept_action_start_probe.py, except for ``one_size`` and ``surplus``.
 
 - ``sizes``: larger packets.
 - ``unbalanced``: a part of the weight of neck and shell that nothing balances. It makes the volume faster.
 - ``one_size``: an empty volume that is balanced at the size 1 only, by a cosmological constant, for some masses.
 - ``surplus``: the same, if the volume's matter has 3e-5 too much energy.
-- ``alone``: the packet is the first wave alone, without the detector's part.
 - ``stretched``: another shape of the growing volume.
 - ``shrinking``: a volume that shrinks from 2 to 1.
 - ``strengths``: another strength a of the coupling between waves and detector.
@@ -28,7 +28,7 @@ import numpy as np
 from scipy.optimize import brentq
 
 from experiments.closure_ledger.kept_action_probe import (
-    FAR, LARGE, LIGHTER, MIDDLE, NECKS, PHASES, SMALL, TURN, WINDOW, design, passage)
+    FAR, LARGE, LIGHTER, MIDDLE, NECKS, PHASES, SMALL, TURN, WINDOW, design, longest, passage)
 from experiments.closure_ledger.light_beams_limits_probe import explore, save
 from geometrodynamics.bulk.smooth_neck import GRAVITY
 from geometrodynamics.waves.flux_exchange import MovingNeck
@@ -73,39 +73,41 @@ def one_size(b: float, flux: float, action: float, phase: float, lighter: float,
     s = OneSize(b, flux, detuned=lighter, excess=excess)
     size, g, slope = s.crossing()
     run = s.follow(s.start(action, phase, alone=True), 1e6, LATE[-1])
-    if run.opened:
-        return {"opened": True}
+    out = {"opened": run.opened, "arrived": run.arrived}
+    if not run.arrived:
+        return out
     first, last, there, *late = np.interp((*WINDOW, size, *LATE), run.y[-2], run.t)
     kept = [s.shares(run.sol(t)).kept / action for t in np.linspace(first, last, 161)]
     speed = s.speed(run.sol(there))
-    return {"opened": False, "constant": s.everywhere, "speed_at_the_crossing": speed,
+    return {**out, "constant": s.everywhere, "speed_at_the_crossing": speed,
             "slowness": 2 * math.pi * g * g / (slope * speed),
-            "least_kept": min(kept), "mean_kept": float(np.mean(kept)),
+            "least_kept": float(np.min(kept)), "mean_kept": float(np.mean(kept)),
             "kept_later": {str(a): s.shares(run.sol(t)).kept / action for a, t in zip(LATE, late)},
-            "duration": last * 2 * g / math.pi, "constraint": max(
-                abs(s.total(run.sol(t))) for t in np.linspace(0, run.t[-1], 41)) / (s.frequency * action * b ** 3)}
+            "duration": last * 2 * g / math.pi, "constraint": float(np.max(np.abs(
+                [s.total(run.sol(t)) for t in np.linspace(0, run.t[-1], 41)])) / (s.frequency * action * b ** 3))}
 
 
 def brief(b: float, flux: float, action: float, phase: float = 0.0, **options) -> dict:
+    """A passage without its history, except for the part of the packet that starts in the swing that is judged"""
     x = passage(b, flux, action, phase, **options)
-    x.pop("history", None)
-    return x
+    history = x.pop("history", None)
+    return x if history is None else {**x, "kept_at_the_start": history[0][2]}
 
 
-def other(b: float, flux: float, action: float, phase: float = 0.0, *, part: float = 0.0, alone: bool = False,
+def other(b: float, flux: float, action: float, phase: float = 0.0, *, part: float = 0.0,
           inwards: bool = False) -> dict:
-    """A passage with an additional weight, with the wave alone, or in a volume that shrinks from 2 to 1"""
+    """A passage with an additional weight, or in a volume that shrinks from 2 to 1"""
     s = FreeVolume(b, flux, detuned=LIGHTER)
     weight = part * 6 / GRAVITY * s.neck["outer"] ** 4 / 4                  # matter that is missing where the neck is
     first, last, window, order = (2.0, 1.0, (1.1, 1.0), -1) if inwards else (1.0, WINDOW[1], WINDOW, 1)
-    start = s.start(action, phase, size=first, alone=alone, weight=weight, outwards=not inwards)
+    start = s.start(action, phase, size=first, weight=weight, outwards=not inwards)
     run = s.follow(start, 1e6, last)
-    if run.opened:
-        return {"opened": True}
+    out = {"opened": run.opened, "arrived": run.arrived, "speed_at_the_start": s.speed(start)}
+    if not run.arrived:
+        return out
     ends = np.interp(window, run.y[-2][::order], run.t[::order])
-    kept = [s.shares(run.sol(t)).kept / action for t in np.linspace(*ends, 161)]
-    return {"opened": False, "least_kept": min(kept), "mean_kept": float(np.mean(kept)), "most_kept": max(kept),
-            "speed_at_the_start": s.speed(start)}
+    kept = np.array([s.shares(run.sol(t)).kept for t in np.linspace(*ends, 161)]) / action
+    return {**out, "least_kept": float(kept.min()), "mean_kept": float(kept.mean()), "most_kept": float(kept.max())}
 
 
 def swing(b: float, action: float, phase: float, exchanges: float = 14.0) -> dict:
@@ -124,9 +126,7 @@ def swing(b: float, action: float, phase: float, exchanges: float = 14.0) -> dic
         return {"flux": flux, "opened": True}
     times = np.linspace(0, run.t[-1], 3000)
     empty = np.array([s.actions(run.sol(t))[1] for t in times]) < 0.2 * action * b ** 3
-    ends = np.flatnonzero(np.diff(np.concatenate([[False], empty, [False]]).astype(int)))
-    longest = max((times[j - 1] - times[i] for i, j in zip(ends[::2], ends[1::2])), default=0.0)
-    return {"flux": flux, "opened": False, "longest_time_of_the_waves_below_a_fifth": float(longest / s.time)}
+    return {"flux": flux, "opened": False, "longest_time_of_the_waves_below_a_fifth": longest(times, empty) / s.time}
 
 
 def run_probe() -> dict:
@@ -138,7 +138,6 @@ def run_probe() -> dict:
                      ("shrinking", *n): (other, (*n, MIDDLE), {"inwards": True})})
         for phase, angle in PHASES.items():
             jobs.update({("sizes", *n, J, phase): (brief, (*n, J, angle), {}) for J in SIZES})
-            jobs.update({("alone", *n, phase): (other, (*n, MIDDLE, angle), {"alone": True})})
             jobs.update({("one_size", *n, J, m, phase): (one_size, (*n, J, angle, m), {}) for J in (SMALL, LARGE)
                          for m in BALANCED_ONCE})
             jobs.update({("surplus", *n, phase): (one_size, (*n, SMALL, angle, BALANCED_ONCE[1], SURPLUS), {})})

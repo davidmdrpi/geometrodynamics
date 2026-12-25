@@ -1,37 +1,50 @@
 # Can the neck keep the action?
 
 25 December 2026. [Protocol](kept_action_prereg.md) · [module](../geometrodynamics/waves/free_volume.py) · probes:
-[registered](../experiments/closure_ledger/kept_action_probe.py),
-[exploratory](../experiments/closure_ledger/kept_action_limits_probe.py) · tests: [1](../tests/test_free_volume.py),
+[registered](../experiments/closure_ledger/kept_action_probe.py), exploratory:
+[1](../experiments/closure_ledger/kept_action_limits_probe.py),
+[2](../experiments/closure_ledger/kept_action_start_probe.py) · tests: [1](../tests/test_free_volume.py),
 [2](../tests/test_kept_action_probe.py)
 
-**Result.** Yes, for a while, if the volume is free to change its size and is balanced when it is empty. In the [last
-test](smooth_neck.md) the volume was held at rest, and the wave took all of the action back. Now at least 99.4% of a
-packet of 0.1 b³ stays on the neck, and at least 89 to 94% of a packet ten times larger. No outside agent is needed.
-All four gates and all eight registered predictions passed.
+**Result.** Yes, for a while, if the volume is free to change its size, grows, and is balanced when it is empty. In
+the [last test](smooth_neck.md) the volume was held at rest, and the wave took all of the action back. Now most of the
+action stays on the neck, and no outside agent is needed. All four gates and all eight registered predictions passed.
+
+How much stays depends on how the packet starts. These are the least shares, rounded down, of a packet of 0.1 b³ on
+the necks A, B and C, while the volume grows from 1.8 to 2 times its first size:
+
+| Start | Kept | In the detector alone |
+|---|---:|---:|
+| **Registered:** a common swing of wave and detector that is mostly the wave | 0.996, 0.997, 0.994 | 0.982, 0.974, 0.941 |
+| *Exploratory:* the wave alone, with an empty detector | 0.972, 0.944, 0.874 | 0.942, 0.880, 0.737 |
+
+"Kept" is the action of the common swing that is mostly the detector. In the registered start the detector alone
+already has 1 to 12% of the action. Of a packet ten times larger at least 89 to 94% is kept from the registered start,
+and 82 to 94% from the wave alone.
 
 - **The packet itself moves the volume.** With a packet in it a balanced volume cannot be at rest. This follows from
-  Einstein's equations. When the volume grows, the wave's frequency falls with its size, and that of the detector
-  stays. So the two agree only once. In this one pass the detector takes the action, and afterwards the wave cannot
-  take it back.
-- **A second swing on the neck does not do it.** The neck's own breathing takes over most of the energy. But the wave
-  has a fifth of the action back in less than one exchange time. In exploratory runs with other necks and packets it
-  took at most 5.1.
-- **The vector's mass no longer needs tuning.** In the last test a mass that was 10% too large stopped the transfer on
-  the smallest neck. Now 10% in either direction still leaves at least 96% on the neck. The mass only has to be so low
-  that the wave starts above the detector's frequency.
-- **One number decides,** the slowness of the pass. For small packets the share that is kept follows the formula of
-  Landau and Zener within 0.027.
+  Einstein's equations. They allow growth and shrinking, and I choose growth. Then the wave's frequency falls with the
+  size, and that of the detector stays. So the two agree only once. In this one pass the detector takes the action,
+  and afterwards the wave cannot take it back.
+- **The neck's own breathing does not keep it.** This second swing takes over most of the energy. But the wave has a
+  fifth of the action back in less than one exchange time. In exploratory runs with other necks and packets it took at
+  most 5.1. This does not rule out other swings.
+- **The vector's mass no longer needs fine tuning.** In the last test a mass that was 10% too large stopped the
+  transfer on the smallest neck. Now 10% in either direction still leaves at least 96% of 0.3 b³ on the neck from the
+  registered start, and at least 77% from the wave alone (exploratory). With a lower mass wave and detector overlap
+  less at the start, and the start matters less.
+- **One number decides,** the slowness of the pass. For small packets with the registered start the share that is kept
+  follows the formula of Landau and Zener within 0.027.
 - **It is not for good.** If the volume falls back to its first size, the wave gets 97 to 99% back. If it grows on,
   the next wave takes the action when the volume is about 2.8 times as large as at the start. Until then the neck
-  holds more than half of 0.3 b³ for 21 to 29 exchange times.
+  holds more than half of 0.3 b³ for 21 to 29 exchange times, and so does the detector alone.
 - **The price is a fine balance.** The empty volume has to stay at rest by itself at every size, with an accuracy of a
   few parts in a million on the smallest neck. I assume this. Exploratory runs need less. If the volume is balanced at
-  one size only, the neck still keeps at least 70 to 94% of a small packet, with a mass 10% below the tuned one. But
-  then the mass matters again.
+  one size only, the neck still keeps at least 70 to 94% of a small packet from the wave alone, with a mass 10% below
+  the tuned one. But then the mass matters again.
 - **A lead.** A known field has just the energy that the volume needs. It is unstable, but BAM's antipodal quotient
   would exclude the only shapes that grow ([below](#what-could-balance-the-volume)). Gravity and the necks are missing
-  in this calculation.
+  in this calculation. And the field cannot replace the dust around the necks.
 
 *Not shown.* The balance of the empty volume, the size of the circle and the direction of growth are assumed. I also
 assume that both halves of the closed space do the same, and that the cosmological constant in the hole ends at its
@@ -54,6 +67,9 @@ E = (4/κ) a² (v² − s),      v = da/dt
 - **Speed.** For s = 0 the volume moves with v = √(κE)/2a. At the start this is 0.2 to 1.7% of the speed of light. The
   constraint does not say in which direction. I choose growth. If the volume shrank from a = 1, the two frequencies
   would move apart.
+- **Start.** The packet is the common swing that is mostly the first wave. At a = 1 it already contains a part of the
+  detector. So the detector alone starts with 2, 5 and 12% of the action for the phase 0, and with up to 24% for the
+  larger mass of P4.
 - **Waves.** BAM's frequencies 3/2, 7/2, 11/2 hold at every size within 2%, divided by a. The first wave starts at
   1.5, above the detector's 1.21 to 1.27. The two agree at a = 1.24, 1.22 and 1.19.
 - **The pass.** Let 2g be the least distance between the two common frequencies, and c the rate at which the single
@@ -63,12 +79,16 @@ E = (4/κ) a² (v² − s),      v = da/dt
   when the action is on the neck. While a goes from 1 to 2, waves and detector lose 20 to 24% of their energy to the
   volume. The constraint holds within 4·10⁻⁵ wJ.
 
-"Kept" is the action of the common swing that is mostly the detector. It would stay constant if the volume stopped
-growing.
+"Kept" is the action of the common swing that is mostly the detector at the present size. It would stay constant if
+the volume stopped growing. When the next wave comes, this is another swing than before. So I also give the action of
+the detector alone. The shares of the waves are those of common swings too.
 
-**Why a second swing cannot do it.** A closed system whose motion stays within bounds
-[returns](https://en.wikipedia.org/wiki/Poincar%C3%A9_recurrence_theorem) as near to its start as one likes. More
-swings can only delay this. A volume that grows has no such bound.
+**What the second swing shows.** The neck's breathing does not keep the action on D and E, in runs of 14 T. That is
+all that these runs show. If a closed system stays within bounds for a whole range of starts, [Poincaré's
+theorem](https://en.wikipedia.org/wiki/Poincar%C3%A9_recurrence_theorem) says that almost every one of them comes back
+near to where it began. It does not say when, and this can take very long. So another swing might hold the action for
+longer. The protocol claims more than this, and that was too much. And the theorem does not cover a volume that can
+grow without bound.
 
 ## The test
 
@@ -119,6 +139,14 @@ also has energy, and this can be negative.
 - **G3.** Four of Einstein's equations in the hole hold within 0.9%. The limit was 2%.
 - **G4.** The constraint for the volume holds within 4·10⁻⁵ wJ. The limit was 10⁻⁴.
 
+**Changed after the review.** The run that is reported here is the registered one. Its judge has become stricter. P7
+now counts the longest time without a break, and no longer everything from the first to the last moment above a half.
+In the exploratory runs nine of these times had been too long, and the report quoted none of them. G4 fails if one of
+the residuals is not a finite number. If a passage ends before its last size, it has no shares, and there is no
+verdict. The registered run passes the stricter code as well, and a new run of the changed probe gives exactly the
+same numbers. It also shows that the detector alone has more than half of the action for 28.9, 26.4 and 21.3 T,
+without a break. The runs from the wave alone with 0.1 and 1 b³ and with other masses are new.
+
 The radius of P8 is read at the steps of the solver. Between them it goes at most 1.1·10⁻⁴ b further. I checked this
 once for the twelve runs and did not archive it.
 
@@ -153,7 +181,8 @@ hole does this, and it ends at the shell. The protocol names this only in passin
 every size. A small cosmological constant Λ that is the same everywhere could push back instead. Then the balance
 holds at a = 1 only, and away from there the empty volume has the speed √(Λ/6) (a − 1/a). For small necks and a circle
 that keeps its size, Λ = ¾ (1 + 3q²/b⁴) b². In these runs I changed only the motion of the volume and left the hole as
-it was. The packet is the first wave alone. Least share kept while a goes from 1.8 to 2, for the phases 0 and π/2:
+it was. The packet is the first wave alone, with an empty detector. Least share kept while a goes from 1.8 to 2, for
+the phases 0 and π/2:
 
 | Mass over the tuned one | 0.8 | 0.9 | 0.95 |
 |---|---:|---:|---:|
@@ -173,19 +202,43 @@ it was. The packet is the first wave alone. Least share kept while a goes from 1
 - But such a volume is at rest only until something disturbs it. Then its distance from a = 1 grows by a factor e in
   the time 12, 8 or 5, less than a third of one exchange time.
 
-**Another mass.** For J = b³ and 0.6, 0.7 and 0.95 times the mass that the last test would have tuned, at least 0.816
-to 0.935 is kept.
+**The wave alone.** If the first wave starts alone, the detector is empty. But a part of this wave belongs to the
+other common swing from the beginning: 2, 5 and 12% on A, B and C for the phase 0, and 1, 3 and 8% for π/2. A small
+packet loses about this part. Least shares while a goes from 1.8 to 2, for the phases 0 and π/2:
+
+| | J / b³ | A | B | C |
+|---|---:|---:|---:|---:|
+| Kept | 0.1 | 0.972, 0.982 | 0.945, 0.966 | 0.874, 0.924 |
+| Kept | 0.3 | 0.992, 0.995 | 0.953, 0.970 | 0.849, 0.903 |
+| Kept | 1 | 0.953, 0.947 | 0.821, 0.861 | 0.859, 0.901 |
+| Detector alone | 0.1 | 0.942, 0.957 | 0.881, 0.912 | 0.737, 0.811 |
+| Detector alone | 0.3 | 0.980, 0.983 | 0.899, 0.922 | 0.716, 0.786 |
+| Detector alone | 1 | 0.925, 0.916 | 0.736, 0.780 | 0.759, 0.809 |
+
+Of 0.3 b³ with the phase 0 the neck then holds more than half for 28.7, 26.3 and 21.7 T, and the second wave gets
+0.991, 0.953 and 0.849.
+
+**Another mass.** Least share kept for the phase 0, from the common swing and from the wave alone. The first two
+columns are for 0.3 b³ and the others for b³:
+
+| Mass over the tuned one | 0.72 | 0.88 | 0.6 | 0.7 | 0.95 |
+|---|---:|---:|---:|---:|---:|
+| A, common swing | 0.974 | 0.975 | 0.856 | 0.883 | 0.821 |
+| B, common swing | 0.989 | 0.986 | 0.923 | 0.936 | 0.854 |
+| C, common swing | 0.986 | 0.962 | 0.934 | 0.917 | 0.816 |
+| A, wave alone | 0.938 | 0.863 | 0.881 | 0.886 | 0.733 |
+| B, wave alone | 0.951 | 0.860 | 0.873 | 0.870 | 0.663 |
+| C, wave alone | 0.921 | 0.771 | 0.892 | 0.866 | 0.538 |
+
+Near the tuned mass the common swing already contains much of the detector. At 0.95 the detector alone starts with 22
+to 40% of the action. So for the wave alone the mass has to be clearly lower.
 
 **Another coupling.** With half the strength, 0.7 instead of √2, the least share kept of b³ is 0.520, 0.682 and 0.755.
 With twice the strength, 2.8, it is 0.973, 0.966 and 0.908.
 
-**The wave alone.** In the registered runs with a free volume the packet is a common swing, which already contains 3
-to 15% of the detector. If it is the first wave alone, with J = 0.3 b³, the neck keeps at least 0.992 to 0.995 on A,
-0.953 to 0.970 on B, and 0.849 to 0.902 on C.
-
-**The other direction.** If the volume shrinks from 2 to 1, the first wave starts below the detector. The neck then
-keeps at least 0.958, 0.985 and 0.987 of 0.3 b³. So the direction does not matter for the transfer, only that the two
-pass each other once.
+**The other direction.** If the volume shrinks from 2 to 1, the first wave starts below the detector. From a common
+swing the neck then keeps at least 0.958, 0.985 and 0.987 of 0.3 b³. So the direction does not matter for the
+transfer, only that the two pass each other once.
 
 **Large packets later.** With J = b³ the neck holds more than half for 16.0, 14.5 and 11.7 T, and then the second wave
 gets 0.851, 0.926 and 0.873. If the volume turns at 1.7, the first wave gets 0.950, 0.992 and 0.804 back.
@@ -226,6 +279,20 @@ something also has to push back, as said above. And the strength of the field ha
 million for a balance at every size, and within a few parts in a hundred thousand for a balance at one size. Both are
 for the smallest neck.
 
+**It cannot replace the dust.** I had planned to hold a closed space with two necks at rest by this field, the flux
+and one small cosmological constant, without any dust. The review showed that this cannot work, however strong they
+are. Let ℓ be the distance from the neck, ρ the energy density and p the pressure along the circle. If both halves of
+a static space of this kind are alike, the difference of Einstein's equations for time and for the circle gives
+
+```text
+κ ∫ N W R³ (ρ + p) dℓ = N(0) b³      from the neck to the equator
+```
+
+The right side is there because the circle closes smoothly at the neck. But ρ + p is zero for a cosmological constant,
+for the flux through the sphere, and for a wound field that is the same all around the circle. In the model here the
+dust of the shell supplies the whole integral. I checked this on the three necks here and on those of the last test,
+within 2·10⁻¹¹.
+
 ## Checks of the model
 
 - **The motion of the volume** agrees with Einstein's tensor, calculated numerically from the metric, for the
@@ -250,10 +317,11 @@ for the smallest neck.
 |---|---|---|
 | Action after the transfer | The wave takes it back after 2T | **Stays on the neck** for 21 to 29 T (0.3 b³), until the next wave comes |
 | Outside agent | None | **None** |
-| Vector's mass | Has to be tuned | **Has to be low enough.** 0.6, 0.7, 0.8 and 0.95 of the tuned one keep at least 81% of b³ (exploratory) |
-| Small packet | 97.4 to 101.6% of 0.01 b³ | At least 99.4% of 0.1 b³ |
-| Large packet, b³ | 86.6 to 98.1% | At least 89 to 94% |
+| Vector's mass | Has to be tuned | **Has to be low enough.** 0.6, 0.7, 0.8 and 0.95 of the tuned one keep at least 81% of b³ from the common swing. From the wave alone it is 87, 86, 82 and 53% (exploratory) |
+| Small packet | Wave alone, 0.01 b³: 97.4 to 101.6% in the detector at T | 0.1 b³: at least 99.4% kept from the common swing. From the wave alone 87 to 97%, and 73 to 94% in the detector alone (exploratory) |
+| Large packet, b³ | Wave alone: 86.6 to 98.1% at T | At least 89 to 94% kept from the common swing. From the wave alone 82 to 94%, and 73 to 91% in the detector alone (exploratory) |
 | Volume | Held at rest by assumption | **Moves freely.** Balanced by assumption when it is empty, at every size |
+| Dust around the neck | Supplied | **Supplied** |
 | Size of the circle | Held by assumption | **Held by assumption** |
 | Scalar, vector and coupling | Supplied | **Supplied** |
 | Reversible | Yes | **Yes.** If the volume falls back, the wave gets the action back |
@@ -264,9 +332,14 @@ equations and from the packet's own energy.
 
 ## Next test
 
-- **A closed space from one action.** Can the wound field, the flux and one small cosmological constant hold a closed
-  space with two necks at rest? Then there would be no strings, no dust and no edge, and nothing would end at a shell.
-  This is the largest assumption now, and the place where BAM's antipodal quotient could do real work.
+- **A closed space from one action.** It has to do without dust, strings and an edge. A second magnetic flux, through
+  the surface that radius and circle form, could take the place of the dust. With its field B it has ρ + p = B². The
+  review also names an exact solution to start from, a product of two spheres without the wound field. There the neck
+  is as wide as the equator. Can this flux hold a closed space with a narrow neck, a wide equator and a circle of the
+  right size, together with the first flux, the wound field and one small cosmological constant? And are the radius
+  and the circle stable if the fluxes stay the same? BAM's antipodal quotient turns this surface over. So the flux has
+  to change its sign there, as under charge conjugation, or the circle has to be turned over as well. This is the
+  largest assumption now, and it should be tested before another transfer.
 - **The circle.** What keeps its size, when the volume moves and a packet is on the neck?
 - **A record.** Can something else read the action on the neck and leave it there?
 - **The next wave.** In a large volume the waves lie close together, and the detector gives its action to them like an
@@ -285,8 +358,18 @@ OPENBLAS_NUM_THREADS=1 python -m experiments.closure_ledger.kept_action_limits_p
 ```
 
 ```bash
+OPENBLAS_NUM_THREADS=1 python -m experiments.closure_ledger.kept_action_start_probe
+```
+
+```bash
 python -m pytest -q tests/test_free_volume.py tests/test_kept_action_probe.py
 ```
 
-On four cores the probes take about three and four minutes. The archived runs are `20261225T084906Z_kept_action_probe`
-and `20261225T091719Z_kept_action_limits_probe`.
+On four cores the probes take about three, five and three minutes. The reported runs are:
+
+- registered: `20261225T084906Z_kept_action_probe`, and the new run with the stricter code:
+  `20261225T210048Z_kept_action_probe`
+- exploratory: `20261225T212837Z_kept_action_limits_probe` and `20261225T212337Z_kept_action_start_probe`
+
+The exploratory run `20261225T091719Z_kept_action_limits_probe` is from before the review. It has the same questions
+with fewer runs from the wave alone.

@@ -3,7 +3,8 @@
 Two ways are tried. A second swing, the neck's own breathing, could take the action over. Or the volume is free to
 change its size. Then the wave passes the detector's frequency only once.
 
-Protocol, fixed before the run: docs/kept_action_prereg.md. Results: docs/kept_action.md.
+Protocol, fixed before the run: docs/kept_action_prereg.md. Results: docs/kept_action.md. After the review of the
+registered run the judge became stricter, as the report says. The registered code is that of commit bdfcfe0.
 
     OPENBLAS_NUM_THREADS=1 python -m experiments.closure_ledger.kept_action_probe
 """
@@ -32,6 +33,8 @@ TINY, SMALL, MIDDLE, LARGE = 0.01, 0.1, 0.3, 1.0                          # acti
 LIGHTER, OTHER_MASSES = 0.8, {"lighter": 0.72, "heavier": 0.88}           # mass of the vector over the tuned one
 WINDOW, FAR = (1.8, 2.0), 3.5                                             # sizes of the volume. It starts with 1
 TURN, ABOVE = 1.7, 1.5                                                    # size where it turns, and where it is judged
+ENDS = {"small": WINDOW[1], "large": WINDOW[1], "mass": WINDOW[1], "speed": WINDOW[1], "finer": WINDOW[1], "turn": 1.0,
+        "next": FAR}                                                      # the size at which each passage has to end
 SLOWNESS = (2.0, 1.0, 0.5)                                                # 1 - exp(-slowness) should go over
 FINER = {"accuracy": ({}, 1e-9), "mesh": ({"cells": (12, 3, 12), "order": 12}, 1e-7),
          "modes": ({"cells": (12, 3, 12), "order": 12, "waves": 48, "swings": 8, "forms": 40}, 1e-7)}
@@ -57,13 +60,20 @@ def design(b: float, flux: float) -> dict:
             "detector_in_the_packet": 1 - float(modes["1.0"].is_wave[0].max())}
 
 
+def longest(times, holds) -> float:
+    """The longest time without a break in which ``holds`` is true at every sample"""
+    edges = np.flatnonzero(np.diff(np.concatenate([[False], holds, [False]]).astype(int)))
+    return float(max((times[j - 1] - times[i] for i, j in zip(edges[::2], edges[1::2])), default=0.0))
+
+
 def passage(b: float, flux: float, action: float, phase: float = 0.0, *, lighter: float = LIGHTER,
-            slowness: float = None, turn: float = None, last: float = WINDOW[1], check: bool = False,
-            accuracy: float = 1e-7, **options) -> dict:
+            slowness: float = None, turn: float = None, last: float = WINDOW[1], alone: bool = False,
+            check: bool = False, accuracy: float = 1e-7, **options) -> dict:
     """A packet in a volume that moves by itself. Actions are over that of the packet, times over the exchange time.
 
     An empty volume is at rest, unless a ``slowness`` at the crossing is asked for, or a size where it has to ``turn``.
-    In this last case the run ends when the volume is back at its first size.
+    In this last case the run ends when the volume is back at its first size. If the neck opens, or if the volume does
+    not reach its last size, there are no shares. The packet is a common swing, or the first wave ``alone``.
     """
     s, J = FreeVolume(b, flux, detuned=lighter, **options), action * b ** 3
     size, g, slope = s.crossing()
@@ -72,13 +82,13 @@ def passage(b: float, flux: float, action: float, phase: float = 0.0, *, lighter
         s.excess = (2 * math.pi * g * g / (slope * slowness)) ** 2 - weight / size ** 2
     if turn:
         s.excess, last = -weight / turn ** 2, 1.0
-    start = s.start(action, phase)
+    start = s.start(action, phase, alone=alone)
     run = s.follow(start, 1e6, last, accuracy)
     end = run.t[-1]
     radius = np.exp(s.tip @ run.y[:len(s.swing)])
     out = {"excess": s.excess, "speed_at_the_start": s.speed(start), "duration": end / time, "steps": len(run.t),
-           "radius": [float(radius.min()), float(radius.max())], "opened": run.opened}
-    if run.opened:
+           "radius": [float(radius.min()), float(radius.max())], "opened": run.opened, "arrived": run.arrived}
+    if not run.arrived:
         return out
 
     def look(t):
@@ -93,14 +103,14 @@ def passage(b: float, flux: float, action: float, phase: float = 0.0, *, lighter
     else:
         window = np.interp(WINDOW, sizes, times)
     judged = np.array([look(t) for t in np.linspace(*window, 161)])
-    full = history[kept > 0.5, 0]
     moves = [s.speed(run.sol(t)) for t in times]
     out.update(
         least_kept=float(judged[:, 2].min()), mean_kept=float(judged[:, 2].mean()),
         least_detector=float(judged[:, 3].min()), at_the_end=history[-1].tolist(), largest_size=float(sizes.max()),
-        time_above_half=float(full[-1] - full[0]) if len(full) else 0.0, history=history[::8].tolist(),
+        time_above_half=longest(history[:, 0], kept > 0.5), history=history[::8].tolist(),
+        detector_above_half=longest(history[:, 0], history[:, 3] > 0.5), detector_at_the_start=float(history[0, 3]),
         speed_at_the_crossing=float(moves[int(np.argmax(sizes >= size))]),
-        constraint=max(abs(s.total(run.sol(t))) for t in times[::10]) / (s.frequency * J),
+        constraint=float(np.max(np.abs([s.total(run.sol(t)) for t in times[::10]])) / (s.frequency * J)),
         energy=[s.load(run.sol(t)) / (s.frequency * J) for t in (0, end)])
     if check:
         neck = SimpleNamespace(sol=lambda t: run.sol(t)[:-2])
@@ -124,7 +134,7 @@ def same(b: float, flux: float) -> float:
     old = MovingNeck(b, flux, waves=len(s.omega), swings=len(s.swing), forms=len(s.tone))
     start = old.packet(LARGE)
     x, y = old.run(start, 2 * s.time), s.follow(np.append(start, [1.0, 0.0]), 2 * s.time, accuracy=1e-10)
-    return float(max(np.abs(x.sol(t) - y.sol(t)[:-2]).max() for t in np.linspace(0, 2 * s.time, 50))
+    return float(np.max([np.abs(x.sol(t) - y.sol(t)[:-2]).max() for t in np.linspace(0, 2 * s.time, 50)])
                  / np.abs(start).max())
 
 
@@ -179,12 +189,24 @@ def jobs() -> dict:
     return work
 
 
+def unfinished(kind: str, run: dict) -> bool:
+    """Whether a passage stopped before its last size, although the neck did not open"""
+    return not run["opened"] and not ("at_the_end" in run and abs(run["at_the_end"][1] - ENDS[kind]) < 1e-6)
+
+
 def judge(done: dict) -> dict:
-    """The gates, the predictions and the verdict, from the numbers in the archive. A partial run gets no verdict."""
+    """The gates, the predictions and the verdict, from the numbers in the archive.
+
+    There is none for a partial run, and none if a passage did not reach its last size.
+    """
     differs = sorted(" ".join(name) for name in set(jobs()) ^ set(done))
     if differs:
         return {"tests": [], "failed_predictions": [], "verdict_class": "PARTIAL_RUN_WITHOUT_A_VERDICT",
                 "not_as_registered": differs}
+    stopped = sorted(" ".join(name) for name, x in done.items() if name[0] in ENDS and unfinished(name[0], x))
+    if stopped:
+        return {"tests": [], "failed_predictions": [], "verdict_class": "UNRESOLVED_PASSAGE_STOPPED_EARLY",
+                "stopped_early": stopped}
 
     def runs(kind, *names):
         return [done[(kind, label(neck), *names)] for neck in NECKS]
@@ -208,7 +230,9 @@ def judge(done: dict) -> dict:
     left = [[x["einstein"][name] for name in ("circle", "sphere", "momentum", "energy")] for x in packets
             if not x["opened"]]
     every = [x for name, x in done.items() if name[0] in ("small", "large", "turn", "next", "mass", "speed")]
-    constraint = max((x["constraint"] for x in every if not x["opened"]), default=None)
+    constraints = [x["constraint"] for x in every if not x["opened"]]
+    finite = bool(constraints) and all(v is not None and math.isfinite(v) for v in constraints)
+    constraint = max(constraints) if finite else None                     # max() alone can skip a value that is not
     swings = [done["breathing", label(neck), phase] for neck in BREATHING for phase in PHASES]
     other_masses = [x for name in OTHER_MASSES for x in runs("mass", name)]
     speeds = [[n, x.get("mean_kept"), 1 - math.exp(-n)] for n in SLOWNESS for x in runs("speed", str(n))]

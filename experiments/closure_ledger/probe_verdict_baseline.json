@@ -2043,14 +2043,8 @@
    "verdicts": [
     "status: exploratory, not registered"
    ],
-   "flags": 135,
+   "flags": 234,
    "false": {
-    "alone.0.075 0.5 0.opened": 1,
-    "alone.0.075 0.5 90.opened": 1,
-    "alone.0.105 0.64 0.opened": 1,
-    "alone.0.105 0.64 90.opened": 1,
-    "alone.0.16 0.66 0.opened": 1,
-    "alone.0.16 0.66 90.opened": 1,
     "falling_back.0.075 0.5.opened": 1,
     "falling_back.0.105 0.64.opened": 1,
     "falling_back.0.16 0.66.opened": 1,
@@ -2111,6 +2105,8 @@
     "sizes.0.075 0.5 10.0 90.opened": 1,
     "sizes.0.075 0.5 3.0 0.opened": 1,
     "sizes.0.075 0.5 3.0 90.opened": 1,
+    "sizes.0.075 0.5 30.0 0.arrived": 1,
+    "sizes.0.075 0.5 30.0 90.arrived": 1,
     "sizes.0.105 0.64 0.3 0.opened": 1,
     "sizes.0.105 0.64 0.3 90.opened": 1,
     "sizes.0.105 0.64 10.0 0.opened": 1,
@@ -2178,7 +2174,7 @@
    "verdicts": [
     "verdict_class: THE_NECK_KEEPS_THE_ACTION_IN_A_BALANCED_VOLUME_THAT_IS_FREE_TO_GROW_IN_THIS_MODEL"
    ],
-   "flags": 52,
+   "flags": 88,
    "false": {
     "done.breathing | b=0.19 Q=0.3563 | 0.opened": 1,
     "done.breathing | b=0.19 Q=0.3563 | 90.opened": 1,
@@ -2220,6 +2216,49 @@
     "done.turn | b=0.075 Q=0.5.opened": 1,
     "done.turn | b=0.105 Q=0.64.opened": 1,
     "done.turn | b=0.16 Q=0.66.opened": 1
+   }
+  },
+  "kept_action_start_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "status: exploratory, not registered"
+   ],
+   "flags": 66,
+   "false": {
+    "alone.0.075 0.5 0.1 0.opened": 1,
+    "alone.0.075 0.5 0.1 90.opened": 1,
+    "alone.0.075 0.5 0.3 0.opened": 1,
+    "alone.0.075 0.5 0.3 90.opened": 1,
+    "alone.0.075 0.5 1.0 0.opened": 1,
+    "alone.0.075 0.5 1.0 90.opened": 1,
+    "alone.0.105 0.64 0.1 0.opened": 1,
+    "alone.0.105 0.64 0.1 90.opened": 1,
+    "alone.0.105 0.64 0.3 0.opened": 1,
+    "alone.0.105 0.64 0.3 90.opened": 1,
+    "alone.0.105 0.64 1.0 0.opened": 1,
+    "alone.0.105 0.64 1.0 90.opened": 1,
+    "alone.0.16 0.66 0.1 0.opened": 1,
+    "alone.0.16 0.66 0.1 90.opened": 1,
+    "alone.0.16 0.66 0.3 0.opened": 1,
+    "alone.0.16 0.66 0.3 90.opened": 1,
+    "alone.0.16 0.66 1.0 0.opened": 1,
+    "alone.0.16 0.66 1.0 90.opened": 1,
+    "other_masses.0.075 0.5 0.3 0.72.opened": 1,
+    "other_masses.0.075 0.5 0.3 0.88.opened": 1,
+    "other_masses.0.075 0.5 1.0 0.6.opened": 1,
+    "other_masses.0.075 0.5 1.0 0.7.opened": 1,
+    "other_masses.0.075 0.5 1.0 0.95.opened": 1,
+    "other_masses.0.105 0.64 0.3 0.72.opened": 1,
+    "other_masses.0.105 0.64 0.3 0.88.opened": 1,
+    "other_masses.0.105 0.64 1.0 0.6.opened": 1,
+    "other_masses.0.105 0.64 1.0 0.7.opened": 1,
+    "other_masses.0.105 0.64 1.0 0.95.opened": 1,
+    "other_masses.0.16 0.66 0.3 0.72.opened": 1,
+    "other_masses.0.16 0.66 0.3 0.88.opened": 1,
+    "other_masses.0.16 0.66 1.0 0.6.opened": 1,
+    "other_masses.0.16 0.66 1.0 0.7.opened": 1,
+    "other_masses.0.16 0.66 1.0 0.95.opened": 1
    }
   },
   "lattice_validation_probe": {

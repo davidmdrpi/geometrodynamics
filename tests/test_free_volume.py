@@ -200,6 +200,57 @@ def test_a_cosmological_constant_balances_the_volume_at_one_size():
     assert s.rates(0, y)[-1] == pytest.approx(-(up - down) / (2 * h), rel=1e-7)
 
 
+def test_a_static_space_with_two_necks_needs_more_than_a_wound_field():
+    """Along the way out let D = R^3 (N W' - W N'). Einstein's equations for time and for the circle give
+
+        D' = N W R^3 (R^t_t - R^theta_theta) = -kappa N W R^3 (rho + p),
+
+    with the pressure p along the circle. Where the circle closes D is N b^3, and at the equator it is zero if both
+    halves are alike. Lambda, the flux through the spheres and a wound field have rho + p = 0. The dust does it all.
+    """
+    def N(l): return 1 + 0.2 * math.sin(l)
+    def W(l): return l * (1 - 0.1 * l)
+    def R(l): return 0.4 * math.cosh(l)
+
+    def D(l, h=1e-4):
+        return R(l) ** 3 * (N(l) * (W(l + h) - W(l - h)) - W(l) * (N(l + h) - N(l - h))) / (2 * h)
+
+    def metric(x):
+        return np.diag([-N(x[1]) ** 2, 1, W(x[1]) ** 2, *(R(x[1]) * np.cumprod([1, *np.sin(x[3:5])])) ** 2])
+    x = np.array([0, 0.7, 0.3, 0.9, 1.1, 0.8])
+    ricci = np.diag(np.linalg.inv(metric(x)) @ np.einsum("mamb->ab", _riemann(metric, x, 1e-3)))
+    slope = (D(0.701) - D(0.699)) / 2e-3
+    assert slope == pytest.approx(N(0.7) * W(0.7) * R(0.7) ** 3 * (ricci[0] - ricci[2]), rel=1e-5)
+
+    nodes, weights = leggauss(60)
+    for neck in ((0.065, 0.44), (0.09, 0.58), (0.14, 0.72), (0.075, 0.50), (0.105, 0.64), (0.16, 0.66)):
+        p = static_neck(*neck)
+        (low, high), found = p["ends"][:2], 0
+        for a, b in itertools.pairwise(np.linspace(low, high, 9)):
+            x = fields(p, (a + b) / 2 + (b - a) / 2 * nodes)
+            found += GRAVITY * (b - a) / 2 * weights @ (x["N"] * x["W"] * x["R"] ** 3 * x["dust"])
+        assert found == pytest.approx(p["lapse"] * neck[0] ** 3, rel=2e-11)
+        tip, equator = fields(p, [1e-9, p["ends"][2]])["dW"]
+        assert tip == pytest.approx(1) and equator == pytest.approx(0, abs=1e-9)
+
+
+def test_a_magnetic_flux_through_radius_and_circle_could_replace_the_dust():
+    """It has rho + p = B^2 with the pressure p along the circle."""
+    F, flat = np.zeros((6, 6)), np.diag([-1.0, 1, 1, 1, 1, 1])                       # time, radius, circle, sphere
+    F[1, 2], F[2, 1] = 0.7, -0.7
+    T = F @ flat @ F.T - flat * np.sum((flat @ F @ flat) * F) / 4
+    assert T[0, 0] + T[2, 2] == pytest.approx(0.7 ** 2) and T[0, 0] == pytest.approx(0.7 ** 2 / 2)
+
+    # Time x S^2 x S^3 with the radii L and b is an exact solution, for q^2/b^4 = 1/2 and without a wound field.
+    b, L = 0.3, 0.7
+    constant = 2 / b ** 2 + 1 / (2 * L ** 2)
+    second = np.array([-1, 1, 1, -1, -1, -1]) / (2 * L ** 2)                         # kappa T, with kappa B^2 = 1/L^2
+    first = 4 * 0.5 / b ** 2 * np.array([-1, -1, -1, 1, 1, 1]) / 2
+    assert second[:3] * 0.7 ** 2 * L ** 2 == pytest.approx((T @ flat).diagonal()[:3])
+    ricci = np.array([0, 1 / L ** 2, 1 / L ** 2, *3 * [2 / b ** 2]])
+    assert constant / 2 + first + second - (first + second).sum() / 4 == pytest.approx(ricci)
+
+
 def points_on_the_sphere(count=7):
     """Points and weights on S^4 that integrate polynomials exactly, up to the degree 2 count - 1"""
     u, w = leggauss(count)
@@ -259,13 +310,24 @@ def test_bams_map_at_one_neck_leaves_one_unstable_shape():
 
 # ---- what the neck keeps ---------------------------------------------------------------------------------------------
 
+def test_a_run_says_how_it_ended(s):
+    y = s.start(1.0)
+    early, there, free = s.follow(y, 3.0, 2.0), s.follow(y, 1e4, 1.05), s.follow(y, 3.0)
+    assert not early.opened and not early.arrived and early.t[-1] == 3 and early.y[-2, -1] < 1.1
+    assert not there.opened and there.arrived and there.y[-2, -1] == pytest.approx(1.05)
+    assert not free.opened and not free.arrived and free.t[-1] == 3
+    broad = FreeVolume(0.075, 0.50, detuned=0.8)
+    lost = broad.follow(broad.start(30.0), 1e4, 2.0)
+    assert lost.opened and not lost.arrived and lost.y[-2, -1] < 2
+
+
 def test_the_neck_keeps_a_large_packet(s, run):
-    assert run.y[-2, -1] == pytest.approx(2) and not run.opened
+    assert run.y[-2, -1] == pytest.approx(2) and run.arrived and not run.opened
     shares = [s.shares(run.sol(t)) for t in np.linspace(0, run.t[-1], 200)]
     sizes = np.array([run.sol(t)[-2] for t in np.linspace(0, run.t[-1], 200)])
     kept = np.array([x.kept for x in shares])
     assert kept[0] < 1e-9 and shares[0].waves[0] == pytest.approx(1) and kept[sizes > 1.8].min() > 0.9
-    assert max(abs(s.total(run.sol(t))) for t in np.linspace(0, run.t[-1], 50)) < 1e-5 * s.frequency * s.b ** 3
+    assert np.max(np.abs([s.total(run.sol(t)) for t in np.linspace(0, run.t[-1], 50)])) < 1e-5 * s.frequency * s.b ** 3
     assert np.all(np.diff(sizes) > 0) and s.speed(run.y[:, -1]) < s.speed(run.y[:, 0]) / 2
 
 
@@ -275,7 +337,8 @@ def test_nothing_is_hidden_between_the_steps_of_the_solver(s, run):
     steps = radius(run.y)
     between = radius(np.stack([run.sol(t) for a, b in zip(run.t, run.t[1:]) for t in np.linspace(a, b, 7)[1:-1]], 1))
     assert steps.min() - between.min() < 2e-4 > between.max() - steps.max()
-    assert max(abs(s.total(run.sol(t))) for t in np.linspace(0, run.t[-1], 1500)) < 1e-5 * s.frequency * s.b ** 3
+    left = np.max(np.abs([s.total(run.sol(t)) for t in np.linspace(0, run.t[-1], 1500)]))
+    assert left < 1e-5 * s.frequency * s.b ** 3
 
 
 def test_the_shape_of_the_volume_hardly_matters(s, run):

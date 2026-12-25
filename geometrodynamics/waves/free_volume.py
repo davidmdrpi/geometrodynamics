@@ -160,7 +160,11 @@ class FreeVolume(MovingNeck):
         return np.append(inner, [self.speed(state), -pull])
 
     def follow(self, state, until: float, last: float = math.inf, accuracy: float = 1e-7):
-        """Follows the motion. It ends early if the neck opens (``status`` 1), or when the size passes ``last``."""
+        """Follows the motion up to the time ``until``.
+
+        It ends early if the neck opens, or when the size passes ``last``. The result says so in ``opened`` and
+        ``arrived``. If there is a ``last`` and both are false, the time was not enough.
+        """
         def opened(t, y):
             return self.radius(y) - OPEN
 
@@ -176,7 +180,7 @@ class FreeVolume(MovingNeck):
                             events=(opened, there), dense_output=True)
         if out.status < 0:
             raise RuntimeError(out.message)
-        out.opened = bool(out.t_events[0].size)
+        out.opened, out.arrived = (bool(times.size) for times in out.t_events)
         return out
 
     # ---- small oscillations ------------------------------------------------------------------------------------------
