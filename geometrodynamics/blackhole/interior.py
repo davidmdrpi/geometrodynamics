@@ -386,7 +386,7 @@ def tortoise_hayward(
         # Avoid division by zero at horizons
         fs = np.where(np.abs(fs) < 1e-12, np.sign(fs) * 1e-12, fs)
         integrand = 1.0 / fs
-        result[i] = -float(np.trapz(integrand, rs))
+        result[i] = -float(np.trapezoid(integrand, rs))
 
     if len(result) == 1:
         return float(result[0])
