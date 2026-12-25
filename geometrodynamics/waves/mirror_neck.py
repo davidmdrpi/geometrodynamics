@@ -301,12 +301,17 @@ class MirrorNeck:
 
     ``weigh=False`` leaves out the weight of the Maxwell fields, ``rigid=True`` holds the radius, ``charged=False``
     takes the charges away. ``delay`` is by how much the packet comes too late.
+
+    The detector's restoring force is put in by hand, and its energy has no weight. So the energy of the hole swings
+    although none flows through the mouth, which Einstein's equations forbid. ``heavy_spring=True`` gives this energy
+    weight and spreads it like that of the field. The registered runs of docs/neck_support.md did not have this.
     """
 
     def __init__(self, p: Dict, action: float = 0.0, phase: float = 0.0, *, delay: float = 0.0, kick: float = 0.0,
                  dt: float = 0.03, shells: int = 64, width: float = 0.16, modes: int = 12, weigh: bool = True,
-                 rigid: bool = False, charged: bool = True):
+                 rigid: bool = False, charged: bool = True, heavy_spring: bool = False):
         self.p, self.L, self.width, self.weigh, self.rigid, self.action = p, p["L"], width, weigh, rigid, action
+        self.heavy_spring = heavy_spring
         self.steps = math.ceil(p["period"] / dt)
         self.h, self.w = p["period"] / self.steps, p.get("frequency", 2.5)
         self.spring = self.w ** 2 / p["loop"]
@@ -373,15 +378,20 @@ class MirrorNeck:
         slope = np.bincount(shell, self.spread(rate)[node] * z * (1 - z * z), len(end)) * 15 / 4 / self.width ** 2
         return self.by_place(rate, near), slope, self.by_place(change, near)
 
+    def weighed(self, field):
+        """The part of the energy density in the hole that has weight"""
+        spring = (self.w * self.theta / self.p["loop"]) ** 2 if self.heavy_spring else 0.0
+        return (field[:self.inside] + spring) * self.weigh
+
     def rates(self, X, energy, y, push):
-        """Everything but free motion: the rates of X, energy, y, push, theta, and the waves' momenta."""
+        """Everything but free motion: the rates of X, energy, y, push, theta, the waves' momenta, and the flux."""
         p, n, near = self.p, self.inside, self.near(X)
         lean, lean_X, lean_y = self.moving_layer(near, y)
         Phi, E = self.within(self.charge, near) + self.still, self.within(energy, near)
         cosh, sinh, Pi = self.cosh, self.sinh, self.flux
         field = (Pi * Pi + Phi * Phi) * cosh - 2 * Pi * Phi * sinh
         _, by_E, by_mouth, by_y, by_push, by_field = gravity_inside(
-            p, E[:n], E[n], y, push - energy @ lean, field[:n] if self.weigh else 0 * field[:n])
+            p, E[:n], E[n], y, push - energy @ lean, self.weighed(field))
         rate, weight = np.zeros(self.half), p["field"] / 2
         rate[:n], rate[n] = by_E - self.rest[1], by_mouth - self.rest[2]
         if self.weigh:
@@ -392,7 +402,8 @@ class MirrorNeck:
         d_push = -(by_y - self.rest[3] - by_push * (energy @ lean_y))
         d_theta = 4 * np.sum(weight * (Pi * cosh - Phi * sinh)) - p["loop"] * Pi
         d_waves = -2 * (self.phi.T @ (weight * ((Pi * Pi + Phi * Phi) * sinh - 2 * Pi * Phi * cosh)))
-        return (dX, dE, *((0.0, 0.0) if self.rigid else (by_push, d_push)), d_theta, d_waves)
+        d_flux = self.spring * self.theta * (1 - 4 * np.sum(weight) / p["loop"]) if self.heavy_spring else 0.0
+        return (dX, dE, *((0.0, 0.0) if self.rigid else (by_push, d_push)), d_theta, d_waves, d_flux)
 
     def drift(self):
         """Free light, waves and detector for half a step."""
@@ -407,11 +418,14 @@ class MirrorNeck:
         self.drift()
         phi = self.phi @ self.q
         self.cosh, self.sinh, h = np.cosh(phi), np.sinh(phi), self.h
-        state = self.X, self.energy, self.y, self.push
-        middle = [a + h / 2 * r for a, r in zip(state, self.rates(*state))]
+        state, theta, flux = (self.X, self.energy, self.y, self.push), self.theta, self.flux
+        rate = self.rates(*state)
+        middle = [a + h / 2 * r for a, r in zip(state, rate)]
+        if self.heavy_spring:
+            self.theta, self.flux = theta + h / 2 * rate[4], flux + h / 2 * rate[6]
         rate = self.rates(*middle)
         self.X, self.energy, self.y, self.push = [a + h * r for a, r in zip(state, rate)]
-        self.theta, self.k = self.theta + h * rate[4], self.k + h * rate[5]
+        self.theta, self.k, self.flux = theta + h * rate[4], self.k + h * rate[5], flux + h * rate[6]
         self.drift()
         self.time += h
         if not math.isfinite(self.y + self.push + self.flux + self.theta
@@ -447,7 +461,7 @@ class MirrorNeck:
         Phi, E = self.within(self.charge, near) + self.still, self.within(self.energy, near)
         phi = self.phi @ self.q
         field = (self.flux ** 2 + Phi ** 2) * np.cosh(phi) - 2 * self.flux * Phi * np.sinh(phi)
-        weighed = field[:n] if self.weigh else 0 * field[:n]
+        weighed = self.weighed(field)
         push = self.push - self.energy @ self.moving_layer(near, self.y)[0]
         H = gravity_inside(p, E[:n], E[n], self.y, push, weighed)[0]
         change = E - self.even

@@ -177,6 +177,36 @@ def test_the_full_model_starts_as_the_linear_one_says_and_conserves_energy(p):
     assert set(before) == {"waves", "spring", "fields", "light", "gravity", "total"}
 
 
+@pytest.mark.parametrize("heavy", [False, True])
+def test_only_a_spring_with_weight_leaves_the_energy_of_the_hole_alone(p, heavy):
+    """The detector swings by itself. Nothing flows through the mouth, so the energy inside must not change."""
+    s = mn.MirrorNeck(p, modes=2, charged=False, rigid=True, heavy_spring=heavy, dt=0.01)
+    s.energy, s.push, s.flux, n = 0 * s.energy, 0.0, 1e-3, s.inside
+    empty, energies = np.zeros(n), []
+    for _ in range(math.ceil(math.pi / s.w / s.h)):                            # half a swing
+        s.step()
+        energies.append(mn.gravity_inside(p, empty, 0.0, 0.0, 0.0, s.weighed(np.full(s.half, s.flux ** 2)))[0])
+    inside = float(p["field"][:n] @ np.full(n, 1e-6)) / 2                      # of the field at the start, one half
+    assert np.ptp(energies) < 1e-4 * inside if heavy else np.ptp(energies) == pytest.approx(inside, rel=0.2)
+
+
+def test_a_spring_with_weight_slows_the_detector_much_more(p):
+    """A full detector and no waves. Its energy pushes the neck open, and this slows the clocks there."""
+    slower = []
+    for heavy in (False, True):
+        s = mn.MirrorNeck(p, modes=2, heavy_spring=heavy)
+        action, angle, turned = 0.1 * p["b"] ** 3, 0.0, 0.0
+        s.flux = math.sqrt(2 * s.w * action / p["loop"])
+        before = s.energies()["total"]
+        for _ in range(6 * s.steps):
+            s.step()
+            now = math.atan2(s.w * s.theta, p["loop"] * s.flux)
+            turned, angle = turned + (now - angle + math.pi) % (2 * math.pi) - math.pi, now
+        assert abs(s.energies()["total"] - before) < 1e-4 * s.w * action
+        slower.append(1 - turned / (s.w * s.time))
+    assert 0.001 < slower[0] < 0.002 and 5 < slower[1] / slower[0] < 6
+
+
 def test_a_late_packet_is_calculated_to_fail(p):
     on_time, late = (mn.calculated_shares(p, round(p["contacts"]), delay=d)[-1] for d in (0, p["period"] / 2))
     assert on_time > 0.999 and late < 0.25
@@ -439,6 +469,47 @@ def test_the_exploratory_archive_gives_the_numbers_of_the_report():
     finest = [f"{y['share']:.3f}" for k, y in run["resolution"].items() if k.endswith("256")]
     assert f"{finest[0]}, {finest[1]} and {finest[2]}" in text
     assert all(abs(y["share"] - x["small"]["share"]) < 2e-3 for y, x in zip(run["phases"].values(), first.values()))
+
+
+def test_the_archived_corrections_are_those_of_the_report():
+    """The same runs with a restoring force whose energy has weight. P1 then misses its limit, and P2 to P5 hold."""
+    run, first = archive("neck_support_spring"), archive("neck_support")["by_neck"].values()
+    text, limit = " ".join(REPORT.split("\n## Found later\n")[1].split("\n## ")[0].split()), probe.LIMITS
+    assert run["status"].startswith("exploratory")
+    assert [len(run[part]) for part in ("registered", "raised", "slower")] == [12, 21, 6]
+    falls, shares = [], []
+    for i, (neck, x) in enumerate(zip(probe.NECKS, first)):
+        name = " ".join(map(str, neck))
+        one, other, late, large = (run["registered"][f"{name} {part}"] for part in ("P1 0", "P1 90", "P4", "P5"))
+        shares += [one["share"], other["share"]]
+        best = {}
+        for size in (probe.SMALL, probe.LARGE):
+            tried = {float(part.split()[-1]): y["share"] for part, y in run["raised"].items()
+                     if part.startswith(f"{name} {size} ")}
+            raised = max(tried, key=tried.get)
+            best[size] = tried[raised], 100 * raised
+            assert len(tried) == {probe.SMALL: 3, probe.LARGE: 4}[size]
+        rows = [cells("Found later", start)[i] for start in (
+            "J = 0.01 b³, as", "J = 0.3 b³, as", "— with weight, detector", "— with weight, best")]
+        assert rows[0] == pytest.approx([x["small"]["share"], x["small_other_phase"]["share"]], abs=5.1e-4)
+        assert rows[1] == pytest.approx([x["large"]["share"]], abs=5.1e-4)
+        assert rows[2] == pytest.approx(best[probe.SMALL], abs=5.1e-4)
+        assert rows[3] == pytest.approx(best[probe.LARGE], abs=5.1e-4)
+        small, big = [line for line in REPORT.splitlines() if line.startswith("| — restoring force with weight")]
+        assert [float(y) for y in small.split("|")[2 + i].split(",")] == pytest.approx(shares[-2:], abs=5.1e-4)
+        assert float(big.split("|")[2 + i]) == pytest.approx(large["share"], abs=5.1e-4)
+        for y in (one, other):
+            assert y["share"] < limit["P1"] and y["radius"] <= limit["P2_radius"] and y["uneven"] <= limit["P2_energy"]
+            assert abs(y["share"] + y["waves"] - 1) <= limit["P3_action"]
+            assert abs(y["change"]["total"]) <= limit["P3_energy"]
+        assert late["share"] <= limit["P4"] and large["share"] <= limit["P5_weighed"]
+        falls.append([run["slower"][f"{name} {kind}"] for kind in ("registered", "with weight")])
+    assert f"ends with {100 * min(shares):.0f} to {100 * max(shares):.0f}%" in " ".join(REPORT.split())
+    assert all(5 < heavy["fall"] / light["fall"] < 6.2 for light, heavy in falls)
+    assert "by {:.0f}, {:.0f} and {:.0f}% on A".format(*(100 * heavy["fall"] for _, heavy in falls)) in text
+    assert "instead of {:.0f}, {:.0f} and {:.0f}%".format(*(100 * light["fall"] for light, _ in falls)) in text
+    assert "above about {:.2f}, {:.2f} and {:.2f} b³".format(*(heavy["largest"] for _, heavy in falls)) in text
+    assert "limit is {:.2f}, {:.2f} and {:.2f} b³".format(*(light["largest"] for light, _ in falls)) in text
 
 
 def test_the_report_says_how_slow_a_growth_the_counts_can_see():
