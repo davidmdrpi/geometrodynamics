@@ -2396,6 +2396,15 @@
    "flags": 9,
    "false": {}
   },
+  "neck_support_spring_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "status: exploratory, not registered"
+   ],
+   "flags": 0,
+   "false": {}
+  },
   "network_cycle_pi1_class_probe": {
    "exit": 0,
    "basis": "verdict",
@@ -3444,6 +3453,31 @@
     "finer.half_step.overflow": 1,
     "finer.twice_the_shells.overflow": 1
    }
+  },
+  "smooth_neck_limits_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "status: exploratory, not registered"
+   ],
+   "flags": 8,
+   "false": {
+    "pushes.0.065 0.44 in 0.95.opens": 1,
+    "pushes.0.065 0.44 out 0.95.opens": 1,
+    "pushes.0.065 0.44 out 1.05.opens": 1,
+    "pushes.0.09 0.58 in 0.95.opens": 1,
+    "pushes.0.09 0.58 out 0.95.opens": 1,
+    "pushes.0.09 0.58 out 1.05.opens": 1
+   }
+  },
+  "smooth_neck_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: THE_EXCHANGE_WORKS_ON_A_NECK_OF_GEOMETRY_ALONE_IN_THIS_MODEL"
+   ],
+   "flags": 11,
+   "false": {}
   },
   "sn_phenomenology_audit_probe": {
    "exit": 0,

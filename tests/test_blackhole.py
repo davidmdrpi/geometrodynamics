@@ -36,6 +36,7 @@ from geometrodynamics.blackhole.interior import (
     hawking_temperature,
     kretschner_hayward,
     integrate_radial_geodesic,
+    tortoise_hayward,
     GEODESIC_OUTCOMES,
 )
 from geometrodynamics.blackhole.entropy import (
@@ -305,6 +306,13 @@ class TestSchwarzschildRecovery:
         assert np.allclose(f_h, f_s, atol=1e-6), (
             f"Max deviation: {np.max(np.abs(f_h - f_s)):.2e}"
         )
+
+    def test_tortoise_coordinate(self):
+        """r* = r + 2M ln(r/2M − 1) + const outside the horizon for l = 0."""
+        M = 1.0
+        r = np.array([2.5, 4.0, 6.0])
+        exact = r + 2 * M * np.log(r / (2 * M) - 1)
+        assert np.allclose(np.diff(tortoise_hayward(r, M, 0.0)), np.diff(exact), atol=1e-5)
 
     def test_horizon_location(self):
         """Outer horizon ≈ 2M for l << M."""

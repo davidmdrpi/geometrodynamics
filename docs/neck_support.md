@@ -1,15 +1,20 @@
 # What holds the neck open?
 
-24 December 2026. [Protocol](neck_support_prereg.md) · modules: [supports and
-shapes](../geometrodynamics/bulk/neck_support.py), [mirror neck](../geometrodynamics/waves/mirror_neck.py) · probes:
-[registered](../experiments/closure_ledger/neck_support_probe.py),
-[exploratory](../experiments/closure_ledger/neck_support_limits_probe.py) · tests: [1](../tests/test_neck_support.py),
+24 December 2026, [corrected](#found-later) on 25 December. [Protocol](neck_support_prereg.md) · modules: [supports
+and shapes](../geometrodynamics/bulk/neck_support.py), [mirror neck](../geometrodynamics/waves/mirror_neck.py) ·
+probes: [registered](../experiments/closure_ledger/neck_support_probe.py),
+[exploratory](../experiments/closure_ledger/neck_support_limits_probe.py),
+[correction](../experiments/closure_ledger/neck_support_spring_probe.py) · tests: [1](../tests/test_neck_support.py),
 [2](../tests/test_mirror_neck.py)
 
 **Result.** The exchange works with a support that follows from an action, if the neck is a mirror and not a passage.
 A brane of negative tension and a radial flux hold this neck open. Its radius, the beams, the waves and the detector
 all move by their own equations. The detector ends with 98.2 to 99.4% of a small packet's action. Both gates and all
 seven registered predictions passed.
+
+**Corrected.** This model gives no weight to the energy of the detector's restoring force, and that breaks one of
+Einstein's equations. With such a weight the detector ends with 85 to 94%, which is below the registered limit of 95%.
+Tuned anew, it ends with more than 99%. Larger packets do much worse. See [Found later](#found-later).
 
 - **On a passage, every support that I tried fails.** The [last test](light_beams.md) needed a support that resists
   sliding, with k above 1. A ghost scalar gives exactly 1/2. A fluid of negative density with a radial flux gives 0.82
@@ -27,7 +32,8 @@ seven registered predictions passed.
   detector's share is now well defined. An uneven start does much less harm.
 - **The detector has to be tuned for the size of the packet.** A full detector widens the neck, and that lowers its
   frequency. If it is tuned for small packets, it ends with only 0.28 to 0.75 of a packet of 0.3 b³. Tuned 0.18 to
-  0.26% higher, it ends with 0.93 to 0.98 (exploratory).
+  0.26% higher, it ends with 0.93 to 0.98 (exploratory). With the weight of the restoring force it takes less than
+  0.1, and a new tuning no longer repairs this on necks A and B.
 
 *Not shown.* The brane of negative tension is supplied. So are two Maxwell fields, massless charges, their energy and
 the detector's frequency. The matter in the volume is held at rest by assumption. Nothing gets through a mirror neck.
@@ -76,10 +82,12 @@ long as everything is the same all over the S³, this makes no difference, so th
 - **What holds it.** Around an empty neck f = 1 − m/R² + q²/R⁴ − R²/2, with q the radial flux of a three-form. The
   brane sits where light can circle the neck. An empty neck keeps its radius if q² is above b⁴/3.
 - **What moves.** Between the neck and the mouth Einstein's equations are solved exactly for everything that is the
-  same all over the S³: the radius, the light, and the weight of both electric fields.
+  same all over the S³: the radius, the light, and the weight of both electric fields. The exception is the detector's
+  restoring force, see [Found later](#found-later).
 - **What is held.** The volume outside the mouth, with its dust. By itself that dust would not stay at rest.
-- **What is left out.** The packet's own weight, and the gravity of uneven beams in the volume. In an earlier version
-  of the model I added both on two other necks. The best share changed by at most 0.0003 (not archived).
+- **What is left out.** The weight of the restoring force. Also the packet's own weight, and the gravity of uneven
+  beams in the volume. In an earlier version of the model I added these two on two other necks. The best share changed
+  by at most 0.0003 (not archived).
 - **The equator** is a mirror too. The sphere there bends to neither side, so this mirror needs no matter.
 - **The detector** is the line integral of its field from the neck to the equator. It needs no closed path. The field
   changes its sign at both mirrors, so a change of gauge vanishes there and does not alter the integral.
@@ -154,9 +162,39 @@ action.
 The packet's waves are faster than the detector, so they give off more energy than it needs for the same action. The
 beams take the rest. They hold about 1,600 to 2,200 wJ.
 
+## Found later
+
+I found this on 25 December, while I built the [next neck](smooth_neck.md). There I check Einstein's equations along
+whole runs.
+
+**The mistake.** I had put in the detector's restoring force by hand, and gave its energy no weight. When the detector
+swings, energy goes back and forth between this force and the detector's field, which has weight. So the energy inside
+the mouth changes although none flows in or out. Einstein's equation for the flow of energy forbids that.
+
+**The repair.** A force that is put in by hand does not say where its energy is. I spread this energy like that of the
+field. Then the energy inside stays constant. The spreading is an assumption, and these runs are exploratory.
+
+| Detector's share at M\* | A | B | C |
+|---|---:|---:|---:|
+| J = 0.01 b³, as registered (P1) | 0.983, 0.982 | 0.994, 0.993 | 0.991, 0.991 |
+| — restoring force with weight | 0.853, 0.853 | 0.929, 0.929 | 0.941, 0.941 |
+| — with weight, detector tuned higher | 0.997 (by 0.08%) | 0.999 (by 0.06%) | 0.999 (by 0.08%) |
+| J = 0.3 b³, as registered (P5) | 0.283 | 0.549 | 0.751 |
+| — restoring force with weight | 0.095 | 0.036 | 0.005 |
+| — with weight, best of four higher tunings | 0.155 (by 0.65%) | 0.393 (by 0.55%) | 0.815 (by 0.85%) |
+
+- **P1 needs a new tuning.** Without it the shares are below the limit of 0.95. P2 to P5 also hold with the weight. P6
+  and P7 have no detector in them.
+- **Why.** A full detector slows itself, because its energy opens the neck a little and lets clocks there run slower.
+  With the weight of the restoring force this effect is five to six times as strong. An action of b³ would lower the
+  frequency by 11, 7 and 8% on A, B and C, instead of 2, 1 and 1%.
+- **Larger packets.** An estimate with two coupled swings says that no tuning can bring a whole packet over if J is
+  above about 0.08, 0.11 and 0.19 b³. In the registered model this limit is 0.43, 0.66 and 1.05 b³.
+
 ## Limits
 
-*Exploratory*, except for the numbers of P1 and P5.
+*Exploratory*, except for the numbers of P1 and P5. All runs here use the registered model, without the weight of the
+restoring force.
 
 **Size of the packet.** Share at M\*:
 
@@ -168,8 +206,8 @@ beams take the rest. They hold about 1,600 to 2,200 wJ.
 
 The field of a full detector pushes the neck open, by about 1% for the largest packet. This lowers the detector's
 frequency, and it falls out of step. If the radius is held, 99% arrives although the field still has its weight. A
-detector that is tuned higher recovers most of the loss. So the limit in P5 is mostly one of tuning. But it also means
-that the exchange is linear only for small packets.
+detector that is tuned higher recovers most of the loss. So in this model the limit in P5 is mostly one of tuning. But
+it also means that the exchange is linear only for small packets.
 
 **An uneven start.** I changed the energy of every shell of light at random, with two draws each. A change of 1% gives
 shares of 0.971 to 0.997, 3% gives 0.930 to 0.999, and 10% gives 0.675 to 0.962. A tiny difference between two runs
@@ -211,7 +249,7 @@ space keeps its shape.
 
 **A way to keep BAM's map.** If Ω and −Ω are the same point as well, bumps of odd degree do not exist. The
 identification of (s, Ω) with (−s, −Ω) then holds too. But this would change the whole space and not only the neck,
-and no ordinary field of odd degree could exist in it.
+and no ordinary field of odd degree could exist in it. The [next neck](smooth_neck.md) keeps the map in another way.
 
 That necks of this kind can keep their radius [was known](https://arxiv.org/abs/1411.5454). A [review of
 2020](https://arxiv.org/abs/2002.02577) says that nobody had calculated their other shapes, and I found no later work.
@@ -235,7 +273,7 @@ On a passage with this brane the bumps of degree 2, 4 and 6 grow too (explorator
 | Sliding | Cannot happen on a mirror |
 | Radius | Positive inertia. Stable for enough flux, with the beams too |
 | Shape | **Open for the loaded neck.** On the empty mirror neck I found no growing mode. BAM's antipodal neck has some |
-| Transfer of the action | 98 to 99% of a small packet. A larger one needs a detector that is tuned for it |
+| Transfer of the action | **Corrected:** 85 to 94% of a small packet, and more than 99% after a new tuning. Larger packets do much worse |
 | Energy balance | Closes without an outside agent, to 0.0003 |
 | Matter in the volume | **Held at rest by assumption** |
 | Two Maxwell fields, the odd scalar, massless charges | **Supplied** |
@@ -251,7 +289,8 @@ On a passage with this brane the bumps of degree 2, 4 and 6 grow too (explorator
   needs a model of how the beams and the volume's matter answer to bumps.
 - **A mirror without negative energy.** If a small extra circle closes smoothly at the neck, space ends there without
   a brane, and a flux can hold it open. [Topological stars](https://arxiv.org/abs/2011.08851) are made like this in
-  one dimension less. Does the exchange work on such a neck?
+  one dimension less. Does the exchange work on such a neck? [It does](smooth_neck.md), but the circle cannot be
+  small.
 - **The radius as the detector.** With this support a neck can swing at 5/2 with positive inertia. Does it still do so
   when the conformal field pulls on it?
 - **The volume.** What keeps its matter at rest?
@@ -268,10 +307,15 @@ OPENBLAS_NUM_THREADS=1 python -m experiments.closure_ledger.neck_support_limits_
 ```
 
 ```bash
+OPENBLAS_NUM_THREADS=1 python -m experiments.closure_ledger.neck_support_spring_probe
+```
+
+```bash
 python -m pytest -q tests/test_neck_support.py tests/test_mirror_neck.py
 ```
 
-On four cores the first probe takes about two minutes and the second about six. The archived runs are
-`20261224T071112Z_neck_support_probe` and `20261224T093923Z_neck_support_limits_probe`. An older exploratory run is
-kept. `20261224T073653Z_neck_support_limits_probe` has the same numbers, without the radius at which a neck was lost
-and without the counts from 0.0001/b.
+On four cores the first probe takes about two minutes, the second about six and the third about three. The archived
+runs are `20261224T071112Z_neck_support_probe`, `20261224T093923Z_neck_support_limits_probe` and
+`20261225T063145Z_neck_support_spring_probe`. An older exploratory run is kept.
+`20261224T073653Z_neck_support_limits_probe` has the same numbers, without the radius at which a neck was lost and
+without the counts from 0.0001/b.
