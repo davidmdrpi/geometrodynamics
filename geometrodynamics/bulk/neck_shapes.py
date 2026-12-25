@@ -283,6 +283,7 @@ def growing(flux: float, k: int, m: int, *, least: float = 0.005, fastest: float
     ``shapes`` are those that are left when every solution for the coordinates has been taken out twice. Oscillations
     faster than ``fastest`` are not looked at. ``unmatched`` counts solutions for the coordinates that were not found
     twice among the modes, and must be zero. The two are a double root, so a grid finds them only to about 1e-3.
+    Above Q = 0.8 the default grid is too coarse, and shows modes that are not there.
     """
     fastest = 1.2 * (k + m + 2) if fastest is None else fastest
     shapes, coordinates, unmatched = [], [], 0

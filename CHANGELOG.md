@@ -2,22 +2,45 @@
 
 ## Unreleased
 
+- [A neck made of geometry alone](docs/smooth_neck.md). An extra circle closes
+  smoothly at the neck, and a magnetic flux holds it open. There is no brane, no beam
+  and no charge, and all matter has positive energy. The neck's own static flux
+  couples the waves to the detector. The registered test passed (5 gates, 6 of 6
+  predictions). The detector takes 97.4 to 101.6% of a small packet's action, and 86.6
+  to 98.1% of a packet a hundred times larger, in 4 to 11 round trips. On an empty
+  neck in flat space no growing shape was found for degree 0 to 9 on the sphere and up
+  to 4 waves around the circle. This includes BAM's antipodal version. The circle has
+  to be as large as the neck. The scalar, a massive vector and their coupling are
+  supplied, and the volume is held at rest by assumption.
+
+- **Corrected:** in [What holds the neck open?](docs/neck_support.md#found-later) the
+  energy of the detector's restoring force had no weight, which breaks one of
+  Einstein's equations. With such a weight the detector ends with 85 to 94% of a small
+  packet instead of 98.2 to 99.4%. That is below the registered limit of 95%. Tuned
+  anew, it ends with more than 99%. Of a packet of 0.3 b³ it takes less than 10%, and
+  at best 15, 39 and 81% on the three necks in four new tunings. `MirrorNeck` has the
+  option `heavy_spring` for this.
+
+- The oldest supported versions are now NumPy 2.0, SciPy 1.13 and Matplotlib 3.8.4,
+  because many modules call `np.trapezoid`. `tortoise_hayward` still called
+  `np.trapz`, which newer versions of NumPy no longer have, so it failed there. Fixed.
+
 - [What holds the neck open?](docs/neck_support.md) A brane of negative tension and
   a radial flux, both from an action, but only on a neck that is a mirror. The
   registered test passed (7 of 7). The neck's radius, the beams, the waves and the
   detector all move, and the detector ends with 98.2 to 99.4% of a small packet's
-  action. On a neck that energy can pass, a ghost scalar, a negative fluid with a
-  flux and a negative-tension brane with a flux all fail: the beams run apart. With
-  the constraints solved, the neck's radius has a positive inertia and the response
-  n = 6q²/b⁴, a question that [the breathing neck](docs/neck_restoring.md) had left
-  open. On an empty neck in flat space BAM's antipodal version has growing modes of
-  degree 3, 5 and 7 with this brane. For the mirror none was found in the registered
-  window (scalar degree 2 to 9, vector degree 2 to 6). Whether a neck with beams
-  keeps its shape during the exchange is open. Exploratory: larger packets need a
-  detector that is tuned for them. Corrected with this: a conserved radial flux
-  cannot push back when the neck slides, and the support assumed in
-  [light_beams.md](docs/light_beams.md) could not consist of parts that move
-  separately.
+  action (corrected above). On a neck that energy can pass, a ghost scalar, a
+  negative fluid with a flux and a negative-tension brane with a flux all fail: the
+  beams run apart. With the constraints solved, the neck's radius has a positive
+  inertia and the response n = 6q²/b⁴, a question that
+  [the breathing neck](docs/neck_restoring.md) had left open. On an empty neck in flat
+  space BAM's antipodal version has growing modes of degree 3, 5 and 7 with this
+  brane. For the mirror none was found in the registered window (scalar degree 2 to 9,
+  vector degree 2 to 6). Whether a neck with beams keeps its shape during the
+  exchange is open. Exploratory: larger packets need a detector that is tuned for
+  them. Corrected with this: a conserved radial flux cannot push back when the neck
+  slides, and the support assumed in [light_beams.md](docs/light_beams.md) could not
+  consist of parts that move separately.
 
 - [Can the neck carry the charges?](docs/light_beams.md) Two light-like beams
   fill the handle instead of two clouds of charge. At the Kaluza–Klein coupling
