@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [A detector packet on the moving vortex background](docs/vortex_packet.md).
+  Both earlier packet scales move the circle past the #434 reference before
+  transfer. In exploratory continuations the smaller packet still gives
+  detector action 0.777 to 1.040 times the initial action after one exchange.
+  Long-term retention remains open.
+
 - [Radial pushes with vortex support](docs/vortex_push.md). The two slow modes
   carry opposite energies in six samples. At resonance the first doubling over
   eight slow periods falls between 0.128% and 0.160% initial circle change.
