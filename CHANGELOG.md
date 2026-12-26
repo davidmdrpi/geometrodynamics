@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- [Can the neck keep the action?](docs/kept_action.md) In a volume at rest the wave
+  takes the action back, and on two necks their own breathing does not prevent this.
+  If the volume is free to change its size and grows, the wave passes the detector's
+  frequency only once. The registered test passed (4 gates, 8 of 8 predictions). The
+  packet starts as a common swing of wave and detector that is mostly the wave. At
+  least 99.4% of 0.1 b³ stays in the common swing that is mostly the detector, and at
+  least 89 to 94% of b³. If the wave starts alone, with an empty detector, at least
+  87 to 97% of 0.1 b³ is kept (exploratory). Nothing is driven from outside. The neck
+  holds more than half for 21 to 29 exchange times, until the next wave comes. The
+  empty volume has to be balanced at every size, within about 2·10⁻⁶ on the smallest
+  neck, and this is assumed. With a balance at one size only the neck keeps at least
+  70 to 94% of a small packet, if the vector's mass is 10% below the tuned one
+  (exploratory). A field that is wound once around the volume has the right energy
+  density. BAM's antipodal quotient would exclude its only unstable shapes, in a
+  calculation without gravity and necks. It cannot replace the dust around the necks:
+  an exact integral of Einstein's equations forbids it.
+
 - [A neck made of geometry alone](docs/smooth_neck.md). An extra circle closes
   smoothly at the neck, and a magnetic flux holds it open. There is no brane, no beam
   and no charge, and all matter has positive energy. The neck's own static flux

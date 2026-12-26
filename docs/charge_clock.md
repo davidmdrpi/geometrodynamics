@@ -183,7 +183,8 @@ uses that delay to keep in step.
 
 - **Weight.** Is there a design with r² < b² at the Kaluza–Klein coupling that still transfers a finite share? If so, the
   neck should be allowed to respond. *Added later:* [tested](light_beams.md).
-- **Keeping the action.** A detector that passes the action on before the waves take it back.
+- **Keeping the action.** A detector that passes the action on before the waves take it back. *Added later:*
+  [tested](kept_action.md) on another neck.
 
 ## Reproduce
 

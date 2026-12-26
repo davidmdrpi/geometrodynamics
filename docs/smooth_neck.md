@@ -219,7 +219,8 @@ b. For example, it lowers the least flux from 0.333 to 0.29 on neck C.
 ## Next test
 
 - **Keeping the action.** After T the detector gives everything back. What could stop this without an outside agent? A
-  second bound swing that takes the action over is one candidate.
+  second bound swing that takes the action over is one candidate. *Added later:* [tested](kept_action.md). The neck's
+  own breathing does not keep it. A volume that is free to grow does for a while, if it is balanced when it is empty.
 - **The volume.** What keeps its matter at rest, and the circle at its size?
 - **Odd waves.** BAM's rule needs them at 5/2. Is there a neck with BAM's map on which they are light?
 - **The mass of the vector.** Does something fix it, for example strings that are wrapped around the neck?
