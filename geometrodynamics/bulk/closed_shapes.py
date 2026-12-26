@@ -251,10 +251,12 @@ def _functions(y: np.ndarray, top: float, b: float, power: int, count: int):
     return f, slope[:, None] * df, (slope ** 2)[:, None] * ddf - (np.sinh(y) * b * slope ** 3)[:, None] * df
 
 
-def modes(part: Dict, space: Dict, m: int, mirror: int, *, gauge: float = 1.0, points: int = 40, vectors: bool = False):
+def modes(part: Dict, space: Dict, m: int, mirror: int, *, gauge: float = 1.0, points: int = 40, vectors: bool = False,
+          coefficients: bool = False):
     """All lambda = q^2 of one part, from collocation between the neck and the equator.
 
     With ``vectors`` also the components of every mode on the neck and at the equator.
+    With ``coefficients`` return eigenvalues and the full radial expansion instead.
     """
     b, top, n = space["b"], math.asinh(space["end"] / space["b"]), part["size"]
     inside = (1 + np.cos(np.pi * (np.arange(points - 1) + 0.5) / (points - 1))) / 2
@@ -275,10 +277,12 @@ def modes(part: Dict, space: Dict, m: int, mirror: int, *, gauge: float = 1.0, p
     rest, by_q2 = rest @ allowed, by_q2 @ allowed
     row = np.abs(rest).max(1) + np.abs(by_q2).max(1)
     matrix = np.linalg.solve(-by_q2 / row[:, None], rest / row[:, None])
-    if not vectors:
+    if not (vectors or coefficients):
         return np.linalg.eigvals(matrix)
     values, u = np.linalg.eig(matrix)
     u = (allowed @ u).reshape(n, points, -1)
+    if coefficients:
+        return values, u
     neck = np.where(powers == 0, 1.0, 0.0)[:, None] * (-1.0) ** np.arange(points)
     return values, np.einsum("cj,cjv->vc", neck, u), np.einsum("cj,cjv->vc", f[0][:, -1], u)
 

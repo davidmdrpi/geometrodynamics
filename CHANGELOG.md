@@ -10,7 +10,9 @@
   circle. It would grow by a factor e two or three times during one exchange. This
   holds for the three necks tested. The review found a very narrow range of the first
   flux in which nothing grows that the rule allows, for b = 0.1 at q²/b⁴ from 0.54546
-  to 0.54554. It may not survive a push. A field whose phase runs once around the
+  to 0.54554. It may not survive a push. A [follow-up](docs/two_flux_krein.md) shows
+  that the two slow modes there have opposite energies, and that their 2:1 resonance
+  admits growth in the cubic approximation. A field whose phase runs once around the
   circle might hold the circle better. With it the full equations have a window in
   which nothing grows among the changes that keep the sphere and the circle round.
   The range and the window are exploratory.

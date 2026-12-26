@@ -214,7 +214,9 @@ small push may already be too much.
 
 **No energy keeps the two oscillations small.** At the lower end they begin to grow together. This is only possible if
 their energies have opposite signs (a theorem of Krein). So after a finite push both could grow, although their total
-energy is conserved. I have not tested this.
+energy is conserved. *Added later:* a [follow-up](two_flux_krein.md) confirms the opposite signs. Inside the range the
+frequencies pass through 2:1, and there the leading nonlinear equations allow both to grow. A finite push in the full
+equations is still untested.
 
 ## What could hold the circle?
 
