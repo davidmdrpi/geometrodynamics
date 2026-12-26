@@ -299,9 +299,9 @@ with the rule, and five changes without it.
 
 ## Next test
 
-- **The narrow range.** A registered test on neck radii that nobody has looked at. Do both ends lie where the numbers
-  above expect them, with both gauge conditions, and does the turning point of the fluxes agree? Then a finite push
-  with fixed fluxes: how large may it be?
+- **The narrow range.** *Added later:* a [registered follow-up](two_flux_krein.md) found both ends on two new neck
+  radii, b = 0.082 and 0.16, with both gauge conditions. A registered check of the turning point of the fluxes is
+  still open. Then a finite push with fixed fluxes: how large may it be?
 - **The field around the circle.** The packet of a wave may push too hard for the narrow range. Then this field is the
   next candidate. Does it hold the closed space against all small changes that BAM's rule allows? This needs its bumps
   and its phase, and waves around the circle.

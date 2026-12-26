@@ -4232,6 +4232,17 @@
    "flags": 13,
    "false": {}
   },
+  "two_flux_krein_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "reference.result: opposite",
+    "resonances[].result: opposite",
+    "verdict_class: OPPOSITE_SLOW_MODE_ENERGIES"
+   ],
+   "flags": 0,
+   "false": {}
+  },
   "two_mouth_flux_action_probe": {
    "exit": 0,
    "basis": "verdict",
