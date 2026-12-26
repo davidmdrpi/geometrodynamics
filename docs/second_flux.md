@@ -20,9 +20,9 @@ there is no dust. All four gates and all six registered predictions passed.
   grows by 5.0 to 5.3%.
 - **It is faster than a transfer.** It grows by a factor e in the times 22, 15 and 10. On the necks of the last test
   it would grow by a factor e about two or three times during one exchange. So I have not added a wave here.
-- **With these fields nothing can hold the circle.** For small necks this follows from two numbers of one neck, for
-  all values of the two fluxes. I also looked at 56 spaces with b from 0.03 to 0.2, and in each of them at least one
-  change grows that the rule allows. Dust and light around the circle do not help either.
+- **The 56 exploratory backgrounds also have allowed growth.** A [finer search](two_flux_krein.md) subsequently
+  found narrow intervals between the sampled fluxes where both slow modes oscillate with opposite energies.
+  At a 2:1 resonance the leading nonlinear equations allow simultaneous growth.
 - **A lead.** A field whose phase runs once around the circle might hold it. It has positive energy and fits BAM's
   rule. If such a field takes over a part of what the second flux does, the full equations have a window without
   growth ([below](#what-could-hold-the-circle)). But there I looked only at changes that keep the sphere and the
@@ -54,8 +54,9 @@ fluxes. It says how firmly the necks hold the circle. The squared rates λ = q²
 λ² + (3m/8) λ − mΛ/4 = 0
 ```
 
-Their product is −mΛ/4 and their sum is −3m/8. Λ is positive. So the two can never both be negative, and one change
-always grows. This holds for every m, and so for every choice of the two fluxes.
+Their product is −mΛ/4 and their sum is −3m/8. Λ is positive. In this leading approximation a nonzero m implies
+growth. At m = 0 the equation gives a double zero. Finite-radius terms matter near that degeneracy.
+See the [two-flux Krein window](two_flux_krein.md) for the full slow spectrum there.
 
 **BAM's rule.** The antipodal map takes each point of the closed space to the opposite one, and it changes the sign of
 n and of the second flux. This leaves the space at rest as it is. The rule allows only changes that also stay as they

@@ -345,8 +345,8 @@ equations and from the packet's own energy.
   largest assumption now, and it should be tested before another transfer. *Added later:* [tested](second_flux.md).
   Such a space exists, and BAM's rule excludes all but one of the changes that grow. The last one is mostly the size
   of the circle.
-- **The circle.** What keeps its size, when the volume moves and a packet is on the neck? *Added later:* [nothing
-  keeps it](second_flux.md#what-could-hold-the-circle) with these fields.
+- **The circle.** What keeps its size, when the volume moves and a packet is on the neck? *Added later:* the
+  [two slow modes can oscillate](two_flux_krein.md) on a narrow interval. The packet remains to be tested.
 - **A record.** Can something else read the action on the neck and leave it there?
 - **The next wave.** In a large volume the waves lie close together, and the detector gives its action to them like an
   antenna. Is there a swing on the neck that cannot do this? With BAM's map waves of odd degree have to run around the
