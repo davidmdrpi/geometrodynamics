@@ -17,6 +17,10 @@ simultaneous growth with zero net quadratic energy. This gives a concrete nonlin
 the absence of a radiative bath. It is a prediction of the leading amplitude equations. No finite
 solution of the nonlinear Einstein equations has been evolved here.
 
+**Follow-up.** The [nonlinear radial field calculation](two_flux_evolution.md) now finds
+simultaneous growth for one phase and decay for its velocity reversal. Halving the initial
+amplitude approximately doubles the time for the slower mode to double.
+
 ## Where the slow pair oscillates
 
 For a mode exp(st) write λ = s². Let T and D be the sum and product of the two slow λ.
