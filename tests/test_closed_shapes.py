@@ -4,8 +4,9 @@ import math
 
 import numpy as np
 import pytest
-from scipy.linalg import eig, expm
+from scipy.linalg import expm
 
+from experiments.closure_ledger.second_flux_vortex_probe import radial_changes
 from geometrodynamics.bulk import closed_shapes as cs
 from geometrodynamics.bulk import neck_shapes as ns
 from geometrodynamics.bulk import two_flux_space as space
@@ -175,54 +176,9 @@ def test_the_equations_are_those_of_the_full_theory(k, two_J, m, gauge):
         assert np.abs((up - down) / (2 * SIZE) - module).max() < 1e-4 * np.abs(module).max()
 
 
-def radial_modes(p, mirror, points=70):
-    """The changes that keep sphere and circle, derived separately and in another gauge.
-
-    With ds^2 = exp(2 s) (-dt^2 + dx^2) + W^2 dtheta^2 + R^2 dOmega^2 all equations but the constraints are waves. False
-    modes move at the speed 1 between fixed ends here, and do not grow. The unknowns are the changes of s, ln W, ln R,
-    chi and ln(R^3 a' / W), where a is the potential of the second flux.
-    """
-    x = np.cos(np.pi * np.arange(points + 1) / points)
-    c = np.r_[2, np.ones(points - 1), 2] * (-1.0) ** np.arange(points + 1)
-    D = np.outer(c, 1 / c) / (x[:, None] - x + np.eye(points + 1))
-    D = D - np.diag(D.sum(1))
-    b, top = p["b"], math.asinh(p["end"] / p["b"])
-    l = b * np.sinh((1 - x) / 2 * top)
-    f = space.fields(p, np.maximum(l, 1e-5 * b))
-    N, one, none = f["N"], np.eye(points + 1), np.zeros((points + 1, points + 1))
-    first = (-2 / top * N / (b * np.cosh((1 - x) / 2 * top)))[:, None] * D                         # d/dx
-    second = first @ first
-    circle, sphere, bend = N * f["dW"] / f["W"], N * f["dR"] / f["R"], N * f["dchi"]
-    sn, cs_, R2, N2, h, B = np.sin(f["chi"]), np.cos(f["chi"]), f["R"] ** 2, N ** 2, f["H"] ** 2 / 2, f["B"] ** 2
-    F, Lambda = f["wound"], f["Lambda"]
-    plain = second + np.diag(circle + 3 * sphere) @ first
-    pull_W = Lambda / 2 - h / 2 + 3 * B / 4
-    pull_R = 2 / R2 - Lambda / 2 - h / 2 - F * sn ** 2 / R2 + B / 4
-    # B^2 changes by B^2 (2 p - 2 s - 6 r), in the order s, w, r, chi, p
-    W_row = [np.diag(2 * N2 * pull_W - 1.5 * N2 * B), plain + np.diag(circle) @ first,
-             3 * np.diag(circle) @ first + np.diag(N2 * (3 * h - 4.5 * B)), none, np.diag(1.5 * N2 * B)]
-    R_row = [np.diag(-2 * N2 * pull_R + 0.5 * N2 * B), np.diag(sphere) @ first,
-             plain + 3 * np.diag(sphere) @ first + np.diag(N2 * (4 / R2 - 3 * h - 2 * F * sn ** 2 / R2 + 1.5 * B)),
-             np.diag(2 * N2 * F * sn * cs_ / R2), np.diag(-0.5 * N2 * B)]
-    chi_row = [np.diag(-6 * N2 * sn * cs_ / R2), np.diag(bend) @ first,
-               3 * np.diag(bend) @ first + np.diag(6 * N2 * sn * cs_ / R2),
-               plain - np.diag(3 * N2 * (cs_ ** 2 - sn ** 2) / R2), none]
-    flux_row = [none, none, none, none, second + np.diag(circle - 3 * sphere) @ first]
-    s_row = [second + np.diag(N2 * (Lambda - h)), np.diag(circle) @ first,
-             np.diag(N2 * (3 * h - 1.5 * B)) + 3 * np.diag(sphere) @ first, np.diag(F * bend) @ first,
-             np.diag(N2 * B / 2)]
-    s_row = [s - (w - second * (j == 1)) / 2 - 1.5 * (r - second * (j == 2))
-             for j, (s, w, r) in enumerate(zip(s_row, W_row, R_row))]
-    left = np.array([s_row, W_row, R_row, chi_row, flux_row])
-    right = np.einsum("ij,pq->ijpq", np.eye(5), one)
-    right[4, 1], right[4, 2] = one, -3 * one
-    for i in range(5):
-        left[i, :, [0, -1]] = right[i, :, [0, -1]] = 0
-        left[i, i, 0] = D[0]
-        left[i, i, -1] = D[-1] if (mirror > 0) != (i == 3) else one[-1]
-    values = eig(left.transpose(0, 2, 1, 3).reshape(5 * (points + 1), -1),
-                 right.transpose(0, 2, 1, 3).reshape(5 * (points + 1), -1), right=False)
-    return values[np.isfinite(values) & (np.abs(values) < 1e6)]
+def radial_modes(p, mirror):
+    """The changes that keep sphere and circle, derived separately and in another gauge"""
+    return radial_changes(lambda l: space.fields(p, l), p["b"], p["end"], mirror)
 
 
 @pytest.mark.parametrize("neck, mirror", [
@@ -288,6 +244,34 @@ def test_bams_rule_leaves_one_growing_change():
                                 (0, 0, -1, [0.34138]), (1, 0, 1, [0.09866])):
         out = cs.growing(p, k, m, mirror)
         assert out["unmatched"] == 0 and [q.real for _, q in out["shapes"]] == pytest.approx(rates, abs=2e-5)
+
+
+def test_the_rule_excludes_the_same_changes_if_the_map_turns_the_circle_round():
+    """None of the growing changes turns over if the circle and the second flux are both turned round. So a map that
+    turns the circle round, and leaves the second flux as it is, gives them the same signs."""
+    p = space.static_space(0.105, 0.55)
+    turn = np.where(np.arange(6) == ns.CIRCLE, -1.0, 1.0)
+    signs = np.concatenate([np.einsum("pab,a,b,pab->p", ns.TENSORS, turn, turn, ns.TENSORS), -turn, np.ones(4)])
+    for k, mirror, rate in ((0, 1, 0.04275), (0, -1, 0.34138), (1, 1, 0.09866)):
+        found = 0
+        for part in cs.sector(k, k):
+            values, _, equator = cs.modes(part, p, 0, mirror, vectors=True)
+            for mode in equator[np.abs(np.sqrt(values.astype(complex)) - rate) < 2e-5]:
+                change = np.abs(part["basis"] @ mode).reshape(46, k + 1)
+                assert change.max() > 1e-4 and change[signs < 0].max() < 1e-6 * change.max()
+                found += 1
+        assert found == 1
+
+
+def test_the_wound_field_can_turn_against_the_necks():
+    """The action does not change if n is turned as a whole. This gives four real changes with q = 0, and BAM's rule
+    allows them. They have k = 1 and are odd, and no other change with k = 1 is that slow."""
+    p = space.static_space(0.105, 0.55)
+    for mirror, slowest in ((-1, 0.0), (1, 0.09866 ** 2)):
+        values = np.concatenate([cs.modes(part, p, 0, mirror, points=56) for part in cs.sector(1, 1)])
+        assert values[np.abs(values) < 0.5] == pytest.approx([slowest], abs=1e-6)
+        for c in (1.0, 2.0):                                 # so it is no false change
+            assert all(np.abs(cs.modes(part, p, 0, mirror, gauge=c)).min() > 0.5 for part in cs.sector(1, 1, 1))
 
 
 def test_the_growing_change_is_that_of_one_neck_in_flat_space():

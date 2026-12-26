@@ -35,6 +35,7 @@ from typing import Dict, Tuple
 
 import numpy as np
 from scipy.integrate import solve_ivp
+from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq, root
 
 RATE = dict(method="DOP853", rtol=1e-11, atol=1e-14)
@@ -121,6 +122,108 @@ def slow_motion(Lambda: float, firmness: float) -> Tuple[np.ndarray, np.ndarray]
     rates = np.roots([1, 3 * firmness / 8, -firmness * Lambda / 4])
     rates = rates[np.argsort(-rates.real)]
     return rates, 8 * rates / firmness
+
+
+def with_matter(one: Dict[str, float], volume: float, circle: float) -> Dict:
+    """The slow changes, if other matter takes the place of the light in ``two_numbers`` with ``part < 1``.
+
+    It is spread evenly over the volume, and its energy goes as a^volume L^circle. Light around the circle has 0 and -1.
+    A field that is wound around the circle, and has the same strength everywhere, has 4 and -1.
+    """
+    missing = one["light"]                                   # 6 (C - A), which the space at rest needs
+    energy, pull = missing / (1 - circle), 2 * one["Lambda"] + missing / 2                   # pull is 3 A + 9 C
+    Lambda = (pull + circle * energy - volume * energy / 2) / 2
+    firmness, mixed = one["neck"] + circle * (circle - 1) * energy, volume * missing
+    rates = np.roots([64, 16 * mixed + 24 * firmness,
+                      mixed ** 2 - firmness * (16 * Lambda - volume * (2 - volume) * energy)])
+    return dict(rates=rates[np.argsort(-rates.real)], energy=energy, Lambda=Lambda, firmness=firmness)
+
+
+def same_fluxes(flux: float, way: int, count: int = 60, step: float = 0.03) -> Dict[str, np.ndarray]:
+    """Necks at rest in flat space that have the two fluxes of a closed space at rest, but other sizes of the circle.
+
+    Follows the line of constant fluxes in the plane of Q and P^2 / b^4, first towards larger (``way`` = 1) or smaller
+    circles. Circle and radius are relative to the first neck. ``pull`` = 3 A + 9 C and ``mass`` = 9 A + 3 C, the energy
+    of both necks per length of the circle, are over its b^2.
+    """
+    unit = np.array([1.0, 4.0])                              # of the two coordinates
+
+    def level(x):
+        neck = flat_neck(*x)
+        return math.log(neck["through"] / x[0] ** 0.25), neck
+
+    def slope(x, of):
+        return np.array([(of(x + h) - of(x - h)) / 2e-5 for h in 1e-5 * np.diag(unit)])
+
+    x, before, rows = np.array([flux, at_rest(flux)]), None, []
+    target, first = level(x)
+    for _ in range(count):
+        _, neck = level(x)
+        b = (flux / x[0]) ** 0.25
+        rows.append((b * neck["circle"] / first["circle"], b, b * b * (3 * neck["A"] + 9 * neck["C"]),
+                     b * b * (9 * neck["A"] + 3 * neck["C"]), neck["lapse"], *x))
+        across = slope(x, lambda y: level(y)[0])
+        along = np.array([-across[1], across[0]]) / np.hypot(*across)
+        if before is None:
+            before = way * slope(x, lambda y: math.log(level(y)[1]["circle"] / y[0] ** 0.25))
+        along = along * np.sign(along @ before)
+        x, before = x + step * along * unit, along
+        if x[1] < 0.1 or not 0.1 < x[0] < 0.97 + x[1] / 8:   # no second flux, or no neck
+            break
+        for _ in range(8):                                   # back to the line
+            miss, across = level(x)[0] - target, slope(x, lambda y: level(y)[0])
+            x = x - miss * across / (across @ across) * unit
+            if abs(miss) < 1e-11:
+                break
+    return dict(zip(("circle", "radius", "pull", "mass", "lapse", "flux", "second"), np.array(rows).T))
+
+
+def large_motion(flux: float, change: float, largest: float = 20.0) -> Dict:
+    """Volume and circle after a small push, for small necks that follow at once with the same two fluxes.
+
+    It starts with the change that grows, and the circle is longer by the part ``change``. Times are in units of 1 / b,
+    a and L relative to the space at rest. Ends when the circle is ``largest`` or has its smallest size.
+    """
+    necks = same_fluxes(flux, 1 if change > 0 else -1)
+    wrong = np.diff(necks["circle"]) * np.sign(change) <= 0
+    count = int(np.argmax(wrong)) + 1 if wrong.any() else len(necks["circle"])
+    order = np.argsort(necks["circle"][:count])
+    L, pull = necks["circle"][:count][order], necks["pull"][:count][order]
+    curve = CubicSpline(L, pull)
+    total = curve.antiderivative()                           # by the first law this is the energy of the necks
+    Lambda, one = pull[L == 1][0] / 2, two_numbers(flux)
+    rates, circles = slow_motion(Lambda, one["firmness"])
+
+    def energy(c):                                           # beyond the last neck the pull hardly changes
+        near = np.clip(c, L[0], L[-1])
+        return necks["mass"][0] + total(near) - total(1) + (c - near) * curve(near)
+
+    def constraint(y):
+        a, da, c, dc = y
+        terms = [12 * a ** 2 * da ** 2 * c, 8 * a ** 3 * da * dc, 4 * Lambda * a ** 2 * c, -2 * Lambda * a ** 4 * c,
+                 -energy(c)]
+        return sum(terms), sum(map(np.abs, terms))
+
+    def motion(_, y):
+        a, da, c, dc = y
+        now = curve(np.clip(c, L[0], L[-1]))
+        dda = -(12 * a ** 2 * da ** 2 + 2 * Lambda * a ** 2 * (2 - a ** 2) - now) / (8 * a ** 3)
+        push = -24 * a * da ** 2 * c - 24 * a ** 2 * da * dc + 8 * Lambda * a * c * (1 - a ** 2)
+        ddc = -(push + 48 * a * da ** 2 * c + 24 * a ** 2 * dda * c + 48 * a ** 2 * da * dc) / (8 * a ** 3)
+        return [da, dda, dc, ddc]
+
+    def ends(_, y):
+        return (y[2] - largest) if change > 0 else (y[2] - L[0])
+
+    ends.terminal = True
+    a, rate = change / circles[0].real, math.sqrt(rates[0].real)
+    start = [1 + a, 0, 1 + change, rate * change]
+    start[1] = brentq(lambda v: constraint([start[0], v, *start[2:]])[0], *sorted((0, 3 * rate * a)))
+    s = solve_ivp(motion, (0, 200), start, events=ends, rtol=1e-10, atol=1e-12)
+    left, size = constraint(s.y)
+    return dict(folds=s.t * rate, rate=rate, volume=s.y[0], circle=s.y[2], constraint=float(np.abs(left / size).max()),
+                necks=necks, count=count, smallest=float(L[0]) if wrong.any() else None,
+                first_law=float(np.abs(energy(L) / L / necks["mass"][:count][order] - 1).max()))
 
 
 def static_space(b: float, flux: float) -> Dict:
