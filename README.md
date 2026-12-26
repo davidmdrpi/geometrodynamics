@@ -303,7 +303,7 @@ antipodal rule excludes five. The one that is left is mostly the size of the ext
 circle. It would grow by a factor e two or three times during one exchange, so I have
 not added a wave here. All gates and all six predictions passed. A [finer flux search](docs/two_flux_krein.md)
 found a narrow window of two oscillations with opposite energies and an internal 2:1 resonance. A field whose phase runs
-once around the circle might do it. With such a field the full equations have a window
+once around the circle might hold the circle. With such a field the full equations have a window
 without growth, among the changes that keep the sphere and the circle round
 (exploratory). The fields are supplied, and I do not explain why the strengths of the
 two fluxes fit the other constants.

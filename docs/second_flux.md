@@ -20,8 +20,8 @@ there is no dust. All four gates and all six registered predictions passed.
   grows by 5.0 to 5.3%.
 - **It is faster than a transfer.** It grows by a factor e in the times 22, 15 and 10. On the necks of the last test
   it would grow by a factor e about two or three times during one exchange. So I have not added a wave here.
-- **The 56 exploratory backgrounds also have allowed growth.** A [finer search](two_flux_krein.md) subsequently
-  found narrow intervals between the sampled fluxes where both slow modes oscillate with opposite energies.
+- **Growth on the exploratory backgrounds too.** I also looked at 56 spaces with b from 0.03 to 0.2, and in each of
+  them at least one change grows that the rule allows. A [finer search](two_flux_krein.md) subsequently found narrow intervals between the sampled fluxes where both slow modes oscillate with opposite energies.
   At a 2:1 resonance the leading nonlinear equations allow simultaneous growth.
 - **A lead.** A field whose phase runs once around the circle might hold it. It has positive energy and fits BAM's
   rule. If such a field takes over a part of what the second flux does, the full equations have a window without

@@ -11,7 +11,7 @@
   [follow-up](docs/two_flux_krein.md) found narrow windows between the tested
   fluxes where both slow modes oscillate with opposite energies. Their 2:1
   resonance admits growth in the cubic approximation. A field whose phase runs once around the
-  circle might, for a narrow range of its strength. In the full equations nothing
+  circle might hold the circle, for a narrow range of its strength. In the full equations nothing
   grows there among the changes that keep the sphere and the circle round
   (exploratory).
 
