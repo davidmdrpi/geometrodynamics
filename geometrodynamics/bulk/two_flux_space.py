@@ -1,0 +1,208 @@
+"""A closed space with two necks that are held open by two magnetic fluxes. No dust, no strings and no edge.
+
+Protocol: docs/second_flux_prereg.md. Results: docs/second_flux.md.
+
+Space has a sphere S^3 of radius R, a circle of radius W, and the proper distance l from the first neck:
+
+    ds^2 = -N^2 dt^2 + dl^2 + W^2 dtheta^2 + R^2 dOmega_3^2,   0 <= theta < 2 pi.
+
+At both ends the circle has shrunk to a point, as around the centre of a plane. There R has its smallest value b. In
+the middle, at the equator, R = 1. This is the unit of length, and N = 1 there. All of it follows from one action, with
+Einstein's term, one cosmological constant and three fields. kappa is contained in the fields, and they add to R^a_a
+
+- the three-form with the flux q through every S^3: ``-2 q^2 / R^6`` for t, l, theta and ``2 q^2 / R^6`` for the sphere,
+- the second flux, a Maxwell field B = P / (N R^3) through the surface of l and theta: ``3 B^2 / 4`` for l and theta,
+  and ``-B^2 / 4`` for t and the sphere,
+- a field n with five components and n^2 = 1 that is wound once around the space, n = (cos chi(l), sin chi(l) Omega):
+  ``F chi'^2`` for l, and ``F sin(chi)^2 / R^2`` for the sphere,
+
+and Lambda / 2 for every direction. ``flux`` is Q = q^2 / b^4, ``second`` is P^2 / b^4 with N = 1 on the neck, and
+``wound`` is F, the strength kappa f^2 of the field n.
+
+For small necks only two things move slowly: the radius a of the volume and the radius L of the circle there. Far away
+from a neck N = 1 - A / R^2 and W = L (1 - C / R^2). The two necks then add ``mu(L) = L (9 A + 3 C)`` to the energy, at
+fixed fluxes, and the slow motion follows from
+
+    -12 a^2 a'^2 L - 8 a^3 a' L' + 4 (3 - F) a^2 L - 2 Lambda a^4 L - mu(L).
+
+At rest A = C and Lambda = 6 C. ``two_numbers`` gives Lambda and the firmness m = L mu''(L) of the circle.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Dict, Tuple
+
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq, root
+
+RATE = dict(method="DOP853", rtol=1e-11, atol=1e-14)
+START, FAR = 1e-5, 400.0                                    # both in units of b
+
+
+def _slopes(l, y, q2, p2, pull, wound):
+    """y = (ln N, slope, W, slope, R, slope, chi, slope), with N = 1 on the neck. ``pull`` is Lambda / 2."""
+    n, dn, W, dW, R, dR, chi, dchi = y
+    three, two = 2 * q2 / R ** 6, p2 * np.exp(-2 * n) / R ** 6 / 4
+    sphere = pull + three - two + wound * np.sin(chi) ** 2 / R ** 2
+    return [dn, -dn * (dn + dW / W + 3 * dR / R) - (pull - three - two),
+            dW, -W * (pull - three + 3 * two) - dW * (dn + 3 * dR / R),
+            dR, R * (2 / R ** 2 - sphere) - dR * (dn + dW / W + 2 * dR / R),
+            dchi, 3 * np.sin(chi) * np.cos(chi) / R ** 2 - dchi * (dn + dW / W + 3 * dR / R)]
+
+
+def _tip(b, q2, p2, pull, wound, chi):
+    """Series around the neck"""
+    l, three, two = START * b, 2 * q2 / b ** 6, p2 / b ** 6 / 4
+    n = -(pull - three - two) / 2
+    r = (2 / b ** 2 - pull - three + two - wound * math.sin(chi) ** 2 / b ** 2) / 2
+    c = 1.5 * math.sin(chi) * math.cos(chi) / b ** 2
+    w = -(pull - three + 3 * two) - n - 3 * r
+    return l, [n * l * l / 2, n * l, l + w * l ** 3 / 6, 1 + w * l * l / 2, b + b * r * l * l / 2, b * r * l,
+               chi + c * l * l / 2, c * l]
+
+
+def flat_neck(flux: float, second: float) -> Dict:
+    """One neck with b = 1 in flat space, without Lambda and without the field n. N = 1 far away."""
+    l0, y0 = _tip(1.0, flux, second, 0.0, 0.0, 0.0)
+    s = solve_ivp(_slopes, (l0, FAR), y0, args=(flux, second, 0.0, 0.0), dense_output=True, **RATE)
+    n, dn, W, dW, R, _, _, _ = s.y[:, -1]
+    A, C = R ** 3 * dn / 2, R ** 3 * dW / W / 2
+    edges = np.concatenate([np.linspace(START, 6, 40), np.geomspace(6, FAR, 30)[1:]])
+    x, w = np.polynomial.legendre.leggauss(12)
+    l = ((edges[:-1] + edges[1:]) / 2)[:, None] + (np.diff(edges) / 2)[:, None] * x
+    y = s.sol(l.ravel())
+    through = math.sqrt(second) * (np.sum((np.diff(edges) / 2)[:, None] * w * (
+        y[2] * np.exp(-y[0]) / y[4] ** 3).reshape(l.shape)) + W * math.exp(-n) / (2 * R * R))
+    return dict(circle=W * (1 + C / R ** 2), lapse=math.exp(-n) / (1 + A / R ** 2), through=through, A=A, C=C, far=s)
+
+
+def at_rest(flux: float) -> float:
+    """The second flux P^2 / b^4 for which one neck pulls on volume and circle just as a closed space at rest needs"""
+    def excess(second):
+        neck = flat_neck(flux, second)
+        return neck["A"] - neck["C"]
+
+    return brentq(excess, 0.3, 6.0, xtol=1e-10)
+
+
+def two_numbers(flux: float, part: float = 1.0) -> Dict[str, float]:
+    """Lambda and the firmness m of the circle, both over b^2, from one neck in flat space.
+
+    ``part`` is the share of the second flux of a space at rest. For ``part < 1`` light that runs around the circle has
+    to supply the rest. Its energy is ~ 1 / L, and ``light`` is what it adds to m. ``mass_check`` compares d mu / dL
+    with the pull on the circle, and must be 1.
+    """
+    second, step = part * at_rest(flux), 1e-4
+    here = flat_neck(flux, second)
+    names = ("circle", "through", "A", "C")
+
+    def slope(high, low):
+        return {name: (high[name] - low[name]) / (2 * step) for name in names}
+
+    by_flux = slope(flat_neck(flux + step, second), flat_neck(flux - step, second))
+    by_second, both = dict.fromkeys(names, 0.0), [0, 0, 1]
+    # ln of the circle, of the second flux and of q change with ln b by 1, 1 and 2. Both fluxes stay, ln L grows by 1.
+    if part > 0:
+        by_second = slope(flat_neck(flux, second + step), flat_neck(flux, second - step))
+        both = [1, by_flux["through"] / here["through"], by_second["through"] / here["through"]]
+    rows = [[1, by_flux["circle"] / here["circle"], by_second["circle"] / here["circle"]], both, [2, 1 / (2 * flux), 0]]
+    radius, d_flux, d_second = np.linalg.solve(rows, [1, 0, 0])
+    A, C = here["A"], here["C"]
+    dA, dC = (2 * here[x] * radius + by_flux[x] * d_flux + by_second[x] * d_second for x in ("A", "C"))
+    return dict(second=second, circle=here["circle"], lapse=here["lapse"], Lambda=3 * (A + C), neck=3 * dA + 9 * dC,
+                light=6 * (C - A), firmness=3 * dA + 9 * dC + 6 * (C - A), radius_per_circle=float(radius),
+                mass_check=(9 * A + 3 * C + 9 * dA + 3 * dC) / (3 * A + 9 * C))
+
+
+def slow_motion(Lambda: float, firmness: float) -> Tuple[np.ndarray, np.ndarray]:
+    """Squared rates of the two slow changes, the one that grows fastest first, and d ln L / d ln a in each of them"""
+    rates = np.roots([1, 3 * firmness / 8, -firmness * Lambda / 4])
+    rates = rates[np.argsort(-rates.real)]
+    return rates, 8 * rates / firmness
+
+
+def static_space(b: float, flux: float) -> Dict:
+    """The space at rest with the neck radius ``b`` and the flux Q. Both halves are alike.
+
+    Shoots from the neck, and finds the second flux, Lambda, the strength of n and its value on the neck so that N, W
+    and chi are even or odd about the equator, where R = 1.
+    """
+    q2, second = flux * b ** 4, at_rest(flux)
+    neck = flat_neck(flux, second)
+
+    def small(l, y):                                       # sin(chi) far below 1, on the neck in flat space
+        n, dn, W, dW, R, dR, _, _ = neck["far"].sol(l)
+        return [y[1], 3 * y[0] / R ** 2 - y[1] * (dn + dW / W + 3 * dR / R)]
+
+    growth = solve_ivp(small, (START, FAR), [1, 1.5 * START], rtol=1e-10, atol=1e-12).y[1, -1]
+
+    def equator(l, y, *_):
+        return y[5]
+
+    equator.terminal, equator.direction = True, -1
+
+    def shoot(u):
+        numbers = (q2, u[0] * b ** 4, u[1] * b * b / 2, u[2])
+        l0, y0 = _tip(b, *numbers, u[3] * b)
+        return numbers, solve_ivp(_slopes, (l0, 4), y0, args=numbers, events=equator, dense_output=True, **RATE)
+
+    def misfit(u):
+        s = shoot(u)[1]
+        if not len(s.t_events[0]):
+            return np.full(4, 10.0)
+        _, dn, W, dW, R, _, chi, _ = s.y[:, -1]
+        return np.array([dn, dW / W, chi - math.pi / 2, R - 1]) / b ** 2
+
+    found = root(misfit, [second, 6 * neck["C"], 3.0, 1 / growth], method="hybr", options=dict(xtol=1e-11))
+    if np.abs(found.fun).max() > 1e-6:
+        raise ValueError("no space at rest found for this neck")
+    numbers, s = shoot(found.x)
+    return dict(b=b, flux=flux, second=float(found.x[0]), Lambda=2 * numbers[2], wound=float(found.x[2]),
+                chi=float(found.x[3] * b), end=float(s.t[-1]), circle=float(s.y[2, -1]), lapse=math.exp(-s.y[0, -1]),
+                misfit=float(np.abs(found.fun).max()), numbers=numbers, solution=s.sol)
+
+
+def fields(p: Dict, l: np.ndarray) -> Dict[str, np.ndarray]:
+    """N, W, R and chi with two derivatives, the strengths of three-form (``H``) and second flux (``B``), constants"""
+    if "fields" in p:
+        return p["fields"](np.asarray(l, float))
+    y = p["solution"](np.asarray(l, float))
+    n, dn, W, dW, R, dR, chi, dchi = y
+    _, ddn, _, ddW, _, ddR, _, ddchi = _slopes(l, y, *p["numbers"])
+    N = np.exp(n) * p["lapse"]
+    return dict(N=N, dN=N * dn, ddN=N * (ddn + dn ** 2), W=W, dW=dW, ddW=ddW, R=R, dR=dR, ddR=ddR, chi=chi, dchi=dchi,
+                ddchi=ddchi, H=math.sqrt(8 * p["numbers"][0]) / R ** 3,
+                B=math.sqrt(p["numbers"][1]) * np.exp(-n) / R ** 3, wound=p["wound"], Lambda=p["Lambda"])
+
+
+def checks(p: Dict) -> Dict[str, float]:
+    """How well the space at rest obeys the one equation that was not used, and a relation that follows from two others.
+
+    The equation is that for R_ll, which has no second derivatives left after the trace is taken out. The relation is
+    ``integral of N W R^3 (rho + p_theta) = N(0) b^3``, from the neck to the equator. Only the second flux adds to it.
+    """
+    x, w = np.polynomial.legendre.leggauss(40)
+    edges = np.concatenate([[START * p["b"]], np.geomspace(0.2 * p["b"], p["end"], 12)])
+    l = ((edges[:-1] + edges[1:]) / 2)[:, None] + (np.diff(edges) / 2)[:, None] * x
+    f = fields(p, l.ravel())
+    n, u, r = f["dN"] / f["N"], f["dW"] / f["W"], f["dR"] / f["R"]
+    left = n * u + 3 * n * r + 3 * u * r + 3 * r * r - 3 / f["R"] ** 2
+    right = (-f["Lambda"] - f["H"] ** 2 / 4 + f["B"] ** 2 / 2
+             + f["wound"] * (f["dchi"] ** 2 - 3 * np.sin(f["chi"]) ** 2 / f["R"] ** 2) / 2)
+    total = np.sum((np.diff(edges) / 2)[:, None] * w * (f["N"] * f["W"] * f["R"] ** 3 * f["B"] ** 2).reshape(l.shape))
+    return dict(equation=float(np.abs(left - right).max() * p["b"] ** 2),
+                relation=float(total / (p["lapse"] * p["b"] ** 3) - 1))
+
+
+def product_space(sphere: float, circle: float) -> Dict:
+    """The exact space R x S^2 x S^3 with two fluxes and Lambda, as a control. ``circle`` is the radius of S^2."""
+    def everywhere(l):
+        one, zero = np.ones_like(l), np.zeros_like(l)
+        return dict(N=one, dN=zero, ddN=zero, W=circle * np.sin(l / circle), dW=np.cos(l / circle),
+                    ddW=-np.sin(l / circle) / circle, R=sphere * one, dR=zero, ddR=zero, chi=zero, dchi=zero,
+                    ddchi=zero, H=2 / sphere * one, B=one / circle, wound=0.0,
+                    Lambda=2 / sphere ** 2 + 1 / (2 * circle ** 2))
+
+    return dict(b=circle, end=circle * math.pi / 2, circle=circle, fields=everywhere)
