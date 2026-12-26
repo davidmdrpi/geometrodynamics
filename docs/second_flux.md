@@ -23,10 +23,10 @@ there is no dust. All four gates and all six registered predictions passed.
 - **With these fields nothing can hold the circle.** For small necks this follows from two numbers of one neck, for
   all values of the two fluxes. I also looked at 56 spaces with b from 0.03 to 0.2, and in each of them at least one
   change grows that the rule allows. Dust and light around the circle do not help either.
-- **A lead.** A field whose phase runs once around the circle can hold it. It has positive energy and fits BAM's rule.
-  If such a field takes over a part of what the second flux does, the full equations have a window without growth
-  ([below](#what-could-hold-the-circle)). But there I looked only at changes that keep the sphere and the circle
-  round.
+- **A lead.** A field whose phase runs once around the circle might hold it. It has positive energy and fits BAM's
+  rule. If such a field takes over a part of what the second flux does, the full equations have a window without
+  growth ([below](#what-could-hold-the-circle)). But there I looked only at changes that keep the sphere and the
+  circle round.
 
 *Not shown.* The fields are supplied, and I do not explain why the strengths of the two fluxes fit the other two
 constants. All results are about small changes, apart from one estimate. No wave and no detector are in this test.
