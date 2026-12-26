@@ -13,8 +13,9 @@ Einstein's term, one cosmological constant and three fields. kappa is contained 
 - the three-form with the flux q through every S^3: ``-2 q^2 / R^6`` for t, l, theta and ``2 q^2 / R^6`` for the sphere,
 - the second flux, a Maxwell field B = P / (N R^3) through the surface of l and theta: ``3 B^2 / 4`` for l and theta,
   and ``-B^2 / 4`` for t and the sphere,
-- a field n with five components and n^2 = 1 that is wound once around the space, n = (cos chi(l), sin chi(l) Omega):
-  ``F chi'^2`` for l, and ``F sin(chi)^2 / R^2`` for the sphere,
+- a field n with five components and n^2 = 1 that points along the direction Omega on the sphere, and near the necks
+  is tilted towards a pole of its target S^4, n = (cos chi(l), sin chi(l) Omega): ``F chi'^2`` for l, and
+  ``F sin(chi)^2 / R^2`` for the sphere. It does not reach the poles, because chi > 0 on the first neck,
 
 and Lambda / 2 for every direction. ``flux`` is Q = q^2 / b^4, ``second`` is P^2 / b^4 with N = 1 on the neck, and
 ``wound`` is F, the strength kappa f^2 of the field n.
@@ -118,7 +119,10 @@ def two_numbers(flux: float, part: float = 1.0) -> Dict[str, float]:
 
 
 def slow_motion(Lambda: float, firmness: float) -> Tuple[np.ndarray, np.ndarray]:
-    """Squared rates of the two slow changes, the one that grows fastest first, and d ln L / d ln a in each of them"""
+    """Squared rates of the two slow changes, the one that grows fastest first, and d ln L / d ln a in each of them
+
+    Not for ``firmness = 0``, near Q = 0.533. Both rates vanish there, and smaller terms that are left out here decide.
+    """
     rates = np.roots([1, 3 * firmness / 8, -firmness * Lambda / 4])
     rates = rates[np.argsort(-rates.real)]
     return rates, 8 * rates / firmness

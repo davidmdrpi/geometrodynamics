@@ -99,7 +99,8 @@ def test_other_matter_follows_from_the_energy(volume, circle):
 
 
 def test_what_can_hold_the_circle():
-    """Only matter whose energy grows with the volume can stop both slow changes, and only beside some second flux"""
+    """For small necks and Q = 0.7 only matter whose energy grows with the volume can stop both slow changes. It has to
+    leave a part of the second flux."""
     def calm(part, *powers):
         out = space.with_matter(space.two_numbers(0.7, part), *powers)
         assert out["energy"] > 0 and out["Lambda"] > 0
