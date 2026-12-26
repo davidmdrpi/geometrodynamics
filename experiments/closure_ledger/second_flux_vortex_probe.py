@@ -20,6 +20,7 @@ from typing import Dict, List
 
 import numpy as np
 from scipy.integrate import solve_bvp
+from scipy.interpolate import CubicSpline
 from scipy.linalg import eig
 
 from experiments.closure_ledger.second_flux_probe import HERE, pair
@@ -28,7 +29,7 @@ from geometrodynamics.bulk import two_flux_space
 CASES = {"narrow neck": (0.05, 0.70, 3.0), "first": (0.10, 0.70, 3.0), "wide neck": (0.15, 0.70, 3.0),
          "more flux": (0.10, 0.80, 3.0), "heavier field": (0.10, 0.70, 5.0),         # b, q^2 / b^4, mass times b
          "heaviest field": (0.10, 0.70, 10.0)}
-PARTS = np.round(np.arange(0.80, 0.295, -0.01), 2)                        # P^2 over its value without the new field
+PARTS = np.round(np.arange(0.80, 0.295, -0.01), 2)        # P^2 / b^4 over that of one flat neck without the new field
 TIP = 1e-3                                                               # start of the solution, in units of b
 
 
@@ -96,20 +97,31 @@ class Space:
                     B=math.sqrt(self.p2) * np.exp(-n) / R ** 3, wound=self.wound, Lambda=self.Lambda,
                     g=g, dg=dg, U=U, dU=dU, ddU=ddU)
 
-    def errors(self) -> List[float]:
-        """Of the equation that was not used, and of the relation between rho + p_theta and the neck"""
+    def _points(self):
+        """Places between the neck and the equator, with weights for integrals"""
         edges = np.concatenate([[TIP * self.b], np.geomspace(0.2 * self.b, self.end, 14)])
         x, w = np.polynomial.legendre.leggauss(30)
         half = (np.diff(edges) / 2)[:, None]
-        l = ((edges[:-1] + edges[1:]) / 2)[:, None] + half * x
-        f = self.fields(l.ravel())
+        return (((edges[:-1] + edges[1:]) / 2)[:, None] + half * x).ravel(), (half * w).ravel()
+
+    def support(self) -> List[float]:
+        """What the second flux and the new field supply of ``integral of N W R^3 (rho + p_theta) = N(0) b^3``
+
+        The space needs this along the circle, from the neck to the equator. The two shares have to add up to 1.
+        """
+        l, w = self._points()
+        f = self.fields(l)
+        volume = w * f["N"] * f["W"] * f["R"] ** 3 / (self.lapse * self.b ** 3)
+        return [float(np.sum(volume * f["B"] ** 2)), float(np.sum(volume * (f["g"] / f["W"]) ** 2))]
+
+    def errors(self) -> List[float]:
+        """Of the equation that was not used, and of the relation in ``support``"""
+        f = self.fields(self._points()[0])
         n, u, r = f["dN"] / f["N"], f["dW"] / f["W"], f["dR"] / f["R"]
         left = n * u + 3 * n * r + 3 * u * r + 3 * r * r - 3 / f["R"] ** 2
         right = (-f["Lambda"] - f["H"] ** 2 / 4 + f["B"] ** 2 / 2 + (f["dg"] ** 2 - (f["g"] / f["W"]) ** 2) / 2 - f["U"]
                  + f["wound"] * (f["dchi"] ** 2 - 3 * np.sin(f["chi"]) ** 2 / f["R"] ** 2) / 2)
-        both = f["N"] * f["W"] * f["R"] ** 3 * (f["B"] ** 2 + (f["g"] / f["W"]) ** 2)
-        return [float(np.abs(left - right).max() * self.b ** 2),
-                float(np.sum(half * w * both.reshape(l.shape)) / (self.lapse * self.b ** 3) - 1)]
+        return [float(np.abs(left - right).max() * self.b ** 2), sum(self.support()) - 1]
 
 
 def radial_changes(fields, b: float, end: float, mirror: int = 1, points: int = 70) -> np.ndarray:
@@ -167,7 +179,7 @@ def radial_changes(fields, b: float, end: float, mirror: int = 1, points: int = 
 def look(space: Space) -> Dict:
     """The two slow changes, over b^2, and the rates of all that grow, on two grids"""
     out = {"part": space.part, "Lambda": space.Lambda / space.b ** 2, "strength": space.v / space.b ** 2,
-           "errors": space.errors()}
+           "support": space.support()[0], "errors": space.errors()}
     for name, points in (("first", 60), ("second", 76)):
         values = radial_changes(space.fields, space.b, space.end, points=points)
         slow = values[(np.abs(values) > 1e-6) & (np.abs(values) < 5 * space.b ** 2)] / space.b ** 2
@@ -187,7 +199,10 @@ def case(name: str) -> List[Dict]:
 
 
 def window(rows: List[Dict]) -> List[float]:
-    """Where neither slow change grows: from the part where the two become a pair to that where the first one is zero"""
+    """Where neither slow change grows: from the part where the two become a pair to that where the first one is zero
+
+    Both are values of P^2 / b^4 over ``at_rest(Q)``, that of one flat neck without the new field.
+    """
     parts = np.array([x["part"] for x in rows])
     a, b = (np.array([complex(*x["second"]["slow"][i]) for x in rows]) for i in (0, 1))
     zero = int(np.argmax(a.real < 0))
@@ -197,11 +212,24 @@ def window(rows: List[Dict]) -> List[float]:
     return [float(np.interp(0, [-apart[meet - 1], -apart[meet]], [parts[meet - 1], parts[meet]])), float(top)]
 
 
+def support(rows: List[Dict]) -> List[float]:
+    """The share of the needed stress that the second flux supplies at both ends of the window"""
+    parts, shares = (np.array([x[name] for x in rows])[::-1] for name in ("part", "support"))
+    return [float(x) for x in CubicSpline(parts, shares)(window(rows))]
+
+
+def flat_over_closed(name: str) -> float:
+    """P^2 / b^4 of one flat neck over that of the closed space, both without the new field"""
+    b, flux, _ = CASES[name]
+    return float(two_flux_space.at_rest(flux) / two_flux_space.static_space(b, flux)["second"])
+
+
 def run_probe() -> Dict:
     with ProcessPoolExecutor(4) as pool:
-        rows = dict(zip(CASES, pool.map(case, CASES)))
+        rows, over = (dict(zip(CASES, pool.map(work, CASES))) for work in (case, flat_over_closed))
     return {"timestamp_utc": datetime.now(timezone.utc).isoformat(), "verdict_class": "EXPLORATORY_NO_VERDICT",
-            "windows": {name: window(x) for name, x in rows.items()}, "cases": rows}
+            "windows": {name: window(x) for name, x in rows.items()}, "flat_over_closed": over,
+            "support": {name: support(x) for name, x in rows.items()}, "cases": rows}
 
 
 def main() -> int:

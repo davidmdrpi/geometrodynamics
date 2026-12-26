@@ -343,10 +343,11 @@ equations and from the packet's own energy.
   and the circle stable if the fluxes stay the same? BAM's antipodal quotient turns this surface over. So the flux has
   to change its sign there, as under charge conjugation, or the circle has to be turned over as well. This is the
   largest assumption now, and it should be tested before another transfer. *Added later:* [tested](second_flux.md).
-  Such a space exists, and BAM's rule excludes all but one of the changes that grow. The last one is mostly the size
-  of the circle.
-- **The circle.** What keeps its size, when the volume moves and a packet is on the neck? *Added later:* [nothing
-  keeps it](second_flux.md#what-could-hold-the-circle) with these fields.
+  Such a space exists. On the three necks tested BAM's rule excludes all but one of the changes that grow, and the
+  last one is mostly the size of the circle.
+- **The circle.** What keeps its size, when the volume moves and a packet is on the neck? *Added later:* with a second
+  flux nothing keeps it on the three necks tested. It keeps its size against small changes only in a [very narrow
+  range](second_flux.md#a-narrow-range-where-nothing-grows) of the first flux.
 - **A record.** Can something else read the action on the neck and leave it there?
 - **The next wave.** In a large volume the waves lie close together, and the detector gives its action to them like an
   antenna. Is there a swing on the neck that cannot do this? With BAM's map waves of odd degree have to run around the

@@ -158,7 +158,7 @@ def test_a_space_with_a_vortex_on_each_neck_and_its_false_changes():
     """What is left of the choice of coordinates moves at the speed 1 between fixed ends. So -(n pi / X)^2 has to be
     among the values, with the time X that light needs from the neck to the equator. All equations take part in this."""
     p = vortex.Space(0.1, 0.70, 0.52, 3.0, vortex.Space(0.1, 0.70, 0.8, 3.0))
-    assert max(map(abs, p.errors())) < 2e-6
+    assert max(map(abs, p.errors())) < 2e-6 and sum(p.support()) == pytest.approx(1, abs=2e-6)
     X = quad(lambda l: 1 / p.fields(np.array([l]))["N"][0], 0, p.end, epsabs=1e-11, limit=200)[0]
     for mirror in (1, -1):
         values = vortex.radial_changes(p.fields, p.b, p.end, mirror)
@@ -166,7 +166,8 @@ def test_a_space_with_a_vortex_on_each_neck_and_its_false_changes():
             assert np.abs(values / (n * math.pi / X) ** 2 + 1).min() < 1e-6
     then, = [row for row in archive("second_flux_vortex")["cases"]["first"] if row["part"] == 0.52]
     now = vortex.look(p)
-    assert [now["Lambda"], now["strength"]] == pytest.approx([then["Lambda"], then["strength"]], rel=1e-5)
+    names = ("Lambda", "strength", "support")
+    assert [now[x] for x in names] == pytest.approx([then[x] for x in names], rel=1e-5)
     assert np.array(now["second"]["slow"]) == pytest.approx(np.array(then["second"]["slow"]), abs=1e-4)
     assert not now["first"]["grow"] and not now["second"]["grow"]
 
@@ -183,6 +184,10 @@ def test_the_windows_are_those_without_growth():
             for way in ("first", "second"):
                 assert len(row[way]["slow"]) == 2 and (not row[way]["grow"] or not low < row["part"] < high)
             assert row["second"]["grow"] or low - 0.02 < row["part"] < high + 0.01      # the slowest are not listed
+        assert vortex.support(rows) == pytest.approx(run["support"][name], rel=1e-9)
+    wide, = [row for row in run["cases"]["wide neck"] if row["part"] == 0.52]       # both numbers are from the review
+    assert [run["flat_over_closed"]["wide neck"], wide["support"]] == pytest.approx([1.063226, 0.65845], abs=6e-6)
+    assert vortex.flat_over_closed("wide neck") == pytest.approx(run["flat_over_closed"]["wide neck"], rel=1e-8)
 
 
 def test_the_map_is_the_same_on_two_grids_and_the_code_still_gives_it():
@@ -190,7 +195,7 @@ def test_the_map_is_the_same_on_two_grids_and_the_code_still_gives_it():
     assert set(record) == set(limits.jobs()) and archive("second_flux_limits")["unmatched"] == 0
     for place, x in record.items():
         if place[0] in ("map", "last"):
-            assert x["allowed"]["second"], place                            # something always grows
+            assert x["allowed"]["second"], place                 # something grows in each of these spaces
             for name in limits.PLACES:
                 a, b = x[name]["first"], x[name]["second"]
                 slack = 0.02 if "0.03" in place else 1e-3    # on the narrowest neck the coarser grid is less exact
@@ -305,7 +310,7 @@ def test_the_tables_and_sentences_about_the_exploratory_runs():
             assert len(cell) == len(wanted) and all(abs(x - y) < (0.51 if y > 9.95 else 0.0051)
                                                     for x, y in zip(cell, wanted)), (start, flux)
     text, count = words(section(title)), len(limits.RADII) * len(limits.FLUXES)
-    assert f"I also looked at {count} spaces with b from {min(limits.RADII)} to {max(limits.RADII)}," in words(REPORT)
+    assert f"I looked at {count} spaces with b from {min(limits.RADII)} to {max(limits.RADII)}," in words(REPORT)
     runaway = [record["map", "0.1", flux]["allowed"]["second"][0][0] * 0.1 for flux in ("0.2", "0.45")]
     assert "the rate is {:.1f}/b for 0.2 and {:.1f}/b for 0.45".format(*runaway) in text
     for b in limits.RADII:
@@ -352,8 +357,12 @@ def test_the_tables_and_sentences_about_the_exploratory_runs():
     rows = [[numbers(y) for y in x.split("|")[1:-1]] for x in section(hold).splitlines() if x.startswith("| 0.")]
     cases = {(b, flux, mass): name for name, (b, flux, mass) in vortex.CASES.items()}
     assert len(rows) == len(cases)
-    for (b,), (flux,), (mass,), full, simple in rows:
-        assert full == pytest.approx(archive("second_flux_vortex")["windows"][cases[b, flux, mass]], abs=5.1e-4)
+    run = archive("second_flux_vortex")
+    for (b,), (flux,), (mass,), full, closed, share, simple in rows:
+        name = cases[b, flux, mass]
+        assert full == pytest.approx(run["windows"][name], abs=5.1e-4)
+        assert closed == pytest.approx([x * run["flat_over_closed"][name] for x in run["windows"][name]], abs=5.1e-4)
+        assert share == pytest.approx(run["support"][name], abs=5.1e-4)
         x = record["matter", str(flux)]["field wound around the circle"]
         assert simple == pytest.approx([x["from"], x["to"]], abs=5.1e-4)
 
@@ -361,9 +370,11 @@ def test_the_tables_and_sentences_about_the_exploratory_runs():
 def test_the_readme_says_the_same():
     row, = [line for line in README.splitlines() if line.startswith("| Two magnetic fluxes hold a closed space")]
     rates = "`{:.4f}, {:.4f}, {:.4f}`".format(*(rate(name) for name in probe.NECKS))
-    windows = [x for window in archive("second_flux_vortex")["windows"].values() for x in window]
+    windows, shares = ([x for y in archive("second_flux_vortex")[name].values() for x in y]
+                       for name in ("windows", "support"))
     assert rates in row and f"All `{verdicts()['G3'][1]}` false changes" in row and "grows by 5.0 to 5.3%" in row
-    assert 0.32 < min(windows) and max(windows) < 0.55 and "takes over a half to two thirds of `P²`" in row
+    assert "`P²/b⁴` is {:.2f} to {:.2f} of its value for one flat neck".format(min(windows), max(windows)) in row
+    assert "supplies {:.0f} to {:.0f}% of `ρ + p`".format(100 * min(shares), 100 * max(shares)) in row
     text = words(README.split("\n[Can two magnetic fluxes hold a closed space with two necks?]")[1].split("\n\n")[0])
     assert "Six of them grow, and BAM's antipodal rule excludes five" in text and "factor e two or three times" in text
     changes = words((DOCS.parent / "CHANGELOG.md").read_text().split("](docs/second_flux.md)")[1].split("\n\n")[0])
@@ -372,5 +383,6 @@ def test_the_readme_says_the_same():
 
 def test_the_reproduce_section_names_the_archived_runs():
     text = section("Reproduce")
-    for name, i in (("second_flux", 0), ("second_flux_limits", -1), ("second_flux_vortex", -1)):
+    for name, i in (("second_flux", 0), ("second_flux_limits", -1), ("second_flux_window", -1),
+                    ("second_flux_vortex", -1)):
         assert f"`{sorted((probe.HERE / 'runs').glob(f'*_{name}_probe'))[i].name}`" in text
