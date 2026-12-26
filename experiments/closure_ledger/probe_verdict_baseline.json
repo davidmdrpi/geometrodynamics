@@ -3483,6 +3483,67 @@
     "tests[T5_the_winding_is_still_zero].rows[].hit_a_nonpositive_radius": 2
    }
   },
+  "second_flux_limits_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: EXPLORATORY_NO_VERDICT"
+   ],
+   "flags": 24,
+   "false": {
+    "done.matter | 0.53.zero-point energy of the circle.gaps": 1,
+    "done.matter | 0.55.branes across the circle.gaps": 1,
+    "done.matter | 0.55.field wound around the circle.gaps": 1,
+    "done.matter | 0.6.branes across the circle.gaps": 1,
+    "done.matter | 0.6.field wound around the circle.gaps": 1,
+    "done.matter | 0.6.strings in the volume.gaps": 1,
+    "done.matter | 0.65.branes across the circle.gaps": 1,
+    "done.matter | 0.65.field wound around the circle.gaps": 1,
+    "done.matter | 0.65.strings in the volume.gaps": 1,
+    "done.matter | 0.7.branes across the circle.gaps": 1,
+    "done.matter | 0.7.field wound around the circle.gaps": 1,
+    "done.matter | 0.7.strings in the volume.gaps": 1,
+    "done.matter | 0.75.branes across the circle.gaps": 1,
+    "done.matter | 0.75.field wound around the circle.gaps": 1,
+    "done.matter | 0.75.strings in the volume.gaps": 1,
+    "done.matter | 0.8.branes across the circle.gaps": 1,
+    "done.matter | 0.8.field wound around the circle.gaps": 1,
+    "done.matter | 0.8.strings in the volume.gaps": 1,
+    "done.matter | 0.85.branes across the circle.gaps": 1,
+    "done.matter | 0.85.field wound around the circle.gaps": 1,
+    "done.matter | 0.85.strings in the volume.gaps": 1,
+    "done.matter | 0.9.branes across the circle.gaps": 1,
+    "done.matter | 0.9.field wound around the circle.gaps": 1,
+    "done.matter | 0.9.strings in the volume.gaps": 1
+   }
+  },
+  "second_flux_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: TWO_FLUXES_HOLD_THE_NECKS_BUT_NOTHING_HOLDS_THE_CIRCLE_IN_THIS_MODEL"
+   ],
+   "flags": 13,
+   "false": {}
+  },
+  "second_flux_vortex_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: EXPLORATORY_NO_VERDICT"
+   ],
+   "flags": 0,
+   "false": {}
+  },
+  "second_flux_window_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: EXPLORATORY_NO_VERDICT"
+   ],
+   "flags": 6,
+   "false": {}
+  },
   "seesaw_scale_nucleation_compliance_probe": {
    "exit": 0,
    "basis": "verdict",

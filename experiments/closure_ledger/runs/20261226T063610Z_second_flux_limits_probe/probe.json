@@ -1,0 +1,7723 @@
+{
+ "timestamp_utc": "2026-12-26T06:36:10.739472+00:00",
+ "verdict_class": "EXPLORATORY_NO_VERDICT",
+ "unmatched": 0,
+ "done": {
+  "large | 0.85 | -0.01": {
+   "rate": 0.7489421311323963,
+   "way": [
+    {
+     "circle": 0.4746667307634847,
+     "folds": 4.032512604069963,
+     "volume": 0.8709388475593889
+    }
+   ],
+   "smallest": null,
+   "constraint": 4.426729454903652e-11,
+   "first_law": 6.330953585820254e-07,
+   "last_neck": {
+    "circle": 0.4746667307634846,
+    "radius": 0.8994405757295808,
+    "pull": 4.57038303232351,
+    "mass": 5.8818898179371155,
+    "lapse": 0.2670249765890187,
+    "flux": 1.298760354771133,
+    "second": 8.108357917524792
+   }
+  },
+  "large | 0.85 | 0.01": {
+   "rate": 0.7489421311323963,
+   "way": [
+    {
+     "circle": 1.1,
+     "folds": 2.2899979481725556,
+     "volume": 1.0141938572466973
+    },
+    {
+     "circle": 2.0,
+     "folds": 4.534938301659188,
+     "volume": 1.1024618369010872
+    },
+    {
+     "circle": 5.0,
+     "folds": 5.840794945288859,
+     "volume": 1.2835400922193474
+    },
+    {
+     "circle": 20.0,
+     "folds": 7.370799059980643,
+     "volume": 2.0297629427962636
+    }
+   ],
+   "smallest": null,
+   "constraint": 1.0534380144990224e-10,
+   "first_law": 1.880426165234983e-05,
+   "last_neck": {
+    "circle": 3.4101310428098888,
+    "radius": 0.9619370274484931,
+    "pull": 5.5513201751205195,
+    "mass": 5.503455768997542,
+    "lapse": 0.16773796595453233,
+    "flux": 0.9927327674392608,
+    "second": 0.26762128942926044
+   }
+  },
+  "large | 0.75 | -0.01": {
+   "rate": 0.7812446919369849,
+   "way": [
+    {
+     "circle": 0.5055590721379597,
+     "folds": 3.980490889257178,
+     "volume": 0.8396743892571301
+    }
+   ],
+   "smallest": null,
+   "constraint": 5.468399209030441e-11,
+   "first_law": 1.1439595067885833e-06,
+   "last_neck": {
+    "circle": 0.5055590721379598,
+    "radius": 0.8901228665867496,
+    "pull": 4.00962848547792,
+    "mass": 5.561128813722276,
+    "lapse": 0.3185436665508814,
+    "flux": 1.1947070648383924,
+    "second": 8.107727704103297
+   }
+  },
+  "large | 0.75 | 0.01": {
+   "rate": 0.7812446919369849,
+   "way": [
+    {
+     "circle": 1.1,
+     "folds": 2.2901361976567003,
+     "volume": 1.0179487723730274
+    },
+    {
+     "circle": 2.0,
+     "folds": 4.547237235824604,
+     "volume": 1.1286179819211257
+    },
+    {
+     "circle": 5.0,
+     "folds": 5.895891639937533,
+     "volume": 1.3595524475251088
+    },
+    {
+     "circle": 20.0,
+     "folds": 7.570042701698292,
+     "volume": 2.3689685064789643
+    }
+   ],
+   "smallest": null,
+   "constraint": 4.265370419818371e-11,
+   "first_law": 2.1762659874413615e-05,
+   "last_neck": {
+    "circle": 4.512636434255698,
+    "radius": 0.9322031594843034,
+    "pull": 5.214378132561318,
+    "mass": 5.172414016061641,
+    "lapse": 0.15438252816770115,
+    "flux": 0.9931594544150167,
+    "second": 0.21340934822584678
+   }
+  },
+  "large | 0.7 | -0.01": {
+   "rate": 0.78370961820899,
+   "way": [
+    {
+     "circle": 0.7863189800317676,
+     "folds": 3.088802171787154,
+     "volume": 0.9480488402927292
+    }
+   ],
+   "smallest": 0.7863189800317676,
+   "constraint": 8.778305249159733e-12,
+   "first_law": 1.145491768328455e-06,
+   "last_neck": {
+    "circle": 0.7863189800317676,
+    "radius": 1.092142737538557,
+    "pull": 4.501213729859139,
+    "mass": 4.87294965491424,
+    "lapse": 0.6528254245207813,
+    "flux": 0.49201736559502146,
+    "second": 2.8142074456246524
+   }
+  },
+  "large | 0.7 | 0.01": {
+   "rate": 0.78370961820899,
+   "way": [
+    {
+     "circle": 1.1,
+     "folds": 2.2904608397809816,
+     "volume": 1.0193015386101474
+    },
+    {
+     "circle": 2.0,
+     "folds": 4.551386390166842,
+     "volume": 1.1384577721982403
+    },
+    {
+     "circle": 5.0,
+     "folds": 5.914175655586155,
+     "volume": 1.3890311526543733
+    },
+    {
+     "circle": 20.0,
+     "folds": 7.638880361705954,
+     "volume": 2.5078070477238175
+    }
+   ],
+   "smallest": null,
+   "constraint": 5.13603508991201e-11,
+   "first_law": 7.244519646398828e-06,
+   "last_neck": {
+    "circle": 3.554718683349998,
+    "radius": 0.9195111740080179,
+    "pull": 5.047829049913441,
+    "mass": 4.9804166137959,
+    "lapse": 0.20456327875854793,
+    "flux": 0.979196821786554,
+    "second": 0.28662493153894797
+   }
+  },
+  "large | 0.67 | -0.01": {
+   "rate": 0.7800748362033794,
+   "way": [
+    {
+     "circle": 0.8382774218351884,
+     "folds": 2.799181908866485,
+     "volume": 0.9621557287378487
+    }
+   ],
+   "smallest": 0.8382774218351884,
+   "constraint": 3.9396743742565836e-12,
+   "first_law": 2.2474694836294162e-06,
+   "last_neck": {
+    "circle": 0.8382774218351884,
+    "radius": 1.0899614945581373,
+    "pull": 4.544243901061372,
+    "mass": 4.734966664527825,
+    "lapse": 0.665269023416279,
+    "flux": 0.4747119667365124,
+    "second": 2.594235394630118
+   }
+  },
+  "large | 0.67 | 0.01": {
+   "rate": 0.7800748362033794,
+   "way": [
+    {
+     "circle": 1.1,
+     "folds": 2.291169442655892,
+     "volume": 1.0198326822547557
+    },
+    {
+     "circle": 2.0,
+     "folds": 4.552868789908368,
+     "volume": 1.1429990541661597
+    },
+    {
+     "circle": 5.0,
+     "folds": 5.919454367630062,
+     "volume": 1.4031283153779992
+    },
+    {
+     "circle": 20.0,
+     "folds": 7.663196767730936,
+     "volume": 2.5745117273122546
+    }
+   ],
+   "smallest": null,
+   "constraint": 1.901640976327452e-10,
+   "first_law": 6.299398147446844e-06,
+   "last_neck": {
+    "circle": 3.5872307551535387,
+    "radius": 0.9099486290275911,
+    "pull": 4.93990098097766,
+    "mass": 4.870557823335067,
+    "lapse": 0.2093326544938945,
+    "flux": 0.9772536534001045,
+    "second": 0.2895930878487926
+   }
+  },
+  "large | 0.6 | -0.01": {
+   "rate": 0.7439483637528098,
+   "way": [
+    {
+     "circle": 0.9257488329475071,
+     "folds": 1.8585806508115226,
+     "volume": 0.9843323115061494
+    }
+   ],
+   "smallest": 0.9257488329475071,
+   "constraint": 5.392714786743881e-13,
+   "first_law": 5.207638624904476e-05,
+   "last_neck": {
+    "circle": 0.9257488329475071,
+    "radius": 1.079017451567412,
+    "pull": 4.487426355466052,
+    "mass": 4.445430732961668,
+    "lapse": 0.6862319265230458,
+    "flux": 0.44262646281842855,
+    "second": 2.3419114494059485
+   }
+  },
+  "large | 0.6 | 0.01": {
+   "rate": 0.7439483637528098,
+   "way": [
+    {
+     "circle": 1.1,
+     "folds": 2.2978713451903467,
+     "volume": 1.0195271095791103
+    },
+    {
+     "circle": 2.0,
+     "folds": 4.540267914731967,
+     "volume": 1.1480871962230867
+    },
+    {
+     "circle": 5.0,
+     "folds": 5.880391534862967,
+     "volume": 1.4222221763675638
+    },
+    {
+     "circle": 20.0,
+     "folds": 7.6021486647689205,
+     "volume": 2.666350788027196
+    }
+   ],
+   "smallest": null,
+   "constraint": 1.3976198521466858e-11,
+   "first_law": 9.82157587581245e-06,
+   "last_neck": {
+    "circle": 4.489108116621807,
+    "radius": 0.8833886091610853,
+    "pull": 4.669937315953314,
+    "mass": 4.618124510663628,
+    "lapse": 0.1809447306214123,
+    "flux": 0.9852446166255875,
+    "second": 0.23485424171754246
+   }
+  },
+  "fast | A | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "fast | A | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "fast | A | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "fast | A | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "fast | A | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "fast | A | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "fast | A | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "fast | A | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "fast | A | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.06000286990290578,
+     1.3500354450247617e-10
+    ]
+   ],
+   "false": 26,
+   "unmatched": 0
+  },
+  "fast | A | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.06000285112542444,
+     1.2582202420400522e-08
+    ]
+   ],
+   "false": 36,
+   "unmatched": 0
+  },
+  "fast | A | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 28,
+   "unmatched": 0
+  },
+  "fast | A | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 36,
+   "unmatched": 0
+  },
+  "fast | A | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 40,
+   "unmatched": 0
+  },
+  "fast | A | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 44,
+   "unmatched": 0
+  },
+  "fast | A | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 40,
+   "unmatched": 0
+  },
+  "fast | A | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 42,
+   "unmatched": 0
+  },
+  "fast | A | 0 | 0 | 1 | first": {
+   "grow": [
+    [
+     0,
+     0.04490375446124298,
+     1.0605006522597336e-09
+    ]
+   ],
+   "false": 60,
+   "unmatched": 0
+  },
+  "fast | A | 0 | 0 | 1 | second": {
+   "grow": [
+    [
+     0,
+     0.04490376092449411,
+     -3.7809329767049034e-09
+    ]
+   ],
+   "false": 62,
+   "unmatched": 0
+  },
+  "fast | A | 0 | 0 | -1 | first": {
+   "grow": [
+    [
+     0,
+     0.13699893010366443,
+     -1.2772868427956527e-08
+    ]
+   ],
+   "false": 58,
+   "unmatched": 0
+  },
+  "fast | A | 0 | 0 | -1 | second": {
+   "grow": [
+    [
+     0,
+     0.13699895891927025,
+     -6.79289240954662e-08
+    ]
+   ],
+   "false": 58,
+   "unmatched": 0
+  },
+  "fast | A | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 54,
+   "unmatched": 0
+  },
+  "fast | A | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 56,
+   "unmatched": 0
+  },
+  "fast | A | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 58,
+   "unmatched": 0
+  },
+  "fast | A | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 58,
+   "unmatched": 0
+  },
+  "fast | B | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "fast | B | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "fast | B | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "fast | B | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "fast | B | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "fast | B | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "fast | B | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "fast | B | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "fast | B | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.09198483225064616,
+     -1.54833505403404e-09
+    ]
+   ],
+   "false": 22,
+   "unmatched": 0
+  },
+  "fast | B | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.09198483435349629,
+     4.493720447104085e-09
+    ]
+   ],
+   "false": 26,
+   "unmatched": 0
+  },
+  "fast | B | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "fast | B | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "fast | B | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 26,
+   "unmatched": 0
+  },
+  "fast | B | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 30,
+   "unmatched": 0
+  },
+  "fast | B | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 28,
+   "unmatched": 0
+  },
+  "fast | B | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 32,
+   "unmatched": 0
+  },
+  "fast | B | 0 | 0 | 1 | first": {
+   "grow": [
+    [
+     0,
+     0.06558693712042339,
+     -3.31837257294042e-10
+    ]
+   ],
+   "false": 42,
+   "unmatched": 0
+  },
+  "fast | B | 0 | 0 | 1 | second": {
+   "grow": [
+    [
+     0,
+     0.06558694225896157,
+     8.171805600331705e-10
+    ]
+   ],
+   "false": 44,
+   "unmatched": 0
+  },
+  "fast | B | 0 | 0 | -1 | first": {
+   "grow": [
+    [
+     0,
+     0.11274921007500942,
+     3.0616414114727302e-09
+    ]
+   ],
+   "false": 46,
+   "unmatched": 0
+  },
+  "fast | B | 0 | 0 | -1 | second": {
+   "grow": [
+    [
+     0,
+     0.11274920357524845,
+     -1.1661675515693795e-09
+    ]
+   ],
+   "false": 46,
+   "unmatched": 0
+  },
+  "fast | B | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 42,
+   "unmatched": 0
+  },
+  "fast | B | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 44,
+   "unmatched": 0
+  },
+  "fast | B | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 40,
+   "unmatched": 0
+  },
+  "fast | B | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 40,
+   "unmatched": 0
+  },
+  "fast | C | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "fast | C | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "fast | C | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "fast | C | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "fast | C | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "fast | C | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "fast | C | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "fast | C | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "fast | C | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.13450991972167656,
+     -1.4745458745999057e-09
+    ]
+   ],
+   "false": 14,
+   "unmatched": 0
+  },
+  "fast | C | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.1345099210896202,
+     1.7182760139546517e-09
+    ]
+   ],
+   "false": 18,
+   "unmatched": 0
+  },
+  "fast | C | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "fast | C | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "fast | C | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "fast | C | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "fast | C | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "fast | C | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "fast | C | 0 | 0 | 1 | first": {
+   "grow": [
+    [
+     0,
+     0.09750511501783891,
+     5.315836113850749e-11
+    ]
+   ],
+   "false": 28,
+   "unmatched": 0
+  },
+  "fast | C | 0 | 0 | 1 | second": {
+   "grow": [
+    [
+     0,
+     0.09750511236904111,
+     5.383156778043767e-11
+    ]
+   ],
+   "false": 30,
+   "unmatched": 0
+  },
+  "fast | C | 0 | 0 | -1 | first": {
+   "grow": [
+    [
+     0,
+     0.22759090548369917,
+     -7.188946285059931e-10
+    ]
+   ],
+   "false": 28,
+   "unmatched": 0
+  },
+  "fast | C | 0 | 0 | -1 | second": {
+   "grow": [
+    [
+     0,
+     0.22759091126602,
+     -3.633015183633387e-09
+    ]
+   ],
+   "false": 28,
+   "unmatched": 0
+  },
+  "fast | C | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 24,
+   "unmatched": 0
+  },
+  "fast | C | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 24,
+   "unmatched": 0
+  },
+  "fast | C | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 26,
+   "unmatched": 0
+  },
+  "fast | C | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 28,
+   "unmatched": 0
+  },
+  "higher | 13 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 13 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 13 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 13 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 13 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 13 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 13 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 13 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 13 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 13 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 13 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 13 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 12 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 11 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 10 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 9 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 0 | 5 | 1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "higher | 0 | 5 | 1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "higher | 0 | 5 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "higher | 0 | 5 | -1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "higher | 0 | 6 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "higher | 0 | 6 | 1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "higher | 0 | 6 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "higher | 0 | 6 | -1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "higher | 0 | 7 | 1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "higher | 0 | 7 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "higher | 0 | 7 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "higher | 0 | 7 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "higher | 0 | 8 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "higher | 0 | 8 | 1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "higher | 0 | 8 | -1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "higher | 0 | 8 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "higher | 0 | 9 | 1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "higher | 0 | 9 | 1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "higher | 0 | 9 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "higher | 0 | 9 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "higher | 1 | 5 | 1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "higher | 1 | 5 | 1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "higher | 1 | 5 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "higher | 1 | 5 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "higher | 1 | 6 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "higher | 1 | 6 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "higher | 1 | 6 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "higher | 1 | 6 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "higher | 1 | 7 | 1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "higher | 1 | 7 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "higher | 1 | 7 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "higher | 1 | 7 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "higher | 1 | 8 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "higher | 1 | 8 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "higher | 1 | 8 | -1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "higher | 1 | 8 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "higher | 1 | 9 | 1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "higher | 1 | 9 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "higher | 1 | 9 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "higher | 1 | 9 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "higher | 2 | 5 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 5 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 5 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 5 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 6 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 6 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 6 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 6 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 7 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 7 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 7 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 7 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 8 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 8 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 8 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 8 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 9 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "higher | 2 | 9 | 1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "higher | 2 | 9 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 2 | 9 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 5 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 5 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 5 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 5 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 6 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 6 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 6 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 6 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 7 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 7 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 7 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 7 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 8 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 8 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 8 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 8 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 9 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 9 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 9 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "higher | 3 | 9 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 0 | 1 | first": {
+   "grow": [
+    [
+     0,
+     0.04241848667452539,
+     1.6827404608105925e-10
+    ]
+   ],
+   "false": 14,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 0 | 1 | second": {
+   "grow": [
+    [
+     0,
+     0.042418489621593794,
+     -1.6208616885732812e-09
+    ]
+   ],
+   "false": 14,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 0 | -1 | first": {
+   "grow": [
+    [
+     0,
+     0.2807819355327479,
+     2.2530625015256156e-10
+    ]
+   ],
+   "false": 18,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 0 | -1 | second": {
+   "grow": [
+    [
+     0,
+     0.28078192820604336,
+     -2.853069007660443e-10
+    ]
+   ],
+   "false": 18,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 2 | 1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 2 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 2 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | little flux | 0 | 2 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.07982763652351216,
+     -6.676970628949714e-11
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.0798249854547578,
+     1.264106353757117e-10
+    ]
+   ],
+   "false": 2,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 2 | 1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 2 | 1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 2 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | little flux | 1 | 2 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 2 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 3 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | little flux | 4 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 0 | 1 | first": {
+   "grow": [
+    [
+     0,
+     0.06017531285032575,
+     -1.4471871664683474e-10
+    ]
+   ],
+   "false": 20,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 0 | 1 | second": {
+   "grow": [
+    [
+     0,
+     0.060175272648783716,
+     1.1826209831896102e-10
+    ]
+   ],
+   "false": 20,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 0 | -1 | first": {
+   "grow": [
+    [
+     0,
+     0.029257636726874772,
+     7.617962821854907e-10
+    ]
+   ],
+   "false": 20,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 0 | -1 | second": {
+   "grow": [
+    [
+     0,
+     0.029257639079045862,
+     -8.73246440840716e-10
+    ]
+   ],
+   "false": 18,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 2 | 1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 2 | 1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 2 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | much flux | 0 | 2 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.09900172396597608,
+     7.276479253571413e-12
+    ]
+   ],
+   "false": 2,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.09899924934396553,
+     -3.6388109667368824e-11
+    ]
+   ],
+   "false": 2,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 2 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 2 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 1 | 2 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 2 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 3 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | much flux | 4 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 0 | 1 | first": {
+   "grow": [
+    [
+     0,
+     0.14661825578506502,
+     8.407541909320706e-13
+    ]
+   ],
+   "false": 22,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 0 | 1 | second": {
+   "grow": [
+    [
+     0,
+     0.14661825589450078,
+     -2.215361689387177e-11
+    ]
+   ],
+   "false": 22,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 0 | -1 | first": {
+   "grow": [
+    [
+     0,
+     0.28629757108013976,
+     3.438694685408569e-11
+    ]
+   ],
+   "false": 24,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 0 | -1 | second": {
+   "grow": [
+    [
+     0,
+     0.28629757149953167,
+     3.898830144551505e-11
+    ]
+   ],
+   "false": 26,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 2 | 1 | first": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 2 | 1 | second": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 2 | -1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "other | wide neck | 0 | 2 | -1 | second": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.2104609075611776,
+     -5.26506086599455e-11
+    ]
+   ],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.21046090738997567,
+     3.5072538307276556e-11
+    ]
+   ],
+   "false": 18,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 2 | 1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 2 | 1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 2 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "other | wide neck | 1 | 2 | -1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 2 | 1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 2 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 2 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "other | wide neck | 2 | 2 | -1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 0 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 1 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 1 | 1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 1 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 1 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 2 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 2 | 1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 2 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "other | wide neck | 3 | 2 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "other | wide neck | 4 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "map | 0.03 | 0.2": {
+   "second": 2.8392311463157185,
+   "Lambda": 0.0012857450677426904,
+   "allowed": {
+    "first": [
+     [
+      23.76212942216221,
+      2.763522604511112e-09
+     ],
+     [
+      0.02479622564392199,
+      -1.3585524441489904e-08
+     ]
+    ],
+    "second": [
+     [
+      23.762127232636082,
+      5.821884562169533e-09
+     ],
+     [
+      0.024796225600827806,
+      1.0516696976101397e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      23.762129420909467,
+      -2.099074036252814e-09
+     ]
+    ],
+    "second": [
+     [
+      23.762127232418475,
+      -1.0807464036746412e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [],
+    "second": []
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.000614852805115981,
+      -6.724141126359678e-10
+     ],
+     "circle": [
+      1.1771534854697618,
+      2.00060790505113e-06
+     ],
+     "neck": [
+      0.44967901254682596,
+      7.53718102309906e-07
+     ]
+    },
+    {
+     "rate2": [
+      -0.0021786982051772074,
+      7.054417260310812e-10
+     ],
+     "circle": [
+      -4.175781225781848,
+      -3.6814969219546197e-06
+     ],
+     "neck": [
+      -1.56683013894937,
+      -1.3912096566156782e-06
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.3": {
+   "second": 2.6585344760908987,
+   "Lambda": 0.0014663717556233672,
+   "allowed": {
+    "first": [
+     [
+      16.94981688697397,
+      -3.7473594582776965e-09
+     ],
+     [
+      0.026151808406582964,
+      1.5489282932260963e-08
+     ]
+    ],
+    "second": [
+     [
+      16.949816219332003,
+      -1.0854918410733409e-08
+     ],
+     [
+      0.026151808642174822,
+      -1.1427060656685077e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      16.949816890918438,
+      9.397737446868738e-09
+     ]
+    ],
+    "second": [
+     [
+      16.94981622184032,
+      -2.010183667978329e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.016958515335133945,
+      1.3550440207129198e-07
+     ]
+    ],
+    "second": [
+     [
+      0.016713931053746318,
+      -1.5019216233760386e-07
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0006839170804789765,
+      8.09024587027192e-10
+     ],
+     "circle": [
+      1.2869258523708969,
+      -2.40862828530369e-06
+     ],
+     "neck": [
+      0.7263638288426749,
+      -1.335925461312676e-06
+     ]
+    },
+    {
+     "rate2": [
+      -0.0022707893750939716,
+      -2.6720725100850582e-09
+     ],
+     "circle": [
+      -4.2853639427706645,
+      8.396086493421964e-07
+     ],
+     "neck": [
+      -2.3799808838220926,
+      4.658541716416348e-07
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.4": {
+   "second": 2.4705677847725283,
+   "Lambda": 0.0016457745256741642,
+   "allowed": {
+    "first": [
+     [
+      8.860246167976419,
+      -2.7001389607565837e-08
+     ],
+     [
+      0.028376221481963306,
+      4.741373862290913e-09
+     ]
+    ],
+    "second": [
+     [
+      8.86024596806455,
+      -2.763054944084354e-09
+     ],
+     [
+      0.02837622343488222,
+      2.001298350059181e-07
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      8.860246170067567,
+      -1.799685131502327e-08
+     ]
+    ],
+    "second": [
+     [
+      8.860245961577634,
+      -8.797769023647512e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.022713149627943366,
+      -1.6138421755475714e-07
+     ]
+    ],
+    "second": [
+     [
+      0.022685234411864975,
+      -9.284306143654647e-07
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0008052099535944212,
+      2.716397197413415e-10
+     ],
+     "circle": [
+      1.0928487990963862,
+      -1.9552749369797506e-06
+     ],
+     "neck": [
+      1.518227470833542,
+      -2.665822672359611e-06
+     ]
+    },
+    {
+     "rate2": [
+      -0.0029889241818981116,
+      -3.896839358329673e-09
+     ],
+     "circle": [
+      -4.091129328134742,
+      1.507680656060662e-06
+     ],
+     "neck": [
+      -5.581934334134795,
+      2.0412025029544677e-06
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.45": {
+   "second": 2.373318031816629,
+   "Lambda": 0.001734982474806981,
+   "allowed": {
+    "first": [
+     [
+      2.470564971981451,
+      -7.434824535284943e-08
+     ],
+     [
+      0.03261387843805961,
+      3.311129594074607e-08
+     ]
+    ],
+    "second": [
+     [
+      2.4705647835575695,
+      5.240786070771807e-08
+     ],
+     [
+      0.03261386709065308,
+      -3.640702193879105e-07
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      2.472764256051567,
+      4.6208159204666943e-08
+     ]
+    ],
+    "second": [
+     [
+      2.4727640626584715,
+      4.1752792188397214e-07
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.02482770417919422,
+      -2.801567235473898e-07
+     ]
+    ],
+    "second": [
+     [
+      0.024819818729095618,
+      4.245887221686933e-07
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.001063665084923244,
+      2.1400404150507093e-09
+     ],
+     "circle": [
+      0.2746216799411404,
+      1.6279046586478746e-06
+     ],
+     "neck": [
+      3.216915068472598,
+      1.817232439009735e-05
+     ]
+    },
+    {
+     "rate2": [
+      -0.012016430016601931,
+      4.780008454113188e-08
+     ],
+     "circle": [
+      -3.2734222077292654,
+      3.562738855100209e-06
+     ],
+     "neck": [
+      -36.04719612816343,
+      3.8779299438642734e-05
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.5": {
+   "second": 2.27350823573095,
+   "Lambda": 0.001823839814830711,
+   "allowed": {
+    "first": [
+     [
+      0.024232631616224395,
+      -0.01682727394418724
+     ],
+     [
+      0.024232628954670734,
+      0.016827197593213376
+     ]
+    ],
+    "second": [
+     [
+      0.024232866389171156,
+      -0.016827222499031895
+     ],
+     [
+      0.02423223733588855,
+      0.016827269896506392
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.15725668924143113,
+      -2.2721726996741696e-07
+     ]
+    ],
+    "second": [
+     [
+      0.157256655211985,
+      -3.0098975273965595e-07
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.02662114637456135,
+      8.934412983013007e-08
+     ]
+    ],
+    "second": [
+     [
+      0.026619070458420647,
+      1.54495020634183e-07
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0003040655181312691,
+      0.000815534319554203
+     ],
+     "circle": [
+      -1.4988816498784703,
+      -3.9240892218834427
+     ],
+     "neck": [
+      2.2879937227916467,
+      6.050670801904048
+     ]
+    },
+    {
+     "rate2": [
+      0.00030406309670046787,
+      -0.0008155380886432096
+     ],
+     "circle": [
+      -1.4989020198803846,
+      3.9240912200658897
+     ],
+     "neck": [
+      2.2880249660186367,
+      -6.050674004717582
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.53": {
+   "second": 2.212241891065152,
+   "Lambda": 0.001876978186937645,
+   "allowed": {
+    "first": [
+     [
+      0.011489546577572823,
+      -0.010609437114826682
+     ],
+     [
+      0.01148960473512009,
+      0.010609249336840114
+     ]
+    ],
+    "second": [
+     [
+      0.011489670419885278,
+      -0.01060938679393113
+     ],
+     [
+      0.011489832376990899,
+      0.010609483104847505
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.11701120686257067,
+      -3.253299590003917e-08
+     ]
+    ],
+    "second": [
+     [
+      0.11701117983271177,
+      2.839041612929125e-07
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.027576908605957833,
+      -2.0026366476479086e-07
+     ]
+    ],
+    "second": [
+     [
+      0.027576139940275295,
+      -2.608699703680901e-07
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      1.9454978572576047e-05,
+      0.0002437924133713533
+     ],
+     "circle": [
+      -1.498219158723133,
+      -15.294805162416411
+     ],
+     "neck": [
+      1.2882666803416842,
+      13.284167030054014
+     ]
+    },
+    {
+     "rate2": [
+      1.944959778621004e-05,
+      -0.00024379551663713774
+     ],
+     "circle": [
+      -1.4986044163697039,
+      15.29486334259035
+     ],
+     "neck": [
+      1.2886012373766296,
+      -13.28421757188949
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.55": {
+   "second": 2.1707647625779076,
+   "Lambda": 0.0019123276932753153,
+   "allowed": {
+    "first": [
+     [
+      0.01809461467015933,
+      2.1174802202676408e-08
+     ]
+    ],
+    "second": [
+     [
+      0.018094610090907785,
+      2.1241378387241942e-07
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.10117143548010721,
+      3.91718397399588e-08
+     ]
+    ],
+    "second": [
+     [
+      0.10117143885138434,
+      1.3071315634170472e-06
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.028171650226490687,
+      4.699312518180219e-08
+     ]
+    ],
+    "second": [
+     [
+      0.028171372144752845,
+      -1.8330487882942747e-07
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0003274150747316105,
+      7.823371934705138e-10
+     ],
+     "circle": [
+      8.584189159922195,
+      2.8748277929884717e-05
+     ],
+     "neck": [
+      -5.670093013348121,
+      -1.8917098499743764e-05
+     ]
+    },
+    {
+     "rate2": [
+      -0.0004499353115733536,
+      2.3015090876461307e-09
+     ],
+     "circle": [
+      -11.58243045581338,
+      3.7776353394369905e-05
+     ],
+     "neck": [
+      7.627415372858766,
+      -2.498675087069593e-05
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.6": {
+   "second": 2.064613201330807,
+   "Lambda": 0.002000424627869638,
+   "allowed": {
+    "first": [
+     [
+      0.022182456300827748,
+      7.356757690635699e-09
+     ]
+    ],
+    "second": [
+     [
+      0.02218245709463867,
+      6.268050159919572e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.07607261141302914,
+      1.4596035801950611e-08
+     ]
+    ],
+    "second": [
+     [
+      0.07607259449141543,
+      1.625660588081964e-07
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.029531225981023923,
+      -2.8254054104793533e-08
+     ]
+    ],
+    "second": [
+     [
+      0.029530920220503493,
+      2.412355118169688e-07
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0004920614052773489,
+      3.2876791340017134e-10
+     ],
+     "circle": [
+      5.1052186230378735,
+      1.13008830228569e-06
+     ],
+     "neck": [
+      -2.0007097150281634,
+      -4.410059437940431e-07
+     ]
+    },
+    {
+     "rate2": [
+      -0.0007867191842818276,
+      8.034835920981914e-10
+     ],
+     "circle": [
+      -8.103119280997538,
+      2.1431614804042862e-05
+     ],
+     "neck": [
+      3.160629232686657,
+      -8.367176454577915e-06
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.65": {
+   "second": 1.9544357352955999,
+   "Lambda": 0.0020881059001266675,
+   "allowed": {
+    "first": [
+     [
+      0.023159306150707906,
+      -8.298597529184e-09
+     ]
+    ],
+    "second": [
+     [
+      0.02315930628823685,
+      -1.8201773082725284e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.06022732742997382,
+      1.5725315541927552e-08
+     ]
+    ],
+    "second": [
+     [
+      0.06022731689691548,
+      -3.2563100560218566e-07
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.03073727671814957,
+      -4.6338372318693076e-08
+     ]
+    ],
+    "second": [
+     [
+      0.03073734859346761,
+      -5.646153699620475e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0005363534462461485,
+      -3.8560914915779113e-10
+     ],
+     "circle": [
+      4.7706583165683245,
+      1.5754747862060105e-06
+     ],
+     "neck": [
+      -1.2443791648800426,
+      -4.0939515404522166e-07
+     ]
+    },
+    {
+     "rate2": [
+      -0.000877467805542497,
+      7.944632249488829e-10
+     ],
+     "circle": [
+      -7.768437349538235,
+      3.183454337319764e-06
+     ],
+     "neck": [
+      2.016285133511008,
+      -8.348668067383196e-07
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.7": {
+   "second": 1.839402146686208,
+   "Lambda": 0.002175342760280268,
+   "allowed": {
+    "first": [
+     [
+      0.023447809657048728,
+      2.3869839616621713e-09
+     ]
+    ],
+    "second": [
+     [
+      0.023447807255328353,
+      5.130659311824575e-09
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.04848965710513799,
+      -8.140186554742081e-08
+     ]
+    ],
+    "second": [
+     [
+      0.04848964850692843,
+      3.886846978018116e-08
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.03181730929993126,
+      -3.884670929273471e-08
+     ]
+    ],
+    "second": [
+     [
+      0.03181740928324277,
+      2.825548265368829e-08
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.000549799762353498,
+      1.1956415270563453e-10
+     ],
+     "circle": [
+      4.90170490910465,
+      -1.1649243263329972e-06
+     ],
+     "neck": [
+      -0.8956654642648572,
+      2.1200536644473957e-07
+     ]
+    },
+    {
+     "rate2": [
+      -0.0008890078716967197,
+      5.08381253356833e-10
+     ],
+     "circle": [
+      -7.899375465396141,
+      -2.581632113960776e-06
+     ],
+     "neck": [
+      1.4364490387685334,
+      4.706931393274095e-07
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.75": {
+   "second": 1.718351327415666,
+   "Lambda": 0.0022621013874059813,
+   "allowed": {
+    "first": [
+     [
+      0.023384796411375974,
+      2.700482622502403e-09
+     ]
+    ],
+    "second": [
+     [
+      0.023384799077522667,
+      -1.7195592566352304e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.03884441042913263,
+      -1.3512822394551936e-09
+     ]
+    ],
+    "second": [
+     [
+      0.03884442237743499,
+      -1.8921039799056027e-07
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.032792892869617715,
+      1.3391673966377272e-09
+     ]
+    ],
+    "second": [
+     [
+      0.03279259845804365,
+      -5.886434996227193e-08
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0005468487283186283,
+      1.1971243092737293e-10
+     ],
+     "circle": [
+      5.264040866509662,
+      -2.677297869533939e-06
+     ],
+     "neck": [
+      -0.6867017319801731,
+      3.477281047369225e-07
+     ]
+    },
+    {
+     "rate2": [
+      -0.0008604152351760678,
+      -5.2165288142210745e-11
+     ],
+     "circle": [
+      -8.261611352831904,
+      1.2715315361411823e-06
+     ],
+     "neck": [
+      1.0728263439560488,
+      -1.6627904882515987e-07
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.8": {
+   "second": 1.5895715871573495,
+   "Lambda": 0.0023483415765946816,
+   "allowed": {
+    "first": [
+     [
+      0.023047762616995572,
+      2.4149076668749406e-09
+     ]
+    ],
+    "second": [
+     [
+      0.02304776016766355,
+      2.4773312211738407e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.030198834087243883,
+      4.1289800015964086e-08
+     ]
+    ],
+    "second": [
+     [
+      0.03019881357489378,
+      -2.3288963201182163e-08
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.03367905794997138,
+      -1.4773107466616331e-08
+     ]
+    ],
+    "second": [
+     [
+      0.03367854968310156,
+      -2.688342451945948e-08
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0005311993337109872,
+      1.0656406361944075e-10
+     ],
+     "circle": [
+      5.833972307277649,
+      3.6328141252549405e-07
+     ],
+     "neck": [
+      -0.5405735794215761,
+      -3.308294925822299e-08
+     ]
+    },
+    {
+     "rate2": [
+      -0.0008056782617562453,
+      -4.888785483209432e-10
+     ],
+     "circle": [
+      -8.83145401583819,
+      2.8594925525194006e-06
+     ],
+     "neck": [
+      0.8148540836299206,
+      -2.627924237052804e-07
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.85": {
+   "second": 1.4503489262749807,
+   "Lambda": 0.002434015335651255,
+   "allowed": {
+    "first": [
+     [
+      0.02242644965736331,
+      2.242890777976433e-09
+     ]
+    ],
+    "second": [
+     [
+      0.022426451581475448,
+      1.9884484532445294e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.02163463984466435,
+      -2.2344993472885326e-08
+     ]
+    ],
+    "second": [
+     [
+      0.021634626697783967,
+      7.247780158831383e-08
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.034486033523500347,
+      1.4873981345078725e-09
+     ]
+    ],
+    "second": [
+     [
+      0.034487357619496645,
+      -3.35529414676233e-08
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0005029456570893208,
+      1.0057288197313681e-10
+     ],
+     "circle": [
+      6.672361924173782,
+      -1.2634975829784814e-06
+     ],
+     "neck": [
+      -0.4252649263963739,
+      8.000341494939972e-08
+     ]
+    },
+    {
+     "rate2": [
+      -0.000729949671578296,
+      7.635235560430112e-11
+     ],
+     "circle": [
+      -9.669738214937128,
+      -1.6743553895648908e-06
+     ],
+     "neck": [
+      0.6138999069312978,
+      1.0637570823584817e-07
+     ]
+    }
+   ]
+  },
+  "map | 0.03 | 0.9": {
+   "second": 1.2958891162420276,
+   "Lambda": 0.0025190667318382787,
+   "allowed": {
+    "first": [
+     [
+      0.021439840536308447,
+      -2.893343022566552e-09
+     ]
+    ],
+    "second": [
+     [
+      0.021439852670456772,
+      -1.0258644773426332e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.011266203374960418,
+      3.806038650509593e-08
+     ]
+    ],
+    "second": [
+     [
+      0.011266175286868406,
+      -1.0994535233920695e-07
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.03522708965993597,
+      1.5672051686407326e-08
+     ]
+    ],
+    "second": [
+     [
+      0.03522813281935737,
+      -1.9021051453211432e-08
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.00045966677946732067,
+      -1.2707615449632732e-10
+     ],
+     "circle": [
+      7.954354788675977,
+      2.437638246515136e-06
+     ],
+     "neck": [
+      -0.32263798781623176,
+      -9.909455578994225e-08
+     ]
+    },
+    {
+     "rate2": [
+      -0.000633559046160854,
+      -1.8260750416933277e-10
+     ],
+     "circle": [
+      -10.951638431955693,
+      2.4657984865355336e-06
+     ],
+     "neck": [
+      0.44261047989630153,
+      -1.0012968870649793e-07
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.2": {
+   "second": 2.8195900857664924,
+   "Lambda": 0.003568207588624547,
+   "allowed": {
+    "first": [
+     [
+      14.262096436846685,
+      2.112573745487698e-10
+     ],
+     [
+      0.041279675904386165,
+      -8.801427754591647e-09
+     ]
+    ],
+    "second": [
+     [
+      14.262096333961871,
+      1.272572608643483e-09
+     ],
+     [
+      0.04127967572499901,
+      3.950598243697863e-09
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      14.262096436812069,
+      -1.0349630691692885e-09
+     ]
+    ],
+    "second": [
+     [
+      14.26209633407195,
+      -7.816727124054544e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [],
+    "second": []
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0017040116419914778,
+      -7.24947030730316e-10
+     ],
+     "circle": [
+      1.1758306340384261,
+      3.839964484642868e-08
+     ],
+     "neck": [
+      0.4570724405211582,
+      1.4550835769807426e-08
+     ]
+    },
+    {
+     "rate2": [
+      -0.0060328442994985595,
+      -6.362142124746805e-10
+     ],
+     "circle": [
+      -4.172029466142628,
+      -9.637217492681344e-07
+     ],
+     "neck": [
+      -1.5548676869109135,
+      -3.5934804598338296e-07
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.3": {
+   "second": 2.640725678483349,
+   "Lambda": 0.004072221997592359,
+   "allowed": {
+    "first": [
+     [
+      10.176088674773178,
+      -2.0550178846251627e-10
+     ],
+     [
+      0.04357486376849171,
+      -9.42049581328927e-09
+     ]
+    ],
+    "second": [
+     [
+      10.176088648369358,
+      -2.280217650929863e-09
+     ],
+     [
+      0.043574863502056776,
+      1.8847987474718242e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      10.176088674834618,
+      2.411847608189075e-11
+     ]
+    ],
+    "second": [
+     [
+      10.176088648138679,
+      1.0349512812024958e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.027980102163137514,
+      6.602202761806773e-08
+     ]
+    ],
+    "second": [
+     [
+      0.027976602320761976,
+      -6.836924041679334e-08
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.001898768750208826,
+      -8.207908042583188e-10
+     ],
+     "circle": [
+      1.2864335392865678,
+      -3.0449870999278517e-07
+     ],
+     "neck": [
+      0.7347740802043475,
+      -1.6927378182715926e-07
+     ]
+    },
+    {
+     "rate2": [
+      -0.006279703905636521,
+      -1.4235754668176116e-09
+     ],
+     "circle": [
+      -4.282117251007736,
+      -1.4444128457245713e-06
+     ],
+     "neck": [
+      -2.354445297228929,
+      -8.012451241219498e-07
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.4": {
+   "second": 2.4545956501056843,
+   "Lambda": 0.004572572643913332,
+   "allowed": {
+    "first": [
+     [
+      5.341005476291154,
+      -1.3096275903699228e-09
+     ],
+     [
+      0.04731586010890776,
+      -7.714729453881758e-10
+     ]
+    ],
+    "second": [
+     [
+      5.34100546887423,
+      -4.7259073011710725e-09
+     ],
+     [
+      0.04731585955187493,
+      -1.4250060398753614e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      5.341005957014793,
+      2.419213165648642e-09
+     ]
+    ],
+    "second": [
+     [
+      5.341005950950912,
+      5.929099109618618e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.03786382120783152,
+      -1.0665080979789683e-09
+     ]
+    ],
+    "second": [
+     [
+      0.03786344364677695,
+      -2.302871707471493e-08
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0022387906172244196,
+      -7.30844476697856e-11
+     ],
+     "circle": [
+      1.0968094537707438,
+      -8.530387514474921e-08
+     ],
+     "neck": [
+      1.5216774764286989,
+      -1.137856575366764e-07
+     ]
+    },
+    {
+     "rate2": [
+      -0.008191609631070889,
+      -3.427257393822203e-10
+     ],
+     "circle": [
+      -4.092193167337425,
+      -1.0589606065414997e-08
+     ],
+     "neck": [
+      -5.440140504530881,
+      -7.424370205058931e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.45": {
+   "second": 2.358267339145281,
+   "Lambda": 0.004821277074883289,
+   "allowed": {
+    "first": [
+     [
+      1.644671444999168,
+      -5.5992099435457935e-09
+     ],
+     [
+      0.054225853197349905,
+      -2.3993262519595237e-09
+     ]
+    ],
+    "second": [
+     [
+      1.6446714405143479,
+      2.103335875523479e-08
+     ],
+     [
+      0.05422585438009973,
+      4.595350670209821e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      1.6734164065860937,
+      -8.789562066872473e-09
+     ]
+    ],
+    "second": [
+     [
+      1.673416401287818,
+      -8.860655361846939e-08
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.041396981847892166,
+      8.432757837338324e-10
+     ]
+    ],
+    "second": [
+     [
+      0.041396884331626506,
+      3.503725463124288e-08
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.00294044315304553,
+      -2.582079405636718e-10
+     ],
+     "circle": [
+      0.308301973924461,
+      -8.978387139786994e-08
+     ],
+     "neck": [
+      3.1655551915345796,
+      -7.767189017342263e-07
+     ]
+    },
+    {
+     "rate2": [
+      -0.028095475876419244,
+      -3.448947929679773e-09
+     ],
+     "circle": [
+      -3.3068872821196047,
+      -8.335116521271825e-08
+     ],
+     "neck": [
+      -29.637394636339778,
+      -1.1641347098882695e-06
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.5": {
+   "second": 2.2593821235328786,
+   "Lambda": 0.005068940000369868,
+   "allowed": {
+    "first": [
+     [
+      0.04140637287901399,
+      -0.028584194840301246
+     ],
+     [
+      0.041406372731802095,
+      0.028584206593995503
+     ]
+    ],
+    "second": [
+     [
+      0.04140636716101871,
+      -0.02858420152639796
+     ],
+     [
+      0.041406389184201,
+      0.028584197765020487
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.2608700870815371,
+      -3.4024471569141217e-10
+     ]
+    ],
+    "second": [
+     [
+      0.26087008194520733,
+      5.5495844922729356e-08
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.044377174321539876,
+      1.975447607406944e-08
+     ]
+    ],
+    "second": [
+     [
+      0.044377176429412774,
+      -2.2111238137876934e-08
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0008974315270232445,
+      -0.0023671356435470805
+     ],
+     "circle": [
+      -1.4963633690177063,
+      3.738446483471526
+     ],
+     "neck": [
+      2.336847420299089,
+      -5.978391078780569
+     ]
+    },
+    {
+     "rate2": [
+      0.0008974308153764263,
+      0.0023671366454893305
+     ],
+     "circle": [
+      -1.4963653816045805,
+      -3.7384461573728536
+     ],
+     "neck": [
+      2.3368506634374593,
+      5.978390542720115
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.53": {
+   "second": 2.1986724637983235,
+   "Lambda": 0.0052170160620956035,
+   "allowed": {
+    "first": [
+     [
+      0.02129988226719629,
+      -0.019573622867303655
+     ],
+     [
+      0.02129986897821175,
+      0.019573648341731396
+     ]
+    ],
+    "second": [
+     [
+      0.02129998836416836,
+      -0.019573667245444785
+     ],
+     [
+      0.021299963773405085,
+      0.01957368435292112
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.19420976810868235,
+      -1.5140068301509097e-08
+     ]
+    ],
+    "second": [
+     [
+      0.19420977666484407,
+      1.8255135866035427e-08
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.04596080643452658,
+      -4.871810193830771e-09
+     ]
+    ],
+    "second": [
+     [
+      0.045960825657138084,
+      -2.0746089094440424e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      7.05583039246153e-05,
+      -0.0008338317922498624
+     ],
+     "circle": [
+      -1.4943189781659034,
+      12.417648597375598
+     ],
+     "neck": [
+      1.2969635870453868,
+      -11.037387838023152
+     ]
+    },
+    {
+     "rate2": [
+      7.055672222288701e-05,
+      0.0008338323598231042
+     ],
+     "circle": [
+      -1.4943437696657758,
+      -12.417645928633116
+     ],
+     "neck": [
+      1.2969856160694624,
+      11.037385467153241
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.55": {
+   "second": 2.15756743090914,
+   "Lambda": 0.00531550838932509,
+   "allowed": {
+    "first": [
+     [
+      0.028928337332513626,
+      2.9191149503469036e-09
+     ]
+    ],
+    "second": [
+     [
+      0.02892835227605919,
+      2.1357894295468234e-08
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.1679178615325742,
+      -4.985506157262089e-09
+     ]
+    ],
+    "second": [
+     [
+      0.16791785719349142,
+      -1.664099697850814e-08
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.046945298695989464,
+      8.931412571660016e-09
+     ]
+    ],
+    "second": [
+     [
+      0.04694530641373979,
+      2.8918263516344526e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0008368487757921002,
+      1.8186005598662515e-10
+     ],
+     "circle": [
+      9.421439387202899,
+      1.8020249828203828e-06
+     ],
+     "neck": [
+      -6.354986463936933,
+      -1.2018567640303887e-06
+     ]
+    },
+    {
+     "rate2": [
+      -0.0011572820787320635,
+      3.0344917628008233e-10
+     ],
+     "circle": [
+      -12.418223986923627,
+      3.720390685589242e-06
+     ],
+     "neck": [
+      8.321677358142871,
+      -2.5171182233649346e-06
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.6": {
+   "second": 2.0523502156550255,
+   "Lambda": 0.0055609218117427285,
+   "allowed": {
+    "first": [
+     [
+      0.03664335027789361,
+      -2.3275679847700094e-10
+     ]
+    ],
+    "second": [
+     [
+      0.0366433455153857,
+      9.026557203366195e-09
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.1262309656753628,
+      -8.376917567834417e-09
+     ]
+    ],
+    "second": [
+     [
+      0.12623096126125882,
+      -4.482275197297494e-10
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.04919352711898059,
+      -1.5163610136034825e-09
+     ]
+    ],
+    "second": [
+     [
+      0.04919356272769552,
+      -1.366305386203469e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0013427351222498275,
+      -1.5237476703798977e-11
+     ],
+     "circle": [
+      5.217917498969781,
+      2.982814945035953e-07
+     ],
+     "neck": [
+      -2.0809351922318604,
+      -1.1724687245290733e-07
+     ]
+    },
+    {
+     "rate2": [
+      -0.002151810890090085,
+      1.8696589722113767e-10
+     ],
+     "circle": [
+      -8.212246806803071,
+      -1.6805396090514703e-08
+     ],
+     "neck": [
+      3.239464231066014,
+      1.4522972940699403e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.65": {
+   "second": 1.94311445475144,
+   "Lambda": 0.005805110724051012,
+   "allowed": {
+    "first": [
+     [
+      0.03839764451889535,
+      -6.765164521093875e-11
+     ]
+    ],
+    "second": [
+     [
+      0.03839764391212399,
+      -1.074576517153288e-09
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.0999043608698025,
+      4.530917854375999e-09
+     ]
+    ],
+    "second": [
+     [
+      0.09990436670628149,
+      -3.0202837298073085e-08
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.05118567626244126,
+      4.065559892909072e-09
+     ]
+    ],
+    "second": [
+     [
+      0.05118567050429043,
+      -5.892127505727442e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.001474379099800563,
+      -3.5661697128521348e-12
+     ],
+     "circle": [
+      4.8353002843243065,
+      -9.778550651582544e-08
+     ],
+     "neck": [
+      -1.2806053778372986,
+      2.5422383942918917e-08
+     ]
+    },
+    {
+     "rate2": [
+      -0.0024151052210708186,
+      4.1083490135309334e-12
+     ],
+     "circle": [
+      -7.829150023998796,
+      -2.3720457330955383e-08
+     ],
+     "neck": [
+      2.0495468610149676,
+      8.522010409978325e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.7": {
+   "second": 1.829032348251073,
+   "Lambda": 0.006047994214461418,
+   "allowed": {
+    "first": [
+     [
+      0.03892804353403211,
+      4.482772562063615e-10
+     ]
+    ],
+    "second": [
+     [
+      0.03892804456257253,
+      -8.098040542900922e-10
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.08039799574935065,
+      3.393742137612764e-09
+     ]
+    ],
+    "second": [
+     [
+      0.08039799407630686,
+      -7.1070904916794716e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.05296776314295714,
+      -6.655991933944407e-10
+     ]
+    ],
+    "second": [
+     [
+      0.0529677496768372,
+      4.990785136826953e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0015153925739241289,
+      3.696086198441728e-11
+     ],
+     "circle": [
+      4.953126349766368,
+      -1.6725755527492104e-07
+     ],
+     "neck": [
+      -0.9175009643847191,
+      3.060614986425026e-08
+     ]
+    },
+    {
+     "rate2": [
+      -0.002451727811480649,
+      4.7134726600617327e-11
+     ],
+     "circle": [
+      -7.946627730765386,
+      -3.8413921981003e-08
+     ],
+     "neck": [
+      1.4553454872039955,
+      6.238764562657152e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.75": {
+   "second": 1.7089461534237513,
+   "Lambda": 0.006289477039441495,
+   "allowed": {
+    "first": [
+     [
+      0.038848860330178696,
+      4.309199121098098e-10
+     ]
+    ],
+    "second": [
+     [
+      0.038848862356460755,
+      1.9625213978136504e-09
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.0643636472851986,
+      2.374324150812802e-09
+     ]
+    ],
+    "second": [
+     [
+      0.0643636445205981,
+      -1.453489235752322e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.0545740697503675,
+      3.77563489963125e-10
+     ]
+    ],
+    "second": [
+     [
+      0.05457408977622568,
+      -1.7381123192114211e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0015092339572633697,
+      3.343743184303313e-11
+     ],
+     "circle": [
+      5.311452435423375,
+      -4.3904187192399336e-08
+     ],
+     "neck": [
+      -0.7015610533980355,
+      5.61082936411127e-09
+     ]
+    },
+    {
+     "rate2": [
+      -0.002374818564233516,
+      -1.1744184061855976e-10
+     ],
+     "circle": [
+      -8.304637970707475,
+      2.781381305991834e-07
+     ],
+     "neck": [
+      1.0851443438103923,
+      -3.7091889270685684e-08
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.8": {
+   "second": 1.581149058332151,
+   "Lambda": 0.006529445845913938,
+   "allowed": {
+    "first": [
+     [
+      0.038302387448171084,
+      -6.618283836450887e-10
+     ]
+    ],
+    "second": [
+     [
+      0.038302389252718956,
+      -1.7400032769688915e-09
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.04998255374513042,
+      8.352965066268442e-09
+     ]
+    ],
+    "second": [
+     [
+      0.04998255178431943,
+      6.388383585466867e-08
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.05603052707597776,
+      1.2484341450160384e-09
+     ]
+    ],
+    "second": [
+     [
+      0.05603053740408672,
+      2.946531265507675e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.001467072869745693,
+      -5.1557556123801704e-11
+     ],
+     "circle": [
+      5.881745902936129,
+      2.3292183701705908e-07
+     ],
+     "neck": [
+      -0.551303464469031,
+      -2.15232786531698e-08
+     ]
+    },
+    {
+     "rate2": [
+      -0.002224501178933931,
+      -1.3544186177839751e-10
+     ],
+     "circle": [
+      -8.874623702459527,
+      4.307574331245421e-07
+     ],
+     "neck": [
+      0.8235098082740739,
+      -3.996172523157755e-08
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.85": {
+   "second": 1.4429345154956195,
+   "Lambda": 0.006767765019344291,
+   "allowed": {
+    "first": [
+     [
+      0.03727634679917414,
+      -2.3284023120946734e-10
+     ]
+    ],
+    "second": [
+     [
+      0.037276345352485495,
+      5.551902252825669e-10
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.03571761060401543,
+      -7.087056064837225e-10
+     ]
+    ],
+    "second": [
+     [
+      0.035717598369043556,
+      3.6128663780683984e-08
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.05735681398105017,
+      -1.0433620663431103e-09
+     ]
+    ],
+    "second": [
+     [
+      0.05735677505064891,
+      -1.7088259062074106e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0013895260277808888,
+      -1.5128168793868494e-11
+     ],
+     "circle": [
+      6.723909073045011,
+      -1.5572633721223568e-07
+     ],
+     "neck": [
+      -0.43320660216911383,
+      9.953347837512144e-09
+     ]
+    },
+    {
+     "rate2": [
+      -0.0020155753978381534,
+      3.909781376335856e-11
+     ],
+     "circle": [
+      -9.716474731260488,
+      5.1693613395619495e-08
+     ],
+     "neck": [
+      0.6202229844189859,
+      -3.344981766336975e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.05 | 0.9": {
+   "second": 1.2895204754523435,
+   "Lambda": 0.007004275692932167,
+   "allowed": {
+    "first": [
+     [
+      0.035637779089428945,
+      -1.625078554839973e-10
+     ]
+    ],
+    "second": [
+     [
+      0.03563778546946344,
+      1.5907362321792565e-09
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.018350414726061675,
+      1.068567142274908e-08
+     ]
+    ],
+    "second": [
+     [
+      0.018350417058600903,
+      -1.5588060223000555e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.05856733647829792,
+      4.590083933823242e-10
+     ]
+    ],
+    "second": [
+     [
+      0.05856735354623276,
+      -1.7332388447325721e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.001270051318422947,
+      -1.6318338085413305e-11
+     ],
+     "circle": [
+      8.014091967328758,
+      4.893689568826192e-07
+     ],
+     "neck": [
+      -0.3284827301491931,
+      -1.9760378624040927e-08
+     ]
+    },
+    {
+     "rate2": [
+      -0.0017492182303828,
+      2.48357669731338e-11
+     ],
+     "circle": [
+      -11.006326284458268,
+      -1.592644204908466e-07
+     ],
+     "neck": [
+      0.44725890636889,
+      6.550840660451487e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.2": {
+   "second": 2.746666628420648,
+   "Lambda": 0.014228772265942512,
+   "allowed": {
+    "first": [
+     [
+      7.150465814955829,
+      1.8137119040295482e-11
+     ],
+     [
+      0.08223681400800056,
+      1.2352285737588187e-10
+     ]
+    ],
+    "second": [
+     [
+      7.150465814691784,
+      -4.101194654624788e-11
+     ],
+     [
+      0.08223681436751326,
+      9.702176025173161e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      7.1504658187281915,
+      3.918480653412382e-11
+     ]
+    ],
+    "second": [
+     [
+      7.150465818575159,
+      1.2412091634370606e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [],
+    "second": []
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.006762893578709072,
+      2.0848521746280294e-11
+     ],
+     "circle": [
+      1.1718040529854121,
+      9.496870145328316e-10
+     ],
+     "neck": [
+      0.48330194265934,
+      2.77099155218358e-10
+     ]
+    },
+    {
+     "rate2": [
+      -0.023892274393321918,
+      4.6006765016801775e-11
+     ],
+     "circle": [
+      -4.156756464671211,
+      -9.136822433589956e-09
+     ],
+     "neck": [
+      -1.514393600625492,
+      -3.7059278840005696e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.3": {
+   "second": 2.574356602524922,
+   "Lambda": 0.01628066811124229,
+   "allowed": {
+    "first": [
+     [
+      5.114324804957656,
+      6.478946996112597e-11
+     ],
+     [
+      0.08708869208244596,
+      1.9384312936420237e-10
+     ]
+    ],
+    "second": [
+     [
+      5.1143248047967615,
+      6.766469368316636e-11
+     ],
+     [
+      0.08708869143214405,
+      3.529458251852376e-10
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      5.114326169422673,
+      -5.1767988889411935e-12
+     ]
+    ],
+    "second": [
+     [
+      5.1143261692036575,
+      3.056108249521114e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.05694060226102562,
+      1.295736013643527e-10
+     ]
+    ],
+    "second": [
+     [
+      0.05694059353226028,
+      -9.52384437088787e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.00758444028872133,
+      3.414744754741985e-11
+     ],
+     "circle": [
+      1.2855106947825157,
+      1.8088827181243109e-09
+     ],
+     "neck": [
+      0.7653169072417523,
+      5.756669859001662e-10
+     ]
+    },
+    {
+     "rate2": [
+      -0.024762171551455527,
+      -4.8362046875627295e-11
+     ],
+     "circle": [
+      -4.268602354329569,
+      -1.4743014229976128e-08
+     ],
+     "neck": [
+      -2.2690346610064944,
+      -8.962922637426489e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.4": {
+   "second": 2.394821586712193,
+   "Lambda": 0.018314213439871052,
+   "allowed": {
+    "first": [
+     [
+      2.7452831584694315,
+      -9.084914120809246e-11
+     ],
+     [
+      0.09483567524397503,
+      2.877438140020562e-10
+     ]
+    ],
+    "second": [
+     [
+      2.7452831584263264,
+      -1.5069773384388008e-10
+     ],
+     [
+      0.09483567427688698,
+      -1.0292201798853913e-10
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      2.746617712596025,
+      6.759537765193602e-11
+     ]
+    ],
+    "second": [
+     [
+      2.7466177131940426,
+      -1.0930289129369549e-10
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.07621619320722539,
+      -3.852036390015008e-10
+     ]
+    ],
+    "second": [
+     [
+      0.07621619394564835,
+      -1.4875868226541905e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.008993805290123346,
+      5.302557964098217e-11
+     ],
+     "circle": [
+      1.1093746506553919,
+      5.0976176323606895e-09
+     ],
+     "neck": [
+      1.5394367529285664,
+      6.491449596132147e-09
+     ]
+    },
+    {
+     "rate2": [
+      -0.03138525802136262,
+      2.7632427491768656e-11
+     ],
+     "circle": [
+      -4.093268569335615,
+      1.22970730399668e-08
+     ],
+     "neck": [
+      -4.990317522453621,
+      1.5800749334742696e-08
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.45": {
+   "second": 2.3018121306686266,
+   "Lambda": 0.019323691490529045,
+   "allowed": {
+    "first": [
+     [
+      1.0978243631610332,
+      2.657552532364221e-10
+     ],
+     [
+      0.10790470556537106,
+      -2.4794746043593076e-10
+     ]
+    ],
+    "second": [
+     [
+      1.097824364816795,
+      3.034632109010004e-10
+     ],
+     [
+      0.10790470543542593,
+      9.410322639969673e-10
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      1.2359482524464964,
+      -1.0562307144708403e-09
+     ]
+    ],
+    "second": [
+     [
+      1.2359482515319036,
+      1.3701905283411247e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.08312126184318121,
+      -1.1272763191134985e-09
+     ]
+    ],
+    "second": [
+     [
+      0.08312126720626802,
+      1.856514476603932e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.011643425489292427,
+      -5.466886497947348e-11
+     ],
+     "circle": [
+      0.4041988708801717,
+      -7.296937677462738e-10
+     ],
+     "neck": [
+      3.0347131943513457,
+      -6.408495122916622e-09
+     ]
+    },
+    {
+     "rate2": [
+      -0.07421016834027332,
+      -1.2686165146723795e-10
+     ],
+     "circle": [
+      -3.4138597253350773,
+      -1.57309416026647e-08
+     ],
+     "neck": [
+      -18.057517797665664,
+      -7.894153623525893e-08
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.5": {
+   "second": 2.2062643929191177,
+   "Lambda": 0.0203280472693547,
+   "allowed": {
+    "first": [
+     [
+      0.08981194981854032,
+      -0.06049740855845966
+     ],
+     [
+      0.08981194785240387,
+      0.0604974090926442
+     ]
+    ],
+    "second": [
+     [
+      0.08981194983097648,
+      -0.060497408402795855
+     ],
+     [
+      0.08981194936757325,
+      0.06049740985239375
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.4954099039080976,
+      5.971888447963429e-10
+     ]
+    ],
+    "second": [
+     [
+      0.495409907048925,
+      -7.484365667101382e-10
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.08893983547998931,
+      -8.817299195728847e-10
+     ]
+    ],
+    "second": [
+     [
+      0.08893984111674597,
+      1.15011080157467e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.004406249872850196,
+      -0.01086678043386565
+     ],
+     "circle": [
+      -1.4767151552063191,
+      3.198824090198035
+     ],
+     "neck": [
+      2.5162930785397606,
+      -5.822726419119317
+     ]
+    },
+    {
+     "rate2": [
+      0.004406249449703161,
+      0.010866780309021943
+     ],
+     "circle": [
+      -1.4767151691099125,
+      -3.1988239571244637
+     ],
+     "neck": [
+      2.5162930876710146,
+      5.822726187835219
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.53": {
+   "second": 2.14756791339624,
+   "Lambda": 0.0209281094615024,
+   "allowed": {
+    "first": [
+     [
+      0.052788453889073904,
+      -0.04756017734014093
+     ],
+     [
+      0.052788451372096354,
+      0.04756017660909806
+     ]
+    ],
+    "second": [
+     [
+      0.05278845873832177,
+      -0.04756017916595918
+     ],
+     [
+      0.05278845915473212,
+      0.047560179094457915
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.3759888702147344,
+      6.451941183465413e-10
+     ]
+    ],
+    "second": [
+     [
+      0.37598887197169895,
+      7.994257280353847e-10
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.09202695730944423,
+      -8.996763124828307e-10
+     ]
+    ],
+    "second": [
+     [
+      0.0920269512304023,
+      6.176523384708884e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0005246503728494794,
+      -0.005021256465754455
+     ],
+     "circle": [
+      -1.4679481065484075,
+      8.23927619569036
+     ],
+     "neck": [
+      1.3194929703467095,
+      -7.943480826220676
+     ]
+    },
+    {
+     "rate2": [
+      0.0005246502147853042,
+      0.0050212561219321475
+     ],
+     "circle": [
+      -1.467948005272445,
+      -8.239275596357352
+     ],
+     "neck": [
+      1.3194928480477193,
+      7.943480256673057
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.55": {
+   "second": 2.1078101259077773,
+   "Lambda": 0.021327055259859274,
+   "allowed": {
+    "first": [
+     [
+      0.04366625596138769,
+      3.738156504572695e-10
+     ]
+    ],
+    "second": [
+     [
+      0.04366627006914482,
+      -2.4129370531538723e-10
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.3265716171822152,
+      -3.3342315447767816e-11
+     ]
+    ],
+    "second": [
+     [
+      0.3265716186255218,
+      4.545330132150655e-10
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.09394363305012976,
+      -1.9364551388248848e-10
+     ]
+    ],
+    "second": [
+     [
+      0.09394362393688722,
+      1.2392975714788736e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0019067419149904757,
+      2.8821531836355615e-11
+     ],
+     "circle": [
+      16.581427475935236,
+      5.037115032772597e-07
+     ],
+     "neck": [
+      -11.982572942655375,
+      -3.5863716615815024e-07
+     ]
+    },
+    {
+     "rate2": [
+      -0.0029024917698648256,
+      1.0453966631254723e-10
+     ],
+     "circle": [
+      -19.66746662988059,
+      2.0792171272759928e-07
+     ],
+     "neck": [
+      14.054794229553185,
+      -1.5371479929132098e-07
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.6": {
+   "second": 2.005981791724747,
+   "Lambda": 0.02232045852974871,
+   "allowed": {
+    "first": [
+     [
+      0.07070387050699008,
+      8.725561577952734e-12
+     ]
+    ],
+    "second": [
+     [
+      0.07070386984608926,
+      -1.5771830192820614e-10
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.24653921803047302,
+      -2.2304296206852514e-10
+     ]
+    ],
+    "second": [
+     [
+      0.24653922009711993,
+      -1.069509681828737e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.09831095496597503,
+      -1.0191820828520448e-11
+     ]
+    ],
+    "second": [
+     [
+      0.09831095199481225,
+      -1.057576209872905e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.004999037320299249,
+      6.912929755246414e-12
+     ],
+     "circle": [
+      5.683302786305294,
+      -4.137118696015401e-09
+     ],
+     "neck": [
+      -2.4044311256597646,
+      1.7291831788272226e-09
+     ]
+    },
+    {
+     "rate2": [
+      -0.00810416361499482,
+      -3.178597986792661e-11
+     ],
+     "circle": [
+      -8.664352119994795,
+      4.304298171438725e-08
+     ],
+     "neck": [
+      3.5588253024006975,
+      -1.7821689932792584e-08
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.65": {
+   "second": 1.9001705297123903,
+   "Lambda": 0.023307961319974264,
+   "allowed": {
+    "first": [
+     [
+      0.0752560726761746,
+      1.4216876971684936e-11
+     ]
+    ],
+    "second": [
+     [
+      0.07525607245456402,
+      -8.178560478895326e-12
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.19527588669409154,
+      -1.7085524036721247e-10
+     ]
+    ],
+    "second": [
+     [
+      0.19527588502373902,
+      3.012787783342685e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.10216545718538704,
+      1.8144564336706696e-10
+     ]
+    ],
+    "second": [
+     [
+      0.10216545648693912,
+      -5.527798433016755e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.005663476473578275,
+      2.9444144833350654e-12
+     ],
+     "circle": [
+      5.090643745502462,
+      -5.561170551940135e-09
+     ],
+     "neck": [
+      -1.419875508974834,
+      1.5223317251404211e-09
+     ]
+    },
+    {
+     "rate2": [
+      -0.009332426043941697,
+      -3.5428830652366444e-12
+     ],
+     "circle": [
+      -8.06670042139381,
+      1.921550735537955e-09
+     ],
+     "neck": [
+      2.1776731242464162,
+      -6.13894087592792e-10
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.7": {
+   "second": 1.7895580922639807,
+   "Lambda": 0.024289219191463197,
+   "allowed": {
+    "first": [
+     [
+      0.07670561236285306,
+      1.9010088929593964e-11
+     ]
+    ],
+    "second": [
+     [
+      0.07670561274535409,
+      9.301527845319267e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.15704159951906696,
+      -1.3661709280471594e-09
+     ]
+    ],
+    "second": [
+     [
+      0.15704158828589612,
+      1.960741558416779e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.10559612981799196,
+      7.104756687528239e-12
+     ]
+    ],
+    "second": [
+     [
+      0.10559612803323197,
+      1.451449000076473e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.005883750964437576,
+      4.85877730419677e-12
+     ],
+     "circle": [
+      5.154614357996542,
+      -4.597666965201544e-09
+     ],
+     "neck": [
+      -1.0003526328145051,
+      8.813046233539349e-10
+     ]
+    },
+    {
+     "rate2": [
+      -0.00954744109476629,
+      1.6249606377667837e-11
+     ],
+     "circle": [
+      -8.128208328540513,
+      -4.547221971970685e-09
+     ],
+     "neck": [
+      1.5269982898505903,
+      9.191479483820562e-10
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.75": {
+   "second": 1.6729998770754855,
+   "Lambda": 0.025263825836777012,
+   "allowed": {
+    "first": [
+     [
+      0.07674411999487525,
+      8.904002507716771e-11
+     ]
+    ],
+    "second": [
+     [
+      0.07674411999043916,
+      5.111686602212721e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.12547256027594952,
+      -6.282427055807235e-12
+     ]
+    ],
+    "second": [
+     [
+      0.1254725617485247,
+      -9.539041935480029e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.10866843118922598,
+      2.085023121420045e-10
+     ]
+    ],
+    "second": [
+     [
+      0.10866843033073623,
+      2.298212752217001e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.005889659961807606,
+      1.3999548037660539e-11
+     ],
+     "circle": [
+      5.497429344020762,
+      -2.0211429990805027e-08
+     ],
+     "neck": [
+      -0.7577317623211193,
+      2.77051757418373e-09
+     ]
+    },
+    {
+     "rate2": [
+      -0.009276382928468985,
+      -3.97462238299264e-11
+     ],
+     "circle": [
+      -8.469090936684212,
+      1.5047363077479416e-08
+     ],
+     "neck": [
+      1.1315761871157015,
+      -1.9548624711399327e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.8": {
+   "second": 1.548807857577238,
+   "Lambda": 0.02623129567444686,
+   "allowed": {
+    "first": [
+     [
+      0.07576424970283772,
+      1.7382671818183333e-11
+     ]
+    ],
+    "second": [
+     [
+      0.07576424940821574,
+      1.0530348725196224e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.0970348091417723,
+      4.571589221558355e-10
+     ]
+    ],
+    "second": [
+     [
+      0.09703480717869009,
+      -6.934047903794606e-10
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.11143067655075711,
+      1.3930617525377049e-10
+     ]
+    ],
+    "second": [
+     [
+      0.11143067502773128,
+      -7.755619168070288e-11
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.005740221531119354,
+      2.828175246495673e-12
+     ],
+     "circle": [
+      6.069972938237335,
+      -3.134861588915586e-09
+     ],
+     "neck": [
+      -0.5918669216746725,
+      3.0052372857233334e-10
+     ]
+    },
+    {
+     "rate2": [
+      -0.008699536279256901,
+      3.209487050042997e-11
+     ],
+     "circle": [
+      -9.039805950952923,
+      -2.134908041122767e-08
+     ],
+     "neck": [
+      0.8560802797141046,
+      2.052809562661975e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.85": {
+   "second": 1.414303661823524,
+   "Lambda": 0.027191042888244917,
+   "allowed": {
+    "first": [
+     [
+      0.07377954193703097,
+      7.863824732657115e-11
+     ]
+    ],
+    "second": [
+     [
+      0.07377954144350111,
+      -1.742956369463473e-10
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.06863182894562049,
+      8.401680543357844e-11
+     ]
+    ],
+    "second": [
+     [
+      0.06863183261930492,
+      1.0446025130298653e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.11391730124364212,
+      -4.9790503452035486e-11
+     ]
+    ],
+    "second": [
+     [
+      0.11391730188300637,
+      3.701614371990222e-11
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0054434208021533126,
+      1.2979576319733407e-11
+     ],
+     "circle": [
+      6.928347293688431,
+      -3.4225164926675084e-08
+     ],
+     "neck": [
+      -0.463293607934012,
+      2.2462625098020237e-09
+     ]
+    },
+    {
+     "rate2": [
+      -0.007883681398033247,
+      2.647804813901926e-12
+     ],
+     "circle": [
+      -9.896249280442827,
+      -7.963604916220341e-10
+     ],
+     "neck": [
+      0.6440218730116819,
+      4.304462530393688e-11
+     ]
+    }
+   ]
+  },
+  "map | 0.1 | 0.9": {
+   "second": 1.2647499709930674,
+   "Lambda": 0.02814236797542921,
+   "allowed": {
+    "first": [
+     [
+      0.07054008687872403,
+      2.7960865335907566e-12
+     ]
+    ],
+    "second": [
+     [
+      0.07054008608610274,
+      -2.1080993916122685e-10
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.03315380613821521,
+      -5.224233629576056e-10
+     ]
+    ],
+    "second": [
+     [
+      0.03315381715685145,
+      -2.586794739330926e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.11614903240455687,
+      -1.0543415569744355e-12
+     ]
+    ],
+    "second": [
+     [
+      0.1161490330551357,
+      -7.809274416344545e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.004975903843092903,
+      -4.940854821469593e-12
+     ],
+     "circle": [
+      8.253046218716026,
+      2.3952371826016006e-08
+     ],
+     "neck": [
+      -0.35069427680344994,
+      -9.854184841606398e-10
+     ]
+    },
+    {
+     "rate2": [
+      -0.006837389505860006,
+      3.149446696457944e-11
+     ],
+     "circle": [
+      -11.218663514816742,
+      -3.0656535963680814e-08
+     ],
+     "neck": [
+      0.4647735066582393,
+      1.282595104472583e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.2": {
+   "second": 2.545577640918404,
+   "Lambda": 0.05653027468716185,
+   "allowed": {
+    "first": [
+     [
+      3.6318159019022977,
+      -1.6738510825553813e-12
+     ],
+     [
+      0.16303051356031403,
+      -4.3264410665102e-11
+     ]
+    ],
+    "second": [
+     [
+      3.631815901924863,
+      -1.935502443810778e-11
+     ],
+     [
+      0.16303051378848613,
+      -3.73344531300184e-12
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      3.6319936130461623,
+      -8.994892212022839e-12
+     ]
+    ],
+    "second": [
+     [
+      3.631993613073185,
+      -1.853297954681271e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.04020687085551084,
+      2.269921300534889e-10
+     ]
+    ],
+    "second": [
+     [
+      0.040206871790167034,
+      -6.805599087081845e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.02657894834966646,
+      -1.4205248487834791e-11
+     ],
+     "circle": [
+      1.1661075218491652,
+      -2.7226743016693953e-10
+     ],
+     "neck": [
+      0.5501051762030388,
+      -1.0841868774059473e-10
+     ]
+    },
+    {
+     "rate2": [
+      -0.09370272410505753,
+      -2.83242195387418e-12
+     ],
+     "circle": [
+      -4.108483111728535,
+      -6.780766169218203e-11
+     ],
+     "neck": [
+      -1.4147784906186922,
+      -4.702951182706723e-11
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.3": {
+   "second": 2.39017699409386,
+   "Lambda": 0.06518966215861811,
+   "allowed": {
+    "first": [
+     [
+      2.6338163150767704,
+      -2.616606459849617e-12
+     ],
+     [
+      0.17415467301549725,
+      -3.9859256470249686e-11
+     ]
+    ],
+    "second": [
+     [
+      2.633816315160127,
+      -1.3492682660092092e-11
+     ],
+     [
+      0.17415467285003222,
+      2.1425507277063602e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      2.6364328826280485,
+      -6.418481522435304e-13
+     ]
+    ],
+    "second": [
+     [
+      2.63643288288045,
+      -1.1164969327639859e-12
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.11947547052379774,
+      6.607842922635693e-10
+     ]
+    ],
+    "second": [
+     [
+      0.11947547197175967,
+      3.4071531497544654e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.030329850128180822,
+      -1.4316932380948433e-11
+     ],
+     "circle": [
+      1.2889565070293163,
+      -1.8286948317017385e-10
+     ],
+     "neck": [
+      0.8478075889088752,
+      -7.63136495841953e-11
+     ]
+    },
+    {
+     "rate2": [
+      -0.09609382676919821,
+      -1.8554952042905786e-11
+     ],
+     "circle": [
+      -4.2266678750597055,
+      6.179754006602143e-11
+     ],
+     "neck": [
+      -2.0644855202260146,
+      8.46566592607076e-11
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.4": {
+   "second": 2.227729779574633,
+   "Lambda": 0.0737382545720414,
+   "allowed": {
+    "first": [
+     [
+      1.5243533251398793,
+      2.990207787768423e-12
+     ],
+     [
+      0.19134565959777045,
+      5.526678112441758e-12
+     ]
+    ],
+    "second": [
+     [
+      1.5243533252895083,
+      -2.1556640739708234e-11
+     ],
+     [
+      0.19134565932877104,
+      3.830533740734868e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      1.5769424081256571,
+      -6.244924656014049e-11
+     ]
+    ],
+    "second": [
+     [
+      1.5769424080768673,
+      5.231669002883434e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.1557938611782196,
+      -1.3614910492997179e-11
+     ]
+    ],
+    "second": [
+     [
+      0.1557938623805465,
+      -9.499052380437107e-11
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.03661316144645204,
+      2.370433969948295e-12
+     ],
+     "circle": [
+      1.1334231042750718,
+      -3.5519910669228334e-10
+     ],
+     "neck": [
+      1.619857241515527,
+      -4.0079985154738755e-10
+     ]
+    },
+    {
+     "rate2": [
+      -0.11433788409583853,
+      -1.1379001050338755e-11
+     ],
+     "circle": [
+      -4.094384423108294,
+      -1.4458661708711054e-10
+     ],
+     "neck": [
+      -4.045387983813529,
+      -1.5434579392070226e-10
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.45": {
+   "second": 2.143350051756593,
+   "Lambda": 0.0779689799575885,
+   "allowed": {
+    "first": [
+     [
+      0.8382714423942831,
+      4.1560138303873695e-11
+     ],
+     [
+      0.21682560556349653,
+      -9.202866630988116e-11
+     ]
+    ],
+    "second": [
+     [
+      0.8382714421954437,
+      -8.296484700539522e-12
+     ],
+     [
+      0.2168256055693329,
+      -9.783073372082354e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      1.0889794842171285,
+      1.1684005675119841e-12
+     ]
+    ],
+    "second": [
+     [
+      1.0889794832621724,
+      -1.766467150326401e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.16885201640313788,
+      -1.7444290243533117e-10
+     ]
+    ],
+    "second": [
+     [
+      0.16885201644669556,
+      -2.1593788284621868e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.7026990111707587,
+      3.1491130883520846e-11
+     ],
+     "circle": [
+      -2.4534589207981328,
+      -2.714379491240269e-09
+     ],
+     "neck": [
+      59.65609197090998,
+      2.0901791469910735e-08
+     ]
+    },
+    {
+     "rate2": [
+      0.04701334324189787,
+      -3.582641445343474e-11
+     ],
+     "circle": [
+      0.5349313746976175,
+      -4.2102734834513226e-10
+     ],
+     "neck": [
+      2.952354179655054,
+      -1.4308301421747233e-09
+     ]
+    },
+    {
+     "rate2": [
+      -0.17334179755334406,
+      -3.93914681519368e-11
+     ],
+     "circle": [
+      -3.638129476307666,
+      -1.0698555405261564e-09
+     ],
+     "neck": [
+      -8.644854055065617,
+      -2.4910964349735014e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.5": {
+   "second": 2.0565024643925183,
+   "Lambda": 0.08216939318385269,
+   "allowed": {
+    "first": [
+     [
+      0.21070444104544994,
+      -0.128282019722074
+     ],
+     [
+      0.2107044412971202,
+      0.128282019898225
+     ]
+    ],
+    "second": [
+     [
+      0.21070444150423848,
+      -0.12828201916564375
+     ],
+     [
+      0.21070444133879696,
+      0.12828201910609743
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.7565227049765468,
+      8.125141523694758e-11
+     ]
+    ],
+    "second": [
+     [
+      0.7565227052172816,
+      6.674194675716492e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.17981245179141486,
+      -2.7748385169981983e-11
+     ]
+    ],
+    "second": [
+     [
+      0.17981245003516094,
+      -3.055837523758848e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.02794008498704583,
+      0.05405918261179296
+     ],
+     "circle": [
+      -1.2938815110028155,
+      -2.363222605502117
+     ],
+     "neck": [
+      2.9890368486436336,
+      5.690524236894925
+     ]
+    },
+    {
+     "rate2": [
+      0.02794008492425434,
+      -0.054059182494370896
+     ],
+     "circle": [
+      -1.293881506659787,
+      2.3632226013410484
+     ],
+     "neck": [
+      2.98903683460307,
+      -5.690524230193028
+     ]
+    },
+    {
+     "rate2": [
+      -0.7226233897135169,
+      -1.30348637066169e-10
+     ],
+     "circle": [
+      -2.8966834334828477,
+      -1.0896780173148507e-09
+     ],
+     "neck": [
+      -41.10228641914377,
+      6.919810011012697e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.53": {
+   "second": 2.003065030536712,
+   "Lambda": 0.08467464027812825,
+   "allowed": {
+    "first": [
+     [
+      0.13685025794279437,
+      -0.11656204089569848
+     ],
+     [
+      0.1368502579206063,
+      0.11656204085204049
+     ]
+    ],
+    "second": [
+     [
+      0.13685025837235568,
+      -0.11656204101362416
+     ],
+     [
+      0.1368502584230864,
+      0.11656204109788534
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.628961524372008,
+      -9.527117054400028e-11
+     ]
+    ],
+    "second": [
+     [
+      0.6289615236855279,
+      7.840406416485497e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.18559645995667748,
+      4.8517663729198955e-11
+     ]
+    ],
+    "second": [
+     [
+      0.18559646029494065,
+      -2.079425010258675e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.0051412837996200455,
+      -0.031903090782010576
+     ],
+     "circle": [
+      -1.2964138159921605,
+      5.139392887438033
+     ],
+     "neck": [
+      1.3401538552799146,
+      -6.008852772513752
+     ]
+    },
+    {
+     "rate2": [
+      0.005141283792139775,
+      0.031903090782263305
+     ],
+     "circle": [
+      -1.2964138171254538,
+      -5.139392886536717
+     ],
+     "neck": [
+      1.3401538564018654,
+      6.00885277154457
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.55": {
+   "second": 1.96683143838907,
+   "Lambda": 0.08633839582621489,
+   "allowed": {
+    "first": [
+     [
+      0.09606966630671857,
+      -0.09744776821107373
+     ],
+     [
+      0.0960696662515685,
+      0.09744776832781363
+     ]
+    ],
+    "second": [
+     [
+      0.09606966656011784,
+      -0.09744776889993226
+     ],
+     [
+      0.0960696664952837,
+      0.09744776898538376
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.5633995479144333,
+      -7.764075756734975e-11
+     ]
+    ],
+    "second": [
+     [
+      0.5633995469465473,
+      8.148553303301462e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.1891719708767221,
+      -2.986912402381639e-11
+     ]
+    ],
+    "second": [
+     [
+      0.1891719702148549,
+      6.151807366255369e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      -0.00026668674666031054,
+      -0.01872354919887834
+     ],
+     "circle": [
+      -1.189250831290261,
+      9.30539326748864
+     ],
+     "neck": [
+      0.8535254369464607,
+      -7.8433537119569525
+     ]
+    },
+    {
+     "rate2": [
+      -0.0002666867671098222,
+      0.018723549200267097
+     ],
+     "circle": [
+      -1.1892508403996762,
+      -9.305393262938619
+     ],
+     "neck": [
+      0.8535254445972792,
+      7.8433537081202935
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.6": {
+   "second": 1.8738851837179018,
+   "Lambda": 0.09047473748890163,
+   "allowed": {
+    "first": [
+     [
+      0.12367604152105609,
+      -6.66840214162345e-11
+     ]
+    ],
+    "second": [
+     [
+      0.12367604090794775,
+      -9.334890511640992e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.4414974326374168,
+      1.1102848895328521e-10
+     ]
+    ],
+    "second": [
+     [
+      0.441497431738273,
+      -1.0340722150160895e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.1972592255639021,
+      -7.268446684913159e-11
+     ]
+    ],
+    "second": [
+     [
+      0.19725922599393445,
+      -7.753610767801565e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.01529576327970888,
+      -1.5718780656273057e-11
+     ],
+     "circle": [
+      7.562010998594612,
+      8.240798574418274e-09
+     ],
+     "neck": [
+      -3.6257930894989174,
+      -3.810707911101376e-09
+     ]
+    },
+    {
+     "rate2": [
+      -0.026311234769183105,
+      4.2970900486990447e-11
+     ],
+     "circle": [
+      -10.60609553203398,
+      -1.4721210578998936e-08
+     ],
+     "neck": [
+      4.853591089516003,
+      6.75037233197435e-09
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.65": {
+   "second": 1.7770747591106115,
+   "Lambda": 0.09457697853943996,
+   "allowed": {
+    "first": [
+     [
+      0.14114945667785472,
+      -4.775072029541833e-12
+     ]
+    ],
+    "second": [
+     [
+      0.1411494561311229,
+      8.894903064911534e-12
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.35461366161516045,
+      -1.6125978821198287e-10
+     ]
+    ],
+    "second": [
+     [
+      0.35461365981573567,
+      4.64137699006319e-11
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.20430177481393255,
+      1.0629829846282188e-11
+     ]
+    ],
+    "second": [
+     [
+      0.20430177476679767,
+      1.481955509845036e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.019923169129750964,
+      -9.751605572864652e-13
+     ],
+     "circle": [
+      5.941880564756412,
+      1.0546909770914326e-10
+     ],
+     "neck": [
+      -1.8509881800939227,
+      -2.6092131542616316e-11
+     ]
+    },
+    {
+     "rate2": [
+      -0.033686433747392705,
+      4.182542267812162e-12
+     ],
+     "circle": [
+      -8.866852670249948,
+      -5.324837631355676e-10
+     ],
+     "neck": [
+      2.597744018193913,
+      1.3597994198162693e-10
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.7": {
+   "second": 1.6756076125567623,
+   "Lambda": 0.09864343933173032,
+   "allowed": {
+    "first": [
+     [
+      0.1466182556835723,
+      -1.5822087418037642e-11
+     ]
+    ],
+    "second": [
+     [
+      0.14661825584660843,
+      -3.709264582270672e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.28629756992278055,
+      6.306713148336629e-11
+     ]
+    ],
+    "second": [
+     [
+      0.2862975732166709,
+      4.4356466819806933e-10
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.21046090729164785,
+      1.3164052634534445e-10
+     ]
+    ],
+    "second": [
+     [
+      0.21046090750391627,
+      1.4369889030282648e-11
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.021496912894868443,
+      -6.165576448674827e-12
+     ],
+     "circle": [
+      5.803097131845502,
+      8.254798725000653e-10
+     ],
+     "neck": [
+      -1.2442585064304286,
+      -2.456537161990263e-10
+     ]
+    },
+    {
+     "rate2": [
+      -0.035400116387691985,
+      1.352095710967702e-11
+     ],
+     "circle": [
+      -8.695206693984437,
+      -4.378528096354255e-09
+     ],
+     "neck": [
+      1.747163853048618,
+      8.874686980314017e-10
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.75": {
+   "second": 1.5683730072106672,
+   "Lambda": 0.10267212958636368,
+   "allowed": {
+    "first": [
+     [
+      0.14788916843295577,
+      6.2574437859384415e-12
+     ]
+    ],
+    "second": [
+     [
+      0.1478891687513532,
+      6.34978100887736e-12
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.22802477014773279,
+      1.5314556690508463e-10
+     ]
+    ],
+    "second": [
+     [
+      0.2280247704031204,
+      -1.782026850208157e-10
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.21585044234735354,
+      3.10855052410788e-11
+     ]
+    ],
+    "second": [
+     [
+      0.21585044228246963,
+      -1.7013154959040142e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.02187120615514724,
+      -1.0393679813650448e-12
+     ],
+     "circle": [
+      6.09450827796132,
+      2.514772406261545e-10
+     ],
+     "neck": [
+      -0.9201459996087072,
+      -6.550834062258916e-11
+     ]
+    },
+    {
+     "rate2": [
+      -0.03473798794118509,
+      8.27677749626859e-12
+     ],
+     "circle": [
+      -8.966607010225168,
+      -7.868055101255811e-10
+     ],
+     "neck": [
+      1.2697001127773473,
+      1.0454974539023069e-10
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.8": {
+   "second": 1.4537284894720717,
+   "Lambda": 0.10666064861999572,
+   "allowed": {
+    "first": [
+     [
+      0.1465626563617379,
+      3.1530748952022277e-11
+     ]
+    ],
+    "second": [
+     [
+      0.14656265568483215,
+      3.8996764296882166e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.17415501162469402,
+      -4.0622228036456997e-10
+     ]
+    ],
+    "second": [
+     [
+      0.17415501003509656,
+      -2.011710044188029e-10
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.2205458485750378,
+      5.946792513196334e-12
+     ]
+    ],
+    "second": [
+     [
+      0.22054584866838547,
+      1.842221316311465e-11
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.021480612229356887,
+      6.23780246886972e-12
+     ],
+     "circle": [
+      6.67989656023175,
+      -1.038929713205873e-09
+     ],
+     "neck": [
+      -0.708397256241419,
+      8.409056277380753e-11
+     ]
+    },
+    {
+     "rate2": [
+      -0.03269033405148548,
+      -1.5796340817414811e-12
+     ],
+     "circle": [
+      -9.534340179988636,
+      2.076721890031222e-09
+     ],
+     "neck": [
+      0.9509732624239299,
+      -2.2027395156470123e-10
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.85": {
+   "second": 1.32905763099874,
+   "Lambda": 0.1106060456792317,
+   "allowed": {
+    "first": [
+     [
+      0.14292389567465763,
+      1.8626386617861527e-11
+     ]
+    ],
+    "second": [
+     [
+      0.14292389648063866,
+      -7.192665429350548e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.1185816595429854,
+      7.352792160089346e-11
+     ]
+    ],
+    "second": [
+     [
+      0.11858165927757679,
+      -8.134571194175091e-10
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.2245848496912201,
+      7.453961007561442e-11
+     ]
+    ],
+    "second": [
+     [
+      0.22458485027185254,
+      -2.6350149225003825e-11
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.02042723993978607,
+      4.688433221923993e-12
+     ],
+     "circle": [
+      7.601584182879008,
+      -1.597503345625556e-09
+     ],
+     "neck": [
+      -0.5495617940276144,
+      9.111832088037459e-11
+     ]
+    },
+    {
+     "rate2": [
+      -0.02962123992477853,
+      -1.5009799764345672e-12
+     ],
+     "circle": [
+      -10.436481301225044,
+      -2.404569496389593e-10
+     ],
+     "neck": [
+      0.712179431488718,
+      3.7888035283818484e-11
+     ]
+    }
+   ]
+  },
+  "map | 0.2 | 0.9": {
+   "second": 1.189703044224151,
+   "Lambda": 0.11450464838172858,
+   "allowed": {
+    "first": [
+     [
+      0.13656624829019998,
+      -3.933690209798236e-11
+     ]
+    ],
+    "second": [
+     [
+      0.13656624820416402,
+      3.040559024936615e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.039310512288522594,
+      1.0253370394131722e-09
+     ]
+    ],
+    "second": [
+     [
+      0.039310527148236116,
+      -1.3983553041363645e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.22795410232094507,
+      -1.2253066323312572e-11
+     ]
+    ],
+    "second": [
+     [
+      0.2279541024635332,
+      -1.1178459815700231e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.018650340169285885,
+      -5.3318616945096166e-12
+     ],
+     "circle": [
+      9.058950801254676,
+      1.5670179727804656e-09
+     ],
+     "neck": [
+      -0.4142539710967846,
+      -6.798016676258274e-11
+     ]
+    },
+    {
+     "rate2": [
+      -0.025611086343634962,
+      -1.0302218846835306e-11
+     ],
+     "circle": [
+      -11.867569203450513,
+      5.6947035052755285e-09
+     ],
+     "neck": [
+      0.5139222182381203,
+      -2.6239222751575315e-10
+     ]
+    }
+   ]
+  },
+  "last | A": {
+   "second": 2.2355227363922827,
+   "Lambda": 0.011417273293745363,
+   "allowed": {
+    "first": [
+     [
+      0.06454397261707948,
+      -0.044093903059264444
+     ],
+     [
+      0.064543969561828,
+      0.04409390345538912
+     ]
+    ],
+    "second": [
+     [
+      0.06454398744683629,
+      -0.04409389990913284
+     ],
+     [
+      0.06454398303864288,
+      0.044093898277865064
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.38454466337105536,
+      8.42271779910728e-09
+     ]
+    ],
+    "second": [
+     [
+      0.38454466104756535,
+      1.8037144765815472e-08
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.06661744169070484,
+      4.669964582557074e-10
+     ]
+    ],
+    "second": [
+     [
+      0.06661742844876002,
+      2.1797979409476386e-09
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.002221652124414928,
+      -0.005691991329855024
+     ],
+     "circle": [
+      -1.4896523038155722,
+      3.4709833754842814
+     ],
+     "neck": [
+      2.4176381107402958,
+      -5.890343449885077
+     ]
+    },
+    {
+     "rate2": [
+      0.0022216516921534746,
+      0.005691991131725646
+     ],
+     "circle": [
+      -1.4896523372176231,
+      -3.4709830741025467
+     ],
+     "neck": [
+      2.4176381657921966,
+      5.890342938500564
+     ]
+    }
+   ]
+  },
+  "last | B": {
+   "second": 1.9164132642042264,
+   "Lambda": 0.025492505676695906,
+   "allowed": {
+    "first": [
+     [
+      0.07822030230721573,
+      8.012796455975855e-12
+     ]
+    ],
+    "second": [
+     [
+      0.07822030168814549,
+      -2.455795628809236e-11
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.21370584824465186,
+      1.3645772150981337e-11
+     ]
+    ],
+    "second": [
+     [
+      0.2137058511134133,
+      -1.4122264956046713e-09
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.10648883137396954,
+      1.3154961287869658e-10
+     ]
+    ],
+    "second": [
+     [
+      0.10648883171206502,
+      -6.415779544682214e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.006118415682432715,
+      -2.1536568612294677e-12
+     ],
+     "circle": [
+      5.165454984720956,
+      5.022826660707865e-09
+     ],
+     "neck": [
+      -1.566177489204266,
+      -1.4924004889723708e-09
+     ]
+    },
+    {
+     "rate2": [
+      -0.010093974410114693,
+      -6.181693483270127e-14
+     ],
+     "circle": [
+      -8.139961647043235,
+      1.077919566586849e-09
+     ],
+     "neck": [
+      2.3843530673883757,
+      -1.4374742560612962e-10
+     ]
+    }
+   ]
+  },
+  "last | C": {
+   "second": 1.8096578040047921,
+   "Lambda": 0.060634221496355396,
+   "allowed": {
+    "first": [
+     [
+      0.11726022510530063,
+      -2.546422275907765e-13
+     ]
+    ],
+    "second": [
+     [
+      0.11726022433846685,
+      5.380484033787342e-12
+     ]
+    ]
+   },
+   "unmatched": 0,
+   "odd": {
+    "first": [
+     [
+      0.2845964450097746,
+      2.8021830240190716e-10
+     ]
+    ],
+    "second": [
+     [
+      0.2845964489565294,
+      -1.0974569049546953e-10
+     ]
+    ]
+   },
+   "first": {
+    "first": [
+     [
+      0.1643944675733904,
+      -2.0832894871122903e-11
+     ]
+    ],
+    "second": [
+     [
+      0.16439446726677517,
+      1.3468085583211263e-10
+     ]
+    ]
+   },
+   "slow": [
+    {
+     "rate2": [
+      0.013749960410312338,
+      7.169250637964859e-13
+     ],
+     "circle": [
+      5.499940407091326,
+      6.45353898660437e-10
+     ],
+     "neck": [
+      -1.521797601441729,
+      -1.7984189213126028e-10
+     ]
+    },
+    {
+     "rate2": [
+      -0.022891343272505773,
+      1.659531642954457e-11
+     ],
+     "circle": [
+      -8.440991756117487,
+      -9.45832795806785e-09
+     ],
+     "neck": [
+      2.2103251529435113,
+      2.6116038927311615e-09
+     ]
+    }
+   ]
+  },
+  "matter | 0.2": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": null,
+   "branes across the circle": null,
+   "field wound around the circle": null,
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.3": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": null,
+   "branes across the circle": null,
+   "field wound around the circle": null,
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.4": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": null,
+   "branes across the circle": null,
+   "field wound around the circle": null,
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.45": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": null,
+   "branes across the circle": null,
+   "field wound around the circle": null,
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.5": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": null,
+   "branes across the circle": null,
+   "field wound around the circle": null,
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.53": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": null,
+   "branes across the circle": null,
+   "field wound around the circle": null,
+   "zero-point energy of the circle": {
+    "from": 0.93875,
+    "to": 0.9405,
+    "gaps": false,
+    "energy": 0.013313410685326953,
+    "Lambda": 2.0698816119553074,
+    "rates2": [
+     [
+      -0.012840793886719406,
+      0.0
+     ],
+     [
+      -0.06756527838545145,
+      0.0
+     ]
+    ]
+   }
+  },
+  "matter | 0.55": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": null,
+   "branes across the circle": {
+    "from": 0.9215,
+    "to": 0.92225,
+    "gaps": false,
+    "energy": 0.09972048898927753,
+    "Lambda": 2.0638235793825226,
+    "rates2": [
+     [
+      -0.009465830305323558,
+      0.0
+     ],
+     [
+      -0.09140489276257216,
+      0.0
+     ]
+    ]
+   },
+   "field wound around the circle": {
+    "from": 0.8935000000000001,
+    "to": 0.89575,
+    "gaps": false,
+    "energy": 0.06737674165074128,
+    "Lambda": 2.0763738951583983,
+    "rates2": [
+     [
+      -0.01689593264430022,
+      0.0
+     ],
+     [
+      -0.1196475933102653,
+      0.0
+     ]
+    ]
+   },
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.6": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": {
+    "from": 0.777,
+    "to": 0.77725,
+    "gaps": false,
+    "energy": 0.2590246991267944,
+    "Lambda": 2.2597252951495514,
+    "rates2": [
+     [
+      -0.006705076450337898,
+      0.0
+     ],
+     [
+      -0.0584897999319403,
+      0.0
+     ]
+    ]
+   },
+   "branes across the circle": {
+    "from": 0.777,
+    "to": 0.7837500000000001,
+    "gaps": false,
+    "energy": 0.25521240526950306,
+    "Lambda": 2.067754903307534,
+    "rates2": [
+     [
+      -0.037179182290017085,
+      0.0
+     ],
+     [
+      -0.22348185085520558,
+      0.0
+     ]
+    ]
+   },
+   "field wound around the circle": {
+    "from": 0.6905,
+    "to": 0.70775,
+    "gaps": false,
+    "energy": 0.1754092679649071,
+    "Lambda": 2.0978428698564575,
+    "rates2": [
+     [
+      -0.05202574775721308,
+      0.0
+     ],
+     [
+      -0.3088808689093014,
+      0.0
+     ]
+    ]
+   },
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.65": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": {
+    "from": 0.686,
+    "to": 0.6865,
+    "gaps": false,
+    "energy": 0.3258542700098975,
+    "Lambda": 2.36691836970673,
+    "rates2": [
+     [
+      -0.009000342203399922,
+      0.0
+     ],
+     [
+      -0.07310317981692982,
+      0.0
+     ]
+    ]
+   },
+   "branes across the circle": {
+    "from": 0.686,
+    "to": 0.69825,
+    "gaps": false,
+    "energy": 0.319581957484198,
+    "Lambda": 2.126305502425654,
+    "rates2": [
+     [
+      -0.04529486093533845,
+      0.0
+     ],
+     [
+      -0.2826404175384518,
+      0.0
+     ]
+    ]
+   },
+   "field wound around the circle": {
+    "from": 0.55325,
+    "to": 0.5855,
+    "gaps": false,
+    "energy": 0.22409424490591726,
+    "Lambda": 2.160924126597649,
+    "rates2": [
+     [
+      -0.0673451746458751,
+      0.0
+     ],
+     [
+      -0.3963679896147494,
+      0.0
+     ]
+    ]
+   },
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.7": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": {
+    "from": 0.61975,
+    "to": 0.6205,
+    "gaps": false,
+    "energy": 0.345245828333243,
+    "Lambda": 2.4667877882287343,
+    "rates2": [
+     [
+      -0.009050246771224164,
+      0.0
+     ],
+     [
+      -0.07797081917235026,
+      0.0
+     ]
+    ]
+   },
+   "branes across the circle": {
+    "from": 0.61975,
+    "to": 0.63575,
+    "gaps": false,
+    "energy": 0.33843664136129226,
+    "Lambda": 2.211949250476958,
+    "rates2": [
+     [
+      -0.05009633042385414,
+      0.0
+     ],
+     [
+      -0.2970057704822001,
+      0.0
+     ]
+    ]
+   },
+   "field wound around the circle": {
+    "from": 0.44625000000000004,
+    "to": 0.49025,
+    "gaps": false,
+    "energy": 0.2414924322943854,
+    "Lambda": 2.245795872806219,
+    "rates2": [
+     [
+      -0.07407865651470501,
+      0.0
+     ],
+     [
+      -0.42587425745543217,
+      0.0
+     ]
+    ]
+   },
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.75": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": {
+    "from": 0.56875,
+    "to": 0.56975,
+    "gaps": false,
+    "energy": 0.33425408647992827,
+    "Lambda": 2.561846898204268,
+    "rates2": [
+     [
+      -0.01338586867869824,
+      0.0
+     ],
+     [
+      -0.07064991908349583,
+      0.0
+     ]
+    ]
+   },
+   "branes across the circle": {
+    "from": 0.56875,
+    "to": 0.58675,
+    "gaps": false,
+    "energy": 0.32776303489021347,
+    "Lambda": 2.3150511978795234,
+    "rates2": [
+     [
+      -0.04886894811438578,
+      0.0
+     ],
+     [
+      -0.28666838178112686,
+      0.0
+     ]
+    ]
+   },
+   "field wound around the circle": {
+    "from": 0.3575,
+    "to": 0.40900000000000003,
+    "gaps": false,
+    "energy": 0.23735885686967745,
+    "Lambda": 2.345631816448214,
+    "rates2": [
+     [
+      -0.072619667342046,
+      0.0
+     ],
+     [
+      -0.4179179812068499,
+      0.0
+     ]
+    ]
+   },
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.8": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": {
+    "from": 0.52875,
+    "to": 0.5295,
+    "gaps": false,
+    "energy": 0.3012447573443501,
+    "Lambda": 2.653326695291567,
+    "rates2": [
+     [
+      -0.00823994004135996,
+      0.0
+     ],
+     [
+      -0.06756161209826737,
+      0.0
+     ]
+    ]
+   },
+   "branes across the circle": {
+    "from": 0.52875,
+    "to": 0.5465,
+    "gaps": false,
+    "energy": 0.29602005992092856,
+    "Lambda": 2.4305128386919916,
+    "rates2": [
+     [
+      -0.043256820537570205,
+      0.0
+     ],
+     [
+      -0.2589899935231996,
+      0.0
+     ]
+    ]
+   },
+   "field wound around the circle": {
+    "from": 0.28,
+    "to": 0.335,
+    "gaps": false,
+    "energy": 0.2167950912559199,
+    "Lambda": 2.456921789289595,
+    "rates2": [
+     [
+      -0.06636672976951401,
+      0.0
+     ],
+     [
+      -0.37996067638734354,
+      0.0
+     ]
+    ]
+   },
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.85": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": {
+    "from": 0.49675,
+    "to": 0.4975,
+    "gaps": false,
+    "energy": 0.25209570209063564,
+    "Lambda": 2.7420824687547216,
+    "rates2": [
+     [
+      -0.00802735205587416,
+      0.0
+     ],
+     [
+      -0.055298684270141195,
+      0.0
+     ]
+    ]
+   },
+   "branes across the circle": {
+    "from": 0.49675,
+    "to": 0.513,
+    "gaps": false,
+    "energy": 0.24851208775559358,
+    "Lambda": 2.5551286339204267,
+    "rates2": [
+     [
+      -0.03660296854736666,
+      0.0
+     ],
+     [
+      -0.21612395965551823,
+      0.0
+     ]
+    ]
+   },
+   "field wound around the circle": {
+    "from": 0.21,
+    "to": 0.26375,
+    "gaps": false,
+    "energy": 0.18232325468102611,
+    "Lambda": 2.5780071724005778,
+    "rates2": [
+     [
+      -0.055179145966461056,
+      0.0
+     ],
+     [
+      -0.31827876859884874,
+      0.0
+     ]
+    ]
+   },
+   "zero-point energy of the circle": null
+  },
+  "matter | 0.9": {
+   "light around the circle": null,
+   "dust": null,
+   "strings in the volume": {
+    "from": 0.47200000000000003,
+    "to": 0.47275,
+    "gaps": false,
+    "energy": 0.1903169505392686,
+    "Lambda": 2.828596496073152,
+    "rates2": [
+     [
+      -0.004082173514327903,
+      0.0
+     ],
+     [
+      -0.043703444293370045,
+      0.0
+     ]
+    ]
+   },
+   "branes across the circle": {
+    "from": 0.47200000000000003,
+    "to": 0.48525,
+    "gaps": false,
+    "energy": 0.18838990775937514,
+    "Lambda": 2.6869699575439414,
+    "rates2": [
+     [
+      -0.027340751613005528,
+      0.0
+     ],
+     [
+      -0.1634247083616807,
+      0.0
+     ]
+    ]
+   },
+   "field wound around the circle": {
+    "from": 0.14375000000000002,
+    "to": 0.191,
+    "gaps": false,
+    "energy": 0.13529392009237223,
+    "Lambda": 2.7081214877442115,
+    "rates2": [
+     [
+      -0.040593560089029236,
+      0.0
+     ],
+     [
+      -0.23473656257763098,
+      0.0
+     ]
+    ]
+   },
+   "zero-point energy of the circle": null
+  }
+ }
+}

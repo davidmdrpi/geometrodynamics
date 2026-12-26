@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- [Can two magnetic fluxes hold a closed space with two necks?](docs/second_flux.md)
+  Yes, at rest, without dust and from one action. The registered test passed (4
+  gates, 6 of 6 predictions). Among all small changes of the metric and the fields,
+  for degree 0 to 8 on the sphere and up to 4 waves around the circle, six grow.
+  BAM's antipodal rule excludes five. The last one is mostly the size of the extra
+  circle. It would grow by a factor e two or three times during one exchange. This
+  holds for the three necks tested. The review found a very narrow range of the first
+  flux in which nothing grows that the rule allows, for b = 0.1 at q²/b⁴ from 0.54546
+  to 0.54554. It may not survive a push. A field whose phase runs once around the
+  circle might hold the circle better. With it the full equations have a window in
+  which nothing grows among the changes that keep the sphere and the circle round.
+  The range and the window are exploratory.
+
 - [Can the neck keep the action?](docs/kept_action.md) In a volume at rest the wave
   takes the action back, and on two necks their own breathing does not prevent this.
   If the volume is free to change its size and grows, the wave passes the detector's
