@@ -3535,6 +3535,15 @@
    "flags": 0,
    "false": {}
   },
+  "second_flux_window_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: EXPLORATORY_NO_VERDICT"
+   ],
+   "flags": 6,
+   "false": {}
+  },
   "seesaw_scale_nucleation_compliance_probe": {
    "exit": 0,
    "basis": "verdict",
