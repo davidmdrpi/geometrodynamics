@@ -143,7 +143,7 @@ def advance(trial, parent, seed, t, dt, replay=True, incoming=None):
                 events=events, end=reason, trace=trace)
 
 
-def run(p, modes, n, replay):
+def incoming_solution(p, modes, n, replay):
     """Reconstruct the same incoming sample by either of two integration methods."""
     original, maximum, dt = GRIDS[n]
     trial = ReturnTrial(p, modes, n, original)
@@ -169,9 +169,14 @@ def run(p, modes, n, replay):
         incoming = np.maximum(incoming, np.abs(monitor(trial, y, v, scale)[2]))
     if not accurate(incoming):
         raise ArithmeticError(f"incoming check failed at n={n}: {incoming}")
-    row = advance(trial, parent, (y, v), t, dt, replay, incoming)
-    row.update(incoming_steps=steps, incoming=incoming.tolist(), max_delta=step.max_delta,
-               prior_double=cont["double"], checkpoint=idx)
+    return trial, parent, cont, (y, v), t, dt, incoming, steps, step.max_delta
+
+
+def run(p, modes, n, replay):
+    trial, parent, cont, seed, t, dt, incoming, steps, delta = incoming_solution(p, modes, n, replay)
+    row = advance(trial, parent, seed, t, dt, replay, incoming)
+    row.update(incoming_steps=steps, incoming=incoming.tolist(), max_delta=delta,
+               prior_double=cont["double"], checkpoint=cont["start"])
     return row
 
 
