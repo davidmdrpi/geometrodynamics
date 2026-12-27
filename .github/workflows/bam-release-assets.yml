@@ -51,7 +51,12 @@ jobs:
       - name: Publish the tagged release and assets
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >-
-          gh release create "$GITHUB_REF_NAME" dist/bam-1.4.0/*
-          --verify-tag --title "BAM v1.4.0: Dynamical Geometrodynamics"
-          --notes-file docs/releases/bam-1.4.0.md
+        # Releases are often published from the GitHub page, which creates the tag.
+        # Then the release already exists and only the files are missing.
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag \
+              --title "Bulk Antipodal Mechanics" \
+              --notes-file docs/releases/bam-1.4.0.md
+          fi
+          gh release upload "$GITHUB_REF_NAME" dist/bam-1.4.0/* --clobber
