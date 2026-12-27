@@ -64,3 +64,30 @@ after exceeding 0.1. Here h is the static squared three-form strength
 divided by two. Keep the full coupled fields in the numerical equations.
 No adjustment if the electric flux, spatial gradients or other stresses
 invalidate this simple prediction.
+
+## Electric correction, held out on phase π/2
+
+The deep phase-zero pilot found a transverse reversal with a peak
+magnetic ratio of only about 0.047, below the 0.1 condition above. The
+magnetic-only test therefore has no qualifying outgoing point on that
+pilot. Its predicted slope also looks too large. No local evolution of
+phase π/2 has yet been run.
+
+Add the measured electric imbalance E = √κ (Π − h_c φ)/(2Q), with Q² the
+fixed squared magnetic charge and h_c the packet coupling. Freeze Π and
+keep φ dynamic. Set λ units so that r' starts at −1 at R/b = 1/16.
+Write u = w − w_in, X = (N² H_static² exp(−6r)/(2 r_t²))_in.
+The proposed local reduction is
+
+    u'' = −X exp(4u) (1+E²)/2
+    r'' = −u''
+    E'' = −(h_c/(2Q))² X exp(4u) E
+
+with u' initially −a, and E' from the scalar rate alone. Compare with the
+unmodified eight-field simulation at fixed radii. Predict for phase π/2
+a peak combined flux ratio above 0.1, a reversal of w_t without reversal
+of r_t and agreement within 5% for both the reversal radius and the
+outgoing a and r'/r'_in at 2⁻¹⁹ b. Score only if reached with the gates
+above. Report the phase-zero comparison as exploratory. Use the original
+magnetic criterion unchanged. End the scan by 2⁻²² b. A local power law
+or a fitted proper time does not settle geodesic completeness.
