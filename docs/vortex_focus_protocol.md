@@ -40,3 +40,27 @@ mismatch and its time derivative divided by √D (rate only) below 10⁻⁵.
 Record the old absolute b² residuals too. Express results as conditional
 on this local test, never as a continuation of the global constraint verdict.
 Disclose failed resolutions. Limit claims to the same round, even sector.
+
+## Follow-up after the finite-difference pilots
+
+The first fixed grid lost accuracy below about 0.1b. An unusable tail
+showed a late change of slope. Subdivision without continuing the smooth
+static fields inside the background solver's cutoff reached about 0.003b
+and suggested a speed exponent q ≈ 1.22 and a = S_t/r_t ≈ −0.389.
+These data motivated the following exploratory test before deeper
+subdivision. It is conditional on the same numerical checks.
+
+While spatial gradients and extra stresses are small, write primes for
+d/dλ = exp(w+3r) d/dt on the axis. The leading magnetic three-form terms
+give w'' = −C exp(4w), r'' = C exp(4w) with constant C > 0 and S_t = w_t
+by regularity. Thus w'+r' is conserved and w' reverses across a flux
+transition. Predict a transition where the flux term becomes important
+and S_t changes sign, with continued contraction since 1 + 2a > 0.
+Test the reduced prediction r'_out/r'_in = 1+2a and
+a_out = −a/(1+2a) to 5% if the flux term subsides. Take the incoming
+reference at R/b = 1/16. Use the first subsequent verified dyadic radius
+with S_t reversed and N²h/R_factor⁶ divided by r_t² back below 0.001
+after exceeding 0.1. Here h is the static squared three-form strength
+divided by two. Keep the full coupled fields in the numerical equations.
+No adjustment if the electric flux, spatial gradients or other stresses
+invalidate this simple prediction.
