@@ -47,7 +47,7 @@ def hit_step(model, y, v, ds, target):
     raise ArithmeticError("failed to land on radius")
 
 
-def follow(parent, seed, variant):
+def follow(parent, seed, variant, *, observer=None):
     p = parent.p
     variant, _, extra = variant.partition("_")
     h, cap, edge = CONFIG[variant]
@@ -88,6 +88,8 @@ def follow(parent, seed, variant):
         if not acceptable(maxima) or horizon <= 0 or rt >= 0:
             reason = "constraint" if not acceptable(maxima) else ("buffer" if horizon <= 0 else "rate")
             break
+        if observer is not None:
+            observer(m, y, v, dt if i else 0., len(events) if event else None)
         if i and reversal is None and last_wt > 0 >= wt:
             reversal = last_radius+(radius-last_radius)*last_wt/(last_wt-wt)
         if event or i % 40 == 0:

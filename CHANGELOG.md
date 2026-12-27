@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Bounds on the omitted vortex forces](docs/vortex_bounds.md). The full
+  round axis equations give a conditional no-bounce estimate. Two spatial
+  bounds remain open beyond the measured interval. The omitted forces cost
+  about 0.0001% of the inward margin on the fine grid. The worst of eight
+  replays reaches 0.0847%, nearly all of it numerical.
+
 - [Local contraction of the vortex neck](docs/vortex_focus.md). Both
   packet phases pass one quarter of the initial radius. An electric flux
   model predicts a transverse reversal while the sphere keeps contracting.
