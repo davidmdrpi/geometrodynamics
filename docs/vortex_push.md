@@ -27,6 +27,15 @@ whole radial state and measures the two amplitudes by linear projection at every
 | 0.517647751 | 2.000 | 0.12808% | 0.16013% | Fast mode doubles at 7.424 slow periods |
 | 0.520000000 | 2.194 | 0.51331% | 1.02926% | Unresolved, energy error exceeds 6% |
 
+**The two passes mean different things.** At resonance the pass holds only for the eight periods
+tested. In exploratory longer runs on 44 nodes, smaller resonant pushes still double, later.
+A push d of 0.0016 (0.160%) doubles at 7.43 slow periods, 0.0008 (0.080%) at 14.5 and 0.00064
+(0.064%) at 17.6. So there is no permanently safe push at resonance, as the
+[amplitude law](#why-the-threshold-moves-an-exploratory-calculation) predicts. Away from resonance
+the pass looks like a lasting bound. At d = 0.00448 (0.449%) both gains stayed below 1.37 for 30
+slow periods with all checks passing. At 0.513% they also stayed bounded for 30 periods, but the
+energy error reached 2.2%, just over the 2% limit.
+
 ![Mode gains under both orientations of the launch velocity](vortex_push.svg)
 
 At resonance, the forward 0.12808% run reaches gains of 1.825 and 1.805.
@@ -37,8 +46,10 @@ bracket and the larger detuned pass survive refinement. This resolves the
 registered ordering even though there is **no resolved upper limit** away from
 resonance. Growth of 45% may already matter for an application.
 
-The 0.002% reference is a scale suggested by earlier exploratory work. For
-a direct comparison we also ran the forward launch at d = 0.00002 in the two
+The 0.002% reference comes from [exploratory launches in #432](two_flux_evolution.md#larger-launches-away-from-resonance).
+On the pure-flux background at b = 0.1 and q²/b⁴ = 0.5455, a launch with A = 10⁻⁵ ran away in
+both phases, while A = 7·10⁻⁶ stayed bounded. The displacement is d = 2A = 0.00002, the same
+size as the controls here. For a direct comparison we also ran the forward launch at d = 0.00002 in the two
 pure-flux backgrounds of #432. At q²/b⁴ = 0.5454907413 the slow mode reaches
 twice its initial amplitude by 0.9024 slow periods on the fine grid. At 0.54550
 the fast mode does so by 0.9049. These are new controls with the present stopping
@@ -124,7 +135,18 @@ already exceeds the 2% limit early in the run. For the forward launch, 72,
 120, 192 and 288 steps per fast period gave maximum errors of 6.18%, 6.08%,
 6.47% and 6.71%. Axis regularity also failed. The implicit integrator damps
 rapid oscillations, and these trials cannot distinguish a physical loss of
-stability from numerical error. There is no midpoint search across a failed
+stability from numerical error.
+
+*Added after the review.* The error does not build up during the run. In a rerun of the
+forward launch it appears within the first 0.3 slow periods and then stays flat. It is about the
+same on 44 and 64 nodes, barely depends on the time step, and is about four times smaller
+at half the push. Both grids double at 1.86 slow periods. So the doubling may be real, but this
+does not prove it. One possible cause, not confirmed, is that the launch excites fast radial
+modes whose energy the integrator then damps. Measuring the energy in those modes at the start
+would test this. More time steps need enough nodes. With 28 nodes and 2,304 steps per fast
+period even d = 0.00001 fails numerically, while 44 nodes do not over the same 0.12 periods.
+
+There is no midpoint search across a failed
 numerical check.
 
 Only round, reflection-even, fixed-winding data were tested. Angular and twist
