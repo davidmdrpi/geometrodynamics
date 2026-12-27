@@ -13,12 +13,18 @@ DETUNED = 0.54550
 G = 131.70656
 
 
+def tail(t, base, first=0, second=0):
+    return (np.expm1(t)-t)*base+np.expm1(t)*first+np.exp(t)*second
+
+
 class Radial:
     """Round even sector on the tip-to-equator interval. Evolve deviations from equilibrium.
 
     Each state has shape (5, n). The logarithms of the conformal scale and the two radii
     have Neumann data at the equator. The sigma angle and Maxwell deviations vanish there.
     """
+
+    odd = (False, False, False, True, True)
 
     def __init__(self, space, n):
         self.p, self.n = space, n
@@ -43,7 +49,7 @@ class Radial:
             rows.append((P[:-1]@inv, PP[:-1]@inv, (-1.)**np.arange(n+1)@inv,
                          T[-1]@inv, inv))
         self.rows = rows
-        self.D, self.D2, self.tip, self.eq = [np.stack([rows[int(i>=3)][k] for i in range(5)])
+        self.D, self.D2, self.tip, self.eq = [np.stack([rows[int(odd)][k] for odd in self.odd])
                                               for k in range(4)]
         g = tf.fields(space, self.ell)
         self.N, self.W, self.R = N, W, R = g["N"], g["W"], g["R"]
@@ -57,6 +63,7 @@ class Radial:
         self.integral = (np.linalg.inv(T[:-1,:-1])[::2].T@moments
                          * b*np.cosh(y[:-1])*top**2/(4*y[:-1])*W*R**3/N)
         self.nodes = u[:-1]
+        self._matter(g)
         self.matrix = self.jacobian(lambda z: self.rhs(z, np.zeros_like(z)))
         values, left, right = eig(self.matrix, left=True)
         ix = np.argsort(abs(values))[:2]
@@ -64,18 +71,21 @@ class Radial:
             raise ValueError("unresolved or unstable slow pair")
         self.values = values
         self.freq = np.sqrt(-values[ix].real)
-        modes = right[:, ix].real.T.reshape(2, 5, n)
+        modes = right[:, ix].real.T.reshape(2, -1, n)
         self.modes = modes / (modes[:, 1]@self.eq[1])[:, None, None]
         proj = left[:, ix].real.T
         # Left eigenvectors are diagnostics only. Never truncate the evolving state.
         self.project = np.linalg.solve(proj@self.modes.reshape(2,-1).T, proj)
 
+    def _matter(self, g):
+        """Initialize any additional matter before linearization."""
+
     def jacobian(self, func):
-        n = self.n
-        return np.array([func(y).imag.ravel() for y in (1e-30j*np.eye(5*n)).reshape(-1, 5, n)]).T/1e-30
+        n, size = self.n, len(self.odd)
+        return np.array([func(y).imag.ravel() for y in (1e-30j*np.eye(size*n)).reshape(-1, size, n)]).T/1e-30
 
     def derivatives(self, y):
-        return (self.D@y[:, :, None])[:, :, 0], (self.D2@y[:, :, None])[:, :, 0]
+        return (self.D[:len(y)]@y[:, :, None])[:, :, 0], (self.D2[:len(y)]@y[:, :, None])[:, :, 0]
 
     def rhs(self, y, v, constraints=False):
         """Log perturbations of radial scale, W, R, then delta chi and delta A_theta/W0²."""
@@ -101,7 +111,7 @@ class Radial:
         time = wt+3*rt
         back = u+3*h
         if constraints:
-            vx = (self.D@v[:, :, None])[:, :, 0]
+            vx = (self.D[:len(v)]@v[:, :, None])[:, :, 0]
             energy = (-wxx-3*rxx - wx*(2*u+wx) - 6*rx*(2*h+rx) - 3*(u*rx+wx*(h+rx))
                       + a*vol + sx*(back+vol) + 3*curv + st*time + 3*rt*(rt+wt)
                       - lam - (H+mag+el+3*grad+F*(cx*(2*k+cx)+ct**2))/2)
@@ -139,9 +149,6 @@ class Radial:
         b = self.W*(zx+2*u*z)
         kinetic = (-2*st*(wt+3*rt)-6*rt*(wt+rt)+F*ct**2+np.exp(-2*w)*(self.W*zt)**2)
 
-        def tail(t, base, first=0, second=0):
-            return (np.expm1(t)-t)*base+np.expm1(t)*first+np.exp(t)*second
-
         grad = tail(j, 6*h*(u+h)+2*a*(u+3*h)-F*k*k,
                     6*(h*wx+(u+2*h)*rx)+2*a*(wx+3*rx)-2*F*k*cx, 6*rx*(wx+rx)-F*cx**2)
         mag = tail(j-2*w, self.B**2, 2*self.B*b, b*b)
@@ -168,7 +175,7 @@ class Radial:
         # Border by a constant residual and pin the equatorial scale of the correction.
         eye = np.eye(self.n)
         zero = np.zeros_like(y)
-        basis = np.zeros((self.n,5,self.n),complex)
+        basis = np.zeros((self.n,*y.shape),complex)
         basis[:,:3] = 1e-25j*eye[:,None,:]
         h = np.array([self.rhs(z,zero,True)[0].imag for z in basis]).T/1e-25
         p = np.array([self.rhs(zero,z,True)[1].imag for z in basis]).T/1e-25
@@ -196,29 +203,30 @@ class Step:
     Use the static linearization as a simplified Newton matrix, keeping the complete
     nonlinear force in the residual. The last stage is the step solution.
     """
-    def __init__(self, m, dt):
+    def __init__(self, m, dt, *, iterations=7, atol=1e-18):
+        self.iterations, self.atol = iterations, atol
         self.m = m
         self.H = dt*np.array([[5.,-1.],[9.,3.]])/12
         self.c = self.H.sum(axis=1)
         self.HH = self.H@self.H
         self.max_delta = 0.
-        self.factor = lu_factor(np.eye(m.n*10)-np.kron(self.HH,m.matrix))
+        self.factor = lu_factor(np.eye(2*m.matrix.shape[0])-np.kron(self.HH,m.matrix))
 
     def advance(self, y, v):
         shape = (2,)+v.shape
         p = y + self.c[:,None,None]*v
         Y, V = p, np.broadcast_to(v,shape)
         k = np.zeros((2,v.size))
-        for _ in range(7):
+        for _ in range(self.iterations):
             residual = np.array([self.m.rhs(q, u) for q,u in zip(Y,V)]).reshape(k.shape)-k
             delta = lu_solve(self.factor,residual.ravel()).reshape(k.shape)
             k += delta
             Y = p + (self.HH@k).reshape(shape)
             V = v + (self.H@k).reshape(shape)
-            if np.max(abs(delta)) < 1e-18:
+            if np.max(abs(delta)) < self.atol:
                 break
         correction = np.max(abs(delta))
-        if not correction < 1e-12:
+        if not correction < max(1e-12, self.atol):
             raise RuntimeError(f"implicit step failed, final acceleration correction {correction}")
         self.max_delta = max(self.max_delta, float(correction))
         return Y[-1], V[-1]
@@ -229,9 +237,9 @@ def evolve(model, A, sign, max_dt, end=None, samples=80):
     if max_dt <= 0 or samples < 1 or (end is not None and end <= 0):
         raise ValueError("positive time and sample count required")
     m = model
-    check = Radial(m.p, m.n+14)
+    check = type(m)(m.p, m.n+14)
     table = cheb.chebvander(check.nodes, m.n)
-    interp = np.stack([table@m.rows[int(i>=3)][-1] for i in range(5)])
+    interp = np.stack([table@m.rows[int(odd)][-1] for odd in m.odd])
     y,v = m.initial(A,sign)
     if end is None:
         end = 1/(2*G*A)

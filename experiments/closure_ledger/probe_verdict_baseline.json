@@ -4381,6 +4381,15 @@
     "tests[T2_polarisation_bubble_construction].z2_selection[].even": 2
    }
   },
+  "vortex_push_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: OPPOSITE_SIGNS_SMALLER_RESONANT_TOLERANCE"
+   ],
+   "flags": 2,
+   "false": {}
+  },
   "warped_sphere_geometry_probe": {
    "exit": 0,
    "basis": "verdict",

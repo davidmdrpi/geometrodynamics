@@ -51,13 +51,15 @@ def slopes(y, q2, p2, pull, wound, v, mass):
 class Space:
     """A closed space at rest with a vortex on each neck. ``near`` is a solution that is not far away."""
 
-    def __init__(self, b: float, flux: float, part: float, mass: float, near: "Space" = None):
+    def __init__(self, b: float, flux: float, part: float, mass: float, near: "Space" = None,
+                 *, tip=TIP, tol=1e-7):
+        self.tip = tip
         self.b, self.part, self.mass, one = b, part, mass / b, two_flux_space.two_numbers(flux, part)
         self.q2, self.p2 = flux * b ** 4, one["second"] * b ** 4
         top, x = math.asinh(1.6 / b), np.linspace(0, 1, 160)
         self.scale = np.array([1, 1 / b, b, 1, b, 1, b, 1, b * b, b])[:, None]
-        self.place = lambda x, end: TIP * b + (end - TIP * b) * np.sinh(top * x) / math.sinh(top)
-        self.where = lambda l: np.arcsinh((l - TIP * b) / (self.end - TIP * b) * math.sinh(top)) / top
+        self.place = lambda x, end: self.tip * b + (end - self.tip * b) * np.sinh(top * x) / math.sinh(top)
+        self.where = lambda l: np.arcsinh((l - self.tip * b) / (self.end - self.tip * b) * math.sinh(top)) / top
         if near is None:                                     # the space without the vortex and with the full flux
             p = two_flux_space.static_space(b, flux)
             l = self.place(x, p["end"])
@@ -68,21 +70,21 @@ class Space:
             x, start, numbers = near.found.x, near.found.y, near.found.p
 
         def equations(x, z, p):
-            speed = (p[3] - TIP * b) * top * np.cosh(top * x) / math.sinh(top)
+            speed = (p[3] - self.tip * b) * top * np.cosh(top * x) / math.sinh(top)
             numbers = self.q2, self.p2, p[0] * b * b, p[1], p[2] * b * b, self.mass
             return speed * slopes(z * self.scale, *numbers) / self.scale
 
         def ends(first, last, p):                            # the slopes on the neck are those of a smooth space
             n, dn, W, dW, R, dR, chi, dchi, g, dg = first * self.scale[:, 0]
             _, en, _, eW, eR, edR, echi, _, _, eg = last * self.scale[:, 0]
-            l, three, two = TIP * b, 2 * self.q2 / b ** 6, self.p2 / b ** 6 / 4
+            l, three, two = self.tip * b, 2 * self.q2 / b ** 6, self.p2 / b ** 6 / 4
             rest = p[0] * b * b + potential(0.0, p[2] * b * b, self.mass)[0] / 2
             bend = 2 / b ** 2 - rest - three + two - p[1] * math.sin(chi) ** 2 / b ** 2
             return np.array([n, (dn + (rest - three - two) * l / 2) * b, W / l - 1, dW - 1, R / b - 1,
                              dR - b * bend * l / 2, dchi - 1.5 * math.sin(chi) * math.cos(chi) * l / b ** 2,
                              (dg - g / l) / b, en, eW, edR, eR - 1, echi - math.pi / 2, eg / b])
 
-        self.found = solve_bvp(equations, ends, x, start, p=numbers, tol=1e-7, max_nodes=20000)
+        self.found = solve_bvp(equations, ends, x, start, p=numbers, tol=tol, max_nodes=20000)
         if not self.found.success:
             raise ValueError("no space at rest found: " + self.found.message)
         self.end = float(self.found.p[3])
@@ -90,7 +92,7 @@ class Space:
         self.lapse = math.exp(-self.found.y[0, -1])
 
     def fields(self, l: np.ndarray) -> Dict[str, np.ndarray]:
-        n, dn, W, dW, R, dR, chi, dchi, g, dg = self.found.sol(self.where(np.maximum(l, TIP * self.b))) * self.scale
+        n, dn, W, dW, R, dR, chi, dchi, g, dg = self.found.sol(self.where(np.maximum(l, self.tip * self.b))) * self.scale
         U, dU, ddU = potential(g, self.v, self.mass)
         N = np.exp(n) * self.lapse
         return dict(N=N, dN=N * dn, W=W, dW=dW, R=R, dR=dR, chi=chi, dchi=dchi, H=math.sqrt(8 * self.q2) / R ** 3,
@@ -99,7 +101,7 @@ class Space:
 
     def _points(self):
         """Places between the neck and the equator, with weights for integrals"""
-        edges = np.concatenate([[TIP * self.b], np.geomspace(0.2 * self.b, self.end, 14)])
+        edges = np.concatenate([[self.tip * self.b], np.geomspace(0.2 * self.b, self.end, 14)])
         x, w = np.polynomial.legendre.leggauss(30)
         half = (np.diff(edges) / 2)[:, None]
         return (((edges[:-1] + edges[1:]) / 2)[:, None] + half * x).ravel(), (half * w).ravel()
