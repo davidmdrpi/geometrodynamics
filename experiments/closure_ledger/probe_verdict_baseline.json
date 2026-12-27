@@ -4388,6 +4388,13 @@
    "flags": 0,
    "false": {}
   },
+  "vortex_characteristic_probe": {
+   "exit": 0,
+   "basis": "exit_only",
+   "verdicts": [],
+   "flags": 0,
+   "false": {}
+  },
   "vortex_focus_probe": {
    "exit": 0,
    "basis": "exit_only",
