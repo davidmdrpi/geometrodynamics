@@ -10,8 +10,9 @@
 
 - [Bounds on the omitted vortex forces](docs/vortex_bounds.md). The full
   round axis equations give a conditional no-bounce estimate. Two spatial
-  bounds remain open beyond the measured interval. The largest estimated
-  cost over eight replays is 0.0847% of the initial inward margin.
+  bounds remain open beyond the measured interval. The omitted forces cost
+  about 0.0001% of the inward margin on the fine grid. The worst of eight
+  replays reaches 0.0847%, nearly all of it numerical.
 
 - [Local contraction of the vortex neck](docs/vortex_focus.md). Both
   packet phases pass one quarter of the initial radius. An electric flux
@@ -38,14 +39,17 @@
 - [Radial pushes with vortex support](docs/vortex_push.md). The two slow modes
   carry opposite energies in six samples. At resonance the first doubling over
   eight slow periods falls between 0.128% and 0.160% initial circle change.
-  Away from resonance 0.513% passes. Numerical error prevents an upper bound.
+  Smaller resonant pushes double later. Away from resonance 0.513% passes, and
+  0.449% stayed bounded for 30 periods in exploratory runs. Numerical error
+  prevents an upper bound.
 
 - [Opposite-energy oscillations in the nonlinear radial equations](docs/two_flux_evolution.md).
   At the 2:1 resonance both amplitudes grow together. Reversing the initial velocities
   gives decay over the same interval. The slow mode doubles in about 3,854 time units
   and in 7,728 at half the initial amplitude. The detuned control stays within 2.6%
-  of its initial slow amplitude at the registered endpoint. Angular dynamics and the
-  long-time endpoint remain open.
+  of its initial slow amplitude at the registered endpoint. Exploratory launches ten
+  times larger run away there too. Angular dynamics and the long-time endpoint remain
+  open.
 
 - [Can two magnetic fluxes hold a closed space with two necks?](docs/second_flux.md)
   Yes, at rest, without dust and from one action. The registered test passed (4

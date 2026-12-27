@@ -49,6 +49,12 @@ largest wave-action sample in the window, both meet all three conditions.
 | 0 | 1.831 | 1.062 | 0.220 | 90.1% | 0.995 |
 | π/2 | 1.781 | 1.104 | 0.176 | 91.9% | 0.995 |
 
+The static readouts ripple. For phase 0 the wave action swings by about 0.4 J every
+0.1 T, so the three conditions switch on and off inside the window, and the samples in
+this table are crests of the ripple. Whether 2T passes depends on where the ripple
+is. The energy fraction moves slowly and carries the result better. It peaks near
+1.8 T and is already falling at 2T.
+
 The static-basis actions can exceed J and do not sum to a conserved quantity.
 The current energy fractions sum to one. At T the detector sector held 90.2%
 and 88.1% in these same launches. Neither maintains half of the initial action
@@ -95,6 +101,18 @@ is about 1.66 and 1.37 times the initial value. A rising detector readout
 at that point cannot be interpreted as the original packet staying put.
 The run establishes rapid opening through a finite radius. It does not
 determine runaway, saturation, horizon formation or a singularity.
+
+### The circle can also run away without a packet
+
+Review runs launched the same vortex space with no packet and a small inward push,
+the zero-energy launch of [#434](vortex_push.md) with the displacement reversed. The
+circle reaches e times its size at 6.5 T and 9.9 T for a log change of −0.03, with the
+initial velocities reversed and forward, and at 8.1 T for −0.02 with reversed velocities.
+These runs are exploratory and not in the archive. Two grids agree to about 0.05 T, but
+the local residuals pass 10⁻⁶ early, so they do not meet the standard used above. They
+suggest that the slow growth on the expanding branch belongs to the space and not to
+the packet. The sudden opening of the neck did not appear in them. They reached a log
+change of only about −0.08, against −0.2 with the packet.
 
 ## How the energy is counted
 

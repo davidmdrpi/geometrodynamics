@@ -142,6 +142,25 @@ against the margin B − √I. The model remains round, reflection even and
 classical. These results do not decide nonradial stability, an event
 horizon, or the origin of a quantum measurement law.
 
+### What the exponents suggest about nonround changes
+
+The slope a gives local Kasner exponents. The three sphere directions have
+p = 1/(3+2a) and the two transverse directions have q = a/(3+2a). They sum to 1.
+
+| | p (×3) | q (×2) | Largest pᵢ + pⱼ − pₖ |
+| --- | ---: | ---: | ---: |
+| Both phases at b/16 | 0.450 | −0.175 | 1.08 |
+| Phase 0 at 2⁻²² b | 0.169 | 0.246 | 0.32 |
+| Phase π/2 at 2⁻²² b | 0.222 | 0.167 | 0.28 |
+
+Here i, j, k are distinct. For gravity with a scalar field,
+[Fournodavlos, Rodnianski and Speck](https://arxiv.org/abs/2012.05888) prove that
+Kasner singularities are stable without symmetry when this quantity is below 1.
+The transverse reversal seems to take the neck from just outside that range to well
+inside it. This is a guide and not a proof. The theorem does not cover the fluxes,
+sigma field, vector mass or potential of this model. The combination above 1 is
+absent in a round space, so only a nonround run could show whether it grows.
+
 ## Numerical checks and limits
 
 Reconstruct each parent to the first inward step below 6b. Require
@@ -195,6 +214,11 @@ b²-scaled residuals already reach 1.7 × 10⁻⁵ by the 3b comparison and
 about 0.020 by b/4. Eventually they reach order 10³⁸ as the individual
 terms grow. Small relative defects cannot certify a global solution.
 Agreement in the 3b speed and curvature anchors the overlap.
+
+A [separate solver](vortex_opening.md#a-separate-solver) that evolves the whole space
+from t = 0, with no handoff, gives −198,000 and −198,900 for dR/dτ at b/4, and
+1.648 × 10²⁵ and 1.682 × 10²⁵ for b⁴K. These agree with the table to about 0.5%. It
+does not reach the transverse reversal.
 
 The JSON stores all crossings, intervals in units of b, cumulative
 errors, prediction comparisons and contiguous passing sequences. CSVs
