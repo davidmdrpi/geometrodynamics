@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- [Radial pushes with vortex support](docs/vortex_push.md). The two slow modes
+  carry opposite energies in six samples. At resonance the first doubling over
+  eight slow periods falls between 0.128% and 0.160% initial circle change.
+  Smaller resonant pushes double later. Away from resonance 0.513% passes, and
+  0.449% stayed bounded for 30 periods in exploratory runs. Numerical error
+  prevents an upper bound.
+
 - [Opposite-energy oscillations in the nonlinear radial equations](docs/two_flux_evolution.md).
   At the 2:1 resonance both amplitudes grow together. Reversing the initial velocities
   gives decay over the same interval. The slow mode doubles in about 3,854 time units

@@ -304,8 +304,9 @@ with the rule, and five changes without it.
   radii, b = 0.082 and 0.16, with both gauge conditions. A registered check of the turning point of the fluxes is
   still open. A [finite push with fixed fluxes](two_flux_evolution.md) makes both slow changes grow at the 2:1
   resonance. How large it may be elsewhere in the range still needs a registered map.
-- **The field around the circle.** The packet of a wave may push too hard for the narrow range. Then this field is the
-  next candidate. Does it hold the closed space against all small changes that BAM's rule allows? This needs its bumps
+- **The field around the circle.** *Added later:* its two slow changes also have opposite energies, but it bears a
+  [much larger push](vortex_push.md) than the narrow range. The packet of a wave may push too hard for the narrow
+  range. Then this field is the next candidate. Does it hold the closed space against all small changes that BAM's rule allows? This needs its bumps
   and its phase, and waves around the circle.
 - **Then a wave.** Does the detector on the neck still take the action of a wave in such a space? And can it keep the
   action? In the last test it could, because the volume grew.
