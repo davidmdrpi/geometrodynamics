@@ -6,8 +6,9 @@
 [Tests](../tests/test_two_flux_evolution.py)
 
 **Both amplitudes doubled in a free evolution of the radial fields.** Reversing the initial
-velocities made both amplitudes decrease over the registered interval. Moving slightly away from
-the 2:1 resonance essentially removed the effect. Halving the launch amplitude moved the first
+velocities made both amplitudes decrease over the registered interval. At the registered launch
+amplitude, moving slightly away from the 2:1 resonance essentially removed the effect. Exploratory
+launches ten times larger [ran away there too](#larger-launches-away-from-resonance). Halving the launch amplitude moved the first
 doubling of the slower oscillation from about 3,854 to 7,728 equatorial time units.
 
 The [previous calculation](two_flux_krein.md) found opposite quadratic energies and predicted
@@ -58,6 +59,39 @@ the fitted resonant slow gains are 1.95 and 0.675. At half amplitude they are 1.
 0.670. The detuned envelope fit is less accurate, giving 0.949 and 1.067 with about 3%
 relative waveform residual. It supports small net changes there but does not resolve their
 direction. The registered comparison uses the instantaneous projection throughout.
+
+## Larger launches away from resonance
+
+*Exploratory, added after the review.* The detuned control is quiet because its launch is small.
+The same solver on the same detuned background, with 52 points and steps of at most 2, gives the
+following largest slow gains up to T = 7/(2GA), or up to a gain of 20.
+
+| A | Forward | Reversed |
+|---:|---:|---:|
+| 4·10⁻⁶ | 1.21 | 1.20 |
+| 7·10⁻⁶ | 1.73 | 1.37 |
+| 10⁻⁵ | over 20 at about 1,530 | over 20 at about 1,620 |
+
+Halving the step for the two larger amplitudes, and using 44 points for all three, gives the same
+split. So a displacement 2A of about 2·10⁻⁵ in the log circle radius is already enough at this
+point. Distance from the resonance protects only against smaller pushes, and the threshold
+depends on the amplitude. To repeat the runs:
+
+```python
+from geometrodynamics.bulk.two_flux_evolution import DETUNED, G, Radial, Step, tf
+
+m = Radial(tf.static_space(0.1, DETUNED), 52)
+for A in (4e-6, 7e-6, 1e-5):
+    for sign in (1, -1):
+        y, v = m.initial(A, sign)
+        start, largest, step = abs(m.amplitudes(y, v))[0], 1, Step(m, 2)
+        for j in range(int(7/(2*G*A)/2)):
+            y, v = step.advance(y, v)
+            largest = max(largest, abs(m.amplitudes(y, v))[0]/start)
+            if largest > 20:
+                break
+        print(A, sign, "largest slow gain %.2f, stopped at t = %d" % (largest, 2*(j+1)))
+```
 
 ## Field equations and constraints
 
@@ -162,7 +196,8 @@ print(result["gain"], result["maxima"])
 
 The finite runs show phase-dependent amplification inside a linearly oscillatory window.
 They leave the long-time endpoint, excitation of angular modes, and the effect of a detector
-open. A useful next test is to map detuning versus initial amplitude and measure whether the
+open. The larger launches above give one point of a map of detuning versus initial amplitude. A useful
+next test is to register that map and measure whether the
 width of the amplification interval scales with amplitude.
 
 Run from the repository root. The archive contains the 18 comparisons followed by four
