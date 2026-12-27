@@ -1,4 +1,5 @@
 """Data-bound release headlines and snapshot provenance (standard library)."""
+from decimal import Decimal, ROUND_CEILING, localcontext
 import hashlib
 import json
 import math
@@ -24,7 +25,10 @@ def metric_value(data, metric):
         values = [float(pointer(data, path)) for path in metric['pointers']]
         if not values or not all(math.isfinite(x) for x in values):
             raise ValueError('Invalid extremum')
-        value = {'min': min, 'max': max}[metric['operation']](values)
+        if metric['operation'] == 'max_abs':
+            value = max(map(abs, values))
+        else:
+            value = {'min': min, 'max': max}[metric['operation']](values)
     else:
         value = pointer(data, metric['pointer'])
     if metric.get('operation') == 'max_samples':
@@ -47,26 +51,46 @@ def metric_value(data, metric):
         if not value.is_integer():
             raise ValueError('Nonintegral count')
         return str(int(value))
+    if metric.get('round_up'):
+        # Do not print an upper bound below the archived value.
+        with localcontext() as context:
+            context.rounding = ROUND_CEILING
+            return format(Decimal.from_float(value), metric['format'])
     return format(value, metric['format'])
 
 
-def table(index, root=ROOT):
+def table(index, root=ROOT, *, read=None):
+    if read is None:
+        def read(name):
+            return (root/name).read_bytes()
     lines = ['| Result | Verified measurement | Scope |', '| --- | --- | --- |']
     for row in index['capstone']['headlines']:
-        data = json.loads((root/row['file']).read_text())
+        data = json.loads(read(row['file']))
         values = '; '.join(m['label']+': **'+metric_value(data,m)+'**' for m in row['metrics'])
         url = 'https://github.com/davidmdrpi/geometrodynamics/blob/'+row['source_commit']+'/'+row['report']
         lines.append(f"| [{row['title']}]({url}) | {values} | {row['scope']} |")
     return '\n'.join(lines)
 
 
-def verify_catalog(index, root=ROOT, provenance=False):
+def verify_catalog(index, root=ROOT, provenance=False, *, read=None):
     if 'capstone' not in index:
         return {}
     root = Path(root)
+    if read is None:
+        def read(name):
+            return (root/name).read_bytes()
     catalog = index['capstone']
+    pinned = {entry['path'] for entry in catalog['artifacts']}
+    if 'archive_directories' in catalog:
+        if len(pinned) != len(catalog['artifacts']):
+            raise ValueError('Duplicate archive path')
+        for row in catalog['headlines']:
+            if row['file'] not in pinned:
+                raise ValueError('Unpinned headline data: '+row['file'])
+            if row['test'] not in index['validation']['test_files']:
+                raise ValueError('Missing headline test: '+row['test'])
     for entry in catalog['artifacts']:
-        data = (root/entry['path']).read_bytes()
+        data = read(entry['path'])
         if len(data) != entry['bytes'] or hashlib.sha256(data).hexdigest() != entry['sha256']:
             raise ValueError('Capstone archive mismatch: '+entry['path'])
     source_checks = 0
@@ -79,8 +103,8 @@ def verify_catalog(index, root=ROOT, provenance=False):
                     or hashlib.sha256(data).hexdigest() != entry['sha256']):
                 raise ValueError('Capstone provenance mismatch: '+entry['path'])
             source_checks += 1
-    rendered = table(index, root)
-    notes = (root/index.get('notes', NOTES_PATH)).read_text()
+    rendered = table(index, root, read=read)
+    notes = read(index.get('notes', NOTES_PATH)).decode('utf-8')
     expected = START+'\n'+rendered+'\n'+END
     if notes.count(START) != 1 or notes.count(END) != 1 or expected not in notes:
         raise ValueError('Release headline drift; regenerate the notes table')

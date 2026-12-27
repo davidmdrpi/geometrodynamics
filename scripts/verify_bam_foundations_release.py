@@ -90,8 +90,16 @@ def verify(root=ROOT, ref=None, source_ref=None, index_path=INDEX_PATH):
                     raise ValueError('Origin provenance mismatch: '+entry['path'])
             provenance_checked += 1
 
-    for entry in snapshot_catalog.get('source_imports', []) + snapshot_catalog.get('artifacts', []):
-        check(entry)
+    # The original 1.3.5 import audit also supports snapshots predating
+    # its final catalog. Later releases use the checkout's pinned catalog
+    # as the reference even when reading the evidence from a Git tree.
+    indexed_archive = 'archive_directories' in index.get('capstone', {})
+    if snapshot and indexed_archive:
+        if snapshot_catalog != index['capstone']:
+            raise ValueError('Historical catalog differs from release index')
+    else:
+        for entry in snapshot_catalog.get('source_imports', []) + snapshot_catalog.get('artifacts', []):
+            check(entry)
     component_entries = 0
     for name in index['component_manifests']:
         entries = json.loads(read(name))['files']
@@ -109,10 +117,11 @@ def verify(root=ROOT, ref=None, source_ref=None, index_path=INDEX_PATH):
                 if hashlib.sha256(read(state)).hexdigest() != value['state_sha256']:
                     raise ValueError('Full-state replay mismatch: '+state)
     catalog_checks = {}
-    if not snapshot and 'capstone' in index:
+    if 'capstone' in index and (not snapshot or indexed_archive):
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from bam_release_catalog import verify_catalog
-        catalog_checks = verify_catalog(index, root, provenance=bool(source))
+        catalog_checks = verify_catalog(index, root, provenance=bool(source), read=read)
+        checked.update(entry['path'] for entry in index['capstone']['artifacts'])
     return dict(**catalog_checks, release=index['release'], mode='historical imports' if snapshot else 'working-tree archives',
                 checked_ref=snapshot, imported_files=len(index['imported_files']),
                 component_manifests=len(index['component_manifests']),

@@ -55,7 +55,9 @@
   "docs/vortex_packet.svg",
   "docs/vortex_return.svg",
   "docs/vortex_opening.svg",
-  "docs/vortex_focus.svg"
+  "docs/vortex_focus.svg",
+  "docs/klein_exact_neck_prereg.md",
+  "docs/antipodal_complex_structure_prereg.md"
  ],
  "capstone": {
   "since_tag": "v1.3.5",
@@ -1692,7 +1694,7 @@
    {
     "id": "pr431",
     "title": "Opposite-energy slow modes",
-    "scope": "Registered. Quadratic energies of the two slow round modes at b = 0.1, q²/b⁴ = 0.5455, per unit change of the circle. Opposite signs were also found at two fresh radii.",
+    "scope": "Registered. Signed kinetic coefficients M of the two slow round modes at b = 0.1, q²/b⁴ = 0.5455. At peak speed the quadratic energy is M times the squared rate of change of the log equatorial circle radius in the report’s units. Two fresh radii also gave opposite signs.",
     "file": "experiments/closure_ledger/runs/20261226_two_flux_krein_probe/probe.json",
     "test": "tests/test_two_flux_krein.py",
     "report": "docs/two_flux_krein.md",
@@ -1749,7 +1751,7 @@
    {
     "id": "pr434",
     "title": "Vortex support against radial pushes",
-    "scope": "Registered. First change of log circle radius over eight slow periods. At resonance the pass is a time limit, not a safe push. Off resonance an upper limit is unresolved.",
+    "scope": "Registered. Initial changes in log equatorial circle radius. A pass means neither mode doubled in either phase within eight slow periods. Smaller resonant pushes doubled later. The detuned upper limit is unresolved.",
     "file": "experiments/closure_ledger/runs/20261226_vortex_push_probe/probe.json",
     "test": "tests/test_vortex_push.py",
     "report": "docs/vortex_push.md",
@@ -1898,7 +1900,7 @@
    {
     "id": "pr437",
     "title": "Cost of the forces left out",
-    "scope": "Share of the inward margin used from b/16 to 2⁻²² b, phase π/2. The larger number is numerical uncertainty, not physics. The bound beyond the last sample is conditional on two spatial estimates that remain unproved.",
+    "scope": "Estimated cost relative to the inward margin from b/16 to 2⁻²² b, phase π/2. Numerical discrepancies dominate the largest total. Continued contraction requires two unproved spatial estimates.",
     "file": "experiments/closure_ledger/runs/20261226_vortex_bounds_probe/probe.json",
     "test": "tests/test_vortex_bounds.py",
     "report": "docs/vortex_bounds.md",
@@ -1923,20 +1925,31 @@
    {
     "id": "pr438",
     "title": "Characteristic energy estimate",
-    "scope": "Conditional theorem for the round equations: bound on the weighted electric curvature forcing, against an allowance of 2·10⁻⁴. It assumes initial regularity and control of the metric and scalar on a disk that the runs miss by the factor shown. No run checks these conditions.",
+    "scope": "The allowance is 2 × 10⁻⁴. The estimate assumes initial flux regularity and control of the metric and scalar. The minimum spacing ratio covers all eight replays. None resolves the disk.",
     "file": "experiments/closure_ledger/runs/20261226_vortex_characteristic_probe/probe.json",
     "test": "tests/test_vortex_characteristic.py",
     "report": "docs/vortex_characteristic.md",
     "metrics": [
      {
-      "label": "integrated bound",
+      "label": "weighted integral bound (rounded up)",
       "pointer": "/bound/weighted_flux",
-      "format": ".3e"
+      "format": ".3e",
+      "round_up": true
      },
      {
-      "label": "smallest cell / disk radius",
-      "pointer": "/reconstructions/1/min_cell_over_disk",
-      "format": ".3g"
+      "label": "minimum grid spacing / disk radius",
+      "format": ".3g",
+      "operation": "min",
+      "pointers": [
+       "/reconstructions/0/min_cell_over_disk",
+       "/reconstructions/1/min_cell_over_disk",
+       "/reconstructions/2/min_cell_over_disk",
+       "/reconstructions/3/min_cell_over_disk",
+       "/reconstructions/4/min_cell_over_disk",
+       "/reconstructions/5/min_cell_over_disk",
+       "/reconstructions/6/min_cell_over_disk",
+       "/reconstructions/7/min_cell_over_disk"
+      ]
      },
      {
       "label": "conditions verified on the continuum",
@@ -1949,7 +1962,7 @@
    {
     "id": "pr428",
     "title": "Exchange on a smooth neck",
-    "scope": "Registered. Detector share of a small packet on a neck without brane, beams or charge. The volume is held at rest by assumption and the exchange is reversible. The scalar, vector and coupling are supplied.",
+    "scope": "Registered. Detector action divided by initial packet action at the exchange time. This ratio can exceed one because the conserved quantity is energy. The volume is fixed, the scalar, vector and coupling are supplied, and the exchange is reversible.",
     "file": "experiments/closure_ledger/runs/20261225T054401Z_smooth_neck_probe/probe.json",
     "test": "tests/test_smooth_neck_probe.py",
     "report": "docs/smooth_neck.md",
@@ -1986,7 +1999,7 @@
    {
     "id": "pr429",
     "title": "Neck keeps the action while the volume grows",
-    "scope": "Registered. Share of a packet of 0.1 b³ kept in the mode that is mostly the detector. The empty volume is assumed balanced at every size. It lasts until the next wave comes, not for good.",
+    "scope": "Registered. A 0.1 b³ packet starts in a coupled mode with 1–12% of the action already in the detector. The retained mode is mostly detector. The empty volume is assumed balanced at every size. Retention lasts until the next wave arrives.",
     "file": "experiments/closure_ledger/runs/20261225T210048Z_kept_action_probe/probe.json",
     "test": "tests/test_kept_action_probe.py",
     "report": "docs/kept_action.md",
@@ -2053,7 +2066,7 @@
     "metrics": [
      {
       "label": "largest error (%)",
-      "operation": "max",
+      "operation": "max_abs",
       "pointers": [
        "/gated/0/sizes/2000/r_minus_1",
        "/gated/0/sizes/4000/r_minus_1",

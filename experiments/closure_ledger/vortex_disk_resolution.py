@@ -1,8 +1,9 @@
-"""Grid cells inside the characteristic disk of docs/vortex_characteristic.md, from the #436 archive.
+"""Grid spacings across the radius of the characteristic disk of docs/vortex_characteristic.md, from the #436 archive.
 
 The disk has conformal radius 3T with T = exp(w - w_in + 3(r - r_in))/|r_t,in|, normalized at b/16.
-Reads saved runs only. A resolved disk does not make the estimate apply there: it also assumes that
-the transverse scale already contracts, which happens only below about 1e-5 b.
+Uses the conformal cell width at the axis, so the ratio is approximate across
+a finite disk. At 3b the transverse scale still expands. The contraction
+assumed in the estimate starts only near 1e-5 b.
 """
 
 import csv
@@ -29,12 +30,12 @@ def cells(name="fine_96"):
     out = {}
     for e in events:
         T = np.exp(e["w"]-start["w"])*(e["radius"]/start["radius"])**3/-start["rt"]
-        out[e["radius"]] = float(3*T*lapse/(spacing/2**levels[e["index"]])), -e["a"]
+        out[e["radius"]] = float(3*T*lapse/(spacing/2**levels[e["index"]])), -e["w_ratio"]
     return out
 
 
 if __name__ == "__main__":
-    for name in ("coarse_80", "fine_96", "coarse_112", "fine_128"):
+    for name in ("coarse_extra_80", "fine_extra_96", "coarse_112", "fine_128"):
         print(name)
         for radius, (count, rate) in list(cells(name).items())[:5]:
             print(f"  R/b = {radius:<5.3g} {count:6.2f} cells, transverse rate / inward rate {rate:+.3f}")
