@@ -4381,6 +4381,13 @@
     "tests[T2_polarisation_bubble_construction].z2_selection[].even": 2
    }
   },
+  "vortex_opening_probe": {
+   "exit": 0,
+   "basis": "exit_only",
+   "verdicts": [],
+   "flags": 0,
+   "false": {}
+  },
   "vortex_packet_probe": {
    "exit": 0,
    "basis": "verdict",
@@ -4501,6 +4508,7 @@
   }
  },
  "exit_only": [
-  "alice_vcurve_probe"
+  "alice_vcurve_probe",
+  "vortex_opening_probe"
  ]
 }

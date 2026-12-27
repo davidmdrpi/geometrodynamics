@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Beyond doubling on the contracting vortex branch](docs/vortex_opening.md).
+  Higher-order replays of both phases reverse near 14.7 initial neck radii
+  and contract back through three with sharply rising curvature. The original
+  checkpoints alone fail the energy check earlier. The endpoint remains open.
+
 - [Return beat of a gravitating detector packet](docs/vortex_return.md).
   For an initially expanding circle the wave recovers most of the packet
   energy before twice the static transfer time. For contraction the registered
