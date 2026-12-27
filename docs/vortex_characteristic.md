@@ -206,7 +206,10 @@ ambiguity. It does not construct constraint-satisfying data.
 The next useful test is to propagate the required regularity from
 an earlier slice whose causal domain is resolved, including the
 metric and scalar equations. Agreement between the two extrapolations
-cannot replace that step.
+cannot replace that step. The slice must lie well before the start used here,
+where the disk is resolved. The transverse reversal then falls in between, so the
+estimate must also hold while −u′ changes sign. The argument above assumes −u′ ≥ 0.1
+throughout and cannot start before the reversal.
 
 Run from the repository root to rebuild the incoming states and replays.
 
