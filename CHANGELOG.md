@@ -6,8 +6,9 @@
   At the 2:1 resonance both amplitudes grow together. Reversing the initial velocities
   gives decay over the same interval. The slow mode doubles in about 3,854 time units
   and in 7,728 at half the initial amplitude. The detuned control stays within 2.6%
-  of its initial slow amplitude at the registered endpoint. Angular dynamics and the
-  long-time endpoint remain open.
+  of its initial slow amplitude at the registered endpoint. Exploratory launches ten
+  times larger run away there too. Angular dynamics and the long-time endpoint remain
+  open.
 
 - [Can two magnetic fluxes hold a closed space with two necks?](docs/second_flux.md)
   Yes, at rest, without dust and from one action. The registered test passed (4

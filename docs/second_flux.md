@@ -37,8 +37,8 @@ find nothing that grows ([what changed](#changed-after-the-review)).
   circle round.
 
 *Not shown.* The fields are supplied, and I do not explain why the strengths of the two fluxes fit the other two
-constants. All results are about small changes, apart from one estimate. I have not tested what a finite push does in
-the narrow range. No wave and no detector are in this test. There are no records, discrete events, probabilities or ħ.
+constants. All results are about small changes, apart from one estimate. What a finite push does in the narrow range
+is the subject of a [later test](two_flux_evolution.md). No wave and no detector are in this test. There are no records, discrete events, probabilities or ħ.
 
 ## How it works
 
@@ -216,7 +216,8 @@ small push may already be too much.
 their energies have opposite signs (a theorem of Krein). So after a finite push both could grow, although their total
 energy is conserved. *Added later:* a [follow-up](two_flux_krein.md) confirms the opposite signs. Inside the range the
 frequencies pass through 2:1, and there the leading nonlinear equations allow both to grow. A finite push in the full
-equations is still untested.
+radial equations [does make both grow](two_flux_evolution.md) at this resonance. Slightly away from it, a push that
+changes the circle by about 0.002% ran away as well, in exploratory runs.
 
 ## What could hold the circle?
 
@@ -301,7 +302,8 @@ with the rule, and five changes without it.
 
 - **The narrow range.** *Added later:* a [registered follow-up](two_flux_krein.md) found both ends on two new neck
   radii, b = 0.082 and 0.16, with both gauge conditions. A registered check of the turning point of the fluxes is
-  still open. Then a finite push with fixed fluxes: how large may it be?
+  still open. A [finite push with fixed fluxes](two_flux_evolution.md) makes both slow changes grow at the 2:1
+  resonance. How large it may be elsewhere in the range still needs a registered map.
 - **The field around the circle.** The packet of a wave may push too hard for the narrow range. Then this field is the
   next candidate. Does it hold the closed space against all small changes that BAM's rule allows? This needs its bumps
   and its phase, and waves around the circle.
