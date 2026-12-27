@@ -246,7 +246,7 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--out", type=Path, default=Path("runs/vortex_opening_probe"))
     args = parser.parse_args()
     background, modes = setup()
     save([run(background, modes, n, replay) for replay in (False, True) for n in GRIDS], args.out)

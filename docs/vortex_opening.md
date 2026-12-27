@@ -12,7 +12,12 @@ initial radius and reverses. Both grid pairs resolve contraction back to 3b.
 Curvature there is more than 10¹⁴ times its value at the outward crossing
 of the same radius. This is strong evidence of physical contraction. The
 evolutions lose accuracy before they can distinguish a singularity from a
-later bounce.
+later bounce. A separate finite-difference solver, used in the review, gives the
+same peak and follows the contraction to b/4 without a bounce
+([below](#a-separate-solver)).
+
+The tip does not stay a neck. It passes the equatorial sphere at about 10b, so at
+the peak it is the widest sphere and the equator the narrowest.
 
 The [registered](vortex_opening_protocol.md) questions concern growth through
 4b and 8b and the rate at 4b. The turnover and subsequent contraction are
@@ -50,6 +55,31 @@ t/T = 1.90098 and 1.87955 respectively. From the peak to 3b takes only
 0.0267b and 0.0268b of tip proper time. The lapse is about 0.0116 at the
 peak, so coordinate time alone gives a misleading impression of this interval.
 This also explains why these runs do not settle the detector return at 2T.
+
+## What the rest of the space does
+
+The equatorial sphere starts at 10b. These values are for phase 0 on 96 nodes. Phase
+π/2 agrees to about 0.2%.
+
+| Tip radius / b | Equatorial sphere / b | Equatorial circle / initial |
+| --- | ---: | ---: |
+| 2, outward | 10.1 | 0.81 |
+| 12, outward | 10.6 | 0.69 |
+| 14.7, peak | 12.0 | 0.27 |
+| 8, inward | 8.2 | 0.21 |
+| 3, inward | 7.4 | 0.21 |
+
+After the peak the equatorial sphere shrinks too, but much less than the tip. In the
+separate solver it stays near 7.3b while the tip goes from b to b/4. On these time
+slices the tip collapses first. Whether the equator follows is open.
+
+## How large must the packet be?
+
+Review runs changed only the packet size, at phase 0 with negative circle velocity.
+The neck doubles for J/b³ = 0.008, 0.0085, 0.009 and 0.01. From 0.002 to 0.007 it does
+not open. The circle turns around and doubles instead, between 3.8 T and 6.7 T. These
+are single exploratory runs on 60 nodes whose residuals pass 10⁻⁶ before the end, so
+the range 0.007 to 0.008 is a guide. They are not in the archive.
 
 ## A curvature check independent of the time coordinate
 
@@ -149,6 +179,23 @@ study. Over the matched events, relative differences in elapsed time and
 rate or peak radius stay below 0.000002 and in tip K below 0.00006.
 These are differences under joint spatial and temporal refinement. They
 cannot bound a shared systematic error.
+
+### A separate solver
+
+The review wrote a second radial evolution with finite differences on a stretched
+grid, explicit RK4 and light dissipation. It runs from t = 0 without a restart and
+shares only the field equations, the background and the launch data. It is exploratory
+and not in the repository. For phase 0 with 240 cells it gives a peak of 14.7056b at
+1.90100 T, and 14.6983b for phase π/2 with 160 cells.
+
+| R/b inward, phase 0 | dR/dτ | b⁴K |
+| ---: | ---: | ---: |
+| 3 | −9,526 | 4.27·10¹⁵ |
+| 1 | −36,460 | 7.42·10¹⁹ |
+| 1/4 | −198,000 | 1.65·10²⁵ |
+
+Each row is the first step past the radius. The residuals pass the limits of this
+study below 3b and are large by b/4, so this does not prove a singularity.
 
 Each CSV includes the first rejected step. The JSON gives cumulative
 maxima through each event and the last verified sequence for each pair.
