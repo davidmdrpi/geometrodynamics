@@ -2,6 +2,39 @@
 
 ## Unreleased
 
+- [Electric flux curvature at a contracting axis](docs/vortex_characteristic.md).
+  A characteristic energy estimate bounds the weighted electric forcing
+  below 22% of its allowance given initial flux regularity and control
+  of the metric and scalar. The required disk is unresolved in all eight
+  runs. Continued contraction remains conditional.
+
+- [Bounds on the omitted vortex forces](docs/vortex_bounds.md). The full
+  round axis equations give a conditional no-bounce estimate. Two spatial
+  bounds remain open beyond the measured interval. The largest estimated
+  cost over eight replays is 0.0847% of the initial inward margin.
+
+- [Local contraction of the vortex neck](docs/vortex_focus.md). Both
+  packet phases pass one quarter of the initial radius. An electric flux
+  model predicts a transverse reversal while the sphere keeps contracting.
+  The no-bounce bound applies only to the reduced equations.
+
+- [Beyond doubling on the contracting vortex branch](docs/vortex_opening.md).
+  Higher-order replays of both phases reverse near 14.7 initial neck radii
+  and contract back through three with sharply rising curvature. The original
+  checkpoints alone fail the energy check earlier. The endpoint remains open.
+
+- [Return beat of a gravitating detector packet](docs/vortex_return.md).
+  For an initially expanding circle the wave recovers most of the packet
+  energy before twice the static transfer time. For contraction the registered
+  window remains unresolved. Shorter-step continuations show the neck radius
+  doubling after an earlier partial return.
+
+- [A detector packet on the moving vortex background](docs/vortex_packet.md).
+  Both earlier packet scales move the circle past the #434 reference before
+  transfer. In exploratory continuations the smaller packet still gives
+  detector action 0.777 to 1.040 times the initial action after one exchange.
+  Long-term retention remains open.
+
 - [Radial pushes with vortex support](docs/vortex_push.md). The two slow modes
   carry opposite energies in six samples. At resonance the first doubling over
   eight slow periods falls between 0.128% and 0.160% initial circle change.
