@@ -4516,6 +4516,7 @@
  },
  "exit_only": [
   "alice_vcurve_probe",
+  "vortex_focus_probe",
   "vortex_opening_probe"
  ]
 }
