@@ -5,11 +5,13 @@
 [Data](../experiments/closure_ledger/runs/20261226_vortex_packet_probe/probe.json) ·
 [Tests](../tests/test_vortex_packet.py)
 
-**The exchange survives a large change of geometry.** With the [#428](smooth_neck.md)
+**One exchange survives a large change of geometry.** With the [#428](smooth_neck.md)
 small packet, the circle crosses the 0.00512 log-displacement reference from
 [#434](vortex_push.md) within 4.3% of the nominal exchange time. Extending these runs
 to one exchange gives a detector action 0.777 to 1.040 times the initial wave action.
 The physical circle radius changes by about 11.5–11.8%. The extension is exploratory.
+It covers one exchange only. [Longer runs](#after-the-first-exchange) at this size
+do not stay near the static space.
 
 ## Registered test
 
@@ -70,7 +72,28 @@ At J/b³ = 0.000018 all four launches stay below the reference through T
 19.87. Both sets give detector action ratios between 0.979 and 1.016. For a
 single exchange, a packet around **500 times smaller in action** than #428's
 small example is close to the reference. This is specific to the chosen data
-and time interval. No minimum physical action has been derived.
+and time interval. No minimum physical action has been derived. The slow swing is
+not over at T. At 0.000018 its full size is d* = 0.0094, so the circle passes the
+reference soon after T.
+
+### After the first exchange
+
+Review runs continued some launches past T with the same solver. They are single
+exploratory runs without the grid comparison used above, except where stated, and
+they are not in the archive. T is the exchange time.
+
+| J/b³ | Launches | Behaviour after T |
+|---|---|---|
+| 0.01 | both phases, negative circle velocity | the neck opens suddenly near 1.76 T |
+| 0.01 | both phases, positive circle velocity | the circle keeps growing, to a log change of about 0.3 at 3 T |
+| 0.001 | phase 0, both velocities | the first return works, then the circle runs away by about 8 T |
+| 0.0001 | phase 0, both velocities | bounded for 14 T, about 1.2 slow periods, with repeated exchange |
+
+The opening time of the negative launch at phase 0 is the same, 1.775 T, on 60 and
+96 nodes. The checks fail during the opening itself, so these runs give its start and
+not its end. The limit for repeated exchange lies between 0.0001 and 0.001 for these
+launches. The bounded runs reach a log change of 0.034, well above 0.00512, so that
+reference does not mark the limit for packets.
 
 ## Coupled radial equations
 
@@ -161,6 +184,7 @@ The investigation covers only reflection-even, round, fixed-winding data.
 The antipodal rule is imposed. The detector mass and the classical input
 action are supplied. The next question is whether the detector gives the
 action back on the return beat when the circle and packet evolve together.
+[Return beat](vortex_return.md) measures this.
 Neither lasting retention, nonlinear stability, probabilities nor ħ follow
 from a single transfer.
 

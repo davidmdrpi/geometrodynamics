@@ -4232,6 +4232,26 @@
    "flags": 13,
    "false": {}
   },
+  "two_flux_evolution_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: PHASE_DEPENDENT_GROWTH_IN_RADIAL_EQUATIONS"
+   ],
+   "flags": 4,
+   "false": {}
+  },
+  "two_flux_krein_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "reference.result: opposite",
+    "resonances[].result: opposite",
+    "verdict_class: OPPOSITE_SLOW_MODE_ENERGIES"
+   ],
+   "flags": 0,
+   "false": {}
+  },
   "two_mouth_flux_action_probe": {
    "exit": 0,
    "basis": "verdict",
@@ -4360,6 +4380,15 @@
     "tests[T2_polarisation_bubble_construction].z2_selection[].allowed": 2,
     "tests[T2_polarisation_bubble_construction].z2_selection[].even": 2
    }
+  },
+  "vortex_push_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: OPPOSITE_SIGNS_SMALLER_RESONANT_TOLERANCE"
+   ],
+   "flags": 2,
+   "false": {}
   },
   "warped_sphere_geometry_probe": {
    "exit": 0,
