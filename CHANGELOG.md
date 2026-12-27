@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Return beat of a gravitating detector packet](docs/vortex_return.md).
+  For an initially expanding circle the wave recovers most of the packet
+  energy before twice the static transfer time. For contraction the registered
+  window remains unresolved. Shorter-step continuations show the neck radius
+  doubling after an earlier partial return.
+
 - [A detector packet on the moving vortex background](docs/vortex_packet.md).
   Both earlier packet scales move the circle past the #434 reference before
   transfer. In exploratory continuations the smaller packet still gives

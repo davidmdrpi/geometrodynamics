@@ -4399,6 +4399,18 @@
    "flags": 2,
    "false": {}
   },
+  "vortex_return_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "launches[].outcome: CONTROL_RETURN",
+    "launches[].outcome: RETURN_IN_WINDOW",
+    "launches[].outcome: UNRESOLVED",
+    "verdict_class: UNRESOLVED"
+   ],
+   "flags": 1,
+   "false": {}
+  },
   "warped_sphere_geometry_probe": {
    "exit": 0,
    "basis": "verdict",
