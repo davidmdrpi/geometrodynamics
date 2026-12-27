@@ -2,8 +2,8 @@
  "schema_version": 2,
  "release": "1.4.0",
  "status": "release candidate",
- "source_commit": "9f744857db4c1d5d9e94a144913c14a53fdbf4b4",
- "scope": "PRs #351 to #438 since v1.3.5. Saved evidence for the listed headlines, with every run archive of the two-neck line #430 to #438.",
+ "source_commit": "e5e77ffc50cc80b95fd44784317a1fd499db7440",
+ "scope": "PRs #351 to #438, #440 and #441 since v1.3.5. Saved evidence for the listed headlines, with every run archive of the two-neck line #430 to #438.",
  "notes": "docs/releases/bam-1.4.0.md",
  "imported_files": [],
  "component_manifests": [],
@@ -1775,7 +1775,7 @@
    {
     "id": "packet",
     "title": "Wave transfer with geometric backreaction",
-    "scope": "Exploratory continuation. Detector action over initial wave action after one nominal exchange, J = 0.01 b³, four launches. The metric and all fields evolve. Not conserved shares, and not lasting storage.",
+    "scope": "Exploratory continuation. Detector action over initial wave action after one nominal exchange, J = 0.01 b³, four launches. The metric and all fields evolve. One exchange only: longer review runs at this size do not stay bounded. Not conserved shares, and not lasting storage.",
     "file": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/probe.json",
     "test": "tests/test_vortex_packet.py",
     "report": "docs/vortex_packet.md",
@@ -1803,7 +1803,7 @@
       "format": ".4f"
      }
     ],
-    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3"
+    "source_commit": "bb9672b6d6d62025fa43e4a629a408e9a430da4d"
    },
    {
     "id": "return",
@@ -1826,7 +1826,7 @@
       "scale": 100
      }
     ],
-    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300"
+    "source_commit": "00da3661c72f2c8dd49a56aa1ab751c0f2a994d5"
    },
    {
     "id": "pr435",
@@ -1857,7 +1857,7 @@
       "format": ".4g"
      }
     ],
-    "source_commit": "70b06c237bc0a3d3ceba7140e439cb8b3f9b7ac2"
+    "source_commit": "621e1a951b1db954b01f904248e46dc391302d00"
    },
    {
     "id": "pr436",
@@ -1893,7 +1893,7 @@
       "format": ".6g"
      }
     ],
-    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917"
+    "source_commit": "e77cd23c3528f9829dbd4c2c33f81c2edbecf830"
    },
    {
     "id": "pr437",
@@ -1918,7 +1918,7 @@
       "scale": 100
      }
     ],
-    "source_commit": "0b623e8dc8258127836c6d1c2445fa83bd20d775"
+    "source_commit": "3b7dab83e7aa4b22c84d176720fb3f6bd6f26f81"
    },
    {
     "id": "pr438",
@@ -1944,7 +1944,7 @@
       "format": "s"
      }
     ],
-    "source_commit": "990e2519413ff6656decde59e8404aa2d3370c81"
+    "source_commit": "1af243ce95fab1285c06567511efa0013f720287"
    },
    {
     "id": "pr428",

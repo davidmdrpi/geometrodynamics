@@ -4,7 +4,7 @@
 
 ## 1.4.0 — release candidate (prepared 2026-12-27)
 
-Dynamical Geometrodynamics, PR #351 to #438 since v1.3.5. See the
+Dynamical Geometrodynamics, PR #351 to #438, #440 and #441 since v1.3.5. See the
 [release notes](docs/releases/bam-1.4.0.md) for the verified results and their limits.
 
 - [Electric flux curvature at a contracting axis](docs/vortex_characteristic.md).
