@@ -5,8 +5,9 @@
 [Results](../experiments/closure_ledger/runs/20261226_vortex_bounds_probe/probe.json) ·
 [Tests](../tests/test_vortex_bounds.py)
 
-**On the computed interval, the worst estimated cost of the omitted
-terms and numerical discrepancies is 0.0847% of the inward margin.**
+**On the computed interval the omitted forces cost about 0.0001% of the
+inward margin on the fine grid. Counting numerical discrepancies, the
+worst of the eight runs reaches 0.0847%, nearly all of it numerical.**
 We can also bound the unobserved remainder of a smooth round evolution
 **if two spatial derivative estimates hold**. Under the hypotheses below
 the future cost is less than 0.00006 in absolute units, against at least
@@ -268,6 +269,13 @@ derivative of Π. Its allowed forcing of Y dominates the conditional cost.
 The next step is to control its weighted integral from spatial evolution
 or a characteristic energy estimate. Small changes in Π at the axis alone
 cannot bound Π_xx.
+
+There may also be a more direct route. By this starting radius both phases have only
+positive [Kasner exponents](vortex_focus.md#what-the-exponents-suggest-about-nonround-changes).
+[Damour, Henneaux, Rendall and Weaver](https://arxiv.org/abs/gr-qc/0202069) construct
+Kasner-like solutions for gravity with a dilaton and p-forms in the subcritical range.
+Whether their conditions fit the couplings and masses here has not been checked. If they
+do, solutions that end this way exist. That would not show that this packet reaches one.
 
 Reproduce the full runs and tests from the repository root.
 
