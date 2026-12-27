@@ -4427,6 +4427,15 @@
    "flags": 2,
    "false": {}
   },
+  "vortex_regularity_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 15,
+   "false": {
+    "continuum_verified": 1
+   }
+  },
   "vortex_return_probe": {
    "exit": 0,
    "basis": "verdict",
