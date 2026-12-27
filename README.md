@@ -3,9 +3,9 @@
 
 **A research framework implementing and testing Wheeler's geometrodynamic program.**
 
-## v1.4.0: Dynamical Geometrodynamics
+## v1.4.39: Dynamical Geometrodynamics
 
-[Release notes, verified results and limits](docs/releases/bam-1.4.0.md) cover the
+[Release notes, verified results and limits](docs/releases/bam-1.4.39.md) cover the
 work since v1.3.5. In the main line the metric, its supporting fields and a wave
 packet evolve together: a closed space with two necks at rest, the growth of its
 opposite-energy modes, a wave transfer that moves the geometry, and a neck that

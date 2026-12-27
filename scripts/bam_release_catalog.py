@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX_PATH = 'docs/releases/bam-foundations-evidence.json'
 NOTES_PATH = 'docs/releases/bam-foundations-1.3.5.md'
-CURRENT_INDEX = 'docs/releases/bam-1.4.0-evidence.json'
+CURRENT_INDEX = 'docs/releases/bam-1.4.39-evidence.json'
 START, END = '<!-- BEGIN VERIFIED RESULTS -->', '<!-- END VERIFIED RESULTS -->'
 
 

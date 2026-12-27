@@ -1,4 +1,4 @@
-# v1.4.0: Dynamical Geometrodynamics
+# v1.4.39: Dynamical Geometrodynamics
 
 **From a static closed space with two necks to its nonlinear evolution.** Since v1.3.5, PRs #351–438, #440 and #441
 have connected static balance, linear stability and nonlinear evolution. Two magnetic fluxes support a closed
@@ -24,7 +24,7 @@ to it.
 
 ## Verified results
 
-The table is generated from the archived JSON files. The [evidence index](https://github.com/davidmdrpi/geometrodynamics/blob/v1.4.0/docs/releases/bam-1.4.0-evidence.json)
+The table is generated from the archived JSON files. The [evidence index](https://github.com/davidmdrpi/geometrodynamics/blob/v1.4.39/docs/releases/bam-1.4.39-evidence.json)
 gives the file, position, format, commit and test for every number. CI fails if a saved file or a printed value
 changes. "Registered" means that the test was written down before its run. Registrations are Git commits, and some were
 published only together with the results. "Exploratory" means that it was not registered.
@@ -88,7 +88,7 @@ published only together with the results. "Exploratory" means that it was not re
   space with a handle cannot satisfy the antipodal rule exactly. The holonomy detector and the first flux detector stay
   unresolved under their registered rules. Three registered predictions for the moving charges failed.
 
-The [changelog](https://github.com/davidmdrpi/geometrodynamics/blob/v1.4.0/CHANGELOG.md) lists each study with its
+The [changelog](https://github.com/davidmdrpi/geometrodynamics/blob/v1.4.39/CHANGELOG.md) lists each study with its
 failed predictions and corrections.
 
 ## Changes that affect existing code
@@ -120,8 +120,8 @@ near 10⁻⁵ b.
 
 ```sh
 python -m pip install -e '.[dev]'
-python scripts/verify_bam_foundations_release.py --release 1.4.0
-OPENBLAS_NUM_THREADS=1 python scripts/verify_bam_foundations_release.py --release 1.4.0 --tests
+python scripts/verify_bam_foundations_release.py --release 1.4.39
+OPENBLAS_NUM_THREADS=1 python scripts/verify_bam_foundations_release.py --release 1.4.39 --tests
 python -m experiments.closure_ledger.vortex_disk_resolution
 ```
 
@@ -129,12 +129,12 @@ The first check needs only the standard library and also works in the unpacked e
 tests behind the table. The third prints the resolution estimates. The latter two commands need the repository.
 For the older capstone’s historical and test commands, include `--release 1.3.5` with the current verifier.
 In a clone with full history,
-`python scripts/verify_bam_foundations_release.py --release 1.4.0 --source-ref COMMIT`, with the `source_commit` from the
+`python scripts/verify_bam_foundations_release.py --release 1.4.39 --source-ref COMMIT`, with the `source_commit` from the
 index, also compares every archived file with the commit it came from.
 
 The release carries a wheel, an evidence bundle and `SHA256SUMS`. The bundle holds the archives behind the table, all
 runs of #430 to #438, #440 and #441, their protocols, reports and figures. [v1.3.5](https://github.com/davidmdrpi/geometrodynamics/releases/tag/v1.3.5)
 and its evidence remain unchanged.
 
-To cite the software use [CITATION.cff](https://github.com/davidmdrpi/geometrodynamics/blob/v1.4.0/CITATION.cff). The DOI
+To cite the software use [CITATION.cff](https://github.com/davidmdrpi/geometrodynamics/blob/v1.4.39/CITATION.cff). The DOI
 [10.5281/zenodo.20225786](https://doi.org/10.5281/zenodo.20225786) covers all versions.

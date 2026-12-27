@@ -2,10 +2,10 @@
 
 ## Unreleased
 
-## 1.4.0 — 2026-12-27
+## 1.4.39 — 2026-12-27
 
 Dynamical Geometrodynamics, PR #351 to #438, #440 and #441 since v1.3.5. See the
-[release notes](docs/releases/bam-1.4.0.md) for the verified results and their limits.
+[release notes](docs/releases/bam-1.4.39.md) for the verified results and their limits.
 
 - [Electric flux curvature at a contracting axis](docs/vortex_characteristic.md).
   A characteristic energy estimate bounds the weighted electric forcing

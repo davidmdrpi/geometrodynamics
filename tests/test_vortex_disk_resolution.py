@@ -1,4 +1,4 @@
-"""The resolution table in the v1.4.0 notes comes from the saved contraction runs."""
+"""The resolution table in the v1.4.39 notes comes from the saved contraction runs."""
 
 import json
 

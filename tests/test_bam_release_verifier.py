@@ -269,7 +269,7 @@ def test_refresh_pins_committed_files_only(evidence):
 def test_every_release_is_checked_and_the_current_one_matches_the_package():
     root=Path(__file__).resolve().parents[1]
     known=verifier.indexes(root)
-    assert list(known)==['1.3.5','1.4.0']
+    assert list(known)==['1.3.5','1.4.39']
     for path in known.values():
         verifier.verify(root,index_path=path)
     import geometrodynamics
@@ -296,7 +296,7 @@ def test_ref_and_source_ref_check_catalog_even_without_imports(evidence, catalog
     entry = dict(item, source_commit=source, source_path=item['path'])
     row = dict(file=item['path'], title='Replay', scope='Fixture', report='docs/report.md',
                source_commit=source, test='tests/test_pair_birth.py', metrics=[])
-    index = dict(release='1.4.0', source_commit=source, notes='docs/notes.md',
+    index = dict(release='1.4.39', source_commit=source, notes='docs/notes.md',
                  imported_files=[], component_manifests=[], validation=dict(test_files=[row['test']]),
                  capstone=dict(archive_directories=[str(Path(item['path']).parent)],
                                artifacts=[entry], headlines=[row], source_imports=[]))

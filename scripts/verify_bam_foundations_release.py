@@ -135,7 +135,7 @@ if __name__ == '__main__':
     parser.add_argument('--ref', help='Check all indexed imports at this release Git ref')
     parser.add_argument('--source-ref', help='Verify source blobs at this ref; must resolve to source_commit')
     parser.add_argument('--tests', action='store_true', help='Also run integration tests in the CURRENT checkout')
-    parser.add_argument('--release', help='Check only this release, for example 1.4.0')
+    parser.add_argument('--release', help='Check only this release, for example 1.4.39')
     args = parser.parse_args()
     known = indexes()
     if not known or (args.release and args.release not in known):

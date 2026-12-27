@@ -1,10 +1,10 @@
 {
  "schema_version": 2,
- "release": "1.4.0",
+ "release": "1.4.39",
  "status": "release candidate",
  "source_commit": "28a4cdbbd0d845bc12727d7c02ba01f8864f0010",
  "scope": "PRs #351 to #438, #440 and #441 since v1.3.5. Saved evidence for the listed headlines, with every run archive of the two-neck line #430 to #438.",
- "notes": "docs/releases/bam-1.4.0.md",
+ "notes": "docs/releases/bam-1.4.39.md",
  "imported_files": [],
  "component_manifests": [],
  "validation": {
