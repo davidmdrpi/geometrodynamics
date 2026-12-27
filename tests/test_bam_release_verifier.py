@@ -192,7 +192,7 @@ def release_dates(tmp_path):
     spec=importlib.util.spec_from_file_location(
         'release_metadata_test',Path(__file__).resolve().parents[1]/'scripts/prepare_bam_release_metadata.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-    path=tmp_path/'docs/releases/bam-foundations-evidence.json';path.parent.mkdir(parents=True)
+    path=tmp_path/module.CURRENT_INDEX;path.parent.mkdir(parents=True)
     path.write_text(json.dumps({'release':'1.3.5'}))
     (tmp_path/'CITATION.cff').write_text('cff-version: 1.2.0\nversion: 1.3.5\n')
     (tmp_path/'CHANGELOG.md').write_text('# Changelog\n\n## 1.3.5 — release candidate\n\nResults.\n')
@@ -227,3 +227,42 @@ def test_invalid_date_leaves_metadata_untouched(release_dates):
     before={p:p.read_bytes() for p in (root/'CITATION.cff',root/'CHANGELOG.md')}
     with pytest.raises(ValueError):module.prepare(root,'2026-02-30')
     assert all(p.read_bytes()==content for p,content in before.items())
+
+
+def test_extrema_name_every_value(headline_evidence):
+    catalog,_,_,_=headline_evidence
+    metric=dict(pointers=['/a','/b/0'],operation='max',format='.1f',scale=100)
+    assert catalog.metric_value({'a':.25,'b':[.5]},metric)=='50.0'
+    assert catalog.metric_value({'a':.25,'b':[.5]},{**metric,'operation':'min'})=='25.0'
+    with pytest.raises(ValueError,match='Invalid extremum'):
+        catalog.metric_value({'a':float('nan'),'b':[.5]},metric)
+
+
+def test_refresh_pins_committed_files_only(evidence):
+    root,ref,_,_=evidence
+    spec=importlib.util.spec_from_file_location(
+        'bam_refresh_test',Path(__file__).resolve().parents[1]/'scripts/bam_release_catalog.py')
+    catalog=importlib.util.module_from_spec(spec);spec.loader.exec_module(catalog)
+    folder='experiments/closure_ledger/runs/20261023_deformable_boundary'
+    index={'capstone':dict(headlines=[dict(file=folder+'/case.json',report='docs/report.md')],
+                           archive_directories=[folder])}
+    catalog.refresh(index,root)
+    assert index['source_commit']==ref==index['capstone']['headlines'][0]['source_commit']
+    assert [Path(a['path']).name for a in index['capstone']['artifacts']]==['case.json','case.npz','manifest.json']
+    (root/folder/'case.json').write_text('{}')
+    with pytest.raises(ValueError,match='differs from HEAD'):
+        catalog.refresh(index,root)
+
+
+def test_every_release_is_checked_and_the_current_one_matches_the_package():
+    root=Path(__file__).resolve().parents[1]
+    known=verifier.indexes(root)
+    assert list(known)==['1.3.5','1.4.0']
+    for path in known.values():
+        verifier.verify(root,index_path=path)
+    import geometrodynamics
+    version=geometrodynamics.__version__
+    assert known[version]==list(known.values())[-1]
+    assert f'version = "{version}"' in (root/'pyproject.toml').read_text()
+    assert f'version: {version}\n' in (root/'CITATION.cff').read_text()
+    assert f"tags: ['v{version}']" in (root/'.github/workflows/bam-release-assets.yml').read_text()

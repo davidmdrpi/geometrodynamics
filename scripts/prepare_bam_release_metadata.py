@@ -4,13 +4,16 @@ from datetime import date
 import json
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bam_release_catalog import CURRENT_INDEX
 
 
 def prepare(root=ROOT, release_date=None):
     root=Path(root)
-    version=json.loads((root/'docs/releases/bam-foundations-evidence.json').read_text())['release']
+    version=json.loads((root/CURRENT_INDEX).read_text())['release']
     cff=root/'CITATION.cff'
     changelog=root/'CHANGELOG.md'
     if release_date is not None:

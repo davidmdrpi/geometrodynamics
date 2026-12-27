@@ -1,6 +1,7 @@
-"""Verify saved v1.3.5 evidence without freezing evolving source or tests.
+"""Verify saved release evidence without freezing evolving source or tests.
 
-Default: check working-tree run archives and images against the release index.
+Default: check working-tree run archives and images against every release index.
+--release: check only that version (needed with the options below).
 --ref: check all indexed imports at a historical Git ref (including source).
 --source-ref: additionally verify the indexed blobs against the source commit.
 These checks establish consistency/provenance, not physical truth. Git history
@@ -21,9 +22,17 @@ def archive_path(name):
     return name.startswith(('experiments/closure_ledger/runs/', 'docs/images/'))
 
 
-def verify(root=ROOT, ref=None, source_ref=None):
+def indexes(root=ROOT):
+    """Release version -> index path, oldest first. Works in an unpacked bundle too."""
+    root = Path(root)
+    found = {json.loads(p.read_text())['release']: p.relative_to(root).as_posix()
+             for p in (root/'docs/releases').glob('*-evidence.json')}
+    return dict(sorted(found.items(), key=lambda item: [int(x) for x in item[0].split('.')]))
+
+
+def verify(root=ROOT, ref=None, source_ref=None, index_path=INDEX_PATH):
     root = Path(root).resolve()
-    index = json.loads((root/INDEX_PATH).read_text())
+    index = json.loads((root/index_path).read_text())
 
     def git(*args):
         return subprocess.check_output(['git', '-C', str(root), *args], stderr=subprocess.PIPE)
@@ -53,7 +62,7 @@ def verify(root=ROOT, ref=None, source_ref=None):
     checked = set()
     snapshot_catalog = {}
     if snapshot and 'capstone' in index:
-        snapshot_catalog = json.loads(read(INDEX_PATH)).get('capstone', {})
+        snapshot_catalog = json.loads(read(index_path)).get('capstone', {})
     replacements = {entry['path']: entry for entry in snapshot_catalog.get('source_imports', [])}
 
     def check(entry):
@@ -117,11 +126,20 @@ if __name__ == '__main__':
     parser.add_argument('--ref', help='Check all indexed imports at this release Git ref')
     parser.add_argument('--source-ref', help='Verify source blobs at this ref; must resolve to source_commit')
     parser.add_argument('--tests', action='store_true', help='Also run integration tests in the CURRENT checkout')
+    parser.add_argument('--release', help='Check only this release, for example 1.4.0')
     args = parser.parse_args()
+    known = indexes()
+    if not known or (args.release and args.release not in known):
+        parser.error('no evidence index for this release; available: '+', '.join(known))
+    if (args.ref or args.source_ref or args.tests) and not args.release:
+        parser.error('--ref, --source-ref and --tests need --release')
+    chosen = [args.release] if args.release else list(known)
     if args.ref and args.tests:
         parser.error('--ref and --tests cannot be combined; check out the ref to test its code')
-    print(json.dumps(verify(ref=args.ref, source_ref=args.source_ref), indent=2), flush=True)
+    for release in chosen:
+        print(json.dumps(verify(ref=args.ref, source_ref=args.source_ref, index_path=known[release]),
+                         indent=2), flush=True)
     if args.tests:
-        index = json.loads((ROOT/INDEX_PATH).read_text())
+        index = json.loads((ROOT/known[args.release]).read_text())
         subprocess.run([sys.executable, '-m', 'pytest', '-q', *index['validation']['test_files']],
                        cwd=ROOT, check=True)

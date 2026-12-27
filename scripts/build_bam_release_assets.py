@@ -10,15 +10,14 @@ import sys
 import tarfile
 
 from verify_bam_foundations_release import verify
-from bam_release_catalog import INDEX_PATH, NOTES_PATH, ROOT
+from bam_release_catalog import CURRENT_INDEX, ROOT
 
 
 def evidence_paths(index):
-    paths = {e['path'] for e in index['imported_files']
-             if e['path'].startswith(('experiments/closure_ledger/runs/', 'docs/images/'))}
-    paths.update(e['path'] for e in index['capstone']['artifacts'])
-    paths.update([INDEX_PATH, NOTES_PATH, 'docs/releases/bam-foundations-research-record.md',
-                  'docs/images/releases/bam_capstone.png', 'docs/images/releases/bam_foundations.png',
+    paths = {e['path'] for e in index['capstone']['artifacts']}
+    paths.update(row['report'] for row in index['capstone']['headlines'])
+    paths.update(index['bundle_files'])
+    paths.update([CURRENT_INDEX, index['notes'],
                   'scripts/verify_bam_foundations_release.py', 'scripts/bam_release_catalog.py',
                   'CITATION.cff', 'CHANGELOG.md'])
     return sorted(paths)
@@ -37,10 +36,10 @@ def write_bundle(target, root, paths):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output-dir', type=Path, default=ROOT/'dist/bam-1.3.5')
+    index = json.loads((ROOT/CURRENT_INDEX).read_text())
+    parser.add_argument('--output-dir', type=Path, default=ROOT/'dist'/('bam-'+index['release']))
     args = parser.parse_args()
-    index = json.loads((ROOT/INDEX_PATH).read_text())
-    verify()
+    verify(index_path=CURRENT_INDEX)
     target = args.output_dir.resolve()
     target.mkdir(parents=True, exist_ok=True)
     version = index['release']

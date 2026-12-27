@@ -3,27 +3,19 @@
 
 **A research framework implementing and testing Wheeler's geometrodynamic program.**
 
-## v1.3.5 — BAM research capstone
+## v1.4.0: Dynamical Geometrodynamics
 
-[Release notes and verified results](docs/releases/bam-foundations-1.3.5.md)
-bring together the work since v1.3.0: constrained handle data, antipodal packet
-transport, R3 return families and symmetry predictions, reciprocal scalar recoil,
-strict-cycle timing, Maxwell throat scattering and conditional Einstein radius
-evolution. The release includes final PR #345 code and pins the other research
-lines to their evidence and tests. Each result retains its physical scope.
+[Release notes, verified results and limits](docs/releases/bam-1.4.0.md) cover the
+work since v1.3.5. In the main line the metric, its supporting fields and a wave
+packet evolve together: a closed space with two necks at rest, the growth of its
+opposite-energy modes, a wave transfer that moves the geometry, and a neck that
+opens, reverses and contracts. The runs keep the sphere and the circle round, the
+antipodal rule is imposed, and no singular end state is shown.
 
-![BAM research capstone](docs/images/releases/bam_capstone.png)
+![Measured contraction of the neck and the reversal of its transverse scale](docs/vortex_focus.svg)
 
-The [research record](docs/releases/bam-foundations-research-record.md) preserves
-all controls, negative results and the remaining requirements for the coupled model.
-
-
-This package computationally explores the hypothesis that structures
-physicists call electromagnetism, charge, spin, confinement, **black
-holes**, and **Bell correlations** may emerge from the geometry of
-spacetime itself — specifically the Hopf fibration on S³, 5D Tangherlini
-wormholes, topological flux-tube networks, coherent wormhole-throat
-condensates, and non-orientable throat topology.
+The previous capstone, [v1.3.5](docs/releases/bam-foundations-1.3.5.md), and its
+[research record](docs/releases/bam-foundations-research-record.md) remain available.
 
 ## Current foundation: GR outside foci plus an antipodal regularity postulate
 

@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX_PATH = 'docs/releases/bam-foundations-evidence.json'
 NOTES_PATH = 'docs/releases/bam-foundations-1.3.5.md'
+CURRENT_INDEX = 'docs/releases/bam-1.4.0-evidence.json'
 START, END = '<!-- BEGIN VERIFIED RESULTS -->', '<!-- END VERIFIED RESULTS -->'
 
 
@@ -19,7 +20,13 @@ def pointer(value, path):
 
 
 def metric_value(data, metric):
-    value = pointer(data, metric['pointer'])
+    if 'pointers' in metric:
+        values = [float(pointer(data, path)) for path in metric['pointers']]
+        if not values or not all(math.isfinite(x) for x in values):
+            raise ValueError('Invalid extremum')
+        value = {'min': min, 'max': max}[metric['operation']](values)
+    else:
+        value = pointer(data, metric['pointer'])
     if metric.get('operation') == 'max_samples':
         samples = [float(x) for item in value for x in pointer(item, metric['item_pointer'])]
         if not samples or not all(math.isfinite(x) for x in samples):
@@ -73,7 +80,7 @@ def verify_catalog(index, root=ROOT, provenance=False):
                 raise ValueError('Capstone provenance mismatch: '+entry['path'])
             source_checks += 1
     rendered = table(index, root)
-    notes = (root/NOTES_PATH).read_text()
+    notes = (root/index.get('notes', NOTES_PATH)).read_text()
     expected = START+'\n'+rendered+'\n'+END
     if notes.count(START) != 1 or notes.count(END) != 1 or expected not in notes:
         raise ValueError('Release headline drift; regenerate the notes table')
@@ -81,14 +88,58 @@ def verify_catalog(index, root=ROOT, provenance=False):
                 headlines_checked=len(catalog['headlines']), capstone_source_files_verified=source_checks)
 
 
+def refresh(index, root=ROOT):
+    """Pin the index to committed files: hashes, blobs and last commits. Needs Git history."""
+    def git(*args):
+        return subprocess.check_output(['git', '-C', str(root), *args])
+
+    def last_commit(path):
+        commit = git('log', '-1', '--format=%H', 'HEAD', '--', path).decode().strip()
+        if not commit:
+            raise ValueError('Not committed: '+path)
+        return commit
+
+    if git('rev-parse', '--is-shallow-repository').strip() != b'false':
+        raise ValueError('Shallow clone: run git fetch --unshallow before pinning commits')
+    catalog = index['capstone']
+    index['source_commit'] = git('rev-parse', 'HEAD').decode().strip()
+    paths = {row['file'] for row in catalog['headlines']}
+    for folder in catalog['archive_directories']:
+        found = git('ls-files', '-z', '--', folder).decode().split('\0')[:-1]
+        if not found:
+            raise ValueError('Empty archive: '+folder)
+        paths.update(found)
+    catalog['artifacts'] = []
+    for path in sorted(paths):
+        data = git('show', 'HEAD:'+path)
+        if (Path(root)/path).read_bytes() != data:
+            raise ValueError('Archive differs from HEAD: '+path)
+        catalog['artifacts'].append(dict(
+            path=path, source_path=path, source_commit=last_commit(path), bytes=len(data),
+            sha256=hashlib.sha256(data).hexdigest(),
+            git_blob=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()))
+    # Reports carry later review corrections, so link their newest committed text.
+    for row in catalog['headlines']:
+        row['source_commit'] = last_commit(row['report'])
+    return index
+
+
 if __name__ == '__main__':
     import argparse
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--write',action='store_true',help='Regenerate only the delimited notes table')
+    p.add_argument('--index',default=CURRENT_INDEX,help='Evidence index, relative to the repository')
+    p.add_argument('--refresh',action='store_true',
+                   help='First pin the index to the files committed at HEAD (not for published releases)')
     args=p.parse_args()
-    index=json.loads((ROOT/INDEX_PATH).read_text())
+    index=json.loads((ROOT/args.index).read_text())
+    if args.refresh:
+        if 'archive_directories' not in index['capstone']:
+            p.error('This index is a published snapshot and cannot be refreshed')
+        refresh(index)
+        (ROOT/args.index).write_text(json.dumps(index,indent=1,ensure_ascii=False)+'\n')
     if args.write:
-        path=ROOT/NOTES_PATH
+        path=ROOT/index.get('notes',NOTES_PATH)
         notes=path.read_text()
         before,rest=notes.split(START)
         _,after=rest.split(END)
