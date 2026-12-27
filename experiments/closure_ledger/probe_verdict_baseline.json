@@ -4381,6 +4381,15 @@
     "tests[T2_polarisation_bubble_construction].z2_selection[].even": 2
    }
   },
+  "vortex_packet_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: EARLY_CIRCLE_CHANGE_WITH_WEAK_PACKET_EXCHANGE"
+   ],
+   "flags": 4,
+   "false": {}
+  },
   "vortex_push_probe": {
    "exit": 0,
    "basis": "verdict",
