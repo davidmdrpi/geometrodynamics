@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Electric flux curvature at a contracting axis](docs/vortex_characteristic.md).
+  A characteristic energy estimate bounds the weighted electric forcing
+  below 22% of its allowance given initial flux regularity and control
+  of the metric and scalar. The required disk is unresolved in all eight
+  runs. Continued contraction remains conditional.
+
 - [Bounds on the omitted vortex forces](docs/vortex_bounds.md). The full
   round axis equations give a conditional no-bounce estimate. Two spatial
   bounds remain open beyond the measured interval. The omitted forces cost
