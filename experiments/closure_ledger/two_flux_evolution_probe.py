@@ -125,6 +125,7 @@ def save(path, results):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extended", action="store_true", help="include exploratory doubling-time check")
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path, help="folder for the archive. Without it the report is printed")
     args = parser.parse_args()
-    print(save(args.out, list(run(args.extended))))
+    results = list(run(args.extended))
+    print(save(args.out, results) if args.out else json.dumps(report(results), indent=2, allow_nan=False))
