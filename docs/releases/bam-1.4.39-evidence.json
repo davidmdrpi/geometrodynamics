@@ -1,0 +1,2141 @@
+{
+ "schema_version": 2,
+ "release": "1.4.39",
+ "status": "release candidate",
+ "source_commit": "28a4cdbbd0d845bc12727d7c02ba01f8864f0010",
+ "scope": "PRs #351 to #438, #440 and #441 since v1.3.5. Saved evidence for the listed headlines, with every run archive of the two-neck line #430 to #438.",
+ "notes": "docs/releases/bam-1.4.39.md",
+ "imported_files": [],
+ "component_manifests": [],
+ "validation": {
+  "test_files": [
+   "tests/test_antipodal_complex_structure.py",
+   "tests/test_antipodal_detector.py",
+   "tests/test_antipodal_redshift.py",
+   "tests/test_bam_release_verifier.py",
+   "tests/test_closed_shapes.py",
+   "tests/test_flux_exchange.py",
+   "tests/test_free_volume.py",
+   "tests/test_kept_action_probe.py",
+   "tests/test_klein_exact_neck_predictions.py",
+   "tests/test_neck_shapes.py",
+   "tests/test_second_flux_probe.py",
+   "tests/test_second_flux_window.py",
+   "tests/test_smooth_neck.py",
+   "tests/test_smooth_neck_probe.py",
+   "tests/test_two_flux_evolution.py",
+   "tests/test_two_flux_krein.py",
+   "tests/test_two_flux_space.py",
+   "tests/test_vortex_bounds.py",
+   "tests/test_vortex_characteristic.py",
+   "tests/test_vortex_disk_resolution.py",
+   "tests/test_vortex_focus.py",
+   "tests/test_vortex_opening.py",
+   "tests/test_vortex_packet.py",
+   "tests/test_vortex_push.py",
+   "tests/test_vortex_return.py"
+  ]
+ },
+ "bundle_files": [
+  "docs/second_flux_prereg.md",
+  "docs/two_flux_krein_protocol.md",
+  "docs/two_flux_evolution_protocol.md",
+  "docs/vortex_push_protocol.md",
+  "docs/vortex_packet_protocol.md",
+  "docs/vortex_return_protocol.md",
+  "docs/vortex_opening_protocol.md",
+  "docs/vortex_focus_protocol.md",
+  "docs/vortex_bounds_protocol.md",
+  "docs/vortex_characteristic_protocol.md",
+  "docs/smooth_neck_prereg.md",
+  "docs/kept_action_prereg.md",
+  "docs/antipodal_redshift_prereg.md",
+  "docs/two_flux_evolution.svg",
+  "docs/vortex_push.svg",
+  "docs/vortex_packet.svg",
+  "docs/vortex_return.svg",
+  "docs/vortex_opening.svg",
+  "docs/vortex_focus.svg",
+  "docs/klein_exact_neck_prereg.md",
+  "docs/antipodal_complex_structure_prereg.md"
+ ],
+ "capstone": {
+  "since_tag": "v1.3.5",
+  "window": [
+   351,
+   438
+  ],
+  "archive_directories": [
+   "experiments/closure_ledger/runs/20261124_klein_exact_neck",
+   "experiments/closure_ledger/runs/20261130_antipodal_redshift",
+   "experiments/closure_ledger/runs/20261221T234354Z_antipodal_complex_structure_probe",
+   "experiments/closure_ledger/runs/20261225T054401Z_smooth_neck_probe",
+   "experiments/closure_ledger/runs/20261225T210048Z_kept_action_probe",
+   "experiments/closure_ledger/runs/20261226T060916Z_second_flux_probe",
+   "experiments/closure_ledger/runs/20261226T063058Z_second_flux_vortex_probe",
+   "experiments/closure_ledger/runs/20261226T063610Z_second_flux_limits_probe",
+   "experiments/closure_ledger/runs/20261226T091252Z_second_flux_vortex_probe",
+   "experiments/closure_ledger/runs/20261226T092135Z_second_flux_window_probe",
+   "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe",
+   "experiments/closure_ledger/runs/20261226_two_flux_krein_probe",
+   "experiments/closure_ledger/runs/20261226_vortex_bounds_probe",
+   "experiments/closure_ledger/runs/20261226_vortex_characteristic_probe",
+   "experiments/closure_ledger/runs/20261226_vortex_focus_probe",
+   "experiments/closure_ledger/runs/20261226_vortex_opening_probe",
+   "experiments/closure_ledger/runs/20261226_vortex_packet_probe",
+   "experiments/closure_ledger/runs/20261226_vortex_push_probe",
+   "experiments/closure_ledger/runs/20261226_vortex_return_probe"
+  ],
+  "artifacts": [
+   {
+    "path": "experiments/closure_ledger/runs/20261124_klein_exact_neck/continuum_check.json",
+    "source_path": "experiments/closure_ledger/runs/20261124_klein_exact_neck/continuum_check.json",
+    "source_commit": "c1c631b94e030cb3f2026a97e2aff45b72332343",
+    "bytes": 10564,
+    "sha256": "47d4872c096b8569d2988a810633f8c52b178c8b11b3beef96185a0a08cdd837",
+    "git_blob": "ea4942ee1e31d63274680588506048c8bb124674"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261124_klein_exact_neck/continuum_check.md",
+    "source_path": "experiments/closure_ledger/runs/20261124_klein_exact_neck/continuum_check.md",
+    "source_commit": "c1c631b94e030cb3f2026a97e2aff45b72332343",
+    "bytes": 2281,
+    "sha256": "510b84ac172dc78cfd054508a82f9bb08a9da025fda7ca515b6b21dfaf9b181f",
+    "git_blob": "09044146b2537aac575c4ac1934d9ecfb4068764"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261124_klein_exact_neck/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261124_klein_exact_neck/probe.json",
+    "source_commit": "33e0485df16c1c56d3f9e51c53522e5419940025",
+    "bytes": 30258,
+    "sha256": "ef421fea00dd6bc246d578de8ea45b8999922f6ee9c7488766703c776ee66c0b",
+    "git_blob": "3ca49d9420153659ac1bf1fc26428f5448c8e815"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261124_klein_exact_neck/probe.md",
+    "source_path": "experiments/closure_ledger/runs/20261124_klein_exact_neck/probe.md",
+    "source_commit": "33e0485df16c1c56d3f9e51c53522e5419940025",
+    "bytes": 3731,
+    "sha256": "3324154392c1ea73f2821b75508aa82e9fe3e12db779d4f0221edaf12cb80534",
+    "git_blob": "32bd8be6220055e5a5e6ba2378d6c9c71b725d47"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261130_antipodal_redshift/frozen_predictions.json",
+    "source_path": "experiments/closure_ledger/runs/20261130_antipodal_redshift/frozen_predictions.json",
+    "source_commit": "efbb5c18da960bac91729ac90fcdb725d23230e2",
+    "bytes": 8737,
+    "sha256": "efd8ff360cda93d01fec54bdf4f099e30997d934c553259985ccae52a2001e1f",
+    "git_blob": "b7eaf3e22ee2b59d6a5ee0d61cc9aed54407a4ae"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261130_antipodal_redshift/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261130_antipodal_redshift/probe.json",
+    "source_commit": "0c7eed304df7c14714c7af032cb976ddf5ad1679",
+    "bytes": 77682,
+    "sha256": "594c27af94aa0c22e19f8132d5331add338263157ec73d68146e533dd4513c9d",
+    "git_blob": "aee7a82707da3a84db73af3b1ca38708e06680da"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261130_antipodal_redshift/probe.md",
+    "source_path": "experiments/closure_ledger/runs/20261130_antipodal_redshift/probe.md",
+    "source_commit": "0c7eed304df7c14714c7af032cb976ddf5ad1679",
+    "bytes": 3948,
+    "sha256": "ae93e3ea0562cd2626357f66a5332634993483f59b325ca69d8b348656d91b2a",
+    "git_blob": "bf8e3ee13b203ff1331c1ff1d76b28a654a8d808"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261221T234354Z_antipodal_complex_structure_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261221T234354Z_antipodal_complex_structure_probe/probe.json",
+    "source_commit": "134519a4cf654e8c29928ef746aefd526c308dbb",
+    "bytes": 3874,
+    "sha256": "6dadb80ebe30f122b6940d26903b5715922300d149b18e57b7e167fa9f62fe0d",
+    "git_blob": "ad027f9d49926ce0f488e2edf4f60385262c8cb6"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261225T054401Z_smooth_neck_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261225T054401Z_smooth_neck_probe/probe.json",
+    "source_commit": "2cf1df91a84c00e6c71d8a978f998e0fbd1c5955",
+    "bytes": 75565,
+    "sha256": "991d5a26ee1a361349d7c01664bcaef2db49e3cf94f8c79d50dc8dec7457e5e5",
+    "git_blob": "80ac0555413e99dff55f46b7564e31e8b1f6f0ac"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261225T210048Z_kept_action_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261225T210048Z_kept_action_probe/probe.json",
+    "source_commit": "fc09e56f3a8b695b329ee20028b302c0a3afe0bd",
+    "bytes": 394447,
+    "sha256": "234490a4a3becebf0f7ae5270cf404be5ec3eecf1332024c1bcb15abb0a18560",
+    "git_blob": "a743cc805927566c057c99d3ed0d468ae6f0bd7d"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226T060916Z_second_flux_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226T060916Z_second_flux_probe/probe.json",
+    "source_commit": "5eb5cce762e9f6129802804fd08403ada8d2a209",
+    "bytes": 66602,
+    "sha256": "1f93ddd2c8a0a0e13b38b436547fcb46c601957fda80a3e0909ca236596a4034",
+    "git_blob": "db35925bd1d6a5ec250e0d61723c422f9a6e32f9"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226T063058Z_second_flux_vortex_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226T063058Z_second_flux_vortex_probe/probe.json",
+    "source_commit": "5eb5cce762e9f6129802804fd08403ada8d2a209",
+    "bytes": 217520,
+    "sha256": "776f036c1a2e54b739daa7842118a5770ca62f37bada13aac711c279cf225154",
+    "git_blob": "a89fffc5bfcb0e8ee93b8964827c8ebfbdf40006"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226T063610Z_second_flux_limits_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226T063610Z_second_flux_limits_probe/probe.json",
+    "source_commit": "5eb5cce762e9f6129802804fd08403ada8d2a209",
+    "bytes": 133145,
+    "sha256": "02ed78cccacc87ed26230b5580b8fe45557ae49cb559029fb7a326f627d258d5",
+    "git_blob": "a96737c40072fdef80479007fd4ee12a08e8eed4"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226T091252Z_second_flux_vortex_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226T091252Z_second_flux_vortex_probe/probe.json",
+    "source_commit": "e95c7036fc11e175145cbd9dbadd034d2c51b9b3",
+    "bytes": 228878,
+    "sha256": "eb06ca3cfe25a8242a2d1fe48bc8ff7110159dd1bea35abab49cb2b3f8015789",
+    "git_blob": "39f1fef565df2eb1d27a6a88603844b342269087"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226T092135Z_second_flux_window_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226T092135Z_second_flux_window_probe/probe.json",
+    "source_commit": "e95c7036fc11e175145cbd9dbadd034d2c51b9b3",
+    "bytes": 47156,
+    "sha256": "ae84d150d19dc8cd0863c8b77661b82536b405760ec08af06635ebb65071835c",
+    "git_blob": "6e5f47250a38f0f8f2c7a3cc578542e29a90d60c"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/initial_full.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/initial_full.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 13193,
+    "sha256": "d997c604ec61bbb7b00585bd02e32817d7f46f9a29aa51383dd679e99932d373",
+    "git_blob": "e31ffd634c3cf26f121d9c93f2608144876c498d"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/initial_half.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/initial_half.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 13203,
+    "sha256": "60032c0e4922a1f40fd1bc7d57adc73e9653091191a5ac4abf3033811d2d74e0",
+    "git_blob": "831c05ff99493189d81a58fab1416a2a29798edf"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/probe.json",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 34651,
+    "sha256": "6b8c77b770d26d77bb3c37ac29e6d4d9cd9721587e9f9bd8361ace0c6704b1a0",
+    "git_blob": "b41acc8a5b965d354e2419fb2e8d72f5e96372bd"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_00.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_00.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8150,
+    "sha256": "a5b782d3082bda950f6d9c8461ff16c97d1a36f8c7a39a0d803f4951d3f52f71",
+    "git_blob": "794a2f7034c11c5baf1730665122940bd6fda7de"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_01.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_01.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8401,
+    "sha256": "d103551af2adcc11f7bc4288c3b131c336d7f0b0de73847241fef3e225bad718",
+    "git_blob": "d6976891b264d2b6fe7cc1fec2cffdb851982854"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_02.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_02.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8150,
+    "sha256": "949f3bae288ed421abf85dafcd5352b8e235236a52609ac80180303cbadf8739",
+    "git_blob": "386f4dfb17e8f1dd41b7c9c9f38b213a67ae6d8d"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_03.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_03.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8367,
+    "sha256": "9765b899ad31a4761889cc4360c7262f8a970f25ad15e728a23b989a90d50fc4",
+    "git_blob": "3fd51989544c7ffc9cb63022211fb22eb50023ce"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_04.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_04.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8178,
+    "sha256": "f23c4f543d8ac4ccd963f585b8fe9bf44454661ca1f65c0c53800a414464c3fd",
+    "git_blob": "1b25f18624385030f2147c071338ce412b82391f"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_05.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_05.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8400,
+    "sha256": "aefb5f930ffe98a2525bacc31f368ae7e5c7f50ea2a598d4abdae0235589d22f",
+    "git_blob": "768f4ff3662cfbac231735406b39224989185f80"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_06.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_06.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8149,
+    "sha256": "a44a5b82ef2e73d84e6191fd44af253099e31559136232dd76d7e4b111f2f213",
+    "git_blob": "c6b74bcde2be3e5abfdd3385439bd283e9c206a1"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_07.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_07.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8369,
+    "sha256": "d9240b0cf51c493b5357f347db7873f2a14ffd55d5d620fd9144cfc5a83cbb2e",
+    "git_blob": "3daa153ed734fd902a59c7ca8e7b0b862813b42c"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_08.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_08.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8212,
+    "sha256": "fade9690e48e33c52a31633edc832204c5037e1b08d544640573e853aa15a800",
+    "git_blob": "df9e042ea93e3e18525157e1924c2762a47a22cf"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_09.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_09.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8423,
+    "sha256": "c7b6a36420c7a0f2f1e22c6c2f2166be1dbf915441aeebb64a7824f531c850ff",
+    "git_blob": "e58137c3467a5c2bfc86e937fe4126b2110e6673"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_10.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_10.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8216,
+    "sha256": "a67ded4c487466f403ba9f37be7cae8755ebe91e5382d9a9c0b649e8b4160310",
+    "git_blob": "b904f3251ec3519d1cb5dbabfd0e9fca0c03a80f"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_11.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_11.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8430,
+    "sha256": "e3b4c1b60bd064dd8ecc6abc5a09fec930acee359e2fb10a7b880bf408fa457a",
+    "git_blob": "9d32ff4edafa90bb7aea42610bd85cfa811d6666"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_12.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_12.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8289,
+    "sha256": "d322c0cd7279cbecf3d85f594105b753bed2ec8d69fd5cf8b38c9106ceff651f",
+    "git_blob": "b940ead1db66fb8ec7049481c42e368a22561add"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_13.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_13.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8294,
+    "sha256": "532ec18b0e04127cb43779ec8add32e8988f738dd06a815b7c2e005e3e7471ab",
+    "git_blob": "1c8e81e89fe905abf32dfdef8b820dfe3b8666f1"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_14.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_14.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8296,
+    "sha256": "554d13439cdfda9fafa73fc15fcaecc3e9b6e9451244222ed7d4a47fe8aba09d",
+    "git_blob": "0cb73f7594576206125fb06efd9a02c3432993dd"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_15.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_15.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8294,
+    "sha256": "4d6b5b758b90df0fadfa69ca7734772a3febd691c969316751ed64689e2ddd6c",
+    "git_blob": "cb6e523296ef4f29be00705571aa5c0aca5ad252"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_16.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_16.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8318,
+    "sha256": "1721787a85113a7b6054f7b10b441d340fb9de0c379da59a810e3522ecc77532",
+    "git_blob": "f166fb11b92b7f0fe7507743cea145aee8f25eac"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_17.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_17.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 8335,
+    "sha256": "a1b00133c86b01fdc3405143d77e364c0354857b03f1815d4f5f3cb653849878",
+    "git_blob": "633b8d09f53ceed852d0df44f4ac1d5c5faa18aa"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_18.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_18.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 32239,
+    "sha256": "d4989c65bd8946a565b097f814d56b29452f74495f9bf462fe61e2d61ff038d0",
+    "git_blob": "3181e7dbdbf36dfeea1669050ba2f037fe5c8dd0"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_19.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_19.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 32249,
+    "sha256": "6a2206bafb2f2f1bea1b30e740e6bc02b1eccc1e3b1928ab0e08838545dd7eff",
+    "git_blob": "11410772bbc975b8d2900e5bfab0649b03c1341c"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_20.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_20.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 32274,
+    "sha256": "a9fea025abee346fd1967d1e42b4989f5f05021b737594e48ce673e633c3a7b5",
+    "git_blob": "d99b044dff5630727630a93eb1946c231568afa3"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_21.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/run_21.csv",
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02",
+    "bytes": 32292,
+    "sha256": "80f8fddfec1bf76f254ccf831e2dea042071fc13a8ac3f1b679101a9c9bb7a5f",
+    "git_blob": "f106fe66dea5366b1fcbd6aa294376b8c3a362bb"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_two_flux_krein_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226_two_flux_krein_probe/probe.json",
+    "source_commit": "8b121dccefd59fea12eabebbe904ac07338b1d24",
+    "bytes": 16169,
+    "sha256": "fdd96645048931c6d1ed5ac2f09b5f4f3b1a919d82cba0af07d53bc74d8b6116",
+    "git_blob": "575540ea9110c7c0013b33357e8b66f770e06f61"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_bounds_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_bounds_probe/probe.json",
+    "source_commit": "0b623e8dc8258127836c6d1c2445fa83bd20d775",
+    "bytes": 78056,
+    "sha256": "ee5f5d744294237843e0be021b7b7ab723d7b2b791572d74a238815798de641d",
+    "git_blob": "afd843960ff1e6740d04991afaad8f4a6687f772"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_characteristic_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_characteristic_probe/probe.json",
+    "source_commit": "990e2519413ff6656decde59e8404aa2d3370c81",
+    "bytes": 9128,
+    "sha256": "d0d2ebf57abe7b364c98289ac0e295637f155682e94b8dc2026c5256b74f55fc",
+    "git_blob": "20143ca816419aa7d0185d1f73db8245fcfa53d0"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/buffer_128.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/buffer_128.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 104482,
+    "sha256": "1b86b4ab9a74fc62b753917f85ad70a7f416cad4c50b78ef0d010e746b8bc758",
+    "git_blob": "617e85028188a7983a22b327278eb951e5d36352"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/buffer_96.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/buffer_96.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 112287,
+    "sha256": "8420b2c35c10f58cbd05c2482a08c19e6dfa37722bd97735d80a7d9af8068dbf",
+    "git_blob": "f3cdf88cdd2c7683996b7233c865debf18bee3c7"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/buffer_extra_96.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/buffer_extra_96.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 112272,
+    "sha256": "8710b8526ea91d51b90a91bbdb1d366a942ba11f9c3f9e4f348a76c0771c41da",
+    "git_blob": "ab1da6775f50d82ceb3cb8de9d0c9a309ef18e06"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/coarse_112.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/coarse_112.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 58118,
+    "sha256": "2273349ed6a403c906069e387c65dada8b0f287845b7d1547916f6c339742177",
+    "git_blob": "d06e8967c629ced66cd26cbc1e34efce4301a493"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/coarse_80.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/coarse_80.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 62374,
+    "sha256": "525ee883ef4e95d0ca1796f472724e8c937acbc091d9521a9cce36ff444994ea",
+    "git_blob": "c9f57402e5e1d7ff0de39f91fb3d48d5fc6b9ae0"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/coarse_extra_80.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/coarse_extra_80.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 62414,
+    "sha256": "5688a43cdcb02091914f079a7854295a2a06c93a262baf8d2345da9ec6b04904",
+    "git_blob": "8a0cffe2a7a4505ab79447969489eca25fe7120b"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/fine_128.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/fine_128.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 104482,
+    "sha256": "1b86b4ab9a74fc62b753917f85ad70a7f416cad4c50b78ef0d010e746b8bc758",
+    "git_blob": "617e85028188a7983a22b327278eb951e5d36352"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/fine_96.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/fine_96.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 112287,
+    "sha256": "8420b2c35c10f58cbd05c2482a08c19e6dfa37722bd97735d80a7d9af8068dbf",
+    "git_blob": "f3cdf88cdd2c7683996b7233c865debf18bee3c7"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/fine_extra_96.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/fine_extra_96.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 112272,
+    "sha256": "8710b8526ea91d51b90a91bbdb1d366a942ba11f9c3f9e4f348a76c0771c41da",
+    "git_blob": "ab1da6775f50d82ceb3cb8de9d0c9a309ef18e06"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/probe.json",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 509819,
+    "sha256": "bfa234c105dd9dfbba301353f27d1e25f6aae6b630c23409031e5cdf9199cd33",
+    "git_blob": "7c4f56b0cee818ca7a940f2c2e3160aefe2ecbca"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/zoom_128.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/zoom_128.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 58326,
+    "sha256": "e756ea65f265b91be1433a1807f323fa79bdf00f57bfabaa32461972c3824f95",
+    "git_blob": "b17da180534c444ee50cc1587eee9f9aab2cba2f"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/zoom_96.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/zoom_96.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 62450,
+    "sha256": "d6cb710d18fbd183136d8ceb5fc0fe25dcf54523626c54eed1d5b60ee7171304",
+    "git_blob": "3afa608cd44e7b62bf2c3f05544fe93d2a18723e"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/zoom_extra_96.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/zoom_extra_96.csv",
+    "source_commit": "f9ea3764f5f3bb80356e05b518d0ca489f5ab917",
+    "bytes": 62448,
+    "sha256": "f3690914f42848c93584ba3cc25a1618949b05f61fdcdd9c4b03bef150b6b443",
+    "git_blob": "a1bdb92c3ca0bdf80224b85e833ebf1564ecf245"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/probe.json",
+    "source_commit": "70b06c237bc0a3d3ceba7140e439cb8b3f9b7ac2",
+    "bytes": 52900,
+    "sha256": "3dedf3f01bce476eec09ffa4b9e7ad291dc4e9b0034492b201856ab135c5a42c",
+    "git_blob": "b226116aac12feb47272f90ac455393f205d4d1e"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/replay_112.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/replay_112.csv",
+    "source_commit": "70b06c237bc0a3d3ceba7140e439cb8b3f9b7ac2",
+    "bytes": 160180,
+    "sha256": "c373d0b4db09611615244355240dd50f73f69306f301654942a07a3e4b7b0fb5",
+    "git_blob": "ca74be707f47312b0c11169f603f004a0a970dbb"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/replay_128.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/replay_128.csv",
+    "source_commit": "70b06c237bc0a3d3ceba7140e439cb8b3f9b7ac2",
+    "bytes": 162876,
+    "sha256": "2bb7e8ef8148084d5d644e186d36b67d963d0d8876484b143124ef421eb134f4",
+    "git_blob": "00fc0bc3cbb3753b3a3206b104bd071120a47e75"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/replay_80.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/replay_80.csv",
+    "source_commit": "70b06c237bc0a3d3ceba7140e439cb8b3f9b7ac2",
+    "bytes": 168294,
+    "sha256": "0a24fa1d9c26fb5fe7bb53fc2f3a343e89cd66cdc4a9648cfe401632abd93b32",
+    "git_blob": "b46ef01133eb4498dc460f7838ea31ccb6b053f2"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/replay_96.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/replay_96.csv",
+    "source_commit": "70b06c237bc0a3d3ceba7140e439cb8b3f9b7ac2",
+    "bytes": 173328,
+    "sha256": "858dae069203686dd5ee11011eecb2416f87187e6961537fedab783d43d7ea53",
+    "git_blob": "31f2f736ece34bb60b22039bb840088147f70480"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/restart_112.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/restart_112.csv",
+    "source_commit": "70b06c237bc0a3d3ceba7140e439cb8b3f9b7ac2",
+    "bytes": 70457,
+    "sha256": "b2b5f15fc3ed033260793ff0c4890f367c9c3e20779a7b48cee82d9e778828b2",
+    "git_blob": "d2d9b0954d954d85b7f4329f3c41e4fc9734611a"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/restart_128.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/restart_128.csv",
+    "source_commit": "70b06c237bc0a3d3ceba7140e439cb8b3f9b7ac2",
+    "bytes": 75725,
+    "sha256": "045d6396825a8d54bb0ecd9556744dd86f03e32e5379a494d253f6b7691d000b",
+    "git_blob": "607e6bc533d93846cdb6333bce797fd55064b61f"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/restart_80.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/restart_80.csv",
+    "source_commit": "70b06c237bc0a3d3ceba7140e439cb8b3f9b7ac2",
+    "bytes": 83461,
+    "sha256": "c81ffce058ea9549486fd71e014a2dd0fbcce74eb606638fbf1e63bdb6644a26",
+    "git_blob": "296429d815b0bb082f813682f0598e1da0d9c226"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/restart_96.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/restart_96.csv",
+    "source_commit": "70b06c237bc0a3d3ceba7140e439cb8b3f9b7ac2",
+    "bytes": 94089,
+    "sha256": "eb5b0ef733796138234a5746a272d963ce7b07e569834a224890c4ec62accf33",
+    "git_blob": "9e5718d2d8d178567372415894bbdfed2ebbb815"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/probe.json",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 87660,
+    "sha256": "e61ae99acbab57073b83c8d2fa0b5619dce02c1433ff0ab6806f373bf002d89e",
+    "git_blob": "270ab6177ac86fa915fbc924e22644443075c900"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_00.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_00.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 17094,
+    "sha256": "d238895ba1e8e7f8518856150cf5bdcb81ea79c214e73c1ffd7dba0a2ab66816",
+    "git_blob": "5359bdfe9e20ecc4d5b3f4b8d6941acdcaf4cb42"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_01.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_01.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 18711,
+    "sha256": "1b118b2ccca0db5cc229c1a21d5819ff2caaf2c096093d95685a5f61db6ab864",
+    "git_blob": "591edfafdaddea5dcff1eedbc70c10c58a342474"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_02.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_02.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 16532,
+    "sha256": "83aac4d23e59ebadb525f9d44a6abe59e44b725cefa4ef668ea2c830fe7b7dfe",
+    "git_blob": "025dc3f4a93db7d4c608582b83baf6be485beb64"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_03.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_03.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 18154,
+    "sha256": "54c85bd26123d93e4771452a49671a5c9cd7a90b14aa6685872dd04a0b91ae2c",
+    "git_blob": "2b21c4f47e037af722b24d371535a73ddd79577b"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_04.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_04.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 17800,
+    "sha256": "b3d4f9a64821262448fd6f8ab6a73fd3cec08d9b23dcd6575004965df80e7d36",
+    "git_blob": "5613092bc4a0adec02338a98707a666c9d1ec510"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_05.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_05.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 17390,
+    "sha256": "c730dadc7432258e0c34bff4ba39181c1e7ddbb8cf197c2e8e3104fd53e71603",
+    "git_blob": "b6cff11eb624bd489e9451c44cd81253bbb79c82"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_06.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_06.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 17199,
+    "sha256": "2efb3a5c9479e0c412f7d012c5b55308c3f23d4a0b3a14c5a78d7e1d2e7ce08a",
+    "git_blob": "9bd88fcfbd73580a2ef53f5ca6a405f3b8125b8e"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_07.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_07.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 16554,
+    "sha256": "321f8ef83e6ffdcd191ee9f2213436244b590aacd8eb8d520d720f3d201fdb08",
+    "git_blob": "2bb40e3bc7be6292e965d227100b7bddb63c5e33"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_08.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_08.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 5734,
+    "sha256": "448e2b0b8bdd5058d7ed557b87df4eff146b247b6b11427017e1080a772b211b",
+    "git_blob": "c756ff21858272c7bcae09d1ba1499457dc72242"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_09.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_09.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 6171,
+    "sha256": "43d8805d5a10eca6de7812d5961fb64ae8f9cf8ab48cacb949ada2462ed334c1",
+    "git_blob": "953681f4eafb26a8992e7a00514b8a06c92301c5"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_10.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_10.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 5522,
+    "sha256": "50047d89799b982eb9f5b882c0c4c06ad7159c7e9040260896e2f245e1dee85f",
+    "git_blob": "b458834f4bf1428a2ce6b3da984c0febdacd666f"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_11.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_11.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 5975,
+    "sha256": "0e84837549181cfb7b06458fac698e5e6907e16395b1b6fa48983e1f2b8fd720",
+    "git_blob": "240c8525dc2ca3977614b01804e839aff5b731da"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_12.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_12.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 5922,
+    "sha256": "83f2f42c9da0846c189b696f3bb4c74f4976b750bc8ca90f339a01353f929bdc",
+    "git_blob": "33fe30cd7715c25a90cb5e3d62fcd9f90c2344f0"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_13.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_13.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 5747,
+    "sha256": "ce3b6e3485512bf51ebfbbaba13365de54ca0b3d404053eb967e897296ad3103",
+    "git_blob": "1974bebefadbb8e8a43ef5d8fa910bf1c9312fdf"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_14.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_14.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 5719,
+    "sha256": "d7345358d78cc0cb6969c7470a707ce14c5cebcfa2fd44dc05468f0673b89c9a",
+    "git_blob": "c2e2f2ad4e22e8a60e8d22c5d5221f986fa5d6ed"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_15.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_15.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 5540,
+    "sha256": "96ac4df114467e2a82feb10a067a8478db53bdd7fa15259291d10cf483ab683e",
+    "git_blob": "42647bf5aa57ff336bf124a3abe5539d96fbb3f2"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_16.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_16.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 41066,
+    "sha256": "8ff50acc9616b2bbf67be7d11fb85c852788d4fc0443fd8281b9950aed2dcef1",
+    "git_blob": "1e8d07e9bcd718c418f1bdb8f873775859827787"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_17.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_17.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 44982,
+    "sha256": "1f42e9e75631c4c365d01aefe368a8a7adcc7fd4aecf2b764db5b4008ec275ca",
+    "git_blob": "4051ae17e1c6d79f9e9292364854514a5fd29b5b"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_18.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_18.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 41323,
+    "sha256": "0e8ab76e202ae23f236046435065263e7e3f29e3879be17071e1bec573f5bfbe",
+    "git_blob": "3f61a5b4b919e611c9de389133ab72652207e5dd"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_19.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_19.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 45287,
+    "sha256": "8717368bbbf235bdabe9b212356ec3bfd978400ffe2b0e8b49d388d8ff47cb45",
+    "git_blob": "423dc717679fe3abe02bbf96c9680f526b6c1629"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_20.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_20.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 41071,
+    "sha256": "ffb5eb197c74818a712cf7491dee9ff5efa3eb63a4738eb3ebcd35f6231a9245",
+    "git_blob": "4c14ca3044d21258a282b1a7483f63ca725d75d3"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_21.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_21.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 45107,
+    "sha256": "62160ac6a254f8a27e15bf83e0629136ea552f824908b2555c8a089b77e6019a",
+    "git_blob": "46f910f37c9566ac9e570db00f8245bbcb042c75"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_22.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_22.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 41272,
+    "sha256": "f75f71752d7584caacf7876b05d7d15849db0b00922060561fc4cc4ca23e198a",
+    "git_blob": "1cc8ee87946bebd0d44940c862b68022433e9d37"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_23.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_23.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 45289,
+    "sha256": "01d0fa13a855b23dc08add1440437d61cda13b6bdead37ebdfdfb2b80ef90e12",
+    "git_blob": "a523983e96121b8d3b406946033873453892033b"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_24.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_24.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 39233,
+    "sha256": "f9bb8a9932bb6dac02ff56d4afd765c208b9c5e1f14833756618aa0f711a0362",
+    "git_blob": "8bfbe749620795e9e59deea8f0031e9731f93738"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_25.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_25.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 43018,
+    "sha256": "5fff3a143399467d4e5eb6f8085e96e22b80b04cc919da4a795cc4b1dde6aa19",
+    "git_blob": "f8ea63a6e038c5fbfb2c49b22fbe9e2ad9dd29b8"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_26.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_26.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 39556,
+    "sha256": "ec386b353e06fbe2a3b09913a1f235ab11adc0e07f7270e6fe3a25c2973f16ee",
+    "git_blob": "06416d737de3b4988e8ceb1f5df6a3cd89c152d2"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_27.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_27.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 43371,
+    "sha256": "58eb48ebdec37bc6b61a2f0787edb576adf21c0bcd8bd97e5895018b6652868e",
+    "git_blob": "40faf29a0c587bb3aed6a0748d445fd9b8d26034"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_28.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_28.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 38151,
+    "sha256": "6554a7e269a9dc589bac87f8d826ded3c0a1372c1caf9cb132e65bb9790028fd",
+    "git_blob": "86f8145faa440b7b4be1de25fd17b8091ee31634"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_29.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_29.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 37041,
+    "sha256": "b52e93c0e570dc04d6759267f78a7101852d4687e5f4ee32c5d88a7aaf4656f3",
+    "git_blob": "aa2e59c586681cafc41aaff9d55c17ad2f21ad97"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_30.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_30.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 38425,
+    "sha256": "97326650d143e72095c25575ba55c6a6c98078cfae424d2a74a7d02a87697715",
+    "git_blob": "556195ed6e6c21ad8e105341727512008ccea0de"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_31.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_31.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 37355,
+    "sha256": "c57934f35e209908575b97fe61fe262a2d7e7d851a91fed925430e2aaf5c1636",
+    "git_blob": "cb62b7632f9b795bb47c9bd1171d3a92f901c4c1"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_32.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_32.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 40717,
+    "sha256": "e7fc117fa8570df503559f74a205b743ac2976a632dd193a2baa0f69435a6201",
+    "git_blob": "55581aa3a185dd2eeb4a09fd3caed5850dea8b0b"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_33.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_33.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 44636,
+    "sha256": "b39c116990c6af430f099c0b93070cfe13769e520c84c87a54e1611fe8ebb589",
+    "git_blob": "901ed0a02a9a102fce12c675434a886f68cf8ed7"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_34.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_34.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 41023,
+    "sha256": "e898bbb024c9ede25636c66fa646bfadd60965113a67c1cac3e57abca88c85ba",
+    "git_blob": "68aeda90e9ec9c8844970803b6984806d4ce5328"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_35.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_35.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 44958,
+    "sha256": "d2311c42e1e86eda3444a2e00eb3634b1503df09a1d1a0098c5964eaa3eb141e",
+    "git_blob": "6938d8048be5ab3ce1e74503fe77e2cf8a0fbfbb"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_36.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_36.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 40826,
+    "sha256": "dd38a231f2164244a18429182d5e7702f1160076c0fd64a88625abd867a18300",
+    "git_blob": "241ae9471dfa1a2672b79c2fe44667737f43e101"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_37.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_37.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 44719,
+    "sha256": "62ef55e832d39b65d5dd40980887701c5fb3d4c247c6c6094b6aabf5bbea3d54",
+    "git_blob": "60e741a07792a847af546a8326650ab147c49183"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_38.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_38.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 40981,
+    "sha256": "66ed4f98307fd47306ea2ebf285695b178e165d3bcd3d8517798afccc8e31d67",
+    "git_blob": "a0e2e6231578c8de6c465eb73d3885401de5b028"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_39.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_39.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 45005,
+    "sha256": "143c1ad979afa2b94e46802d6d1831483bed5122b4dc61d5885957bb9feade8c",
+    "git_blob": "0f0c0553d969aa004d0c4deabce23e8646c20a5c"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_40.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_40.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 40670,
+    "sha256": "8493a480efacd1949b50355f6a29965ecab2e7237f30541127b731882879820f",
+    "git_blob": "62ebb865ee1874c7bea3de810b18a507553d5803"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_41.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_41.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 44595,
+    "sha256": "e046eba9bb07145086c3d838827879585bcce9835df027edf559a279894a6849",
+    "git_blob": "3687baca207e9c765accfc034271d6b5e8b3e441"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_42.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_42.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 40971,
+    "sha256": "5dde90059c79e422d2807b08a2d2895f65032f938c311d846eef57e5d093404b",
+    "git_blob": "20b34de04c7980431a93c065103e583202bc633b"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_43.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_43.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 44941,
+    "sha256": "6ada985574351db238ae34f282a95b66ccdfb156000a6ad116e8bb9aebf7f4fd",
+    "git_blob": "9bdce61051dd95195f7dd8bb0751e7406b7347f2"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_44.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_44.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 40779,
+    "sha256": "ec08de92a05636affd08d53f8ef2e0e6561e8c13161febb1eacbe16ed3237e22",
+    "git_blob": "160afa2db1f62e86bba94a7c1c2f734faec574a4"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_45.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_45.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 44718,
+    "sha256": "48bc606c8fb42f297fed67e0f7d22c1b5cd6a2cfc9e4a2a6868b7eddc40369ff",
+    "git_blob": "d82e960a4a82ccacd34c1c71a2ffccf39881a521"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_46.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_46.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 40974,
+    "sha256": "8795861935994c85a5864d1a0f1c3e0741607ce0f8c4e43e0050e763b247060e",
+    "git_blob": "fe4cea93eb997573baa6efe2ba114b3f46ba2c2f"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_47.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/run_47.csv",
+    "source_commit": "4c7c2b3c6a99bf19e30e9121ca8d7ef157153be3",
+    "bytes": 44951,
+    "sha256": "733570270b331a3c1e593f0edf7ea3c66d0522894d041631881a556ce1ea7e15",
+    "git_blob": "b6d1e7c106c50ad27791c0828c0efd5e6eb9d237"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/probe.json",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 64380,
+    "sha256": "09856c352b72226e8e6ddaea6f9ada3ad2c5212486ab638d09d3b4199fe4c89b",
+    "git_blob": "6eea69d5f608bacd9023138c2bc931775e473a61"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_00.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_00.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9952,
+    "sha256": "ccc540baaa54bbdb5fd460d06d43f1f4552cf5496c27fabf5b626bc0c0b68d55",
+    "git_blob": "9f3c77dd7105b30a91fe4ca14aaac192fa74a8c4"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_01.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_01.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9974,
+    "sha256": "79ea64e6c58347a97c01f13c3b22624d3eb8ec4530d38cbcaa8f012c4773b236",
+    "git_blob": "869cde929020f7f5c00466998906e2af36d441e2"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_02.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_02.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9917,
+    "sha256": "2e0223879a6bc694d3ad6a22bd0cdfcb7b8249ddfa190801798cc150fe97f062",
+    "git_blob": "2fb0aed9be1d7222538074c00713a6740c12c308"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_03.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_03.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9961,
+    "sha256": "b0a2c421278785679165e8cfcb816ba76985dfdd74bd421b980352468f7b3686",
+    "git_blob": "f68c249545ed775a985b65a0c3b6fdc62c4a0365"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_04.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_04.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9898,
+    "sha256": "896d366358b8519a8884f44d80c6bc93a8e5f77677993c11faaa1da01335e913",
+    "git_blob": "8c10b641b7c62a1c144af8510b3350bc9c961f07"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_05.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_05.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9953,
+    "sha256": "72e4de6e653612268fed26d212417c0d0af2d7f0603ade280fd329dde34f2909",
+    "git_blob": "ac82e9010809ee584fc039796688cfc376901077"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_06.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_06.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9900,
+    "sha256": "481f3557bd38adf39c65b28a6d938626edda2c42d775ef206a012ae7e4840f95",
+    "git_blob": "6deb0b8a4fa61495ddc3c54439e4bc636bb2e598"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_07.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_07.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9965,
+    "sha256": "2dd7081dc52854c41caf9268cb0164adefc8f1db325f0960cac321330fc631d4",
+    "git_blob": "b9a049fd75ca7f3ac548261e8961c2cc226e43e5"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_08.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_08.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9898,
+    "sha256": "b96502b32d69cb18389a1634f3c6491d69fbc1568a46ce6d2cbdafcf58673f67",
+    "git_blob": "25cf98a41aef1b4b49689c3adcce7dd2ff6c7c3d"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_09.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_09.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9956,
+    "sha256": "6a4b7d7c63f41d96cfacb3177215ca1ad1cf66a20f7190795cd131056b049eb2",
+    "git_blob": "d893d76018d86f537caf9fac8ce5da0b78fa122e"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_10.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_10.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9854,
+    "sha256": "2448e15f3dd3808da90e2a5324dfd4a12f4863bdd455205b12d742dafb1dc910",
+    "git_blob": "7f869643cafcb4beede4b46ec1488b2c56c9cae3"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_11.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_11.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9938,
+    "sha256": "9e99aaa5ee9cceb1af57962b2f2f7b702f118c37da873622a5d9fae926b7d0ba",
+    "git_blob": "176584a535bd503e706055c75cf8c91b84bd5f77"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_12.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_12.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9744,
+    "sha256": "b7e27516f556ce95f096a91b41f2f90ae6b07bcd7ad8b2a19d6964ed6302ee5f",
+    "git_blob": "bfdf36c20bfb8245052a32eff62a41421e358733"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_13.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_13.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9820,
+    "sha256": "47e44298f04454f1bf02756ba7d3444b48374de26be75cc68a88a08f01ccb9a0",
+    "git_blob": "144fb1c38d28b92509353d54148d88660e048dd1"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_14.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_14.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9660,
+    "sha256": "232c534fa37bb534fecc6ed480e4a175b619f13e01ce4622590cc1f446a2fe89",
+    "git_blob": "e8b1b2113e12042192e9ca3d91a32df94ac27e01"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_15.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_15.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9742,
+    "sha256": "6c528804db23124a5617f3d077204381ffb003c2909db3ac02d3970469183c24",
+    "git_blob": "f5cae2a895a09f6267f1b89f6c7f154d98286f69"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_16.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_16.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9470,
+    "sha256": "2adbc11a0407b34821f8d45e8e39b88256fda508792bfb15bf02d9abdcc09df3",
+    "git_blob": "179086bea80e3e25f789fc489b030febde9137e5"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_17.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_17.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9538,
+    "sha256": "17bbf1a766537bf03934628ae5af667bdf179565f1adaae58432d4e4c66f7601",
+    "git_blob": "a5b29b099297b2998f917c4a2d8563be6aba0bf3"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_18.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_18.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 2282,
+    "sha256": "b26159c58cde1c8ac46eeba41687beb9a5a3daabeee72bae3068c70e1eb92505",
+    "git_blob": "55cd606775ca712b1066f81e961af845313ddd2c"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_19.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_19.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 3557,
+    "sha256": "2946be8394b0cca2ff85c8f84ee4ccb22464b5f0f770b81a01e49a59b07c1b37",
+    "git_blob": "44f0e7e3d875463d22de8dd24488360598f7f670"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_20.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_20.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9017,
+    "sha256": "a9825f73a174bbab1a0abaf2636c99fbcdbb8c38234e43ac643b12a7bd3ff40e",
+    "git_blob": "7b9d13812f18c96934cbb5c0b9c3cbdccd49d04b"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_21.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_21.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9065,
+    "sha256": "f39fb078653eb394904ac8d4b8df117c4ddea1c011522dbe3e72176b428d7c53",
+    "git_blob": "1bc87181d5ae94af8bf3dbb600368f0723cfab43"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_22.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_22.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 2155,
+    "sha256": "47c6a48a9628a8fd111f0b703d0f08746eacf1a9d8a2efda50d1f443d8977345",
+    "git_blob": "0e21bcbd387f924259b7a42fe38977f995d5859e"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_23.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_23.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 3418,
+    "sha256": "1c600a7ea66a20a5d97a81819c4f54e7a50da6cf74035965d07ba15d9b5b9f88",
+    "git_blob": "eedd73cc3e422d4f0a7aa0a67c5614a0f2382252"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_24.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_24.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8090,
+    "sha256": "43fdefdb3975b9a61b0187e896eefba38b2ab660262519ef51f3030527ad505c",
+    "git_blob": "3c251d4dbf91122a3560ec6a04c277b04bc9f965"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_25.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_25.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8352,
+    "sha256": "a1cc3a096bb48c9f0b5d68cb6c392cff62ea37ace1143e3cb45b291c2bf216bb",
+    "git_blob": "87757dcf96b42ddaded33206875d2ba7a5921346"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_26.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_26.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8112,
+    "sha256": "c2a8f558fb2f39b92d0119e026c915a6096a2965200e0e3c36e90fcaf4a36936",
+    "git_blob": "87c8d59ca1c8a6c3822ae268626756da2c5f922a"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_27.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_27.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8348,
+    "sha256": "89df4ba6d0d10e3d32b5d11fd074efd7417f9fb77c3025f10c28da7f3fd4619b",
+    "git_blob": "e13b3e6e5820206f45c72c424bf20a7ee127b2c7"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_28.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_28.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8103,
+    "sha256": "574c4e7ea09e4ec7c4f44e041eda6f185956a220954c13b1805ed38cffd5008b",
+    "git_blob": "3c3cc60203c5540c2d2de9b9472de9ecd7abd04d"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_29.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_29.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8355,
+    "sha256": "2943172125a5e6ed98cd6749749d1108fd2a6cf3e9088568fb1f21808bd2f15f",
+    "git_blob": "d6f7fda06b99e00222c4189b8c41f6bc800b42cd"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_30.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_30.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8111,
+    "sha256": "19631dccc5cf14afd14e962e80183b8f9636723709ab80664cfce71610f9067d",
+    "git_blob": "db6e7b165dcfa5a48a86a88efeb00fcdc7cdefa9"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_31.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_31.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8353,
+    "sha256": "73ad0ae3a73a3b1373366454b0043dbda8c4b7a794383a1cbdd3fd79f5e00d36",
+    "git_blob": "30381e50281e50a821abbd74038506e425d253a7"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_32.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_32.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8087,
+    "sha256": "50f9d005a554f465f6b95658e9b599dde92652a6b57e537d8c0b7954f0693845",
+    "git_blob": "62cc53bf11370a6cf201619f7849d8694dfcad55"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_33.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_33.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8370,
+    "sha256": "e02e7b8378a6c1365a0ac3aadb15bf71ccb92b0a1c6d7a755bba65411920d1ad",
+    "git_blob": "4b9e9641b4f4086c75c68c6c8ad3484b81cf9f99"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_34.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_34.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8085,
+    "sha256": "e70e906e2e9726d8c918f65739771167a7b5402ef512d870318cdd6601952ae0",
+    "git_blob": "ac10dee3e75b8c4dbf8cf514bc0dbca4396bcc1f"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_35.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_35.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8379,
+    "sha256": "9a62e94e348c4346e3578eb986ea555e030b306f89552e34c7dd768a97453240",
+    "git_blob": "df22aa3fbfb7d97a5a5ea174ece3364a0e8e70ef"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_36.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_36.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 7992,
+    "sha256": "d8f1e040c231fcb6900ba81a88d45ac15bc95e2e954ccef107ab9a89efdc9050",
+    "git_blob": "0b0714f1ce3d3be38d7473d13ada7b4f7017885e"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_37.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_37.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8277,
+    "sha256": "a3f32d382da936be189b559f1abd5c5dd21eea177de07ad33adaa71e0154e6fc",
+    "git_blob": "aaa6d51352a96134dd8593e180f138aa5c328e41"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_38.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_38.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 4585,
+    "sha256": "68e8b61ff4bae087aa205225a3bdf6807d9332f99e88a83bc98d3bfec1d9e678",
+    "git_blob": "2af4d24d3addbcb435c2e7d2437ec2f040474210"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_39.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_39.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8237,
+    "sha256": "fd7332b8c46e9c52871a5371f3f6f86cff9558a67cce64406ed337ecd481bf77",
+    "git_blob": "ea5d59911db8a1de7396b4c7dd84b28f130a7dce"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_40.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_40.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 5929,
+    "sha256": "1fd4748dbd85843b99bcaeb1372f1d379f055ed8d42d2bdfd275941fa1f38e63",
+    "git_blob": "a2ff8f696c82aa8413af1ab33488111645a48d37"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_41.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_41.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8237,
+    "sha256": "760e95c205e714d17f7c9b5d8d51fbbfb5d8ce34b68952bc4ade7d60536f848c",
+    "git_blob": "22e6d826d393346e24fb95bc5fba207ff97c02e9"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_42.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_42.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 7423,
+    "sha256": "fe2d0e1b9e07cdcb6ffd2fc8351a346f644a734bd9d0c8bc7762a0a93378bdf6",
+    "git_blob": "9673a92a70837fa03810d183a066bf6590627795"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_43.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_43.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8260,
+    "sha256": "37a320bba78af1ac148af396e03f46a52088586f281f9ff83d806267bb7910ff",
+    "git_blob": "5784cd0b2b303efbc64ec285bb4712251335ce9e"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_44.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_44.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8936,
+    "sha256": "1b3a743d95fa904d213018d17f851d88fadc3f78eb3ae4604aa97f32bf8e91fa",
+    "git_blob": "215e61a885632f8e79ce34cbe6ee297f4d34341e"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_45.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_45.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9236,
+    "sha256": "b3ae73ef303aaca8df80fb280459632d4578e954b06547ab7fdf4b528c40374c",
+    "git_blob": "abbda0e6d77550f426dfe9b04a45b3a3258bafd5"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_46.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_46.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 8134,
+    "sha256": "2309a7d7d8b562edcd2b0037cfbe4bcaa341dec06d717e8141fd0105a373c588",
+    "git_blob": "c6481d5a108371900212afd9a9aa4dc19dd8ae7e"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_47.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_47.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 9092,
+    "sha256": "e16bf3a8be049604d3c67a6021a47c90b3231688fbab79235c3e1de32dd055a3",
+    "git_blob": "7f239bb3835fbf02d9cabccc2037bbb8cd9caa09"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_48.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_48.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 1153,
+    "sha256": "1b273f85622463fc141e21c34295ba37cedcb182362051b9226793e64a7af014",
+    "git_blob": "079ec1237ee12160cf67f0b1267352c1ed4402df"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_49.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_49.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 1157,
+    "sha256": "ef8402497f643b201f5196f1b69d2237d101707216c24ff09c7a5f44f1660dda",
+    "git_blob": "e91ead7c5618457a1a6484c041ac44b5231de240"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_50.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_50.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 1153,
+    "sha256": "0d48568dcabceee683df6a36c18b11e1b35df5b9881c501cd2e59fc6910b0748",
+    "git_blob": "c6c044f9e41c6e671363bc202a0ea3f0763303b7"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_51.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_51.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 1153,
+    "sha256": "3648b5986c263ff94fb72a860e8527e7ad809872327123f644d161e4e4f81bda",
+    "git_blob": "b8e3b23cbb7452945217de562be6c1e85fabce55"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_52.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_52.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 2148,
+    "sha256": "b829d309ddda8b5a97ae61e6d829cb8ee9dc4b3f734bac57c1ed76bd730d8014",
+    "git_blob": "a88bf111b8b80e413316ff9cc951267aa9046dc2"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_53.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_53.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 2146,
+    "sha256": "1d366960db7fa03c88f752041c9f81d5c53b37bfdfe29bc1b3040008dd8be502",
+    "git_blob": "f813b369c50f67c50dd15f51fd85407bad4094ce"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_54.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_push_probe/run_54.csv",
+    "source_commit": "7782e2d33b6a9849fd34c02ee00d95adcbe336c4",
+    "bytes": 2148,
+    "sha256": "955156a894b16c641ed782374d9649415c0a5ddd9288a6136efda1fddead5941",
+    "git_blob": "7f5fb317d7e982489feddba39c7f35973c92178a"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_100_1_-1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_100_1_-1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 71246,
+    "sha256": "224833c2822642e3e89e5936ba71268ec4d101a09cb05ca14aef5cf7a7ef6b9f",
+    "git_blob": "8c82de1fa18f0ad3ee9664488263ef270148f3f4"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_100_1_1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_100_1_1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 87033,
+    "sha256": "9c07099bc509c81ad14ae233be90cdbb175f8bf256871345ed4a3475cc04479a",
+    "git_blob": "f852cb09981d34485e1af402e7a44f9618bc0ac5"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_112_1_-1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_112_1_-1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 70335,
+    "sha256": "c40576c8c2ea402214b621e2394ba8fa44fbf9335695ea125040524464b7b134",
+    "git_blob": "d7005f351ef0ae3798d8429b4b65589e10a1c4e1"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_112_1_1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_112_1_1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 87005,
+    "sha256": "0e4ae6e86da0e9454faf1a440165944a645fb9b63b282f4119ab834fe8477ba9",
+    "git_blob": "800ff2e22c3da167cf33b4c0bf128e2a9502164b"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_128_1_-1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_128_1_-1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 67455,
+    "sha256": "6e07bdc423a415618108068361321fff55c55e0fd2a9d00fca2722c2b9ff86df",
+    "git_blob": "3f41d7d360065d6c1202d2755df71f0e3bf88a7c"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_128_1_1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_128_1_1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 85153,
+    "sha256": "2a4a1ae6a4959dc73579a11b051ff66fa4d76afb01259e16b77d9dc0043b114a",
+    "git_blob": "1133052a0f22aad3d272422920d1726cdd8cdf71"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_80_0_-1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_80_0_-1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 71980,
+    "sha256": "d9cc788ea551dfb11ff1f492a95751842c46ad169cbace9cc18deddae4a718d1",
+    "git_blob": "358f42a1b6f69764767fdfc2db9cdd5f67501660"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_80_0_1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_80_0_1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 87050,
+    "sha256": "4cb153dea339c337e3963251e71081c310976858357365589566326c5316373a",
+    "git_blob": "a78251a144a22d6057032c08e6d61cbfa73939c7"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_96_0_-1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_96_0_-1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 72246,
+    "sha256": "7987b46af4c89d4e639bf5d3d619ed1593858e96080a20bb052dea3a638cd638",
+    "git_blob": "5d1c8bb37229602575bb148cbd7512fb749d073a"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_96_0_1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/packet_96_0_1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 87376,
+    "sha256": "de1b5bc662fe4538b63de8dfa389efb5b3e5a5d4e82dac7c8eba6ec08afa3979",
+    "git_blob": "907ceff3de731d0d82d1fed62c4070e73fed2eb5"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/probe.json",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/probe.json",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 38697,
+    "sha256": "59e998d86698f150744f9583fcff6ce32d0b8dcb9e95ccfa97981a9e0238bcc4",
+    "git_blob": "75b0aacb09b1005db8a93707aec9280ced46ff59"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/tip_112.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/tip_112.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 18436,
+    "sha256": "e191dd8038e5efc14d44c94263767ba0b07f717c468494316066e11b74c164ec",
+    "git_blob": "2ec63405f48356d7e3a18ade32e40d4b18e5937d"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/tip_128.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/tip_128.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 25278,
+    "sha256": "d53f6f28ddc31a0edaf019b7286be431d84198d752732da1646ff6f508fd160b",
+    "git_blob": "f4756613caec1e75d491736cdf54bd364c974064"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/tip_80.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/tip_80.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 18842,
+    "sha256": "7f5a1797c75603816e31c54a99e109123f5a4d61ee70ef3798d7d56e502ef93c",
+    "git_blob": "370b6b065c6b7cf8ffa139257dc7f24a8168f3d7"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/tip_96.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/tip_96.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 26153,
+    "sha256": "8318a1b3c4e8d5d543f2567e121caf33e4343da684fd5e9002c1f7106ddfbeb9",
+    "git_blob": "a85eb5054279ad96308a27e0544f9b0d071e5f16"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_48_0_-1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_48_0_-1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 89761,
+    "sha256": "598e2b610416d53916091cec6e69fec5ba435065bf655655b613c50da5981c74",
+    "git_blob": "cf210f78f9f9d1536d3ddb6571e1c81659c22538"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_48_0_1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_48_0_1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 89368,
+    "sha256": "da12339384be0fe25dd820785c95bc25f1b6daae2f0a8b3c9fb10e7f1db90db5",
+    "git_blob": "aa743309511924a751bc5b684183e8aab9e659a8"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_48_1_-1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_48_1_-1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 89604,
+    "sha256": "b940bde9c4ad11e03cc016ad9aa0a23c01aa9ee274c58dc7b9352ec2b6169830",
+    "git_blob": "9c98dc2f37dca543c8c4ef52232cde5548562d7e"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_48_1_1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_48_1_1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 89226,
+    "sha256": "649b5d0a5ec257633e84899c8cb69431bb7a9d8c95a6a7f008fd430b9ecf1a5d",
+    "git_blob": "ced646e8c69cbe87aa7fa868188c7176e13da5f3"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_60_0_-1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_60_0_-1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 89523,
+    "sha256": "38626c82ccdf2e10a3eb9f8e3a5a4b4b203e80e3816d7a221c966e5aaae5ca3e",
+    "git_blob": "156ec6aec076e7ded0bd3edf5f4e28ee44e4110e"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_60_0_1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_60_0_1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 89226,
+    "sha256": "52d784678270f4f5e370504a3d156cdd378e504b748052b44462a062566438f3",
+    "git_blob": "674f9c21f9b72a55ec7691b113bc77b9bd142803"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_60_1_-1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_60_1_-1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 89870,
+    "sha256": "d4b4f2a7a2a78dd53de7a71cc8dad09d17e27a8d4d03e5bd2bfe63a874f62289",
+    "git_blob": "5ad096f6140d6eaae351f02f0b35771be9ef962c"
+   },
+   {
+    "path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_60_1_1.csv",
+    "source_path": "experiments/closure_ledger/runs/20261226_vortex_return_probe/weak_60_1_1.csv",
+    "source_commit": "b4ea9345ecf04159727e003c61054c442eb24300",
+    "bytes": 89524,
+    "sha256": "0e865d9c9567c2fc7f42d4ca5360b8096bb474f87f219cfd03b202606740a184",
+    "git_blob": "b3a6171fcc9a958903c4de82c62ce3586759f85e"
+   }
+  ],
+  "source_imports": [],
+  "headlines": [
+   {
+    "id": "pr430",
+    "title": "Closed space with two necks, at rest",
+    "scope": "Registered. A static solution of one action, without dust. The fields and their strengths are supplied and the antipodal rule is imposed. On all three registered necks one allowed small change still grows, at these rates.",
+    "file": "experiments/closure_ledger/runs/20261226T060916Z_second_flux_probe/probe.json",
+    "test": "tests/test_second_flux_probe.py",
+    "report": "docs/second_flux.md",
+    "metrics": [
+     {
+      "label": "largest unused-equation error (b⁻²)",
+      "operation": "max",
+      "pointers": [
+       "/tests/0/value/A/0",
+       "/tests/0/value/B/0",
+       "/tests/0/value/C/0"
+      ],
+      "format": ".2g"
+     },
+     {
+      "label": "growth rate A",
+      "pointer": "/done/shapes | A | 0 | 0 | 1 | second/grow/0/1",
+      "format": ".4f"
+     },
+     {
+      "label": "growth rate B",
+      "pointer": "/done/shapes | B | 0 | 0 | 1 | second/grow/0/1",
+      "format": ".4f"
+     },
+     {
+      "label": "growth rate C",
+      "pointer": "/done/shapes | C | 0 | 0 | 1 | second/grow/0/1",
+      "format": ".4f"
+     }
+    ],
+    "source_commit": "db1795489ec9c94f350569cddaf9298710ddf8e6"
+   },
+   {
+    "id": "pr430-window",
+    "title": "Narrow linear stability window",
+    "scope": "Exploratory. First flux q²/b⁴ at b = 0.1. No allowed growth above rate 0.001 was found for degree 0 to 8 and 0 to 4 waves around the circle, on one neck. Linear only. The balance needs the flux tuned to about one part in 10⁴.",
+    "file": "experiments/closure_ledger/runs/20261226T092135Z_second_flux_window_probe/probe.json",
+    "test": "tests/test_second_flux_window.py",
+    "report": "docs/second_flux.md",
+    "metrics": [
+     {
+      "label": "begins",
+      "pointer": "/done/window | 0.1/first/begin",
+      "format": ".6f"
+     },
+     {
+      "label": "ends",
+      "pointer": "/done/window | 0.1/first/end",
+      "format": ".6f"
+     }
+    ],
+    "source_commit": "db1795489ec9c94f350569cddaf9298710ddf8e6"
+   },
+   {
+    "id": "pr431",
+    "title": "Opposite-energy slow modes",
+    "scope": "Registered. Signed kinetic coefficients M of the two slow round modes at b = 0.1, q²/b⁴ = 0.5455. At peak speed the quadratic energy is M times the squared rate of change of the log equatorial circle radius in the report’s units. Two fresh radii also gave opposite signs.",
+    "file": "experiments/closure_ledger/runs/20261226_two_flux_krein_probe/probe.json",
+    "test": "tests/test_two_flux_krein.py",
+    "report": "docs/two_flux_krein.md",
+    "metrics": [
+     {
+      "label": "slow mode",
+      "pointer": "/reference/grids/0/mass/0",
+      "format": ".6f"
+     },
+     {
+      "label": "fast mode",
+      "pointer": "/reference/grids/0/mass/1",
+      "format": ".6f"
+     },
+     {
+      "label": "2:1 resonance at b = 0.16, q²/b⁴",
+      "pointer": "/resonances/1/Q",
+      "format": ".8f"
+     }
+    ],
+    "source_commit": "412d7171cd05f0ffcbb2cd1568d837be5d3e1f02"
+   },
+   {
+    "id": "pr432",
+    "title": "Nonlinear growth at the resonance",
+    "scope": "Registered. Free evolution of constrained data at launch amplitude 10⁻⁶, amplitude ratios at a fixed time. Round, reflection-even changes only. The detuned value holds at this amplitude; larger launches run away in exploratory runs. The end state is open.",
+    "file": "experiments/closure_ledger/runs/20261226_two_flux_evolution_probe/probe.json",
+    "test": "tests/test_two_flux_evolution.py",
+    "report": "docs/two_flux_evolution.md",
+    "metrics": [
+     {
+      "label": "slow gain",
+      "pointer": "/runs/8/gain/0",
+      "format": ".4f"
+     },
+     {
+      "label": "fast gain",
+      "pointer": "/runs/8/gain/1",
+      "format": ".4f"
+     },
+     {
+      "label": "slow gain, velocities reversed",
+      "pointer": "/runs/9/gain/0",
+      "format": ".4f"
+     },
+     {
+      "label": "slow gain, detuned",
+      "pointer": "/runs/16/gain/0",
+      "format": ".4f"
+     }
+    ],
+    "source_commit": "fbe55460a082bd8af53f5f1763610185bc0710a9"
+   },
+   {
+    "id": "pr434",
+    "title": "Vortex support against radial pushes",
+    "scope": "Registered. Initial changes in log equatorial circle radius. A pass means neither mode doubled in either phase within eight slow periods. Smaller resonant pushes doubled later. The detuned upper limit is unresolved.",
+    "file": "experiments/closure_ledger/runs/20261226_vortex_push_probe/probe.json",
+    "test": "tests/test_vortex_push.py",
+    "report": "docs/vortex_push.md",
+    "metrics": [
+     {
+      "label": "resonant push that passes",
+      "pointer": "/result/resonant/low",
+      "format": ".5f"
+     },
+     {
+      "label": "resonant push that doubles",
+      "pointer": "/result/resonant/high",
+      "format": ".5f"
+     },
+     {
+      "label": "detuned push that passes",
+      "pointer": "/result/fixed/low",
+      "format": ".5f"
+     }
+    ],
+    "source_commit": "db1795489ec9c94f350569cddaf9298710ddf8e6"
+   },
+   {
+    "id": "packet",
+    "title": "Wave transfer with geometric backreaction",
+    "scope": "Exploratory continuation. Detector action over initial wave action after one nominal exchange, J = 0.01 b³, four launches. The metric and all fields evolve. One exchange only: longer review runs at this size do not stay bounded. Not conserved shares, and not lasting storage.",
+    "file": "experiments/closure_ledger/runs/20261226_vortex_packet_probe/probe.json",
+    "test": "tests/test_vortex_packet.py",
+    "report": "docs/vortex_packet.md",
+    "metrics": [
+     {
+      "label": "smallest",
+      "operation": "min",
+      "pointers": [
+       "/extensions/1/share",
+       "/extensions/3/share",
+       "/extensions/5/share",
+       "/extensions/7/share"
+      ],
+      "format": ".4f"
+     },
+     {
+      "label": "largest",
+      "operation": "max",
+      "pointers": [
+       "/extensions/1/share",
+       "/extensions/3/share",
+       "/extensions/5/share",
+       "/extensions/7/share"
+      ],
+      "format": ".4f"
+     }
+    ],
+    "source_commit": "bb9672b6d6d62025fa43e4a629a408e9a430da4d"
+   },
+   {
+    "id": "return",
+    "title": "The packet comes back",
+    "scope": "Wave share of the packet energy at the strongest return, circle initially expanding. The registered verdict over all launches is unresolved, because both contracting launches lost accuracy. No evidence of retention.",
+    "file": "experiments/closure_ledger/runs/20261226_vortex_return_probe/probe.json",
+    "test": "tests/test_vortex_return.py",
+    "report": "docs/vortex_return.md",
+    "metrics": [
+     {
+      "label": "phase 0 (%)",
+      "pointer": "/runs/10/summary/best/2",
+      "format": ".1f",
+      "scale": 100
+     },
+     {
+      "label": "phase π/2 (%)",
+      "pointer": "/runs/14/summary/best/2",
+      "format": ".1f",
+      "scale": 100
+     }
+    ],
+    "source_commit": "00da3661c72f2c8dd49a56aa1ab751c0f2a994d5"
+   },
+   {
+    "id": "pr435",
+    "title": "Neck opens, reverses and contracts",
+    "scope": "Exploratory. Largest neck radius over initial radius b, and b⁴ times the Kretschmann scalar at 3b inward (fine grids). Only launches with the circle first contracting. A separate solver reproduces the reversal.",
+    "file": "experiments/closure_ledger/runs/20261226_vortex_opening_probe/probe.json",
+    "test": "tests/test_vortex_opening.py",
+    "report": "docs/vortex_opening.md",
+    "metrics": [
+     {
+      "label": "peak, phase 0",
+      "pointer": "/runs/5/events/6/cross/2",
+      "format": ".4f"
+     },
+     {
+      "label": "peak, phase π/2",
+      "pointer": "/runs/7/events/6/cross/2",
+      "format": ".4f"
+     },
+     {
+      "label": "curvature, phase 0",
+      "pointer": "/runs/5/events/13/cross/5",
+      "format": ".4g"
+     },
+     {
+      "label": "curvature, phase π/2",
+      "pointer": "/runs/7/events/13/cross/5",
+      "format": ".4g"
+     }
+    ],
+    "source_commit": "621e1a951b1db954b01f904248e46dc391302d00"
+   },
+   {
+    "id": "pr436",
+    "title": "Neck contraction followed to 2⁻²² b",
+    "scope": "Smallest radius common to the final runs, 2⁻²² b, and the radius where the transverse scale reverses. Local patch without the whole-space energy check. The first phase-0 sequence failed at 2⁻²⁰ b and was repeated with finer refinement. A separate solver confirms the contraction to b/4 only. No singularity is shown.",
+    "file": "experiments/closure_ledger/runs/20261226_vortex_focus_probe/probe.json",
+    "test": "tests/test_vortex_focus.py",
+    "report": "docs/vortex_focus.md",
+    "metrics": [
+     {
+      "label": "smallest radius / b",
+      "operation": "max",
+      "pointers": [
+       "/runs/1/events/24/radius",
+       "/runs/5/events/24/radius",
+       "/runs/6/events/24/radius",
+       "/runs/7/events/24/radius",
+       "/runs/8/events/24/radius",
+       "/runs/9/events/24/radius",
+       "/runs/10/events/24/radius",
+       "/runs/11/events/24/radius"
+      ],
+      "format": ".4g"
+     },
+     {
+      "label": "transverse reversal / b, phase 0",
+      "pointer": "/runs/5/events/24/reversal",
+      "format": ".6g"
+     },
+     {
+      "label": "transverse reversal / b, phase π/2",
+      "pointer": "/runs/9/events/24/reversal",
+      "format": ".6g"
+     }
+    ],
+    "source_commit": "e77cd23c3528f9829dbd4c2c33f81c2edbecf830"
+   },
+   {
+    "id": "pr437",
+    "title": "Cost of the forces left out",
+    "scope": "Estimated cost relative to the inward margin from b/16 to 2⁻²² b, phase π/2. Numerical discrepancies dominate the largest total. Continued contraction requires two unproved spatial estimates.",
+    "file": "experiments/closure_ledger/runs/20261226_vortex_bounds_probe/probe.json",
+    "test": "tests/test_vortex_bounds.py",
+    "report": "docs/vortex_bounds.md",
+    "metrics": [
+     {
+      "label": "physical estimate, fine grid (%)",
+      "pointer": "/phases/1/runs/1/source",
+      "format": ".2g",
+      "denominator_pointer": "/phases/1/runs/1/initial",
+      "operation": "ratio",
+      "scale": 100
+     },
+     {
+      "label": "largest with numerical terms (%)",
+      "pointer": "/phases/1/checks/fraction",
+      "format": ".3g",
+      "scale": 100
+     }
+    ],
+    "source_commit": "3b7dab83e7aa4b22c84d176720fb3f6bd6f26f81"
+   },
+   {
+    "id": "pr438",
+    "title": "Characteristic energy estimate",
+    "scope": "The allowance is 2 × 10⁻⁴. The estimate assumes initial flux regularity and control of the metric and scalar. The minimum spacing ratio covers all eight replays. None resolves the disk.",
+    "file": "experiments/closure_ledger/runs/20261226_vortex_characteristic_probe/probe.json",
+    "test": "tests/test_vortex_characteristic.py",
+    "report": "docs/vortex_characteristic.md",
+    "metrics": [
+     {
+      "label": "weighted integral bound (rounded up)",
+      "pointer": "/bound/weighted_flux",
+      "format": ".3e",
+      "round_up": true
+     },
+     {
+      "label": "minimum grid spacing / disk radius",
+      "format": ".3g",
+      "operation": "min",
+      "pointers": [
+       "/reconstructions/0/min_cell_over_disk",
+       "/reconstructions/1/min_cell_over_disk",
+       "/reconstructions/2/min_cell_over_disk",
+       "/reconstructions/3/min_cell_over_disk",
+       "/reconstructions/4/min_cell_over_disk",
+       "/reconstructions/5/min_cell_over_disk",
+       "/reconstructions/6/min_cell_over_disk",
+       "/reconstructions/7/min_cell_over_disk"
+      ]
+     },
+     {
+      "label": "conditions verified on the continuum",
+      "pointer": "/continuum_verified",
+      "format": "s"
+     }
+    ],
+    "source_commit": "1af243ce95fab1285c06567511efa0013f720287"
+   },
+   {
+    "id": "pr428",
+    "title": "Exchange on a smooth neck",
+    "scope": "Registered. Detector action divided by initial packet action at the exchange time. This ratio can exceed one because the conserved quantity is energy. The volume is fixed, the scalar, vector and coupling are supplied, and the exchange is reversible.",
+    "file": "experiments/closure_ledger/runs/20261225T054401Z_smooth_neck_probe/probe.json",
+    "test": "tests/test_smooth_neck_probe.py",
+    "report": "docs/smooth_neck.md",
+    "metrics": [
+     {
+      "label": "smallest share",
+      "operation": "min",
+      "pointers": [
+       "/tests/5/value/0",
+       "/tests/5/value/1",
+       "/tests/5/value/2",
+       "/tests/5/value/3",
+       "/tests/5/value/4",
+       "/tests/5/value/5"
+      ],
+      "format": ".4f"
+     },
+     {
+      "label": "largest share",
+      "operation": "max",
+      "pointers": [
+       "/tests/5/value/0",
+       "/tests/5/value/1",
+       "/tests/5/value/2",
+       "/tests/5/value/3",
+       "/tests/5/value/4",
+       "/tests/5/value/5"
+      ],
+      "format": ".4f"
+     }
+    ],
+    "source_commit": "fc09e56f3a8b695b329ee20028b302c0a3afe0bd"
+   },
+   {
+    "id": "pr429",
+    "title": "Neck keeps the action while the volume grows",
+    "scope": "Registered. A 0.1 b³ packet starts in a coupled mode with 1–12% of the action already in the detector. The retained mode is mostly detector. The empty volume is assumed balanced at every size. Retention lasts until the next wave arrives.",
+    "file": "experiments/closure_ledger/runs/20261225T210048Z_kept_action_probe/probe.json",
+    "test": "tests/test_kept_action_probe.py",
+    "report": "docs/kept_action.md",
+    "metrics": [
+     {
+      "label": "smallest kept share",
+      "operation": "min",
+      "pointers": [
+       "/tests/5/value/kept/0",
+       "/tests/5/value/kept/1",
+       "/tests/5/value/kept/2",
+       "/tests/5/value/kept/3",
+       "/tests/5/value/kept/4",
+       "/tests/5/value/kept/5"
+      ],
+      "format": ".4f"
+     },
+     {
+      "label": "smallest detector share",
+      "operation": "min",
+      "pointers": [
+       "/tests/5/value/detector alone/0",
+       "/tests/5/value/detector alone/1",
+       "/tests/5/value/detector alone/2",
+       "/tests/5/value/detector alone/3",
+       "/tests/5/value/detector alone/4",
+       "/tests/5/value/detector alone/5"
+      ],
+      "format": ".4f"
+     }
+    ],
+    "source_commit": "377b2a3a79a56f41a6281edff0bafc487225944c"
+   },
+   {
+    "id": "pr383",
+    "title": "Antipodal refocusing is redshifted",
+    "scope": "Registered, confirmed. Energy delivered at the antipode over energy emitted, minimal coupling in four space dimensions, emission at π/4. Linear test field on a prescribed closed universe.",
+    "file": "experiments/closure_ledger/runs/20261130_antipodal_redshift/probe.json",
+    "test": "tests/test_antipodal_redshift.py",
+    "report": "docs/antipodal_redshift.md",
+    "metrics": [
+     {
+      "label": "delivered",
+      "pointer": "/rows/6/absorb/E_phys",
+      "format": ".4f",
+      "operation": "ratio",
+      "denominator_pointer": "/rows/6/emit/E_phys"
+     },
+     {
+      "label": "scale factor ratio",
+      "pointer": "/rows/6/redshift",
+      "format": ".4f"
+     }
+    ],
+    "source_commit": "d8da40ba25fbfdb04f9905f25d7833b23ac8ae7c"
+   },
+   {
+    "id": "klein",
+    "title": "Splitting law for a Klein handle",
+    "scope": "Registered, confirmed on 14 held-out cells with nothing fitted. Largest relative error of the predicted splitting. Classical scalar on a two-dimensional surface.",
+    "file": "experiments/closure_ledger/runs/20261124_klein_exact_neck/probe.json",
+    "test": "tests/test_klein_exact_neck_predictions.py",
+    "report": "docs/klein_exact_neck.md",
+    "metrics": [
+     {
+      "label": "largest error (%)",
+      "operation": "max_abs",
+      "pointers": [
+       "/gated/0/sizes/2000/r_minus_1",
+       "/gated/0/sizes/4000/r_minus_1",
+       "/gated/1/sizes/2000/r_minus_1",
+       "/gated/1/sizes/4000/r_minus_1",
+       "/gated/2/sizes/2000/r_minus_1",
+       "/gated/2/sizes/4000/r_minus_1",
+       "/gated/3/sizes/2000/r_minus_1",
+       "/gated/3/sizes/4000/r_minus_1",
+       "/gated/4/sizes/2000/r_minus_1",
+       "/gated/4/sizes/4000/r_minus_1",
+       "/gated/5/sizes/2000/r_minus_1",
+       "/gated/5/sizes/4000/r_minus_1",
+       "/gated/6/sizes/2000/r_minus_1",
+       "/gated/6/sizes/4000/r_minus_1",
+       "/gated/7/sizes/2000/r_minus_1",
+       "/gated/7/sizes/4000/r_minus_1",
+       "/gated/8/sizes/2000/r_minus_1",
+       "/gated/8/sizes/4000/r_minus_1",
+       "/gated/9/sizes/2000/r_minus_1",
+       "/gated/9/sizes/4000/r_minus_1",
+       "/gated/10/sizes/2000/r_minus_1",
+       "/gated/10/sizes/4000/r_minus_1",
+       "/gated/11/sizes/2000/r_minus_1",
+       "/gated/11/sizes/4000/r_minus_1",
+       "/gated/12/sizes/2000/r_minus_1",
+       "/gated/12/sizes/4000/r_minus_1",
+       "/gated/13/sizes/2000/r_minus_1",
+       "/gated/13/sizes/4000/r_minus_1"
+      ],
+      "format": ".2f",
+      "scale": 100
+     }
+    ],
+    "source_commit": "c1c631b94e030cb3f2026a97e2aff45b72332343"
+   },
+   {
+    "id": "pr415",
+    "title": "Antipodal transport as a complex structure",
+    "scope": "Registered. Free conformal scalar. On a finite handle with neck radius b, the norm first turns negative at this frequency times b. It does not derive ħ, the Born rule or interactions.",
+    "file": "experiments/closure_ledger/runs/20261221T234354Z_antipodal_complex_structure_probe/probe.json",
+    "test": "tests/test_antipodal_complex_structure.py",
+    "report": "docs/antipodal_complex_structure.md",
+    "metrics": [
+     {
+      "label": "lowest",
+      "operation": "min",
+      "pointers": [
+       "/tests/4/omega_c_times_b/0",
+       "/tests/4/omega_c_times_b/1",
+       "/tests/4/omega_c_times_b/2",
+       "/tests/4/omega_c_times_b/3"
+      ],
+      "format": ".3f"
+     },
+     {
+      "label": "highest",
+      "operation": "max",
+      "pointers": [
+       "/tests/4/omega_c_times_b/0",
+       "/tests/4/omega_c_times_b/1",
+       "/tests/4/omega_c_times_b/2",
+       "/tests/4/omega_c_times_b/3"
+      ],
+      "format": ".3f"
+     }
+    ],
+    "source_commit": "77dbdc5da5ade893f641efb2ce9e5067704c741f"
+   }
+  ]
+ }
+}

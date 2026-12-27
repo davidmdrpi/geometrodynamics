@@ -131,11 +131,16 @@ def test_release_ref_accepts_explicit_source_successors_and_keeps_original_audit
 
 
 @pytest.fixture
-def headline_evidence(tmp_path):
+def catalog():
     spec=importlib.util.spec_from_file_location(
         'bam_catalog_test',Path(__file__).resolve().parents[1]/'scripts/bam_release_catalog.py')
     catalog=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(catalog)
+    return catalog
+
+
+@pytest.fixture
+def headline_evidence(tmp_path, catalog):
     data=b'{"error": 6.851590406142806e-10}'
     path=tmp_path/'data.json';path.write_bytes(data)
     entry=dict(path='data.json',bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
@@ -151,6 +156,12 @@ def test_headline_uses_declared_rounding(headline_evidence):
     catalog,root,index,notes=headline_evidence
     assert '**6.852e-10**' in notes.read_text()
     assert catalog.verify_catalog(index,root)['headlines_checked']==1
+
+
+def test_printed_ceiling_does_not_understate_the_integrated_bound(catalog):
+    data = {'bound': 4.340419983161276e-5}
+    metric = dict(pointer='/bound', format='.3e', round_up=True)
+    assert float(catalog.metric_value(data, metric)) == 4.341e-5
 
 
 def test_printed_value_drift_is_rejected(headline_evidence):
@@ -192,7 +203,7 @@ def release_dates(tmp_path):
     spec=importlib.util.spec_from_file_location(
         'release_metadata_test',Path(__file__).resolve().parents[1]/'scripts/prepare_bam_release_metadata.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-    path=tmp_path/'docs/releases/bam-foundations-evidence.json';path.parent.mkdir(parents=True)
+    path=tmp_path/module.CURRENT_INDEX;path.parent.mkdir(parents=True)
     path.write_text(json.dumps({'release':'1.3.5'}))
     (tmp_path/'CITATION.cff').write_text('cff-version: 1.2.0\nversion: 1.3.5\n')
     (tmp_path/'CHANGELOG.md').write_text('# Changelog\n\n## 1.3.5 — release candidate\n\nResults.\n')
@@ -227,3 +238,96 @@ def test_invalid_date_leaves_metadata_untouched(release_dates):
     before={p:p.read_bytes() for p in (root/'CITATION.cff',root/'CHANGELOG.md')}
     with pytest.raises(ValueError):module.prepare(root,'2026-02-30')
     assert all(p.read_bytes()==content for p,content in before.items())
+
+
+def test_extrema_name_every_value(headline_evidence):
+    catalog,_,_,_=headline_evidence
+    metric=dict(pointers=['/a','/b/0'],operation='max',format='.1f',scale=100)
+    assert catalog.metric_value({'a':.25,'b':[.5]},metric)=='50.0'
+    assert catalog.metric_value({'a':.25,'b':[.5]},{**metric,'operation':'min'})=='25.0'
+    assert catalog.metric_value({'a':-.75,'b':[.5]},{**metric,'operation':'max_abs'})=='75.0'
+    with pytest.raises(ValueError,match='Invalid extremum'):
+        catalog.metric_value({'a':float('nan'),'b':[.5]},metric)
+
+
+def test_refresh_pins_committed_files_only(evidence):
+    root,ref,_,_=evidence
+    spec=importlib.util.spec_from_file_location(
+        'bam_refresh_test',Path(__file__).resolve().parents[1]/'scripts/bam_release_catalog.py')
+    catalog=importlib.util.module_from_spec(spec);spec.loader.exec_module(catalog)
+    folder='experiments/closure_ledger/runs/20261023_deformable_boundary'
+    index={'capstone':dict(headlines=[dict(file=folder+'/case.json',report='docs/report.md')],
+                           archive_directories=[folder])}
+    catalog.refresh(index,root)
+    assert index['source_commit']==ref==index['capstone']['headlines'][0]['source_commit']
+    assert [Path(a['path']).name for a in index['capstone']['artifacts']]==['case.json','case.npz','manifest.json']
+    (root/folder/'case.json').write_text('{}')
+    with pytest.raises(ValueError,match='differs from HEAD'):
+        catalog.refresh(index,root)
+
+
+def test_every_release_is_checked_and_the_current_one_matches_the_package():
+    root=Path(__file__).resolve().parents[1]
+    known=verifier.indexes(root)
+    assert list(known)==['1.3.5','1.4.39']
+    for path in known.values():
+        verifier.verify(root,index_path=path)
+    import geometrodynamics
+    version=geometrodynamics.__version__
+    assert known[version]==list(known.values())[-1]
+    assert f'version = "{version}"' in (root/'pyproject.toml').read_text()
+    assert f'version: {version}\n' in (root/'CITATION.cff').read_text()
+    assert f"tags: ['v{version}']" in (root/'.github/workflows/bam-release-assets.yml').read_text()
+
+
+def test_ref_and_source_ref_check_catalog_even_without_imports(evidence, catalog):
+    root, source, original, path = evidence
+
+    def git(*args):
+        return subprocess.check_output(['git', '-C', str(root), *args]).decode().strip()
+
+    def commit():
+        git('add', '.')
+        git('-c', 'user.name=Verifier Test', '-c', 'user.email=verifier@example.invalid',
+            'commit', '-qm', 'Test release')
+        return git('rev-parse', 'HEAD')
+
+    item = original['imported_files'][1]
+    entry = dict(item, source_commit=source, source_path=item['path'])
+    row = dict(file=item['path'], title='Replay', scope='Fixture', report='docs/report.md',
+               source_commit=source, test='tests/test_pair_birth.py', metrics=[])
+    index = dict(release='1.4.39', source_commit=source, notes='docs/notes.md',
+                 imported_files=[], component_manifests=[], validation=dict(test_files=[row['test']]),
+                 capstone=dict(archive_directories=[str(Path(item['path']).parent)],
+                               artifacts=[entry], headlines=[row], source_imports=[]))
+    path.write_text(json.dumps(index))
+    notes = root/index['notes']
+    notes.write_text(catalog.START+'\n'+catalog.table(index, root)+'\n'+catalog.END)
+    release = commit()
+    notes.write_text('Altered headline')
+    bad_notes = commit()
+    (root/item['path']).unlink()
+    result = verifier.verify(root, ref=release, source_ref=source)
+    assert result['capstone_source_files_verified'] == result['unique_files_checked'] == 1
+    assert result['headlines_checked'] == 1
+    with pytest.raises(ValueError, match='headline drift'):
+        verifier.verify(root, ref=bad_notes)
+    entry['git_blob'] = '0'*40
+    path.write_text(json.dumps(index))
+    with pytest.raises(ValueError, match='Historical catalog differs'):
+        verifier.verify(root, ref=release)
+    git('restore', '--source', release, '--', item['path'], index['notes'])
+    with pytest.raises(ValueError, match='provenance mismatch'):
+        verifier.verify(root, ref=commit(), source_ref=source)
+
+
+def test_current_headlines_require_both_a_pin_and_a_test(catalog):
+    root = Path(__file__).resolve().parents[1]
+    index = json.loads((root/catalog.CURRENT_INDEX).read_text())
+    row = index['capstone']['headlines'][0]
+    index['validation']['test_files'].remove(row['test'])
+    with pytest.raises(ValueError, match='Missing headline test'):
+        catalog.verify_catalog(index)
+    row['file'] = 'different.json'
+    with pytest.raises(ValueError, match='Unpinned headline'):
+        catalog.verify_catalog(index)
