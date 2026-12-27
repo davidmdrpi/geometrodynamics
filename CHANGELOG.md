@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Local contraction of the vortex neck](docs/vortex_focus.md). Both
+  packet phases pass one quarter of the initial radius. An electric flux
+  model predicts a transverse reversal while the sphere keeps contracting.
+  The no-bounce bound applies only to the reduced equations.
+
 - [Beyond doubling on the contracting vortex branch](docs/vortex_opening.md).
   Higher-order replays of both phases reverse near 14.7 initial neck radii
   and contract back through three with sharply rising curvature. The original
