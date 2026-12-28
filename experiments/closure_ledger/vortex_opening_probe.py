@@ -143,9 +143,9 @@ def advance(trial, parent, seed, t, dt, replay=True, incoming=None):
                 events=events, end=reason, trace=trace)
 
 
-def incoming_solution(p, modes, n, replay):
+def incoming_solution(p, modes, n, replay, *, grid=None, stepper=Radau5, initial=None):
     """Reconstruct the same incoming sample by either of two integration methods."""
-    original, maximum, dt = GRIDS[n]
+    original, maximum, dt = GRIDS[n] if grid is None else grid
     trial = ReturnTrial(p, modes, n, original)
     parent, cont = checkpoint(n)
     count, idx = parent["count"], cont["start"]
@@ -154,10 +154,10 @@ def incoming_solution(p, modes, n, replay):
     m = trial.model
     scale = 2*K*modes.circle*parent["energy"]
     phase = parent["phase"]*np.pi/2
-    y, v = m.launch(modes, parent["J"], phase, -1)
+    y, v = (m.launch(modes, parent["J"], phase, -1) if initial is None else initial(m))
     if replay:
         steps = int(np.ceil(t/maximum))
-        step = Radau5(m, t/steps)
+        step = stepper(m, t/steps)
     else:
         from geometrodynamics.bulk.two_flux_evolution import Step
         steps = tick
