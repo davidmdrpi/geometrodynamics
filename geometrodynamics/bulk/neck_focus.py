@@ -88,6 +88,8 @@ class Patch(Packet):
         self.horizon = (edge-.1*b)/max(N)
 
     def transfer(self, parent, y, v):
+        if hasattr(parent, "sample_modes"):
+            return parent.sample_modes(self.ell, np.stack([y, v]))
         u = 2*(np.arcsinh(self.ell/self.p["b"])/np.arcsinh(self.p["end"]/self.p["b"]))**2-1
         T = np.polynomial.chebyshev.chebvander(u, parent.n)
         interp = [T@row[-1] for row in parent.rows]
