@@ -14,7 +14,9 @@ permissions:
 jobs:
   probes:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # More than the longest part (about 55 minutes) plus one probe that runs into its limit of one hour. The script
+    # reports only at the end, so a job that is stopped before that shows nothing.
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:

@@ -14,8 +14,9 @@
   up to degree 8 and up to 4 waves around the circle. Nothing grows that
   BAM's antipodal rule allows. Without the rule the two necks fall towards
   each other. One neck in flat space predicts the rate within 2.1%, and this
-  explains the five forbidden changes of the last test. The mass of the
-  field times the radius of the circle has to exceed √5. It is open if the
+  explains the five forbidden changes of the last test. The share of the
+  second flux has to lie in a window, and the mass of the field times the
+  radius of the circle has to exceed √5. It is open if the
   later collapse stays round, because the circle gets shorter than that.
 
 - The weekly check of all probes gives each of them one hour instead of 15

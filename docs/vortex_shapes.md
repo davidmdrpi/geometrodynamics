@@ -6,8 +6,8 @@ theory](../geometrodynamics/bulk/two_flux_space.py), [its changes](../geometrody
 [exploratory](../experiments/closure_ledger/vortex_shapes_limits_probe.py) · tests:
 [1](../tests/test_vortex_shapes.py), [2](../tests/test_vortex_shapes_probe.py), [3](../tests/test_closed_shapes.py)
 
-**Result.** Yes, against all small changes that I looked at, if BAM's antipodal rule holds and the new field is heavy
-enough. A field whose phase runs once around the extra circle holds the size of this circle
+**Result.** Yes, against all small changes that I looked at, if three conditions hold: BAM's antipodal rule, a share
+of the second flux inside a window, and a new field that is heavy enough. A field whose phase runs once around the extra circle holds the size of this circle
 ([second_flux.md](second_flux.md)). Many later tests use it, and the sphere and the circle always stay round in them.
 Here I looked at bumps on the sphere and at waves around the circle as well. All five gates and all six registered
 predictions passed.
