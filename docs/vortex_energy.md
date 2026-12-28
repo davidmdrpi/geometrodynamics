@@ -241,10 +241,15 @@ prove an analytic tail for a numerical solution.
 Now change only the input construction to the direct smooth samples
 with the same 128 modes, sine weights, γ=5 and cap 0.012. Both fail
 at about **t=1.527**. Peak momentum residuals are 6.84e−6 and
-6.89e−6 or less, both over six times the limit. This separates
-sensitivity to how the data are transferred from the time-step
-issue. It cannot tell us which numerical trajectory better represents
-the continuum.
+6.89e−6 or less, both over six times the limit. The [review](https://github.com/davidmdrpi/geometrodynamics/pull/448#discussion_r5076328470)
+identified the inconsistent background subtraction. The smooth
+launch compensates for the Fourier background's Hamiltonian defect,
+but the perturbation solver treats the reference as an exact equilibrium.
+In the reviewer's control, omitting C₀ and δ from the launch suppressed
+the spike. Dropping the momentum residual alone left it in place.
+The first control changes the constrained slice. To evolve the #447
+prescription, keep that compensation and restore the background terms
+in the equations and diagnostics.
 
 ## Remaining gap
 
