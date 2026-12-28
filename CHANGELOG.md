@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- [Continuum constraints at the packet launch](docs/vortex_launch.md).
+  Two smooth Fourier representations admit exact constrained data on
+  the closed slice. Halving the original time steps exposes unstable
+  spatial modes. Damped replays miss some previous b/2 bounds, and
+  enlarged bounds still imply collapse from there. Evolution from
+  time zero to b/2 remains unverified.
+
 - [Continuous enclosure through the transverse reversal](docs/vortex_enclosure.md).
   Eight constrained b/2 profiles extend to closed spaces. Interval
   bounds carry them through a single reversal into the analytic

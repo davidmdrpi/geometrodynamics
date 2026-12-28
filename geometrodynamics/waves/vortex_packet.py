@@ -172,7 +172,14 @@ class Packet(Vortex):
         y = np.zeros_like(self.modes[0])
         y[6:] = q.reshape(2, -1)@T.T
         rates = k.reshape(2, -1)@T.T
-        slow = self.modes[0].copy()
+        return self.balance(y, rates, self.modes[0], sign)
+
+    def balance(self, y, rates, direction, sign):
+        """Project a specified packet and support velocity onto the grid constraints."""
+        if sign not in (-1, 1):
+            raise ValueError("need a velocity sign")
+        y = y.copy()
+        slow = direction.copy()
         slow[0] -= self.axis(slow)
         zero = np.zeros_like(y)
         norm = self.energy(zero, slow)

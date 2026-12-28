@@ -129,8 +129,9 @@ def reduction(row, p):
     return reduced
 
 
-def reconstruct(p, modes, n):
-    trial, parent, _, (y, v), t, dt, incoming, _, _ = opening.incoming_solution(p, modes, n, True)
+def reconstruct(p, modes, n, **replay_options):
+    incoming_data = opening.incoming_solution(p, modes, n, True, **replay_options)
+    trial, parent, _, (y, v), t, dt, incoming, _, _ = incoming_data
     model = trial.model
     scale = 2*K*modes.circle*parent["energy"]
     tip = model.tip[0]
