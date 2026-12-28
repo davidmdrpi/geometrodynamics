@@ -304,8 +304,10 @@ The first two derivatives of log W and r are bounded by 300 and
 most T²/(2W²), the sigma gradient at most 1.5 × 300² T², and the
 sphere curvature and sigma potential together at most 8(TN/R)².
 Use |g| ≤ 0.25, |φ| ≤ 7 and the respective radius floors 0.05 and
-1.9 × 10⁻⁷. The two cost bounds are smaller than u² since
-u² ≥ 0.275² · 512T. The positive vφ root therefore persists. The
+1.9 × 10⁻⁷. Use the two different initial rates here. For the early cores,
+|L₀|/4 > 0.65 and 10⁶T² < 0.65² · 512T ≤ u² since T < 0.000075.
+For the late cores, |L₀|/4 ≥ 0.275 and 10¹⁶T² < 0.275² · 512T ≤ u²
+since T ≤ 10⁻¹⁹. The positive vφ root therefore persists. The
 flat endpoints allow smooth reflection with unchanged flux and winding.
 
 Finally, radial null speed is one. Throughout the enclosure D ≥ 1.08
