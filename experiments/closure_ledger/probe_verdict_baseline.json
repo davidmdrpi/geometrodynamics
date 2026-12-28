@@ -4448,6 +4448,15 @@
    "flags": 1,
    "false": {}
   },
+  "vortex_tail_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 45,
+   "false": {
+    "continuum_verified": 1
+   }
+  },
   "warped_sphere_geometry_probe": {
    "exit": 0,
    "basis": "verdict",

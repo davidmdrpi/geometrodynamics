@@ -91,7 +91,11 @@ class Disk:
         dw, dr = state[0, 1:3, 0]-self.initial[0, 1:3, 0]
         return self.T0*np.exp(dw+3*dr)
 
-    def rhs(self, state, constraints=False):
+    def rhs(self, state, constraints=False, *, radius=3.):
+        """Use z=(x/(radius*T))² for this evaluation. The default disk uses 3."""
+        if not np.isfinite(radius) or radius <= 0:
+            raise ValueError("invalid series radius")
+        scale = radius**2
         q, v = state
         n = q.shape[-1]
         T = self.clock(state)
@@ -105,13 +109,13 @@ class Disk:
         def square(a):
             return mul(a, a)
 
-        # D = 2 d/dz, T² f_x h_x = z Df Dh / 9.
+        # D = 2 d/dz, T² f_x h_x = z Df Dh / radius².
         def dot(a, b):
-            return shift(mul(a, b))/9
+            return shift(mul(a, b))/scale
 
         D = np.zeros_like(q)
         D[:, :-1] = self.powers[1:]*q[:, 1:]
-        second = (self.powers+1)*D/9
+        second = (self.powers+1)*D/scale
         s, w, r, chi, A, G, phi, pi = q
         st, wt, rt, ct, At, Gt, pt, bt = v
         ds, dw, dr, dc, dA, dG, dp, db = D
@@ -128,12 +132,12 @@ class Disk:
         mag = 2*A+shift(dA)
         gauge = tt*exponential(-2*w)
         magnetic = mul(gauge, square(mag))
-        electric = 9*mul(gauge, shift(square(At)))
+        electric = scale*mul(gauge, shift(square(At)))
         gx = G+shift(dG)
-        vortex = 9*tt*shift(square(G))-self.vev2*one
+        vortex = scale*tt*shift(square(G))-self.vev2*one
         vacuum = mul(lapse, self.lam*one+self.alpha*square(vortex))
         winding = tt*mul(wind[:-1], square(G))
-        grad, kinetic = tt*square(gx), 9*tt*shift(square(Gt))
+        grad, kinetic = tt*square(gx), scale*tt*shift(square(Gt))
         mass = MU*mul(lapse, square(phi))
         imbalance = pi-self.hc*phi
         flux = mul(lapse, mul(inv, square(imbalance)))
@@ -141,31 +145,31 @@ class Disk:
 
         if constraints:
             # T² Hamiltonian and T² momentum / sqrt(z).
-            C = (-second[1]-3*second[2]-(2*dw+3*dr)/9-dot(dw, dw)-6*dot(dr, dr)
-                 -3*dot(dw, dr)+ds/9+dot(ds, vol)+3*curvature+mul(st, time)
+            C = (-second[1]-3*second[2]-(2*dw+3*dr)/scale-dot(dw, dw)-6*dot(dr, dr)
+                 -3*dot(dw, dr)+ds/scale+dot(ds, vol)+3*curvature+mul(st, time)
                  +3*mul(rt, rt+wt)-vacuum-(H+magnetic+electric+3*sigma
                  +self.F*(dot(dc, dc)+square(ct))+winding+grad+kinetic
                  +K*(mass+flux+dot(dp, dp)+square(pt)+mul(inv, bx2+bt2)/self.m2))/2)
             M = (-drop(self.powers*time)+mul(ds, time)+mul(st, vol)+drop(st-wt)
-                 -mul(dw, wt)-3*mul(dr, rt)-self.F*mul(dc, ct)-9*mul(gauge, mul(mag, At))
-                 -9*tt*mul(gx, Gt)-K*(mul(dp, pt)+mul(inv, mul(db, bt))/self.m2))/3
+                 -mul(dw, wt)-3*mul(dr, rt)-self.F*mul(dc, ct)-scale*mul(gauge, mul(mag, At))
+                 -scale*tt*mul(gx, Gt)-K*(mul(dp, pt)+mul(inv, mul(db, bt))/self.m2))/radius
             return np.array([C, M])
 
         field = magnetic-electric
         vector = mul(inv, bt2-bx2)/self.m2
-        W = ((dw+vol)/9+dot(dw, vol)-mul(wt, time)+(vacuum-H)/2
+        W = ((dw+vol)/scale+dot(dw, vol)-mul(wt, time)+(vacuum-H)/2
              +.75*field+winding+K*(mass/4-flux/2+.75*vector))
-        R = (dr/9+dot(dr, vol)-mul(rt, time)+(vacuum+H)/2-field/4
+        R = (dr/scale+dot(dr, vol)-mul(rt, time)+(vacuum+H)/2-field/4
              +sigma-2*curvature+K*(mass/4+flux/2-vector/4))
         S = (vacuum-H+field/2+self.F*(dot(dc, dc)-square(ct))-W-3*R
-             +2*dw/9+dot(dw, dw)+3*dot(dr, dr)-square(wt)-3*square(rt)+grad-kinetic
+             +2*dw/scale+dot(dw, dw)+3*dot(dr, dr)-square(wt)-3*square(rt)+grad-kinetic
              +K*(mass/2-flux+vector/2+dot(dp, dp)-square(pt)))/2
-        C = dc/9+dot(dc, vol)-mul(ct, time)-1.5*mul(curvature, angle.imag)
-        Z = dA/3+mul(3*dr-dw, mag)/9+mul(wt-3*rt, At)
-        U = (dG/3+mul(vol, gx)/9-mul(time, Gt)-mul(wind[1:], G)/9
+        C = dc/scale+dot(dc, vol)-mul(ct, time)-1.5*mul(curvature, angle.imag)
+        Z = dA/(scale/3)+mul(3*dr-dw, mag)/scale+mul(wt-3*rt, At)
+        U = (dG/(scale/3)+mul(vol, gx)/scale-mul(time, Gt)-mul(wind[1:], G)/scale
              -4*self.alpha*mul(lapse, mul(vortex, G)))
-        P = dp/9+dot(vol, dp)-mul(time, pt)-mul(lapse, MU*phi-self.hc*mul(inv, imbalance))
-        B = db/9+dot(dw-3*dr, db)-mul(wt-3*rt, bt)-self.m2*mul(lapse, imbalance)
+        P = dp/scale+dot(vol, dp)-mul(time, pt)-mul(lapse, MU*phi-self.hc*mul(inv, imbalance))
+        B = db/scale+dot(dw-3*dr, db)-mul(wt-3*rt, bt)-self.m2*mul(lapse, imbalance)
         acc = second+np.array([S, W, R, C, Z, U, P, B])
         # Enforce s(0)=w(0) and monitor the independent Hamiltonian constraint.
         acc[0, 0] = acc[1, 0]

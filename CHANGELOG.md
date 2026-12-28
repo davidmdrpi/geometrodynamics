@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- [Discarded radial orders of the coupled neck](docs/vortex_tail.md).
+  Given an initial analytic tail and bounds on the axis and first four
+  orders, the higher coefficients stay bounded. Their instantaneous
+  contribution to the degree-eight scaled acceleration is below
+  1.013 × 10⁻¹⁸ in the stated weights. The initial tail and the low
+  trajectory remain unverified.
+
 - [Coupled radial derivatives through the transverse reversal](docs/vortex_regularity.md).
   A common time delay inferred at b/16 predicts the later metric and scalar
   curvature vector within 0.002% in twelve series evolutions from 3b.

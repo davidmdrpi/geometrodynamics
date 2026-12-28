@@ -241,6 +241,9 @@ to the initial samples. The next step is a remainder estimate for the
 coupled equations in the delayed time coordinate, with particular
 attention to how the first discarded order drives the retained fields.
 
+The [follow-up estimate](vortex_tail.md) bounds this feedback under
+explicit analytic entry and low-order hypotheses.
+
 ## Reproduction
 
 The archived run reused the four #436 incoming states near 6b and reran
