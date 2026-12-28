@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Coupled radial derivatives through the transverse reversal](docs/vortex_regularity.md).
+  A common time delay inferred at b/16 predicts the later metric and scalar
+  curvature vector within 0.002% in twelve series evolutions from 3b.
+  The sampled spatial budgets pass. The discarded orders remain unbounded
+  by this calculation, so the no-bounce result is still conditional.
+
 ## 1.4.39 — 2026-12-27
 
 Dynamical Geometrodynamics, PR #351 to #438, #440 and #441 since v1.3.5. See the
