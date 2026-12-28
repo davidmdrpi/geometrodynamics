@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Weighted wave evolution and a propagated packet error bound](docs/vortex_energy.md).
+  Both original grid launches reach b/2 numerically inside the existing
+  fit bounds under time and viscosity checks. Direct Fourier samples
+  fail the incoming constraints. Interval propagation bounds the
+  finite system through t = 1/32. Continuum transfer remains open.
+
 - [Continuum constraints at the packet launch](docs/vortex_launch.md).
   Two smooth Fourier representations admit exact constrained data on
   the closed slice. Halving the original time steps exposes unstable
