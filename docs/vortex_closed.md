@@ -20,6 +20,15 @@ causal past of the limiting tip event on the initial slice. Both tips
 therefore reach divergent curvature in finite proper time. This answers
 the first question in the [review](https://github.com/davidmdrpi/geometrodynamics/pull/444#pullrequestreview-6525497501).
 
+**The constructed exterior is contracting almost as fast as the tip.**
+Its four-dimensional orbit volume W R³ has the same fractional coordinate
+rate L/T as the tip limit throughout the exterior. This construction
+is compatible with a crunch of the whole space. In the original
+numerical launches the equator stayed near 7.3b as the tip went from
+b to b/4. See the [slower extension and continuous enclosure](vortex_enclosure.md)
+for a separate construction motivated by the
+[#445 review](https://github.com/davidmdrpi/geometrodynamics/pull/445#discussion_r5070193816).
+
 The constructed exterior is new. The identification with the original
 closed-universe histories remains numerical. In particular, the proof
 below controls all orders from five up through the reversal **given**
@@ -330,6 +339,12 @@ As checks, 1,203 samples per northern half gave minimum reserves
 above 0.768 and 0.820 respectively. The maximum absolute values of
 T²C and xTM were below 3.34 × 10⁻¹⁶ and 7.11 × 10⁻¹⁵.
 
+From 2T to the equator, L/T is constant at approximately −1.1086/T
+and −1.3145/T respectively. Only the tiny core and inner collar
+variations are exceptions. A kinetic approximation would put the
+exterior on roughly the same T/D coordinate timescale as the tip.
+This is an initial-rate comparison. We have no exterior lifetime bound.
+
 ### What is inherited
 
 In conformal coordinates radial null speed is one. From #444 the
@@ -348,10 +363,10 @@ For each exact closed launch one still needs a controlled solution
 from launch to b/2, with an analytic bound at transfer, then an
 enclosure of the axis and first four orders through the reversal and
 into #444. The estimates above remove the need to track an infinite
-set of independent higher-order histories. A useful next calculation
-is an interval enclosure of those finite histories starting with the
-new constrained b/2 data and allowing the force from degree five.
-Even success there would still require a validated early handoff.
+set of independent higher-order histories. The [follow-up](vortex_enclosure.md) encloses those finite histories
+starting with the new constrained b/2 data and allowing the force
+from degree five. It still requires a validated early handoff to
+apply to the original launches.
 
 ## Reproduction
 

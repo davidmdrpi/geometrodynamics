@@ -34,7 +34,27 @@ def constant(c):
     return np.array([c, 0., 0.])
 
 
-def profiles(data, x, flux):
+def taper(x, T):
+    """Integral of a flat window in log x, with its first two Euler derivatives."""
+    from scipy.integrate import quad
+
+    left, right = 64*T, .25
+    width = np.log(2.)
+    total = np.log(right/left)-width
+    if x <= left:
+        return constant(0.)
+    if x >= right:
+        return constant(total)
+    if 2*left <= x <= right/2:
+        return np.array([np.log(x/left)-width/2, 1., 0.])
+    rising = x < 2*left
+    u = np.log(x/left if rising else right/x)/width
+    area = width*quad(lambda t: switch(t)[0], 0, u, epsabs=1.e-14, epsrel=1.e-13)[0]
+    value, slope, _ = switch(u)
+    return np.array([area if rising else total-area, value, (1 if rising else -1)*slope/width])
+
+
+def profiles(data, x, flux, *, slow=False):
     """Northern gauge. Eight values and Euler derivatives, then scaled free rates.
 
     Positions here use regular w but physical A_theta, g and Pi.
@@ -56,8 +76,8 @@ def profiles(data, x, flux):
     rates[[0, 3, 4, 5, 6, 7]] = 0.
     if x < 2*T:
         y = x*x/(float(RHO)*T)
-        power = 2*np.arange(5)
-        basis = y**np.arange(5)*np.array([np.ones(5), power, power**2])
+        power = 2*np.arange(q.shape[1])
+        basis = y**(power//2)*np.array([np.ones_like(power), power, power**2])
         for i in range(8):
             free = q[i].copy()
             free[0] -= flat[i, 0]
@@ -75,6 +95,11 @@ def profiles(data, x, flux):
         rates[i] += mix*(iso-v[i, 0])
     # Outside 3T prescribe isotropic expansion and rotate kinetic energy to phi.
     turn = switch(x/T-3)[0]
+    if slow and x > 64*T:
+        f, df, ddf = taper(x, T)
+        flat[2] += np.array([f, df, ddf])/4
+        iso *= np.exp(-f/2)
+        rates[1] = rates[2] = iso*np.array([1., -df/2, df**2/4-ddf/2])
     outer = step(x, .25, 1.)
     flat[1] += product(outer, np.array([-np.log(x), -1., 0.]))
     flat[2] -= flat[2, 0]*outer
@@ -105,10 +130,10 @@ def constraints(model, T, x, jets, rates):
     return np.array([E, M])
 
 
-def extend(data, model, x, flux):
+def extend(data, model, x, flux, *, slow=False):
     """Evaluate the exact branch pointwise in floating arithmetic."""
     T = float(data["T"])
-    jets, rates, iso, turn = profiles(data, x, flux)
+    jets, rates, iso, turn = profiles(data, x, flux, slow=slow)
     rates[[0, 3], :] = 0.
     f = model.F
     if x < 3*T:
@@ -125,6 +150,8 @@ def extend(data, model, x, flux):
         rates[0, 0] += b*rates[3, 0]
     else:
         rates[0, 0] = iso
+        if slow and 64*T < x < .25:
+            rates[0, 0] += 4*rates[1, 1]/(1+3*jets[2, 1])
         energy = constraints(model, T, x, jets, rates)[0]
         if energy <= 0:
             raise ArithmeticError("no positive kinetic reserve")
