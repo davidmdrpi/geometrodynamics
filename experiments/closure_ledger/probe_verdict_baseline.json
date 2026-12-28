@@ -4395,6 +4395,15 @@
    "flags": 0,
    "false": {}
   },
+  "vortex_closed_probe": {
+   "exit": 0,
+   "basis": "flags",
+   "verdicts": [],
+   "flags": 7,
+   "false": {
+    "continuum_launch_verified": 1
+   }
+  },
   "vortex_continuation_probe": {
    "exit": 0,
    "basis": "flags",

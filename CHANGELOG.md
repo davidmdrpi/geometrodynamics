@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Closed vortex data and the original launches](docs/vortex_closed.md).
+  Both local collapsing solutions extend to smooth closed data with the
+  original fluxes. The packet replays pass the sampled entry tests after
+  a later transfer at b/2. A conditional estimate controls orders five
+  and above during reversal. Continuum entry from launch remains open.
+
 - [Simultaneous continuation of a contracting vortex axis](docs/vortex_continuation.md).
   Two new analytic local data sets satisfy the constraints and evolve to
   zero axis radius with divergent curvature in finite tip proper time.
