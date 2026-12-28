@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Continuum propagation from the constrained packet launch](docs/vortex_continuum.md).
+  Both Fourier launches start with increasing axis radius through
+  t = 1/256. A mixed derivative bound controls all eight fields,
+  including the analytic tail. The later incoming b/2 crossing
+  remains numerical.
+
 - [Restore the Fourier background terms in smooth packet evolution](docs/vortex_background.md).
   The first momentum spike drops by over 6,000 times. Both smooth
   launches reach b/2 numerically. The π/2 fits exceed the prior
