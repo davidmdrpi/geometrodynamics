@@ -253,9 +253,9 @@ in the equations and diagnostics.
 
 ## Remaining gap
 
-The next calculation should project the absolute constrained
-background and launch together, then bound the residual of this
-projection, especially near the first constraint spike. A longer
+The [follow-up](vortex_background.md) restores the missing background
+terms and resolves the first constraint spike numerically. The residual
+of the continuum projection still needs a bound. A longer
 propagation test needs a sharper treatment of the linearized source
 than independent interval ranges, for example evolving its coupled
 linear part and bounding the nonlinear remainder. Even a successful

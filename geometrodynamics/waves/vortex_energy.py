@@ -66,6 +66,8 @@ def source(m, y, d, v):
           +K*(scalar/2-flux+vector/2+px**2-pt**2)
           -dw-3*dr+wx**2+3*rx**2-wt**2-3*rt**2)/2
     out = (ds+3*dr+12*h*rx, dw+3*dr, dr+h*vol, dc, dz, df, dp, db)
+    if m.background_acc is not None:
+        out = tuple(x+b for x, b in zip(out, change(m.background_acc), strict=True))
     if hasattr(m, "extra"):
         return tuple(x+e*y for x, e, y in zip(out, m.extra, d, strict=True))
     return out
@@ -96,9 +98,10 @@ class Samples(Packet):
         self.ell = coord.ell(theta)
         g = p["fields"](self.ell)
         # Same regular extension as Patch below the BVP cutoff.
-        ratio = np.minimum(1., self.ell/(3.e-5*p["b"]))
-        for key in ("W", "g", "dN", "dR", "dchi", "ddW", "dU"):
-            g[key] = g[key]*ratio
+        if not p.get("analytic_axis"):
+            ratio = np.minimum(1., self.ell/(3.e-5*p["b"]))
+            for key in ("W", "g", "dN", "dR", "dchi", "ddW", "dU"):
+                g[key] = g[key]*ratio
         self.N, self.W, self.R = N, W, R = g["N"], g["W"], g["R"]
         self.a, self.w, self.r, self.c = g["dN"], N*g["dW"]/W, N*g["dR"]/R, N*g["dchi"]
         self.wxx = N**2*g["ddW"]/W+self.a*self.w

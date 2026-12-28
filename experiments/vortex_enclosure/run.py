@@ -94,9 +94,10 @@ def encode(intervals):
     return "".join(lines)
 
 
-def verify(binary, rows, phase, power):
+def verify(binary, rows, phase, power, *, smooth=False):
     text = encode(hull(rows) if len(rows) > 1 else box(rows[0]["data"]))
-    out = subprocess.run([binary, str(power), str(phase)], text=True, input=text,
+    args = [binary, str(power), str(phase)] + (["smooth"] if smooth else [])
+    out = subprocess.run(args, text=True, input=text,
                          stdout=subprocess.PIPE, check=True).stdout.split()
     result = dict(phase=phase, cases=[[r["n"], r["degree"]] for r in rows],
                   power=power, steps=int(out[0]), xi=float(out[1]),

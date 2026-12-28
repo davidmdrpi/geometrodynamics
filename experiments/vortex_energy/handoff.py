@@ -18,9 +18,9 @@ def previous(p, phase):
     return group
 
 
-def check(p, a, seed, phase):
+def check(p, a, seed, phase, *, reference=None):
     record = replay.closed.transfer(a, seed)
-    ref = previous(p, phase)
+    ref = previous(p if reference is None else reference, phase)
     fits = [dict(n=a.n, **replay.transfer(p, record, d)) for d in (4, 6)]
     for item in fits:
         item["misses"] = replay.misses(ref, item["data"])

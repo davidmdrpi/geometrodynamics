@@ -18,7 +18,9 @@ def profiles(p, spacing, y, v):
     g = p["fields"](sub.ravel())
     x = mid[:, 0]*((1/g["N"]).reshape(sub.shape)@weights)
     # dA0/dell = B W0. Continue W0 to zero inside the static solver's cutoff.
-    integrand = g["B"]*g["W"]*np.minimum(1., sub.ravel()/(3.e-5*p["b"]))
+    integrand = g["B"]*g["W"]
+    if not p.get("analytic_axis"):
+        integrand *= np.minimum(1., sub.ravel()/(3.e-5*p["b"]))
     potential = mid[:, 0]*(integrand.reshape(sub.shape)@weights)
     g = p["fields"](ell)
     ratio = g["W"]/x

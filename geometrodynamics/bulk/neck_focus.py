@@ -64,9 +64,10 @@ class Patch(Packet):
         self.ell = (np.arange(n)+.5+offset)*spacing
         g = p["fields"](self.ell)
         # The static BVP clamps at ell = 3e-5 b. Continue using regular parity.
-        ratio = np.minimum(1., self.ell/(3e-5*p["b"]))
-        for key in ("W", "g", "dN", "dR", "dchi", "ddW", "dU"):
-            g[key] = g[key]*ratio
+        if not p.get("analytic_axis"):
+            ratio = np.minimum(1., self.ell/(3e-5*p["b"]))
+            for key in ("W", "g", "dN", "dR", "dchi", "ddW", "dU"):
+                g[key] = g[key]*ratio
         self.N, self.W, self.R = N, W, R = g["N"], g["W"], g["R"]
         self.a, self.w, self.r, self.c = g["dN"], N*g["dW"]/W, N*g["dR"]/R, N*g["dchi"]
         self.wxx = N**2*g["ddW"]/W + self.a*self.w

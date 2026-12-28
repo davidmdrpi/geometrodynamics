@@ -107,6 +107,8 @@ class Packet(Vortex):
 
     def _matter(self, g):
         super()._matter(g)
+        self.background_acc = g.get("acceleration")
+        self.background_C = g.get("hamiltonian")
         self.aH = pull(self.p)
         self.m2 = self.p["mass_vector"]**2
         self.circle = self.p["fields"](np.array([self.p["end"]]))["W"][0]
@@ -127,6 +129,8 @@ class Packet(Vortex):
         px, bx, pt, bt, lapse2, inv, electric, scalar, flux = self.terms(y, v)
         if constraints:
             C, M = base
+            if self.background_C is not None:
+                C = C+self.background_C
             energy = scalar+flux+px**2+pt**2+inv/self.m2*(bx**2+bt**2)
             return C-K*energy/2, M-K*(px*pt+inv/self.m2*bx*bt)
         vector = inv/self.m2*(bt**2-bx**2)
@@ -142,7 +146,10 @@ class Packet(Vortex):
                - lapse2*(MU*y[6]-self.aH*inv*electric))
         pi = (self.D2[7]@y[7]+(wx-3*rx)*bx-(v[1]-3*v[2])*bt
               - self.m2*lapse2*electric)
-        return np.vstack([base, phi, pi])
+        result = np.vstack([base, phi, pi])
+        if self.background_acc is not None:
+            result += self.background_acc
+        return result
 
     def packet_terms(self, y, v):
         px, bx, pt, bt, _, inv, _, scalar, flux = self.terms(y, v)
@@ -151,7 +158,14 @@ class Packet(Vortex):
                            weight@(scalar+flux+px**2+inv/self.m2*bx**2)])
 
     def energies(self, y, v):
-        return super().energies(y[:6], v[:6])+self.packet_terms(y, v)
+        result = super().energies(y[:6], v[:6])+self.packet_terms(y, v)
+        if self.background_C is not None:
+            # The integrated-by-parts formula omits the constant and first
+            # variation. Restore both when the reference is off equilibrium.
+            j = y[1]+3*y[2]-y[0]
+            linear = self.rhs(1.e-25j*y, np.zeros_like(v), True)[0].imag/1.e-25
+            result[1] -= 2*self.integral@((1+j)*self.background_C+linear)
+        return result
 
     def detector(self, modes, y, v):
         # Static displacement and instantaneous canonical momenta, per #428.
