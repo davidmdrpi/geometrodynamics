@@ -47,12 +47,26 @@ def both(name, k, m, mirror):
 
 # ---- the judge -------------------------------------------------------------------------------------------------------
 
-def test_the_archived_run_is_the_registered_one_and_passes():
+def test_the_archived_run_is_the_registered_one_and_passes(about):
     run = archive()
     again = json.loads(json.dumps(probe.judge(done())))
-    assert again == {name: run[name] for name in again} and run["timestamp_utc"].startswith("2026-12-28T21:11")
+    assert again == about({name: run[name] for name in again})
+    assert run["timestamp_utc"].startswith("2026-12-28T21:11")
     assert run["verdict_class"] == HOLDS and not run["failed_predictions"] and all(t["pass"] for t in run["tests"])
     assert [t["name"][:2] for t in run["tests"]] == ["G1", "G2", "G3", "G4", "G5", "P1", "P2", "P3", "P4", "P5", "P6"]
+
+
+def test_only_the_last_digits_may_differ_from_the_archive(about):
+    def verdict(change=lambda tests: None):
+        run = {name: copy.deepcopy(archive()[name]) for name in ("tests", "failed_predictions", "verdict_class")}
+        change({t["name"][:2]: t for t in run["tests"]})
+        return run
+    kept = about(verdict())
+    assert verdict(lambda t: t["G5"]["value"].update(A=t["G5"]["value"]["A"] * (1 + 1e-14))) == kept
+    for change in (lambda t: t["G5"]["value"].update(A=t["G5"]["value"]["A"] * (1 + 1e-6)),
+                   lambda t: t["G3"]["value"].append(0), lambda t: t["P5"].update({"pass": False}),
+                   lambda t: t["P1"]["value"].pop("A"), lambda t: t["P3"].update(name="P3")):
+        assert verdict(change) != kept
 
 
 def test_the_code_still_gives_the_archived_numbers():

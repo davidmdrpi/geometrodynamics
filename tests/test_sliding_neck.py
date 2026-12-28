@@ -191,12 +191,12 @@ def test_a_run_step_by_step_is_the_usual_run(p):
     assert two.Pi == pytest.approx(one.Pi, rel=1e-9)
 
 
-def test_the_verdict_needs_measured_break_ups_and_complete_runs():
+def test_the_verdict_needs_measured_break_ups_and_complete_runs(about):
     def judged(change=lambda rows, finer: None):
         run = archive("sliding_neck")
         change(run["by_mouth_angle"], run["finer"])
         return probe.judge(run["by_mouth_angle"], run["finer"])
-    assert {k: archive("sliding_neck")[k] for k in ("tests", "failed_predictions", "verdict_class")} == judged()
+    assert judged() == about({k: archive("sliding_neck")[k] for k in ("tests", "failed_predictions", "verdict_class")})
 
     def overflow(rows, finer):
         rows["0.22"]["soft"].update(broken_after=None, overflow=True)
