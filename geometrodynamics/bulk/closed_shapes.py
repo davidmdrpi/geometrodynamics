@@ -1,6 +1,7 @@
 """Which small changes of the closed space with two fluxes grow? All of its metric, fluxes and wound field at once.
 
-Protocol: docs/second_flux_prereg.md. Results: docs/second_flux.md.
+Protocols: docs/second_flux_prereg.md and docs/vortex_shapes_prereg.md. Results: docs/second_flux.md and
+docs/vortex_shapes.md.
 
 The space at rest is that of two_flux_space.py. ``neck_shapes`` treats one neck with one flux in flat space, and this
 module extends it by the second flux, the field n, the cosmological constant and the other half of the space. There are
@@ -15,6 +16,16 @@ field (6), and x of the field n (4: along chi, and three along the sphere), time
 
 in the gauge ``nabla^b (h_ab - g_ab h / 2) = w_a``, ``nabla^a B_ab = 0``, ``nabla^a a_a = 0``. Modes go as
 ``exp(q t + i m theta)``, and lambda = q^2 is the eigenvalue. A real lambda > 0 grows, and so does every complex one.
+
+Vortex field. If ``space["vortex"]`` is true there is one more field, a complex scalar phi = g(l) exp(i theta) with the
+potential U(|phi|), both without their factors of kappa. It vanishes on both necks. d_a phi . d_b phi + g_ab U / 2 is
+added on the right of the first equation, and c y . d_a phi to w_a. The change y of the field has two components, along
+phi and along its phase. They turn with the phase, once around the circle:
+
+    nabla^2 y - (U'' y_1, U' y_2 / g) - h^ab (nabla_a d_b phi) - w^a d_a phi = 0.
+
+``fields`` then has g, dg, ddg, U, dU and ddU = (U'', U' / g) as well. Changes of the coordinates and violations of the
+gauge condition obey the equation below with d_a phi . d_b phi added to d_a n . d_b n.
 
 False modes. The number c may be chosen freely, and nothing real depends on it. Changes xi^a of the coordinates alone
 solve ``nabla^2 xi_a + R_ab xi^b = c (d_a n . d_b n) xi^b``. By Bianchi's identity a violation of the gauge condition
@@ -44,14 +55,15 @@ from geometrodynamics.bulk.neck_shapes import CIRCLE, EPSILON, METRIC, OUT, PLAN
 from geometrodynamics.bulk.two_flux_space import fields
 
 FORM, FIELD = slice(36, 42), slice(42, 46)                   # where a_a and x stand among the 46 components
+VORTEX = slice(46, 48)                                       # and y, if there is a vortex on each neck
 ONE = np.eye(6)
 SECOND = np.zeros((6, 6))                                    # the direction of the second flux
 SECOND[OUT, CIRCLE], SECOND[CIRCLE, OUT] = 1, -1
 IN_TIME = (np.arange(6) == TIME).astype(float)
 FLIP = np.where(np.arange(6) == OUT, -1.0, 1.0)              # l -> -l for a vector
-MIRROR = np.concatenate([np.einsum("pab,a,b,pab->p", TENSORS, FLIP, FLIP, TENSORS), -FLIP, [-1, 1, 1, 1]])
+MIRROR = np.concatenate([np.einsum("pab,a,b,pab->p", TENSORS, FLIP, FLIP, TENSORS), -FLIP, [-1, 1, 1, 1, 1, 1]])
 ODD_IN_TIME = np.concatenate([np.einsum("pab,ab->p", TENSORS ** 2, np.abs(IN_TIME[:, None] - IN_TIME)), IN_TIME,
-                              np.zeros(4)])
+                              np.zeros(6)])
 
 
 def _whole(tensors=None, form=None, field=None) -> np.ndarray:
@@ -96,33 +108,54 @@ def _second_flux():
     return along, by_lapse, by_radius, square
 
 
+def _by_slopes(legs: np.ndarray, block: slice) -> np.ndarray:
+    """Terms with one derivative, for a field. ``legs`` are the directions of its slopes in space and in the target."""
+    along = np.zeros((6, len(legs), block.stop, block.stop))
+    for a in range(6):
+        for n, leg in enumerate(legs):
+            stress = np.einsum("aq,b->qab", leg, ONE[a])
+            along[a, n][:36, block] = -np.einsum("pab,qab->pq", TENSORS, stress + stress.swapaxes(1, 2))
+    return along
+
+
+def _bend(pairs, block: slice) -> np.ndarray:
+    """h^ab times the second derivatives of a field, from pairs of directions in space and one in the target"""
+    m = np.zeros((block.stop, block.stop))
+    for a, b, target in pairs:
+        m[block.start + target, :36] += METRIC[:, a, b]
+    return m
+
+
 def _wound_field():
     """Terms with one derivative, for the parts of dn along l and along the sphere, and the second derivatives of n"""
     legs = np.zeros((2, 6, 4))                               # directions of space and of the target
     legs[0, OUT, 0] = 1
     for n, i in enumerate(SPHERE):
         legs[1, i, 1 + n] = 1
-    along = np.zeros((6, 2, 46, 46))
-    for a in range(6):
-        for n in range(2):
-            stress = np.einsum("aq,b->qab", legs[n], ONE[a])
-            along[a, n][:36, FIELD] = -np.einsum("pab,qab->pq", TENSORS, stress + stress.swapaxes(1, 2))
+    bends = dict(l=[(OUT, OUT, 0)], z=[(TIME, TIME, 0)], c=[(CIRCLE, CIRCLE, 0)], S=[(i, i, 0) for i in SPHERE],
+                 lS=2 * [(OUT, i, 1 + n) for n, i in enumerate(SPHERE)])
+    return _by_slopes(legs, FIELD), {name: _bend(pairs, FIELD) for name, pairs in bends.items()}
 
-    def bend(pairs):
-        m = np.zeros((46, 46))
-        for a, b, target in pairs:
-            m[42 + target, :36] += METRIC[:, a, b]
-        return m
 
-    bends = dict(l=bend([(OUT, OUT, 0)]), z=bend([(TIME, TIME, 0)]), c=bend([(CIRCLE, CIRCLE, 0)]),
-                 S=bend([(i, i, 0) for i in SPHERE]), lS=2 * bend([(OUT, i, 1 + n) for n, i in enumerate(SPHERE)]))
-    return along, bends
+def _vortex_field():
+    """The same for the field around the circle, with its parts along l and along the circle. Its two directions in the
+    target are that of the field itself and that of its phase."""
+    legs = np.zeros((2, 6, 2))
+    legs[0, OUT, 0] = legs[1, CIRCLE, 1] = 1
+    bends = dict(l=[(OUT, OUT, 0)], z=[(TIME, TIME, 0)], c=[(CIRCLE, CIRCLE, 0)], S=[(i, i, 0) for i in SPHERE],
+                 lc=2 * [(OUT, CIRCLE, 1)])
+    return _by_slopes(legs, VORTEX), {name: _bend(pairs, VORTEX) for name, pairs in bends.items()}
 
 
 @functools.lru_cache(None)
-def sector(k: int, two_J: int, rank: int = 2) -> List[Dict]:
+def sector(k: int, two_J: int, rank: int = 2, vortex: bool = False) -> List[Dict]:
     """The equations for one k and J, as small matrices. ``rank`` 1 is for changes of the coordinates."""
-    functions, one, J, size = one_neck._spin(k / 2), np.eye(k + 1), two_J / 2, 46 if rank == 2 else 6
+    functions, one, J = one_neck._spin(k / 2), np.eye(k + 1), two_J / 2
+    size = 6 if rank == 1 else 48 if vortex else 46
+
+    def wide(m):                                             # leaves room for y
+        return np.pad(m, (0, size - len(m)))
+
     turns = [np.block([[np.zeros((3, 6))], [np.zeros((3, 3)), EPSILON[i].T]]) for i in range(3)]
     tilts = [[one_neck._plane(i, OUT) for i in SPHERE]]
     time, circle = one_neck._plane(TIME, OUT), one_neck._plane(CIRCLE, OUT)
@@ -134,15 +167,18 @@ def sector(k: int, two_J: int, rank: int = 2) -> List[Dict]:
             m = np.zeros((4, 4))
             m[1 + n, 0], m[0, 1 + n] = 1, -1
             on_target.append(_whole(field=m))
-        tilts = [[_turned(t) for t in tilts[0]], on_target]
-        time, circle, odd, mirror = _turned(time), _turned(circle), ODD_IN_TIME, MIRROR
+        turns, tilts = [wide(t) for t in turns], [[wide(_turned(t)) for t in tilts[0]], [wide(t) for t in on_target]]
+        time, circle, odd, mirror = wide(_turned(time)), wide(_turned(circle)), ODD_IN_TIME[:size], MIRROR[:size]
+    phase = np.zeros((size, size))                           # the direction of the phase turns along the circle
+    if rank == 2 and vortex:
+        phase[47, 46], phase[46, 47] = 1, -1
     total = [np.kron(1j * turns[i], one) + np.kron(np.eye(size), functions[i]) for i in range(3)]
     along = [np.kron(np.eye(size), -2j * functions[i]) + np.kron(turns[i], one) for i in range(3)]
     whole = np.eye(size * (k + 1))
     condition = [sum(t @ t for t in total) - J * (J + 1) * whole, total[2] - J * whole]
     keep = [np.zeros((1, len(whole)))]
     if rank == 2 and two_J == k:                             # B with at most one index on the sphere is independent
-        loose = np.zeros(46)
+        loose = np.zeros(size)
         loose[21:36] = np.abs(TENSORS[21:, 3:, 3:]).sum((1, 2)) < 0.1
         keep = [np.kron(np.diag(loose), one), np.kron(np.diag(1 - loose), one)]
     parts = []
@@ -155,9 +191,9 @@ def sector(k: int, two_J: int, rank: int = 2) -> List[Dict]:
             return U.conj().T @ matrix @ U
 
         def small(matrix):
-            return cut(np.kron(matrix, one))
+            return cut(np.kron(wide(matrix), one))
 
-        weight, V = np.linalg.eigh(-1j * small(circle) + 0.01 * small(np.diag(odd)))
+        weight, V = np.linalg.eigh(-1j * small(circle + phase) + 0.01 * small(np.diag(odd)))
         U = U @ V
         part = dict(size=U.shape[1], basis=U, weight=np.round(weight).astype(int),
                     odd=np.round(np.diag(small(np.diag(odd))).real).astype(int), mirror=small(np.diag(mirror)),
@@ -166,6 +202,7 @@ def sector(k: int, two_J: int, rank: int = 2) -> List[Dict]:
                             cut(sum(np.kron(t @ t, one) for t in kind))) for kind in tilts])
 
         def by_direction(m, kind):                           # one derivative: time, circle, out, sphere, and its tilt
+            m = [wide(x) for x in m]
             return [small(m[a]) for a in (TIME, CIRCLE, OUT)] + [
                 cut(sum(np.kron(m[i], one) @ a for i, a in zip(SPHERE, along))),
                 cut(sum(np.kron(m[i] @ t, one) for i, t in zip(SPHERE, kind)))]
@@ -173,6 +210,7 @@ def sector(k: int, two_J: int, rank: int = 2) -> List[Dict]:
         if rank == 1:
             part["curvature"] = {name: small(m) for name, m in one_neck._curvature(1).items()}
             part["dn"] = [small(np.diag(np.isin(np.arange(6), which).astype(float))) for which in ((OUT,), SPHERE)]
+            part["dphi"] = [small(np.diag(ONE[a])) for a in (OUT, CIRCLE)]
         else:
             part["curvature"] = {name: small(_whole(m, sum(np.diag(ONE[a] + ONE[b]) for a, b in PLANES[name]) / 2))
                                  for name, m in one_neck._curvature(2).items()}
@@ -186,6 +224,14 @@ def sector(k: int, two_J: int, rank: int = 2) -> List[Dict]:
             part["bends"] = {name: small(m) for name, m in bends.items()}
             part["dn"] = [small(_whole(field=np.diag(x))) for x in ([1.0, 0, 0, 0], [0.0, 1, 1, 1])]
             part["metric"] = small(np.diag((np.arange(46) < 21).astype(float)))
+            if vortex:
+                around, bends = _vortex_field()
+                part["phase"], part["around"] = small(phase), [by_direction(around[:, n], tilts[0]) for n in range(2)]
+                part["phi_bends"] = {name: small(m) for name, m in bends.items()}
+                part["dphi"] = [small(np.diag((np.arange(48) == a).astype(float))) for a in (46, 47)]
+                trace, both = np.zeros((2, 48, 48))
+                trace[:36, 46], both[42, 46], both[46, 42] = np.einsum("paa->p", TENSORS), 1, 1
+                part["trace"], part["both"] = small(trace), small(both)
         parts.append(part)
     return parts
 
@@ -199,6 +245,8 @@ def equations(part: Dict, g: Dict, m: int, q: float, gauge: float = 1.0):
     one, chi, slope = np.eye(part["size"]), g["chi"], g["dchi"]
     time = times(one, 1j * q / N) + times(part["time"], n)
     circle = times(one, 1j * m / W) + times(part["circle"], w)
+    if "phase" in part:
+        circle = circle + times(part["phase"], 1 / W)
     sphere = times(part["along"], 1 / R ** 2)
     for (mixed, square), by in zip(part["tilts"], (r, np.cos(chi) / R)):
         sphere = sphere + times(mixed, by / R) + times(square, by ** 2)
@@ -208,6 +256,9 @@ def equations(part: Dict, g: Dict, m: int, q: float, gauge: float = 1.0):
     zero = zero + sum(times(part["curvature"][name], value) for name, value in curved.items())
     legs = slope ** 2, (np.sin(chi) / R) ** 2                 # (d_l n)^2 and (d_i n)^2
     zero = zero + 0.5 * gauge * g["wound"] * sum(times(on, leg) for on, leg in zip(part["dn"], legs))
+    if "g" in g:
+        slopes = g["dg"], g["g"] / W                          # d_l phi and d_theta phi
+        zero = zero + 0.5 * gauge * sum(times(on, x ** 2) for on, x in zip(part["dphi"], slopes))
     if "first" in part:
         def one_derivative(terms, strength, tilt):
             by_time, by_circle, by_out, by_sphere, by_tilt = terms
@@ -218,6 +269,8 @@ def equations(part: Dict, g: Dict, m: int, q: float, gauge: float = 1.0):
         kinds = [(part["first"][:5], g["H"], r), (part["second"][:5], g["B"], r)] + [
             (terms, (1 - gauge / 2) * f * leg, np.cos(chi) / R)
             for terms, leg in zip(part["wound"], (slope, np.sin(chi) / R))]
+        if "phase" in part:
+            kinds += [(terms, (1 - gauge / 2) * x, 0 * x) for terms, x in zip(part["around"], slopes)]
         for kind in kinds:
             zeroth, along = one_derivative(*kind)
             zero, first = zero + zeroth, first + along
@@ -232,6 +285,14 @@ def equations(part: Dict, g: Dict, m: int, q: float, gauge: float = 1.0):
         zero = zero + 0.5 * bend + gauge * bend.conj().swapaxes(1, 2)
         zero = zero - 0.5 * (times(part["dn"][0], 3 * legs[1]) + times(part["dn"][1], legs[0] + 2 * legs[1]))
         zero = zero - 0.5 * g["Lambda"] * part["metric"]
+        if "phase" in part:
+            values = dict(l=g["ddg"], z=g["dg"] * n, c=g["dg"] * w - g["g"] / W ** 2, S=g["dg"] * r,
+                          lc=(g["dg"] - g["g"] * w) / W)
+            bend = sum(times(part["phi_bends"][name], value) for name, value in values.items())
+            zero = zero + 0.5 * bend + gauge * bend.conj().swapaxes(1, 2)
+            zero = zero + 0.5 * gauge * times(part["both"], f * slope * g["dg"]) - 0.5 * times(part["trace"], g["dU"])
+            zero = zero + 0.5 * sum(times(on, x) for on, x in zip(part["dphi"], g["ddU"]))
+            zero = zero - 0.5 * times(part["metric"], g["U"])
     scale = (1j * q) ** (part["odd"][None, :] - part["odd"][:, None])
     return zero * scale, first * scale, np.broadcast_to(-0.5 * one, zero.shape)
 
@@ -303,7 +364,7 @@ def growing(space: Dict, k: int, m: int, mirror: int, *, gauge: float = 1.0, poi
     fastest = math.hypot(m / space["circle"], reach)
 
     def found(rank, c):                                      # looks a little further, so that no partner is missed
-        return [q for part in sector(k, two_J, rank)
+        return [q for part in sector(k, two_J, rank, space.get("vortex", False))
                 for q in _that_grow(modes(part, space, m, mirror, gauge=c, points=points), least / 2, fastest * 1.01)]
 
     shapes, false, unmatched = [], 0, 0
@@ -320,12 +381,38 @@ def growing(space: Dict, k: int, m: int, mirror: int, *, gauge: float = 1.0, poi
     return dict(shapes=shapes, false=false, unmatched=unmatched)
 
 
+def true_changes(space: Dict, k: int, m: int, mirror: int, *, reach: float = 2.0, points=(40, 50)) -> np.ndarray:
+    """lambda = q^2 of the changes with |lambda| < ``reach``^2, also of those that do not grow. The largest comes first.
+
+    These are the values found on both grids, on the first with c = 1 and on the second with c = 3, without those of a
+    violated gauge condition. Changes of the two potentials alone are not taken out. They only oscillate.
+    """
+    def found(rank, c, n):
+        values = np.concatenate([modes(part, space, m, mirror, gauge=c, points=n)
+                                 for two_J in range(k, max(k - 5, -1), -2)
+                                 for part in sector(k, two_J, rank, space.get("vortex", False))])
+        return list(values[np.abs(values) < 1.1 * reach ** 2])
+
+    def take(z, values):                                     # takes the partner of z out of the list
+        near = min(range(len(values)), key=lambda i: abs(values[i] - z), default=None)
+        if near is None or abs(values[near] - z) > 1e-4 * (0.1 * space["b"] ** 2 + abs(z)):
+            return False
+        return values.pop(near) is not None
+
+    other = found(2, 3.0, points[1])
+    both = [z for z in found(2, 1.0, points[0]) if take(z, other)]
+    for z in found(1, 2.0, points[1]):
+        take(z, both)
+    both = np.array([z for z in both if abs(z) < reach ** 2], complex)
+    return both[np.argsort(-both.real)]
+
+
 def what_moves(space: Dict, *, gauge: float = 1.0, points: int = 40, slowest: float = 1.0) -> List[Dict]:
     """The slow changes that keep the sphere, the circle and the equality of the two halves, |q|^2 < ``slowest``.
 
     ``circle`` is d ln W at the equator and ``neck`` is d ln b, both for a change of ln R at the equator by 1.
     """
-    part, = (p for p in sector(0, 0) if p["size"] > 3)
+    part, = (p for p in sector(0, 0, 2, space.get("vortex", False)) if p["size"] > 3)
     values, neck, equator = modes(part, space, 0, 1, gauge=gauge, points=points, vectors=True)
 
     def length(components, a):                               # half of h_aa
