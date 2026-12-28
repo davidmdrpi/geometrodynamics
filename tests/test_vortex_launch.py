@@ -114,11 +114,33 @@ def test_saved_refinements():
             assert result["bridge"] < .975 and result["entry"] < .993
 
 
+def archived_slow(model, phase):
+    """The slow velocity rows of data.json on the grid, before any constraint solve."""
+    data = read("data.json")
+    k = np.arange(241)
+    c = np.zeros((6, len(k)))
+    for i, row in enumerate(data["launches"][phase]["slow"]):
+        c[i, (2 if i == 0 else int(i in (3, 4)))::2] = row
+    c[0, 0] = c[1].sum()-c[0].sum()  # f_s = f_w at the axis
+    slow = np.zeros_like(model.modes[0])
+    slow[:6] = c@np.cos(np.outer(k, np.pi*model.ell/(2*float(data["end"]))))
+    return slow
+
+
 def test_grid_projection():
     p, modes = replay.opening.setup()
     for n in (96, 128):
         m = replay.opening.ReturnTrial(p, modes, n, .02).model
         phase = int(n == 128)
+        # The archived direction must be the slow mode. Rounding the matrix entries
+        # alone moves the computed mode by up to 1.2e-7 of each field. That error
+        # differs between machines, so launch along the archived direction below.
+        slow = archived_slow(m, phase)
+        mode = m.modes[0].copy()
+        mode[0] -= m.axis(mode)
+        size = np.max(abs(slow[:6]), axis=1)
+        assert np.all(np.max(abs(mode-slow)[:6], axis=1) < 1.e-6*size)
+        m.modes[0] = slow
         raw = replay.sampled_initial(m)
         original = m.launch(modes, .01*p["b"]**3, phase*np.pi/2, -1)
         corrected = replay.projected_initial(m)
