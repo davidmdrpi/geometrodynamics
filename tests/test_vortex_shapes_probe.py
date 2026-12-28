@@ -85,6 +85,26 @@ def test_the_code_still_gives_the_archived_numbers():
         assert sorted(x[1] for x in new["grow"]) == pytest.approx(sorted(x[1] for x in old["grow"]), rel=1e-5)
 
 
+def test_rounding_in_the_solver_does_not_end_the_run(monkeypatch):
+    """On some processors the solver of the space at rest stops at its strict limit. A wider one gives the same space"""
+    tried = []
+
+    class Stopped(probe.Space):
+        def __init__(self, *args, tol=1e-7, **options):
+            tried.append(tol)
+            if tol < 1e-7:
+                raise ValueError("no space at rest found: The maximum number of mesh nodes is exceeded.")
+            super().__init__(*args, tol=tol, **options)
+
+    monkeypatch.setattr(probe, "Space", Stopped)
+    p, then = probe.solve(*probe.SPACES["B"]), done()["rest", "B"]
+    s = p["solution"]
+    assert tried == [1e-7] * 5 + [3e-8, 1e-7]
+    now = [s.Lambda / s.b ** 2, (3 - s.wound) / s.b ** 2, s.v / s.b ** 2, p["circle"], s.end, s.lapse, s.support()[0]]
+    names = "Lambda", "wound", "strength", "circle", "end", "lapse", "share"
+    assert now == pytest.approx([then[name] for name in names], rel=1e-9)
+
+
 @pytest.mark.parametrize("lacks", [
     ("rest", "A"), ("shapes", "B", "8", "4", "-1", "second"), ("shapes", "E", "2", "2", "1", "first"),
     ("shapes", "product", "2", "2", "1", "second")])

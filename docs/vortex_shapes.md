@@ -227,3 +227,7 @@ python -m pytest -q tests/test_vortex_shapes.py tests/test_vortex_shapes_probe.p
 
 On four cores the probes take about seven and five minutes. The reported runs are
 `20261228T211124Z_vortex_shapes_probe` and `20261228T214949Z_vortex_shapes_limits_probe`.
+
+For B and H, rounding alone nearly reaches the limit of 3·10⁻⁸ that the solver for the space at rest has to meet. On
+some processors it stops there, and the probe then tries again with 10⁻⁷. This gave the archived numbers to 14 digits.
+The reported runs did not need it.
