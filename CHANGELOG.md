@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Continuous enclosure through the transverse reversal](docs/vortex_enclosure.md).
+  Eight constrained b/2 profiles extend to closed spaces. Interval
+  bounds carry them through a single reversal into the analytic
+  contraction theorem. A slower exterior is possible. The original
+  launches up to b/2 remain numerical.
+
 - [Closed vortex data and the original launches](docs/vortex_closed.md).
   Both local collapsing solutions extend to smooth closed data with the
   original fluxes. The packet replays pass the sampled entry tests after
