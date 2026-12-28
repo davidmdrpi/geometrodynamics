@@ -73,6 +73,10 @@ After the peak the equatorial sphere shrinks too, but much less than the tip. In
 separate solver it stays near 7.3b while the tip goes from b to b/4. On these time
 slices the tip collapses first. Whether the equator follows is open.
 
+*Added later:* The equatorial circle becomes shorter here than the limit below which a
+wave around it grows in a space at rest. A [test of small bumps and
+waves](vortex_shapes.md#do-the-later-tests-stay-round) leaves open whether this run stays round.
+
 ## How large must the packet be?
 
 Review runs changed only the packet size, at phase 0 with negative circle velocity.
