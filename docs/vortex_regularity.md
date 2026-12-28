@@ -6,11 +6,12 @@
 [All twelve runs and incoming slices](../experiments/closure_ledger/runs/20261227_vortex_regularity_probe) ·
 [Tests](../tests/test_vortex_regularity.py)
 
-**One number measured at b/16 predicts the later radial curvature of
-three fields to within 0.002% in these evolutions.** It measures how
-much later a nearby shell reaches the same stage of contraction, in the
-conformal time coordinate. In particular, the curvature of the transverse
-scale changes sign with its velocity, while the sphere keeps contracting.
+**A common delay fitted from log R aligns the late metric and scalar
+curvatures to a relative vector residual below 2 × 10⁻¹⁰ in these
+series solutions.** The log R component fixes the delay. The transverse
+and scalar components test the alignment. Using the earlier delay at
+b/16 instead gives a residual below 0.002%, measuring how far the
+delay had settled. It is coordinate dependent.
 
 We evolved the radial derivatives of all eight coupled fields from the
 inward crossing of 3b. Both phases pass all the registered numerical
@@ -22,8 +23,10 @@ No singularity or permanently contracting solution is established.
 
 ## What was measured
 
-The original grid could no longer measure derivatives across the disk
+The original grid could no longer directly sample derivatives across the disk
 at 2⁻¹⁹ b. Its finest spacing exceeded the disk radius by over 30 million.
+The broader scale √(T/σ) suggested by the delay can still span many cells.
+That distinction leaves open finer structure inside a cell.
 This calculation starts while there are 26 or 52 cell centres inside.
 After 3b the new solver uses the original runs only for comparisons.
 The transverse scale is still expanding at 3b, so we evolve through
@@ -84,8 +87,12 @@ and the fourth derivative from the coordinate acceleration. The worst
 late relative vector errors are below 0.002% and 0.004%, respectively.
 Refitting the delay from log R on each late slice gives a second-derivative
 residual below 2 × 10⁻¹⁰ in relative norm. That last figure measures
-alignment within the series solution. It is far below the uncertainty
-from changing the incoming data. The delay itself is gauge dependent.
+alignment within the series solution. The three errors using the earlier
+delay are correlated. A fractional drift in σ produces the same leading
+fractional drift in the first two predictions and twice that drift in
+the fourth derivative. The [limiting profile](vortex_continuation.md)
+is derived separately for constructed late data. The refit residual is
+far below the uncertainty from changing the incoming data. The delay itself is gauge dependent.
 
 ## How the coupled evolution works
 
