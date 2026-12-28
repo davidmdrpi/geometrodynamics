@@ -269,6 +269,10 @@ normalized y basis were about −1.14 × 10⁻⁷⁰ and −1.35 × 10⁻⁶⁹.
 Even the enlarged raw coefficients lie below tolerance. These checks
 test consistency only. The rational bound uses none of these values.
 
+[The continuation argument](vortex_continuation.md) closes the low
+orders and constructs constrained data at this crossing. Establishing
+entry from the original launches remains open.
+
 ## Reproduction
 
 From the repository root, using the committed handoffs,

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Simultaneous continuation of a contracting vortex axis](docs/vortex_continuation.md).
+  Two new analytic local data sets satisfy the constraints and evolve to
+  zero axis radius with divergent curvature in finite tip proper time.
+  The proof controls all orders from entry and derives the limiting
+  common delay. Connection to the original whole-space launches is open.
+
 - [Discarded radial orders of the coupled neck](docs/vortex_tail.md).
   Given an initial analytic tail and bounds on the axis and first four
   orders, the higher coefficients stay bounded. Their instantaneous
