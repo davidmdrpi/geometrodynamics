@@ -53,3 +53,24 @@ Show failures and any refinements. These are numerical checks.
 Report the numerical static background error separately. The protocol
 fixes the physical data and gates. The integrator, time step and grid
 may be refined. Any new launch shapes will be labeled exploratory.
+
+## Separate test after reading the #456 review
+
+This addition follows the first incoming runs. It concerns the original
+#435 exchange packets. They are distinct from the localized shells above.
+Before running these exchanges, compare D (flux parameter 0.70, part
+0.520) with the reviewer's proposed 0.80, 0.3353 at the same b=0.10
+and vortex mass 30. Recompute T for each. Use phase 0, both compensating
+velocity signs, J/b³ = 0.0001 and 0.001, at 48 and 60 modes.
+
+Measure the net log radius change since launch at T and 2T, and
+its mean over [1.75T,2.25T]. Report current wave energy share,
+changes of both radial mode amplitudes and the circle displacement.
+Compare the static estimate J* = N₀ δ I / (2 κ W_E ω) against the
+reviewer's values using an independently continued equal-period
+neighbor, with ω the mean split frequency. This is a consistency
+check on known estimates. Predict less peak equatorial circle motion
+over 2T on the 0.80 space at J/b³ = 0.001 for both signs. Require
+the difference to exceed five times the larger change upon refinement.
+Use #436 error checks. No inference of long-term stability from 2T.
+Report exploratory follow-ups separately.
