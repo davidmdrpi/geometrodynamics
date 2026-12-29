@@ -292,7 +292,9 @@ fails the incoming momentum test at 1.98 × 10⁻⁶ against 10⁻⁶.
 The original step schedule gives 1.63 × 10⁻⁶. Low-pass filtering the
 initial sample in the Chebyshev basis also leaves 1.98 × 10⁻⁶.
 Neither a phase comparison nor a grid projection can certify this
-part of the evolution.
+part of the evolution. The [later background check](vortex_background.md)
+traces this spike to evolving the sampled fields with a different
+background. Restoring the absolute residual removes the numerical spike.
 
 We also apply the original grid constraint solve to the sampled
 support direction with the sampled packet positions and canonical

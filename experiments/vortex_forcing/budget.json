@@ -1,0 +1,90 @@
+{
+  "mesh": 1024,
+  "window": 80,
+  "linear_only": [
+    {
+      "phase": 0,
+      "input": "launch",
+      "time": 0.125,
+      "log_radius": 0.000160885435504,
+      "rate": 0.005375211201302
+    },
+    {
+      "phase": 0,
+      "input": "launch",
+      "time": 0.25,
+      "log_radius": 0.00638992792412,
+      "rate": 0.198655721733651
+    },
+    {
+      "phase": 0,
+      "input": "launch",
+      "time": 0.5,
+      "log_radius": 7.461038428431462,
+      "rate": 228.4920323712206
+    },
+    {
+      "phase": 0,
+      "input": "residual",
+      "time": 0.125,
+      "log_radius": 3.226255e-08,
+      "rate": 1.217848165e-06
+    },
+    {
+      "phase": 0,
+      "input": "residual",
+      "time": 0.25,
+      "log_radius": 1.361290495e-06,
+      "rate": 4.2501150182e-05
+    },
+    {
+      "phase": 0,
+      "input": "residual",
+      "time": 0.5,
+      "log_radius": 0.001642412667843,
+      "rate": 0.050689562642483
+    },
+    {
+      "phase": 1,
+      "input": "launch",
+      "time": 0.125,
+      "log_radius": 0.000163700141786,
+      "rate": 0.005467166855147
+    },
+    {
+      "phase": 1,
+      "input": "launch",
+      "time": 0.25,
+      "log_radius": 0.006497433138462,
+      "rate": 0.201979040588037
+    },
+    {
+      "phase": 1,
+      "input": "launch",
+      "time": 0.5,
+      "log_radius": 7.58505576516659,
+      "rate": 232.28919534620152
+    },
+    {
+      "phase": 1,
+      "input": "residual",
+      "time": 0.125,
+      "log_radius": 3.2259651e-08,
+      "rate": 1.217730973e-06
+    },
+    {
+      "phase": 1,
+      "input": "residual",
+      "time": 0.25,
+      "log_radius": 1.361169574e-06,
+      "rate": 4.2497395225e-05
+    },
+    {
+      "phase": 1,
+      "input": "residual",
+      "time": 0.5,
+      "log_radius": 0.001642276224034,
+      "rate": 0.050685371320679
+    }
+  ]
+}
