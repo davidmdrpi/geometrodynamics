@@ -333,6 +333,8 @@ def modes(part: Dict, space: Dict, m: int, mirror: int, *, gauge: float = 1.0, p
     sign, unit = mirror * part["mirror"], np.eye(n)
     at_equator = (np.einsum("rc,cj->rcj", unit - sign, f[0][:, -1])
                   + b * np.einsum("rc,cj->rcj", unit + sign, f[1][:, -1])).reshape(n, -1)
+    size = np.abs(rest).max(0) + np.abs(by_q2).max(0)        # differs by up to 50000, too much to mix the columns
+    rest, by_q2, at_equator = rest / size, by_q2 / size, at_equator / size
     at_equator = at_equator / np.abs(at_equator).max(1)[:, None]
     allowed = np.linalg.qr(at_equator.conj().T, mode="complete")[0][:, n:]
     rest, by_q2 = rest @ allowed, by_q2 @ allowed
@@ -341,7 +343,8 @@ def modes(part: Dict, space: Dict, m: int, mirror: int, *, gauge: float = 1.0, p
     if not (vectors or coefficients):
         return np.linalg.eigvals(matrix)
     values, u = np.linalg.eig(matrix)
-    u = (allowed @ u).reshape(n, points, -1)
+    u = allowed @ u / size[:, None]
+    u = (u / np.linalg.norm(u, axis=0)).reshape(n, points, -1)
     if coefficients:
         return values, u
     neck = np.where(powers == 0, 1.0, 0.0)[:, None] * (-1.0) ** np.arange(points)

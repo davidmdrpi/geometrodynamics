@@ -39,6 +39,8 @@ LIMITS = {"G1": 1e-8, "G2": 1e-6, "G4": 1e-3, "G5": 5e-4, "P1": 0.03, "P2": 0.15
 class Space(vortex.Space):
     """That of the exploratory probe, with the second derivatives, which here follow from the field equations"""
 
+    FINER_START = True
+
     def fields(self, l):
         f = super().fields(np.asarray(l, float))
         n, w, r, R2 = f["dN"] / f["N"], f["dW"] / f["W"], f["dR"] / f["R"], f["R"] ** 2
@@ -58,10 +60,7 @@ def solve(b: float, flux: float, mass: float, share: float) -> dict:
     for start in (0.9, 0.8, 0.7, 0.6, 0.5, 0.4):
         if start > share + 0.02:
             near = Space(b, flux, start, mass, near, tip=3e-5)
-    try:
-        s = Space(b, flux, share, mass, near, tip=3e-5, tol=3e-8)
-    except ValueError:              # on B and H rounding alone nearly reaches 3e-8, and on some processors it does
-        s = Space(b, flux, share, mass, near, tip=3e-5, tol=1e-7)
+    s = Space(b, flux, share, mass, near, tip=3e-5, tol=1e-9)
     return dict(b=b, end=s.end, circle=float(s.fields([s.end])["W"][0]), fields=s.fields, vortex=True, solution=s)
 
 

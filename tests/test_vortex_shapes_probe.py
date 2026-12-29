@@ -10,14 +10,17 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from experiments.closure_ledger import second_flux_vortex_probe as static
 from experiments.closure_ledger import vortex_shapes_limits_probe as limits
 from experiments.closure_ledger import vortex_shapes_probe as probe
+from geometrodynamics.bulk import closed_shapes
 from geometrodynamics.bulk import two_flux_space as two
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 PROTOCOL, REPORT = (DOCS / "vortex_shapes_prereg.md").read_text(), (DOCS / "vortex_shapes.md").read_text()
 README, CHANGES = (DOCS.parent / "README.md").read_text(), (DOCS.parent / "CHANGELOG.md").read_text()
 HOLDS = "NO_SMALL_CHANGE_THAT_BAMS_RULE_ALLOWS_GROWS_ON_THESE_SPACES"
+RUNS = sorted((probe.HERE / "runs").glob("*_vortex_shapes_probe/probe.json"))
 NAN = math.nan
 
 
@@ -85,24 +88,51 @@ def test_the_code_still_gives_the_archived_numbers():
         assert sorted(x[1] for x in new["grow"]) == pytest.approx(sorted(x[1] for x in old["grow"]), rel=1e-5)
 
 
-def test_rounding_in_the_solver_does_not_end_the_run(monkeypatch):
-    """On some processors the solver of the space at rest stops at its strict limit. A wider one gives the same space"""
-    tried = []
+def largest_rate(way):
+    """Of all changes in the case in which rounding nearly decided the fourth gate, also far below the limit"""
+    out = closed_shapes.growing(probe.space("B"), 0, 1, -1, least=1e-6, reach=probe.REACH, **probe.WAYS[way])
+    return max([0.0, *(q.real for _, q in out["shapes"])])
 
-    class Stopped(probe.Space):
-        def __init__(self, *args, tol=1e-7, **options):
-            tried.append(tol)
-            if tol < 1e-7:
-                raise ValueError("no space at rest found: The maximum number of mesh nodes is exceeded.")
-            super().__init__(*args, tol=tol, **options)
 
-    monkeypatch.setattr(probe, "Space", Stopped)
-    p, then = probe.solve(*probe.SPACES["B"]), done()["rest", "B"]
-    s = p["solution"]
-    assert tried == [1e-7] * 5 + [3e-8, 1e-7]
-    now = [s.Lambda / s.b ** 2, (3 - s.wound) / s.b ** 2, s.v / s.b ** 2, p["circle"], s.end, s.lapse, s.support()[0]]
-    names = "Lambda", "wound", "strength", "circle", "end", "lapse", "share"
-    assert now == pytest.approx([then[name] for name in names], rel=1e-9)
+def test_rounding_does_not_decide_the_fourth_gate():
+    """Three oscillations nearly coincide there, so that small errors look like growth. The limit is 0.001"""
+    assert largest_rate("first") < 1e-4 and largest_rate("second") < 6e-4
+
+
+def test_the_finer_start_at_the_neck_has_a_smaller_error():
+    """With one more term of the series the error falls with the fourth power of the first distance"""
+    class Finer(static.Space):
+        FINER_START = True
+
+    b, flux, mass, share = 0.1, 0.70, 3.0, 0.52
+    near = Finer(b, flux, 0.8, mass)
+    exact = Finer(b, flux, share, mass, near, tip=1e-3, tol=1e-9).end
+    plain, one, two_ = (abs(kind(b, flux, share, mass, near, tip=tip, tol=1e-9).end - exact) for kind, tip in
+                        ((static.Space, 0.02), (Finer, 0.04), (Finer, 0.02)))
+    assert two_ < plain / 100 and 10 < one / two_ < 24
+
+
+def test_the_repeated_runs():
+    """The registered code with other libraries, where rounding fails one gate, and the more precise code"""
+    registered, repeated, precise = (json.loads(x.read_text()) for x in RUNS)
+    assert [x["verdict_class"] for x in (registered, repeated, precise)] == [HOLDS, "UNRESOLVED_GATE_FAILURE", HOLDS]
+    assert [t["name"][:2] for t in repeated["tests"] if not t["pass"]] == ["G4"] and not repeated["failed_predictions"]
+    close = "shapes | B | 0 | 1 | -1 | second"
+    seems = [q[1] for q in repeated["done"][close]["grow"]]
+    assert len(seems) == 2 and all(0.001 < q < 0.00104 for q in seems)
+    assert registered["done"][close]["grow"] == precise["done"][close]["grow"] == []
+    for run in (repeated, precise):
+        assert set(run["done"]) == set(registered["done"])
+        for place, x in run["done"].items():
+            then = registered["done"][place]
+            if place.startswith("rest"):
+                for name in ("Lambda", "wound", "strength", "circle", "end", "lapse", "share", "mass_times_circle"):
+                    assert x[name] == pytest.approx(then[name], rel=1e-7), (place, name)
+            else:
+                assert [x["false"], x["unmatched"]] == [then["false"], then["unmatched"]], place
+                if place != close:
+                    rates = [sorted(q[1] for q in y["grow"]) for y in (x, then)]
+                    assert rates[0] == pytest.approx(rates[1], rel=1e-5), place
 
 
 @pytest.mark.parametrize("lacks", [
@@ -387,6 +417,17 @@ def test_the_sentences_about_the_later_tests():
     assert f"falls from 4.21 to {least}" in text and f"M W falls to {least}" in words(REPORT.split("\n## ")[0])
     assert f"only {x['below']:.2f}b of its time" in text and math.exp(x["at_places"][0]) > 200
     assert f"when the neck has opened to {x['start']:.2f}b" in text
+
+
+def test_the_section_about_rounding():
+    text, runs = words(section("One gate hung on rounding")), [json.loads(x.read_text()) for x in RUNS]
+    seems = max(q[1] for q in runs[1]["done"]["shapes | B | 0 | 1 | -1 | second"]["grow"])
+    assert f"the rate in that case was {seems:.5f}. So G4 failed, and the verdict was `{runs[1]['verdict_class']}`" in text
+    for path, says in zip(RUNS, ("All gates and predictions pass", "**G4 fails**, the rest passes",
+                                 "All gates and predictions pass"), strict=True):
+        row, = (x for x in section("One gate hung on rounding").splitlines()
+                if x.startswith(f"| `{path.parent.name.split('_')[0]}`"))
+        assert row.endswith(f"| {says} |")
 
 
 def test_readme_changelog_and_the_other_reports_say_the_same():

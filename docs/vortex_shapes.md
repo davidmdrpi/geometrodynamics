@@ -7,10 +7,11 @@ theory](../geometrodynamics/bulk/two_flux_space.py), [its changes](../geometrody
 [1](../tests/test_vortex_shapes.py), [2](../tests/test_vortex_shapes_probe.py), [3](../tests/test_closed_shapes.py)
 
 **Result.** Yes, against all small changes that I looked at, if three conditions hold: BAM's antipodal rule, a share
-of the second flux inside a window, and a new field that is heavy enough. A field whose phase runs once around the extra circle holds the size of this circle
-([second_flux.md](second_flux.md)). Many later tests use it, and the sphere and the circle always stay round in them.
-Here I looked at bumps on the sphere and at waves around the circle as well. All five gates and all six registered
-predictions passed.
+of the second flux inside a window, and a new field that is heavy enough. A field whose phase runs once around the extra
+circle holds the size of this circle ([second_flux.md](second_flux.md)). Many later tests use it, and the sphere and the
+circle always stay round in them. Here I looked at bumps on the sphere and at waves around the circle as well. All five
+gates and all six registered predictions passed. One gate [passed only just](#one-gate-hung-on-rounding), and a more
+precise second run passes it clearly.
 
 - **With BAM's rule nothing grows.** This holds on three spaces that I had not looked at, and on the space of the
   later tests. In the scan the metric, both fluxes and both fields change at once, for bumps up to degree 8 and up to
@@ -109,10 +110,45 @@ allowed. This frequency falls to zero at the upper end of the window, so small e
 - **G2.** For the exact space the code finds all changes that have to grow, and no others, with rates within 10⁻¹⁰.
   The limit was 10⁻⁶.
 - **G3.** All 3090 false changes that grow were found. None was missing.
-- **G4.** Both ways gave the same growing changes in all cases.
+- **G4.** Both ways gave the same growing changes in all cases, but [one was close](#one-gate-hung-on-rounding).
 - **G5.** The separate derivation gives the same slow changes within 7·10⁻⁵. The limit was 5·10⁻⁴.
 
 **The verdict** is `NO_SMALL_CHANGE_THAT_BAMS_RULE_ALLOWS_GROWS_ON_THESE_SPACES`.
+
+## One gate hung on rounding
+
+*Added on 29 December.* G4 passed only just. On B there is a case with k = 0 and m = 1 that BAM's rule allows with half
+a turn. There the registered code gives growth at the rate 0.00085 in the second way, and 0.001 counts as growth. On A
+to D no other rate below the limit was above 0.0006.
+
+I then repeated the whole test with the oldest supported versions of NumPy and SciPy, and with the routines for an older
+type of processor. First it stopped on B with an error, because rounding kept the solver for the space at rest just
+above its limit. The tests on GitHub had met the same error. With a slightly wider limit it went through, but the rate
+in that case was 0.00103. So G4 failed, and the verdict was `UNRESOLVED_GATE_FAILURE`. The other gates and all
+predictions passed.
+
+**This growth is a numerical error.** The first way gives 0.00001 or less for the same oscillation, and a real growth
+does not depend on the free number c. Three oscillations nearly coincide here, with the frequencies 12.9642, 12.9644 and
+12.9651. The last one is false, and only the second way has it. Then an error in the tenth digit is enough to make two
+of them seem to grow.
+
+**What I changed.** The gate and its limit are still the registered ones. The calculation is more precise in two places:
+
+- The space at rest starts with one more term of the series around the neck, and its solver has to meet a limit that is
+  30 times stricter.
+- The columns of the matrix get the same size before they are mixed. Their sizes differ by a factor of up to 50,000, and
+  the rounding errors of the largest ones had spread to all others.
+
+In that case the rate is now at most 0.0003 on eight setups. In a scan of all cases on A to D, the largest rate that
+does not count as growth is 0.0002. The complete test passes on three setups, and one of them is the setup on which it
+had failed. One of these runs is archived. It gives the same numbers as the registered one, in all digits of the tables
+above.
+
+| Run | Verdict |
+|---|---|
+| `20261228T211124Z`, the registered one. All numbers in this report are from it | All gates and predictions pass |
+| `20261229T000217Z`, with older libraries and routines | **G4 fails**, the rest passes |
+| `20261229T002358Z`, more precise | All gates and predictions pass |
 
 ## Limits
 
@@ -226,8 +262,5 @@ python -m pytest -q tests/test_vortex_shapes.py tests/test_vortex_shapes_probe.p
 ```
 
 On four cores the probes take about seven and five minutes. The reported runs are
-`20261228T211124Z_vortex_shapes_probe` and `20261228T214949Z_vortex_shapes_limits_probe`.
-
-For B and H, rounding alone nearly reaches the limit of 3·10⁻⁸ that the solver for the space at rest has to meet. On
-some processors it stops there, and the probe then tries again with 10⁻⁷. This gave the archived numbers to 14 digits.
-The reported runs did not need it.
+`20261228T211124Z_vortex_shapes_probe` and `20261228T214949Z_vortex_shapes_limits_probe`. Both are from before the
+[more precise calculation](#one-gate-hung-on-rounding).

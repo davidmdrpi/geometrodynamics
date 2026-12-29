@@ -18,6 +18,8 @@
   second flux has to lie in a window, and the mass of the field times the
   radius of the circle has to exceed √5. It is open if the
   later collapse stays round, because the circle gets shorter than that.
+  One gate passed only just, and with other libraries rounding failed it.
+  A more precise second run passes it clearly.
 
 - The weekly check of all probes gives each of them one hour instead of 15
   minutes, in eight parts instead of six. Four probes had not finished on
