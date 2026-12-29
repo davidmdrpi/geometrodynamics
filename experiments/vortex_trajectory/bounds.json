@@ -1,0 +1,614 @@
+[
+  {
+    "mesh": 1024,
+    "window": 160,
+    "phase": 0,
+    "constraint": [
+      1.424961e-09,
+      4.11603e-10
+    ],
+    "speed_error": 1.208775369e-06,
+    "reference_axis_lower": 0.001483272678099,
+    "rate_variation": 5.9048934215e-05,
+    "initial": [
+      8.679943e-08,
+      1.159084463e-06,
+      2.1699903e-08,
+      3.9e-14,
+      2.56e-13,
+      5e-15,
+      1.4824e-11,
+      6e-15,
+      2.3617016e-08,
+      2.3617009e-08,
+      5.904259e-09,
+      6e-15,
+      3e-15,
+      7.8e-14,
+      3e-15
+    ],
+    "residual": [
+      1.4109346e-08,
+      1.0134697e-08,
+      2.761988e-09,
+      8.747e-10,
+      2.3272e-10,
+      1.26689e-10,
+      1.104856e-09,
+      1.231e-12
+    ],
+    "bounds": [
+      {
+        "time": 0.25,
+        "axis_rate_lower": 0.001145295289291,
+        "axis_log_gain_lower": 0.000360345584848,
+        "reference_error": 1.0466680419e-05,
+        "affine_error": 3.4658648547e-05
+      },
+      {
+        "time": 0.3125,
+        "axis_rate_lower": -0.000275589556154,
+        "axis_log_gain_lower": 0.000408703596724,
+        "reference_error": 5.4813210924e-05,
+        "affine_error": 8.4704272813e-05
+      },
+      {
+        "time": 0.375,
+        "axis_rate_lower": -0.007612968905489,
+        "axis_log_gain_lower": 0.000275204403401,
+        "reference_error": 0.000281016946628,
+        "affine_error": 0.000316453072717
+      },
+      {
+        "time": 0.4375,
+        "axis_rate_lower": -0.050415533781159,
+        "axis_log_gain_lower": -0.000893157993477,
+        "reference_error": 0.001542083885887,
+        "affine_error": 0.001583219105737
+      },
+      {
+        "time": 0.5,
+        "axis_rate_lower": -0.397821498798702,
+        "axis_log_gain_lower": -0.009133405259812,
+        "reference_error": 0.009875035694603,
+        "affine_error": 0.009921689503904
+      }
+    ],
+    "through": 0.5,
+    "positive_rate_through": 0.307347533071511
+  },
+  {
+    "mesh": 1024,
+    "window": 160,
+    "phase": 1,
+    "constraint": [
+      1.424932e-09,
+      4.02238e-10
+    ],
+    "speed_error": 1.20872836e-06,
+    "reference_axis_lower": 0.001457253489133,
+    "rate_variation": 0.000180869578698,
+    "initial": [
+      8.6795404e-08,
+      1.15903887e-06,
+      2.1698897e-08,
+      4e-14,
+      2.59e-13,
+      5e-15,
+      1.58986e-10,
+      5.902e-12,
+      2.3616098e-08,
+      2.3616091e-08,
+      5.904029e-09,
+      6e-15,
+      3e-15,
+      2.7e-14,
+      4e-15
+    ],
+    "residual": [
+      1.4203063e-08,
+      1.0035842e-08,
+      2.956717e-09,
+      9.21762e-10,
+      1.53587e-10,
+      7.6399e-11,
+      6.01309e-10,
+      2.396e-12
+    ],
+    "bounds": [
+      {
+        "time": 0.25,
+        "axis_rate_lower": 0.001111478229709,
+        "axis_log_gain_lower": 0.000353633495403,
+        "reference_error": 1.0673972852e-05,
+        "affine_error": 6.4531522288e-05
+      },
+      {
+        "time": 0.3125,
+        "axis_rate_lower": -0.000350913564009,
+        "axis_log_gain_lower": 0.000399210768502,
+        "reference_error": 5.6175042824e-05,
+        "affine_error": 0.000123178384767
+      },
+      {
+        "time": 0.375,
+        "axis_rate_lower": -0.0079326954729,
+        "axis_log_gain_lower": 0.000257242416752,
+        "reference_error": 0.000289221737644,
+        "affine_error": 0.000369015580406
+      },
+      {
+        "time": 0.4375,
+        "axis_rate_lower": -0.052463340026143,
+        "axis_log_gain_lower": -0.000958714784749,
+        "reference_error": 0.001596257282216,
+        "affine_error": 0.001689196917485
+      },
+      {
+        "time": 0.5,
+        "axis_rate_lower": -0.421555914762489,
+        "axis_log_gain_lower": -0.009630880039318,
+        "reference_error": 0.010359500879856,
+        "affine_error": 0.010465169948064
+      }
+    ],
+    "through": 0.5,
+    "positive_rate_through": 0.305640046776669
+  },
+  {
+    "mesh": 1024,
+    "window": 80,
+    "phase": 0,
+    "constraint": [
+      1.424961e-09,
+      4.11603e-10
+    ],
+    "speed_error": 1.208775369e-06,
+    "reference_axis_lower": 0.001483272678099,
+    "rate_variation": 5.9048934215e-05,
+    "initial": [
+      8.679943e-08,
+      1.159084463e-06,
+      2.1699903e-08,
+      3.9e-14,
+      2.56e-13,
+      5e-15,
+      1.4824e-11,
+      6e-15,
+      2.3617016e-08,
+      2.3617009e-08,
+      5.904259e-09,
+      6e-15,
+      3e-15,
+      7.8e-14,
+      3e-15
+    ],
+    "residual": [
+      1.4109346e-08,
+      1.0134697e-08,
+      2.761988e-09,
+      8.747e-10,
+      2.3272e-10,
+      1.26689e-10,
+      1.104856e-09,
+      1.231e-12
+    ],
+    "bounds": [
+      {
+        "time": 0.25,
+        "axis_rate_lower": 0.000835228665652,
+        "axis_log_gain_lower": 0.000351327733602,
+        "reference_error": 1.9484531664e-05,
+        "affine_error": 4.3676499792e-05
+      },
+      {
+        "time": 0.3125,
+        "axis_rate_lower": -0.002901155417973,
+        "axis_log_gain_lower": 0.000331952448247,
+        "reference_error": 0.000131564359401,
+        "affine_error": 0.00016145542129
+      },
+      {
+        "time": 0.375,
+        "axis_rate_lower": -0.027494743372102,
+        "axis_log_gain_lower": -0.000295723662252,
+        "reference_error": 0.000851945012281,
+        "affine_error": 0.00088738113837
+      },
+      {
+        "time": 0.4375,
+        "axis_rate_lower": -0.242721137755027,
+        "axis_log_gain_lower": -0.005787575010764,
+        "reference_error": 0.006436500903174,
+        "affine_error": 0.006477636123024
+      }
+    ],
+    "stop": "exponential range",
+    "through": 0.483218621440209,
+    "positive_rate_through": 0.278320266059201
+  },
+  {
+    "mesh": 1024,
+    "window": 80,
+    "phase": 1,
+    "constraint": [
+      1.424932e-09,
+      4.02238e-10
+    ],
+    "speed_error": 1.20872836e-06,
+    "reference_axis_lower": 0.001457253489133,
+    "rate_variation": 0.000180869578698,
+    "initial": [
+      8.6795404e-08,
+      1.15903887e-06,
+      2.1698897e-08,
+      4e-14,
+      2.59e-13,
+      5e-15,
+      1.58986e-10,
+      5.902e-12,
+      2.3616098e-08,
+      2.3616091e-08,
+      5.904029e-09,
+      6e-15,
+      3e-15,
+      2.7e-14,
+      4e-15
+    ],
+    "residual": [
+      1.4203063e-08,
+      1.0035842e-08,
+      2.956717e-09,
+      9.21762e-10,
+      1.53587e-10,
+      7.6399e-11,
+      6.01309e-10,
+      2.396e-12
+    ],
+    "bounds": [
+      {
+        "time": 0.25,
+        "axis_rate_lower": 0.000799041279345,
+        "axis_log_gain_lower": 0.000344557827159,
+        "reference_error": 1.9749641095e-05,
+        "affine_error": 7.3607190532e-05
+      },
+      {
+        "time": 0.3125,
+        "axis_rate_lower": -0.003008576374844,
+        "axis_log_gain_lower": 0.000321642131382,
+        "reference_error": 0.000133743679943,
+        "affine_error": 0.000200747021887
+      },
+      {
+        "time": 0.375,
+        "axis_rate_lower": -0.028154944552075,
+        "axis_log_gain_lower": -0.00032231426078,
+        "reference_error": 0.000868778415176,
+        "affine_error": 0.000948572257937
+      },
+      {
+        "time": 0.4375,
+        "axis_rate_lower": -0.250061225560824,
+        "axis_log_gain_lower": -0.005963578577075,
+        "reference_error": 0.006601121074542,
+        "affine_error": 0.00669406070981
+      }
+    ],
+    "stop": "exponential range",
+    "through": 0.483218621440209,
+    "positive_rate_through": 0.278320266059201
+  },
+  {
+    "mesh": 1536,
+    "window": 240,
+    "phase": 0,
+    "constraint": [
+      1.424961e-09,
+      4.11603e-10
+    ],
+    "speed_error": 1.208775369e-06,
+    "reference_axis_lower": 0.001483272678099,
+    "rate_variation": 5.9048934215e-05,
+    "initial": [
+      8.679943e-08,
+      1.159084463e-06,
+      2.1699903e-08,
+      3.9e-14,
+      2.56e-13,
+      5e-15,
+      1.4824e-11,
+      6e-15,
+      2.3617016e-08,
+      2.3617009e-08,
+      5.904259e-09,
+      6e-15,
+      3e-15,
+      7.8e-14,
+      3e-15
+    ],
+    "residual": [
+      1.4109346e-08,
+      1.0134697e-08,
+      2.761988e-09,
+      8.747e-10,
+      2.3272e-10,
+      1.26689e-10,
+      1.104856e-09,
+      1.231e-12
+    ],
+    "bounds": [
+      {
+        "time": 0.25,
+        "axis_rate_lower": 0.00131767614082,
+        "axis_log_gain_lower": 0.000365178048798,
+        "reference_error": 5.634216469e-06,
+        "affine_error": 2.977484141e-05
+      },
+      {
+        "time": 0.3125,
+        "axis_rate_lower": 0.00073330801895,
+        "axis_log_gain_lower": 0.000437711835474,
+        "reference_error": 2.5804972173e-05,
+        "affine_error": 5.5593347688e-05
+      },
+      {
+        "time": 0.375,
+        "axis_rate_lower": -0.002055488121162,
+        "axis_log_gain_lower": 0.000435613036623,
+        "reference_error": 0.000120608313406,
+        "affine_error": 0.000156044439495
+      },
+      {
+        "time": 0.4375,
+        "axis_rate_lower": -0.015121492132466,
+        "axis_log_gain_lower": 9.6722791501e-05,
+        "reference_error": 0.00055220310091,
+        "affine_error": 0.000593286977573
+      },
+      {
+        "time": 0.5,
+        "axis_rate_lower": -0.084244381754612,
+        "axis_log_gain_lower": -0.00191733605829,
+        "reference_error": 0.002658966493082,
+        "affine_error": 0.002705620302382
+      }
+    ],
+    "through": 0.5,
+    "positive_rate_through": 0.340358934771784
+  },
+  {
+    "mesh": 1536,
+    "window": 240,
+    "phase": 1,
+    "constraint": [
+      1.424932e-09,
+      4.02238e-10
+    ],
+    "speed_error": 1.20872836e-06,
+    "reference_axis_lower": 0.001457253489133,
+    "rate_variation": 0.000180869578698,
+    "initial": [
+      8.6795404e-08,
+      1.15903887e-06,
+      2.1698897e-08,
+      4e-14,
+      2.59e-13,
+      5e-15,
+      1.58986e-10,
+      5.902e-12,
+      2.3616098e-08,
+      2.3616091e-08,
+      5.904029e-09,
+      6e-15,
+      3e-15,
+      2.7e-14,
+      4e-15
+    ],
+    "residual": [
+      1.4203063e-08,
+      1.0035842e-08,
+      2.956717e-09,
+      9.21762e-10,
+      1.53587e-10,
+      7.6399e-11,
+      6.01309e-10,
+      2.396e-12
+    ],
+    "bounds": [
+      {
+        "time": 0.25,
+        "axis_rate_lower": 0.001287591334805,
+        "axis_log_gain_lower": 0.000358559233217,
+        "reference_error": 5.748235037e-06,
+        "affine_error": 5.9487353911e-05
+      },
+      {
+        "time": 0.3125,
+        "axis_rate_lower": 0.000685818383768,
+        "axis_log_gain_lower": 0.000428947743192,
+        "reference_error": 2.6438068134e-05,
+        "affine_error": 9.3204548951e-05
+      },
+      {
+        "time": 0.375,
+        "axis_rate_lower": -0.00219408436863,
+        "axis_log_gain_lower": 0.000422461294817,
+        "reference_error": 0.000124002859579,
+        "affine_error": 0.000203796702341
+      },
+      {
+        "time": 0.4375,
+        "axis_rate_lower": -0.015760191885495,
+        "axis_log_gain_lower": 6.7002158929e-05,
+        "reference_error": 0.000570540338538,
+        "affine_error": 0.000663361543244
+      },
+      {
+        "time": 0.5,
+        "axis_rate_lower": -0.088247555080639,
+        "axis_log_gain_lower": -0.002039082199929,
+        "reference_error": 0.002767703040467,
+        "affine_error": 0.002873372108675
+      }
+    ],
+    "through": 0.5,
+    "positive_rate_through": 0.338082286378662
+  },
+  {
+    "mesh": 1536,
+    "window": 120,
+    "phase": 0,
+    "constraint": [
+      1.424961e-09,
+      4.11603e-10
+    ],
+    "speed_error": 1.208775369e-06,
+    "reference_axis_lower": 0.001483272678099,
+    "rate_variation": 5.9048934215e-05,
+    "initial": [
+      8.679943e-08,
+      1.159084463e-06,
+      2.1699903e-08,
+      3.9e-14,
+      2.56e-13,
+      5e-15,
+      1.4824e-11,
+      6e-15,
+      2.3617016e-08,
+      2.3617009e-08,
+      5.904259e-09,
+      6e-15,
+      3e-15,
+      7.8e-14,
+      3e-15
+    ],
+    "residual": [
+      1.4109346e-08,
+      1.0134697e-08,
+      2.761988e-09,
+      8.747e-10,
+      2.3272e-10,
+      1.26689e-10,
+      1.104856e-09,
+      1.231e-12
+    ],
+    "bounds": [
+      {
+        "time": 0.25,
+        "axis_rate_lower": 0.001125031681504,
+        "axis_log_gain_lower": 0.00035929040382,
+        "reference_error": 1.1521861447e-05,
+        "affine_error": 3.5662486388e-05
+      },
+      {
+        "time": 0.3125,
+        "axis_rate_lower": -0.00067492495321,
+        "axis_log_gain_lower": 0.000394373679453,
+        "reference_error": 6.9143128195e-05,
+        "affine_error": 9.893150371e-05
+      },
+      {
+        "time": 0.375,
+        "axis_rate_lower": -0.011374217306471,
+        "axis_log_gain_lower": 0.000150997548059,
+        "reference_error": 0.00040522380197,
+        "affine_error": 0.000440659928059
+      },
+      {
+        "time": 0.4375,
+        "axis_rate_lower": -0.080876996927252,
+        "axis_log_gain_lower": -0.001836216934359,
+        "reference_error": 0.002485142826769,
+        "affine_error": 0.002526226703432
+      },
+      {
+        "time": 0.5,
+        "axis_rate_lower": -0.982715552330678,
+        "axis_log_gain_lower": -0.020492665248437,
+        "reference_error": 0.021234295683228,
+        "affine_error": 0.021280949492529
+      }
+    ],
+    "through": 0.5,
+    "positive_rate_through": 0.299379263695582
+  },
+  {
+    "mesh": 1536,
+    "window": 120,
+    "phase": 1,
+    "constraint": [
+      1.424932e-09,
+      4.02238e-10
+    ],
+    "speed_error": 1.20872836e-06,
+    "reference_axis_lower": 0.001457253489133,
+    "rate_variation": 0.000180869578698,
+    "initial": [
+      8.6795404e-08,
+      1.15903887e-06,
+      2.1698897e-08,
+      4e-14,
+      2.59e-13,
+      5e-15,
+      1.58986e-10,
+      5.902e-12,
+      2.3616098e-08,
+      2.3616091e-08,
+      5.904029e-09,
+      6e-15,
+      3e-15,
+      2.7e-14,
+      4e-15
+    ],
+    "residual": [
+      1.4203063e-08,
+      1.0035842e-08,
+      2.956717e-09,
+      9.21762e-10,
+      1.53587e-10,
+      7.6399e-11,
+      6.01309e-10,
+      2.396e-12
+    ],
+    "bounds": [
+      {
+        "time": 0.25,
+        "axis_rate_lower": 0.001093401847574,
+        "axis_log_gain_lower": 0.000352632577967,
+        "reference_error": 1.1674890288e-05,
+        "affine_error": 6.5414009161e-05
+      },
+      {
+        "time": 0.3125,
+        "axis_rate_lower": -0.000739737232173,
+        "axis_log_gain_lower": 0.000385149954346,
+        "reference_error": 7.023585698e-05,
+        "affine_error": 0.000137002337797
+      },
+      {
+        "time": 0.375,
+        "axis_rate_lower": -0.011671546267966,
+        "axis_log_gain_lower": 0.000133548238266,
+        "reference_error": 0.00041291591613,
+        "affine_error": 0.000492709758891
+      },
+      {
+        "time": 0.4375,
+        "axis_rate_lower": -0.083034670631854,
+        "axis_log_gain_lower": -0.00190435210869,
+        "reference_error": 0.002541894606156,
+        "affine_error": 0.002634715810862
+      },
+      {
+        "time": 0.5,
+        "axis_rate_lower": -1.028652194456529,
+        "axis_log_gain_lower": -0.021253474598194,
+        "reference_error": 0.021982095438732,
+        "affine_error": 0.02208776450694
+      }
+    ],
+    "through": 0.5,
+    "positive_rate_through": 0.298240939499021
+  }
+]

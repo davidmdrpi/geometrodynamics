@@ -3,7 +3,11 @@
 
 // Proper-distance Taylor series on |ell - left| <= d. Keep an l1
 // bound on *all* coefficients above K, not just the value on a real cell.
+#ifdef VORTEX_TRAJECTORY
+constexpr int K=32;
+#else
 constexpr int K=16;
+#endif
 I sq(I a) {return a*a;}
 I mag(I a) {return I(a.mag());}
 struct Jet {

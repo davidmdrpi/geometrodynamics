@@ -50,6 +50,23 @@ int main(int argc,char** argv) {
                 Fields q=pure(both[p],time);
                 for(int i=0;i<8;i++) require(q[i].l<=tail[i].h,"pure majorant");
             }
+            // A one-sided check misses a dropped quadratic monomial.
+            // After rescaling, all terms beyond degree two must be tiny.
+            auto& b=both[p];
+            for(int j=5;j<=12;j++) {
+                b.a.f[j]=b.a.f[j]/4096;
+                b.a.fx[j]=b.a.fx[j]/4096;
+            }
+            auto& f=b.slow;
+            for(auto* x:{&f.j1,&f.jx,&f.e1,&f.m1}) *x=*x/4096;
+            for(double time:{.125,.25,.5}) {
+                Fields tail,base;
+                residuals(b,State{},time,tail,base);
+                Fields q=pure(b,time);
+                for(int i=0;i<8;i++)
+                    require(q[i].l<=tail[i].h && tail[i].h<=1.00005*q[i].l+1e-30,
+                            "quadratic limit");
+            }
         }
     });
 }

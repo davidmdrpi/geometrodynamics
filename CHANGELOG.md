@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Coupled evolution from the constrained launches](docs/vortex_trajectory.md).
+  Both phases reach t = 1/2 on two meshes with longer signed response
+  windows. The finer run proves expansion through 0.338 and net growth
+  at 7/16. The sign at 1/2 and the later inward crossing remain open.
+
 - [Signed quadratic forcing of both constrained launches](docs/vortex_forcing.md).
   Resolving the predictor source roughly halves the phase π/2 nonlinear
   bound at t = 1/4. With a longer response window both meshes reach
