@@ -9,7 +9,7 @@ not compared.  Probes whose output has neither verdict nor flag are listed separ
 for those only the exit code is checked.
 
     python scripts/check_probe_verdicts.py                      # every baseline probe
-    python scripts/check_probe_verdicts.py --shard 1/6 --jobs 4 # one part
+    python scripts/check_probe_verdicts.py --shard 1/8 --jobs 4 # one part
     python scripts/check_probe_verdicts.py --only k5_origin_probe
     python scripts/check_probe_verdicts.py --only k5_origin_probe --update
 
@@ -179,9 +179,9 @@ def public(record: dict) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--only", nargs="+", default=None)
-    parser.add_argument("--shard", default="1/1", help="K/N, for example 2/6")
+    parser.add_argument("--shard", default="1/1", help="K/N, for example 2/8")
     parser.add_argument("--jobs", type=int, default=2)
-    parser.add_argument("--timeout", type=float, default=900.0)
+    parser.add_argument("--timeout", type=float, default=3600.0, help="seconds for one probe")
     parser.add_argument("--update", action="store_true")
     args = parser.parse_args()
 

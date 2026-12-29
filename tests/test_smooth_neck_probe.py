@@ -37,10 +37,10 @@ def failed(record):
 
 # ---- the judge -------------------------------------------------------------------------------------------------------
 
-def test_the_archived_run_is_the_registered_one_and_passes():
+def test_the_archived_run_is_the_registered_one_and_passes(about):
     run = archive()
     again = json.loads(json.dumps(probe.judge(done())))
-    assert again == {name: run[name] for name in again}
+    assert again == about({name: run[name] for name in again})
     assert run["verdict_class"] == WORKS and not run["failed_predictions"]
     assert [t["name"][:2] for t in run["tests"]] == ["G1", "G2", "G3", "G4", "G5", "P1", "P2", "P3", "P4", "P5", "P6"]
     assert all(t["pass"] for t in run["tests"])

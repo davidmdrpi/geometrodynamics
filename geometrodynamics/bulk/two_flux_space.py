@@ -31,6 +31,7 @@ At rest A = C and Lambda = 6 C. ``two_numbers`` gives Lambda and the firmness m 
 
 from __future__ import annotations
 
+import functools
 import math
 from typing import Dict, Tuple
 
@@ -80,6 +81,7 @@ def flat_neck(flux: float, second: float) -> Dict:
     return dict(circle=W * (1 + C / R ** 2), lapse=math.exp(-n) / (1 + A / R ** 2), through=through, A=A, C=C, far=s)
 
 
+@functools.lru_cache(None)
 def at_rest(flux: float) -> float:
     """The second flux P^2 / b^4 for which one neck pulls on volume and circle just as a closed space at rest needs"""
     def excess(second):
@@ -141,6 +143,80 @@ def with_matter(one: Dict[str, float], volume: float, circle: float) -> Dict:
     rates = np.roots([64, 16 * mixed + 24 * firmness,
                       mixed ** 2 - firmness * (16 * Lambda - volume * (2 - volume) * energy)])
     return dict(rates=rates[np.argsort(-rates.real)], energy=energy, Lambda=Lambda, firmness=firmness)
+
+
+def with_vortex(one: Dict[str, float], mass: float) -> Dict:
+    """The slow changes, if a field of the mass ``mass`` / b takes the place of the light. Its phase runs around the circle.
+
+    It has the same strength everywhere, apart from the necks, and in a longer circle it is stronger. So its energy goes
+    as a^4 (1 / L - x / L^3) with ``x`` = 1 / (mass times the radius of the circle)^2. ``wound`` is (3 - F) / b^2, and
+    ``strength`` is that of a field without winding, over b^2.
+    """
+    x = 1 / (mass * one["circle"]) ** 2
+    scale = one["light"] / (2 - 4 * x)
+    energy, pull, firmness = scale * (1 - x), scale * (3 * x - 1), one["neck"] + scale * (2 - 12 * x)
+    Lambda = one["Lambda"] + one["light"] / 4 + pull / 2 - energy
+    rates = np.roots([64, 24 * firmness + 64 * one["light"],
+                      16 * one["light"] ** 2 - firmness * (16 * Lambda + 8 * energy)])
+    return dict(rates=rates[np.argsort(-rates.real)], Lambda=Lambda, wound=Lambda + energy / 2, x=x,
+                strength=math.sqrt(scale) * one["circle"])
+
+
+def vortex_window(flux: float, mass: float) -> Tuple[float, float]:
+    """The shares of the second flux between which neither slow change grows, with such a field on one flat neck"""
+    def slow(part):
+        rates = with_vortex(two_numbers(flux, part), mass)["rates"]
+        return (rates[0] * rates[1]).real, ((rates[0] - rates[1]) ** 2).real
+
+    parts = np.arange(0.95, 0.12, -0.03)                     # above the window the product is negative. Below it the
+    values = np.array([slow(part) for part in parts])        # two are a pair, and the square of the difference is.
+    high = int(np.argmax(values[:, 0] > 0))
+    top = brentq(lambda part: slow(part)[0], parts[high], parts[high - 1], xtol=1e-7)
+    low = int(np.argmax((parts < top) & (values[:, 1] < 0)))
+    return brentq(lambda part: slow(part)[1], parts[low], min(parts[low - 1], top), xtol=1e-7), top
+
+
+def between_necks(flux: float, part: float = 1.0) -> Dict[str, float]:
+    """lambda = q^2 over b^2 for the two slow changes that BAM's rule forbids, from one neck in flat space.
+
+    ``shift``: the second flux moves from one neck to the other. The neck that gets more of it changes its size, and the
+    circle far away stays. A neck with the flux Phi in it has the energy M, with dM / dPhi = 2 P. Together the two have
+    the energy M'' dPhi^2, and the moving flux has 4 (d dPhi / dt)^2 / 3 L. So lambda = -3 L M'' / 4 = -3 L P' / 2.
+
+    ``fall``: the necks leave their opposite places and fall towards each other, like two bodies on the unit S^4 with
+    the mass M = (6 A + 2 C) L. The pull of one falls to zero at the opposite place, and is 3/16 of its strength there
+    per distance. Four things pull: clocks (A), the circle (C, times d ln M / d ln L), the three-form that runs from one
+    neck to the other, and the second flux. The last one pushes them apart, because in the space without the circle its
+    potential is a scalar.
+    """
+    second, step = part * at_rest(flux), 1e-4
+    here = flat_neck(flux, second)
+    logs = {name: math.log(value) for name, value in here.items() if name in ("circle", "through", "lapse")}
+
+    def slope(high, low):
+        return {name: (math.log(high[name]) - math.log(low[name])) / (2 * step) for name in logs}
+
+    by_flux = slope(flat_neck(flux + step, second), flat_neck(flux - step, second))
+    by_second = slope(flat_neck(flux, second + step), flat_neck(flux, second - step))
+    rows = [[1, by_flux["circle"], by_second["circle"]], [2, 1 / (2 * flux), 0],              # L and q stay, and
+            [1, by_flux["through"], by_second["through"]]]                                    # ln Phi grows by 1
+    radius, d_flux, d_second = np.linalg.solve(rows, [0, 0, 1])
+    charge = math.sqrt(second) * here["lapse"]                                                # P with N = 1 far away
+    d_charge = 2 * radius + d_second / (2 * second) + by_flux["lapse"] * d_flux + by_second["lapse"] * d_second
+    A, C = here["A"], here["C"]
+    pulls = [3 * A / 4, 3 * C / 4 * (3 * A + 9 * C) / (9 * A + 3 * C), 3 * flux / (6 * A + 2 * C),
+             -3 * charge ** 2 / 4 / (6 * A + 2 * C)]
+    return dict(shift=-1.5 * here["circle"] * charge / here["through"] * d_charge, fall=sum(pulls), pulls=pulls)
+
+
+def wave_around(x: float, m: int = 1) -> float:
+    """lambda = q^2 of the softest wave with m periods around a long tube of radius 1, with ``x`` as in ``with_vortex``
+
+    The wave makes the phase run faster on one side and slower on the other. For m = 1 it grows if x > 1 / 5, that is if
+    the mass times the radius is below the square root of 5.
+    """
+    square = 1 / (2 * x) - 1
+    return math.sqrt(4 * m * m + square ** 2) - m * m - square
 
 
 def same_fluxes(flux: float, way: int, count: int = 60, step: float = 0.03) -> Dict[str, np.ndarray]:

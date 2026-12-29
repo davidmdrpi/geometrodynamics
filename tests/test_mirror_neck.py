@@ -371,12 +371,12 @@ def cells(section, start):
     return [[float(x) for x in re.findall(r"-?\d+\.?\d*", c.replace("−", "-"))] for c in line.split("|")[2:-1]]
 
 
-def test_the_archived_run_gives_the_numbers_of_the_report():
+def test_the_archived_run_gives_the_numbers_of_the_report(about):
     run = archive("neck_support")
     assert run["verdict_class"].startswith("THE_EXCHANGE_WORKS") and not run["failed_predictions"]
     assert len(run["tests"]) == 9 and all(t["pass"] for t in run["tests"])
     again = json.loads(json.dumps(probe.judge(run["by_neck"], run["finer"], run["shapes"])))
-    assert {name: run[name] for name in again} == again
+    assert again == about({name: run[name] for name in again})
     for i, (neck, x) in enumerate(zip(probe.NECKS, run["by_neck"].values())):
         both = small, _ = x["small"], x["small_other_phase"]
         for start, values, slack in (

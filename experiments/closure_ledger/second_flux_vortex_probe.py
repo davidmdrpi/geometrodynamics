@@ -51,6 +51,8 @@ def slopes(y, q2, p2, pull, wound, v, mass):
 class Space:
     """A closed space at rest with a vortex on each neck. ``near`` is a solution that is not far away."""
 
+    FINER_START = False                                      # with one more term of the series around the neck
+
     def __init__(self, b: float, flux: float, part: float, mass: float, near: "Space" = None,
                  *, tip=TIP, tol=1e-7):
         self.tip = tip
@@ -80,7 +82,13 @@ class Space:
             l, three, two = self.tip * b, 2 * self.q2 / b ** 6, self.p2 / b ** 6 / 4
             rest = p[0] * b * b + potential(0.0, p[2] * b * b, self.mass)[0] / 2
             bend = 2 / b ** 2 - rest - three + two - p[1] * math.sin(chi) ** 2 / b ** 2
-            return np.array([n, (dn + (rest - three - two) * l / 2) * b, W / l - 1, dW - 1, R / b - 1,
+            more = np.zeros(14)
+            if self.FINER_START:                             # ln N = n2 l^2, W = l + W3 l^3, R = b (1 + R2 l^2), g also
+                n2, R2 = (three + two - rest) / 4, bend / 4
+                W3 = -((rest - three + 3 * two + dg * dg) / 2 + n2 + 3 * R2) / 3
+                g3 = -dg * (2 * W3 + self.mass ** 2 / 4 + n2 + 3 * R2) / 4
+                more[[0, 2, 3, 4, 7]] = l * l * np.array([n2, W3, 3 * W3, R2, 2 * g3 / b])
+            return -more + np.array([n, (dn + (rest - three - two) * l / 2) * b, W / l - 1, dW - 1, R / b - 1,
                              dR - b * bend * l / 2, dchi - 1.5 * math.sin(chi) * math.cos(chi) * l / b ** 2,
                              (dg - g / l) / b, en, eW, edR, eR - 1, echi - math.pi / 2, eg / b])
 

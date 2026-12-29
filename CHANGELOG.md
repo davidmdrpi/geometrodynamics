@@ -27,6 +27,22 @@
   enlarged bounds still imply collapse from there. Evolution from
   time zero to b/2 remains unverified.
 
+- [Does the closed space keep its shape, if each neck carries a vortex?](docs/vortex_shapes.md)
+  A registered test of small changes of four spaces at rest, with bumps
+  up to degree 8 and up to 4 waves around the circle. Nothing grows that
+  BAM's antipodal rule allows. Without the rule the two necks fall towards
+  each other. One neck in flat space predicts the rate within 2.1%, and this
+  explains the five forbidden changes of the last test. The share of the
+  second flux has to lie in a window, and the mass of the field times the
+  radius of the circle has to exceed √5. It is open if the
+  later collapse stays round, because the circle gets shorter than that.
+  One gate passed only just, and with other libraries rounding failed it.
+  A more precise second run passes it clearly.
+
+- The weekly check of all probes gives each of them one hour instead of 15
+  minutes, in eight parts instead of six. Four probes had not finished on
+  GitHub.
+
 - [Continuous enclosure through the transverse reversal](docs/vortex_enclosure.md).
   Eight constrained b/2 profiles extend to closed spaces. Interval
   bounds carry them through a single reversal into the analytic
