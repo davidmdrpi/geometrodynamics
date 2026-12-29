@@ -1,0 +1,1837 @@
+{
+ "timestamp_utc": "2026-12-28T21:49:49.458194+00:00",
+ "status": "EXPLORATORY_NO_VERDICT",
+ "cases": 296,
+ "unmatched": 0,
+ "grown": [
+  "faster oscillations A 0 0 -1",
+  "faster oscillations A 1 0 1",
+  "faster oscillations B 1 0 1",
+  "faster oscillations C 1 0 1",
+  "faster oscillations D 0 0 -1",
+  "faster oscillations D 1 0 1"
+ ],
+ "checks": {
+  "nothing_more_grows_that_bams_rule_allows": true,
+  "every_false_mode_is_found": true,
+  "the_wave_grows_only_and_always_below_root_five": true
+ },
+ "done": {
+  "light | 0.66 | 1.65": {
+   "share": 0.7656638124677889,
+   "circle": 0.05907889983352343,
+   "mass_times_circle": 1.9496036945062727,
+   "wave": [
+    0.29492914009991744,
+    3.0999939884108557e-15
+   ],
+   "expected": {
+    "mass_times_circle": 1.9435947666089284,
+    "wave": 0.2998106622048542
+   },
+   "errors": [
+    1.5034657963042267e-11,
+    -8.105179860606881e-10
+   ]
+  },
+  "light | 0.66 | 1.75": {
+   "share": 0.732679748163618,
+   "circle": 0.05989010133670433,
+   "mass_times_circle": 2.0961535467846515,
+   "wave": [
+    0.13584118235417592,
+    5.480861188510475e-15
+   ],
+   "expected": {
+    "mass_times_circle": 2.0896232706987927,
+    "wave": 0.14055110533715087
+   },
+   "errors": [
+    1.463284604596993e-11,
+    -7.540521540505551e-10
+   ]
+  },
+  "light | 0.66 | 1.95": {
+   "share": 0.6869463482695297,
+   "circle": 0.06105215182282386,
+   "mass_times_circle": 2.3810339210901303,
+   "wave": [
+    -0.11895544939234434,
+    -7.41805505158917e-15
+   ],
+   "expected": {
+    "mass_times_circle": 2.3735056102198846,
+    "wave": -0.11479607806391012
+   },
+   "errors": [
+    1.4082530697123732e-11,
+    -7.406638635742979e-10
+   ]
+  },
+  "light | 0.66 | 2.05": {
+   "share": 0.6705588076862734,
+   "circle": 0.06147951777736153,
+   "mass_times_circle": 2.5206602288718223,
+   "wave": [
+    -0.2192277982321332,
+    9.054963549332895e-16
+   ],
+   "expected": {
+    "mass_times_circle": 2.512648284596504,
+    "wave": -0.21538162384658666
+   },
+   "errors": [
+    1.3891536809751418e-11,
+    -7.401943502571839e-10
+   ]
+  },
+  "light | 0.7 | 1.55": {
+   "share": 0.7260310040201103,
+   "circle": 0.06365694616929957,
+   "mass_times_circle": 1.9733653312482866,
+   "wave": [
+    0.2678235158260568,
+    -1.4567286936891101e-15
+   ],
+   "expected": {
+    "mass_times_circle": 1.966947792822149,
+    "wave": 0.2730865582601625
+   },
+   "errors": [
+    1.3023537803746879e-11,
+    -7.808118596130953e-10
+   ]
+  },
+  "light | 0.7 | 1.65": {
+   "share": 0.6841641143771455,
+   "circle": 0.06479966826746306,
+   "mass_times_circle": 2.1383890528262803,
+   "wave": [
+    0.09349589311665098,
+    -2.583385512705133e-15
+   ],
+   "expected": {
+    "mass_times_circle": 2.131348952308742,
+    "wave": 0.09854188678294173
+   },
+   "errors": [
+    1.256921677850187e-11,
+    -7.719966887975716e-10
+   ]
+  },
+  "light | 0.7 | 1.8": {
+   "share": 0.639373981375578,
+   "circle": 0.06606827026823421,
+   "mass_times_circle": 2.3784577296564318,
+   "wave": [
+    -0.11701788564790848,
+    1.5400685554134543e-15
+   ],
+   "expected": {
+    "mass_times_circle": 2.3705242517551035,
+    "wave": -0.1124741658529178
+   },
+   "errors": [
+    1.209215838571254e-11,
+    -7.621345776698263e-10
+   ]
+  },
+  "light | 0.7 | 1.9": {
+   "share": 0.617327829930902,
+   "circle": 0.06671102348151012,
+   "mass_times_circle": 2.535018892297384,
+   "wave": [
+    -0.22876981533799534,
+    -7.710696340968415e-15
+   ],
+   "expected": {
+    "mass_times_circle": 2.5265088325585876,
+    "wave": -0.22460249265488486
+   },
+   "errors": [
+    1.1861089888043355e-11,
+    -7.579645799893342e-10
+   ]
+  },
+  "light | 0.74 | 1.4": {
+   "share": 0.7237147933505756,
+   "circle": 0.06800847642332956,
+   "mass_times_circle": 1.9042373398532275,
+   "wave": [
+    0.34787969488638015,
+    -3.784723208085757e-15
+   ],
+   "expected": {
+    "mass_times_circle": 1.8977758289639495,
+    "wave": 0.353577897877809
+   },
+   "errors": [
+    1.1490897122712342e-11,
+    -8.087610581242188e-10
+   ]
+  },
+  "light | 0.74 | 1.5": {
+   "share": 0.6636501499654373,
+   "circle": 0.06979948265233026,
+   "mass_times_circle": 2.0939844795699076,
+   "wave": [
+    0.13798013696429384,
+    -1.9791532735961278e-15
+   ],
+   "expected": {
+    "mass_times_circle": 2.0867652848595544,
+    "wave": 0.143485958127743
+   },
+   "errors": [
+    1.0906404668276084e-11,
+    -8.004570339892325e-10
+   ]
+  },
+  "light | 0.74 | 1.65": {
+   "share": 0.6025393567248354,
+   "circle": 0.0717211011243981,
+   "mass_times_circle": 2.3667963371051366,
+   "wave": [
+    -0.1079575981662269,
+    -1.2140723776268001e-15
+   ],
+   "expected": {
+    "mass_times_circle": 2.358504317325144,
+    "wave": -0.10303915343548153
+   },
+   "errors": [
+    1.0327028121537298e-11,
+    -7.84615705740066e-10
+   ]
+  },
+  "light | 0.74 | 1.75": {
+   "share": 0.5736381536403405,
+   "circle": 0.07266722393787227,
+   "mass_times_circle": 2.5433528378255295,
+   "wave": [
+    -0.23423326752385656,
+    3.948105740298052e-15
+   ],
+   "expected": {
+    "mass_times_circle": 2.5343745075611155,
+    "wave": -0.2297738981531916
+   },
+   "errors": [
+    1.0058869293061436e-11,
+    -7.786837841194938e-10
+   ]
+  },
+  "light | 0.78 | 1.3": {
+   "share": 0.6961606248271379,
+   "circle": 0.07412147935811259,
+   "mass_times_circle": 1.9271584633109273,
+   "wave": [
+    0.32085861413805944,
+    -1.09994596230714e-15
+   ],
+   "expected": {
+    "mass_times_circle": 1.9202839981410569,
+    "wave": 0.32694723621910393
+   },
+   "errors": [
+    9.758593932929218e-12,
+    -8.30854385291957e-10
+   ]
+  },
+  "light | 0.78 | 1.4": {
+   "share": 0.6245169256026046,
+   "circle": 0.07653768432476021,
+   "mass_times_circle": 2.1430551610932858,
+   "wave": [
+    0.08886339579999429,
+    -1.704015857456847e-15
+   ],
+   "expected": {
+    "mass_times_circle": 2.1352792531609075,
+    "wave": 0.09466579856861923
+   },
+   "errors": [
+    9.146390311798315e-12,
+    -8.176201937715177e-10
+   ]
+  },
+  "light | 0.78 | 1.55": {
+   "share": 0.553845050538017,
+   "circle": 0.07908160575369749,
+   "mass_times_circle": 2.4515297783646224,
+   "wave": [
+    -0.1715502574015982,
+    4.915939969206449e-15
+   ],
+   "expected": {
+    "mass_times_circle": 2.442484660139853,
+    "wave": -0.1665282814604221
+   },
+   "errors": [
+    8.560903097531992e-12,
+    -8.075277113661627e-10
+   ]
+  },
+  "light | 0.78 | 1.65": {
+   "share": 0.5212189821766835,
+   "circle": 0.08031437159323584,
+   "mass_times_circle": 2.6503742625767823,
+   "wave": [
+    -0.2998551727541829,
+    -3.0319495510519937e-15
+   ],
+   "expected": {
+    "mass_times_circle": 2.6405200169815815,
+    "wave": -0.2953962585064036
+   },
+   "errors": [
+    8.296439091282083e-12,
+    -7.982909888681888e-10
+   ]
+  },
+  "later | 80": {
+   "start": 1.1367135867439349,
+   "peak": 14.705552547865683,
+   "least_mass_times_circle": 0.8941209781968711,
+   "clock": 32.20455743591749,
+   "below": 0.15818902824142222,
+   "at_the_equator": 0.1887526195441374,
+   "at_places": [
+    5.462411352497822,
+    3.7441735782800185,
+    2.0005564813881276,
+    0.6092951795570177
+   ]
+  },
+  "later | 96": {
+   "start": 1.1366819714267022,
+   "peak": 14.705552190236657,
+   "least_mass_times_circle": 0.8941212867518546,
+   "clock": 32.21417727058644,
+   "below": 0.15824823144508937,
+   "at_the_equator": 0.1887531065865421,
+   "at_places": [
+    5.457653514473197,
+    3.7435437269511893,
+    1.9996553411778704,
+    0.608742293783683
+   ]
+  },
+  "more | finer bumps | A | 9 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 9 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 9 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 9 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 9 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 9 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 10 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 10 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 10 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 10 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 10 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 10 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 11 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 11 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 11 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 11 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 11 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 11 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 12 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 12 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 12 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 12 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 12 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 12 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 13 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 13 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 13 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 13 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 13 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | A | 13 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 9 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 9 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 9 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 9 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 9 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 9 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 10 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 10 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 10 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 10 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 10 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 10 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 11 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 11 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 11 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 11 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 11 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 11 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 12 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 12 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 12 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 12 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 12 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 12 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 13 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 13 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 13 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 13 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 13 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | B | 13 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 9 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 9 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 9 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 9 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 9 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 9 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 10 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 10 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 10 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 10 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 10 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 10 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 11 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 11 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 11 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 11 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 11 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 11 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 12 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 12 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 12 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 12 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 12 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 12 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 13 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 13 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 13 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 13 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 13 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | C | 13 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 9 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 9 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 9 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 9 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 9 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 9 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 10 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 10 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 10 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 10 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 10 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 10 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 11 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 11 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 11 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 11 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 11 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 11 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 12 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 12 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 12 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 12 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 12 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 12 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 13 | 0 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 13 | 0 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 13 | 1 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 13 | 1 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 13 | 2 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | finer bumps | D | 13 | 2 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 0 | 5 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 0 | 5 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 0 | 6 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 0 | 6 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 0 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 0 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 0 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 0 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 1 | 5 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 1 | 5 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 1 | 6 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 1 | 6 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 1 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 1 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 1 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 1 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 2 | 5 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 2 | 5 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 2 | 6 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 2 | 6 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 2 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 2 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 2 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 2 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 3 | 5 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 3 | 5 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 3 | 6 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 3 | 6 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 3 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 3 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 3 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | A | 3 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 0 | 5 | 1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 0 | 5 | -1": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 0 | 6 | 1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 0 | 6 | -1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 0 | 7 | 1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 0 | 7 | -1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 0 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 0 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 1 | 5 | 1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 1 | 5 | -1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 1 | 6 | 1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 1 | 6 | -1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 1 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 1 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 1 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 1 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 2 | 5 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 2 | 5 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 2 | 6 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 2 | 6 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 2 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 2 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 2 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 2 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 3 | 5 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 3 | 5 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 3 | 6 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 3 | 6 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 3 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 3 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 3 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | B | 3 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 0 | 5 | 1": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 0 | 5 | -1": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 0 | 6 | 1": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 0 | 6 | -1": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 0 | 7 | 1": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 0 | 7 | -1": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 0 | 8 | 1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 0 | 8 | -1": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 1 | 5 | 1": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 1 | 5 | -1": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 1 | 6 | 1": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 1 | 6 | -1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 1 | 7 | 1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 1 | 7 | -1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 1 | 8 | 1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 1 | 8 | -1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 2 | 5 | 1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 2 | 5 | -1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 2 | 6 | 1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 2 | 6 | -1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 2 | 7 | 1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 2 | 7 | -1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 2 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 2 | 8 | -1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 3 | 5 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 3 | 5 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 3 | 6 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 3 | 6 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 3 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 3 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 3 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | C | 3 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 0 | 5 | 1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 0 | 5 | -1": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 0 | 6 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 0 | 6 | -1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 0 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 0 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 0 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 0 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 1 | 5 | 1": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 1 | 5 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 1 | 6 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 1 | 6 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 1 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 1 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 1 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 1 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 2 | 5 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 2 | 5 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 2 | 6 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 2 | 6 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 2 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 2 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 2 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 2 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 3 | 5 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 3 | 5 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 3 | 6 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 3 | 6 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 3 | 7 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 3 | 7 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 3 | 8 | 1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | shorter waves | D | 3 | 8 | -1": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 0 | 0 | 1": {
+   "grow": [],
+   "false": 78,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 0 | 0 | -1": {
+   "grow": [
+    [
+     0,
+     0.050865995719331175,
+     -3.5351452096751386e-09
+    ]
+   ],
+   "false": 78,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 0 | 1 | 1": {
+   "grow": [],
+   "false": 70,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 0 | 1 | -1": {
+   "grow": [],
+   "false": 72,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 1 | 0 | 1": {
+   "grow": [
+    [
+     1,
+     0.07686207758964231,
+     -3.2098249875009826e-11
+    ]
+   ],
+   "false": 54,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 1 | 0 | -1": {
+   "grow": [],
+   "false": 50,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 1 | 1 | 1": {
+   "grow": [],
+   "false": 62,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 1 | 1 | -1": {
+   "grow": [],
+   "false": 62,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 2 | 0 | 1": {
+   "grow": [],
+   "false": 32,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 2 | 0 | -1": {
+   "grow": [],
+   "false": 34,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 2 | 1 | 1": {
+   "grow": [],
+   "false": 48,
+   "unmatched": 0
+  },
+  "more | faster oscillations | A | 2 | 1 | -1": {
+   "grow": [],
+   "false": 44,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 0 | 0 | 1": {
+   "grow": [],
+   "false": 86,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 0 | 0 | -1": {
+   "grow": [],
+   "false": 88,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 0 | 1 | 1": {
+   "grow": [],
+   "false": 82,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 0 | 1 | -1": {
+   "grow": [],
+   "false": 84,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 1 | 0 | 1": {
+   "grow": [
+    [
+     1,
+     0.13549862212355707,
+     -6.102171529368467e-12
+    ]
+   ],
+   "false": 72,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 1 | 0 | -1": {
+   "grow": [],
+   "false": 76,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 1 | 1 | 1": {
+   "grow": [],
+   "false": 78,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 1 | 1 | -1": {
+   "grow": [],
+   "false": 76,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 2 | 0 | 1": {
+   "grow": [],
+   "false": 64,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 2 | 0 | -1": {
+   "grow": [],
+   "false": 66,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 2 | 1 | 1": {
+   "grow": [],
+   "false": 72,
+   "unmatched": 0
+  },
+  "more | faster oscillations | B | 2 | 1 | -1": {
+   "grow": [],
+   "false": 68,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 0 | 0 | 1": {
+   "grow": [],
+   "false": 94,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 0 | 0 | -1": {
+   "grow": [],
+   "false": 96,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 0 | 1 | 1": {
+   "grow": [],
+   "false": 94,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 0 | 1 | -1": {
+   "grow": [],
+   "false": 90,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 1 | 0 | 1": {
+   "grow": [
+    [
+     1,
+     0.18163438115692032,
+     3.088032934153207e-12
+    ]
+   ],
+   "false": 86,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 1 | 0 | -1": {
+   "grow": [],
+   "false": 90,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 1 | 1 | 1": {
+   "grow": [],
+   "false": 90,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 1 | 1 | -1": {
+   "grow": [],
+   "false": 88,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 2 | 0 | 1": {
+   "grow": [],
+   "false": 80,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 2 | 0 | -1": {
+   "grow": [],
+   "false": 78,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 2 | 1 | 1": {
+   "grow": [],
+   "false": 80,
+   "unmatched": 0
+  },
+  "more | faster oscillations | C | 2 | 1 | -1": {
+   "grow": [],
+   "false": 84,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 0 | 0 | 1": {
+   "grow": [],
+   "false": 84,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 0 | 0 | -1": {
+   "grow": [
+    [
+     0,
+     0.05021680630181382,
+     -1.196678833792403e-09
+    ]
+   ],
+   "false": 82,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 0 | 1 | 1": {
+   "grow": [],
+   "false": 76,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 0 | 1 | -1": {
+   "grow": [],
+   "false": 80,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 1 | 0 | 1": {
+   "grow": [
+    [
+     1,
+     0.11059505346748782,
+     -3.155739634994062e-11
+    ]
+   ],
+   "false": 64,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 1 | 0 | -1": {
+   "grow": [],
+   "false": 68,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 1 | 1 | 1": {
+   "grow": [],
+   "false": 70,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 1 | 1 | -1": {
+   "grow": [],
+   "false": 70,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 2 | 0 | 1": {
+   "grow": [],
+   "false": 52,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 2 | 0 | -1": {
+   "grow": [],
+   "false": 54,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 2 | 1 | 1": {
+   "grow": [],
+   "false": 62,
+   "unmatched": 0
+  },
+  "more | faster oscillations | D | 2 | 1 | -1": {
+   "grow": [],
+   "false": 60,
+   "unmatched": 0
+  }
+ }
+}

@@ -1,0 +1,5823 @@
+{
+ "timestamp_utc": "2026-12-29T00:02:17.065832+00:00",
+ "protocol": "docs/vortex_shapes_prereg.md",
+ "tests": [
+  {
+   "name": "G1_the_spaces_are_at_rest",
+   "value": {
+    "A": [
+     1.1716062431332832e-11,
+     -7.506888444197557e-10
+    ],
+    "B": [
+     8.460892786388285e-12,
+     -7.478009322881007e-10
+    ],
+    "C": [
+     2.7856731321662666e-11,
+     -7.77120701123124e-10
+    ],
+    "D": [
+     1.0726921573223083e-11,
+     -7.378505584298978e-10
+    ],
+    "E": [
+     1.4817669580224902e-11,
+     -7.475354779629129e-10
+    ],
+    "F": [
+     1.3829139788867907e-11,
+     -7.416114389258155e-10
+    ],
+    "G": [
+     8.702954801265151e-12,
+     -7.648088828915434e-10
+    ],
+    "H": [
+     7.812559488229453e-12,
+     -7.439879823323281e-10
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "G2_the_exact_space_shows_what_has_to_grow",
+   "value": 1.9707124820911304e-10,
+   "pass": true
+  },
+  {
+   "name": "G3_every_false_mode_is_found",
+   "value": [
+    0,
+    3090
+   ],
+   "pass": true
+  },
+  {
+   "name": "G4_two_grids_and_gauges_agree",
+   "value": [
+    "B 0 1 -1"
+   ],
+   "pass": false
+  },
+  {
+   "name": "G5_a_separate_derivation_agrees",
+   "value": {
+    "A": 6.23785445611025e-05,
+    "B": 1.3922491690800504e-07,
+    "C": 6.187534509218347e-08,
+    "D": 6.909369499834635e-07,
+    "E": 0.0001023825727308769,
+    "F": 7.140656583294513e-05,
+    "G": 1.2290440977682244e-06,
+    "H": 1.8936067917819587e-06,
+    "A 1": 0.0,
+    "A -1": 9.206794812226645e-08,
+    "B 1": 0.0,
+    "B -1": 0.0,
+    "C 1": 0.0,
+    "C -1": 0.0,
+    "D 1": 0.0,
+    "D -1": 6.960300878602876e-07,
+    "E 1": 0.0,
+    "E -1": 2.5222110085267538e-05,
+    "F 1": 0.0,
+    "F -1": 7.095995330015868e-05,
+    "G 1": 7.428749827404777e-07,
+    "G -1": 0.0,
+    "H 1": 1.4396953143441521e-06,
+    "H -1": 0.0
+   },
+   "pass": true
+  },
+  {
+   "name": "P1_the_spaces_exist",
+   "value": {
+    "A": [
+     0.005349227913709953,
+     0.004378746494547503
+    ],
+    "B": [
+     0.013293135328236172,
+     0.01199712424139543
+    ],
+    "C": [
+     0.021824569058181087,
+     0.02074663708231772
+    ],
+    "D": [
+     0.010102075955059409,
+     0.008585449256585775
+    ],
+    "E": [
+     0.0023460242606268,
+     0.0015564364731619484
+    ],
+    "F": [
+     0.0021023725590421094,
+     0.0015396755683958485
+    ],
+    "G": [
+     0.006202987193971721,
+     0.00551781605892554
+    ],
+    "H": [
+     0.00623818119248809,
+     0.005468255981876613
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "P2_the_two_slow_changes_only_swing",
+   "value": {
+    "A": [
+     [
+      1.0722902635197429,
+      -0.0
+     ],
+     [
+      0.9745429515691288,
+      -0.0
+     ]
+    ],
+    "B": [
+     [
+      1.0372565128096645,
+      -0.0
+     ],
+     [
+      0.9636245401643576,
+      -0.0
+     ]
+    ],
+    "C": [
+     [
+      0.8592716502402458,
+      -0.0
+     ],
+     [
+      0.978316194843269,
+      -0.0
+     ]
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "P3_nothing_grows_that_bams_rule_allows",
+   "value": {
+    "A": {},
+    "B": {},
+    "C": {},
+    "D": {}
+   },
+   "pass": true
+  },
+  {
+   "name": "P4_without_the_rule_the_necks_fall_together",
+   "value": {
+    "fall": {
+     "A": [
+      [
+       0.9891534665260823,
+       -2.408392275141838e-09
+      ]
+     ],
+     "B": [
+      [
+       0.973491880222414,
+       1.0746465798368732e-09
+      ]
+     ],
+     "C": [
+      [
+       0.9585669942237779,
+       3.8209194706767774e-10
+      ]
+     ],
+     "D": [
+      [
+       0.9812126950349696,
+       5.741788471430573e-11
+      ]
+     ]
+    },
+    "shift": {
+     "A": [
+      0.018663044477407298
+     ],
+     "B": [
+      0.04153766028792977
+     ],
+     "C": [
+      0.06456672134801683
+     ],
+     "D": [
+      0.030377145354669205
+     ]
+    },
+    "places": {
+     "A": {
+      "0 0 -1": 1,
+      "1 0 1": 1
+     },
+     "B": {
+      "1 0 1": 1
+     },
+     "C": {
+      "1 0 1": 1
+     },
+     "D": {
+      "0 0 -1": 1,
+      "1 0 1": 1
+     }
+    }
+   },
+   "pass": true
+  },
+  {
+   "name": "P5_a_wave_around_the_circle_grows_for_a_light_field",
+   "value": {
+    "wave": {
+     "E": [
+      0.2120634734699497,
+      0.21548928366782105
+     ],
+     "F": [
+      -0.262621586333292,
+      -0.25997071027354623
+     ]
+    },
+    "by_rule": {
+     "E": {
+      "0 1 1": [
+       [
+        58492.178903055006,
+        1.3759034585787092e-09
+       ],
+       [
+        53576.85620984349,
+        -3.4914382081861838e-09
+       ],
+       [
+        43833.70113296343,
+        8.403787831940436e-10
+       ],
+       [
+        29478.03934305074,
+        -8.775500737632551e-10
+       ],
+       [
+        10667.671026835977,
+        2.2585328556174596e-10
+       ]
+      ],
+      "0 1 -1": [
+       [
+        56665.00955800666,
+        -6.714660123154906e-10
+       ],
+       [
+        49291.671155750024,
+        1.8954692096418294e-09
+       ],
+       [
+        37222.70434765706,
+        2.304615236303741e-09
+       ],
+       [
+        20619.58819982388,
+        -5.445927052844927e-09
+       ]
+      ],
+      "1 1 1": [
+       [
+        34491.08066759243,
+        -3.289278571738663e-09
+       ],
+       [
+        16485.10531458813,
+        4.443394379146364e-09
+       ],
+       [
+        47621.59715647601,
+        -1.343174703405392e-10
+       ],
+       [
+        55792.06940361286,
+        7.79974677704443e-10
+       ]
+      ],
+      "1 1 -1": [
+       [
+        5672.221802045998,
+        6.125872378803798e-10
+       ],
+       [
+        52335.3397314334,
+        3.4769884930261183e-10
+       ],
+       [
+        41669.837134703754,
+        -9.3340424231285e-10
+       ],
+       [
+        26093.717429760523,
+        6.210425955918958e-10
+       ]
+      ],
+      "2 1 1": [
+       [
+        4603.6331687947995,
+        -5.399786229111737e-10
+       ],
+       [
+        25336.07452529303,
+        2.945736541474966e-10
+       ],
+       [
+        51993.83071808339,
+        -6.344644238341308e-11
+       ],
+       [
+        41149.225131317115,
+        1.0229210619974563e-10
+       ]
+      ],
+      "2 1 -1": [
+       [
+        33860.07711662891,
+        -4.399436492394511e-10
+       ],
+       [
+        15582.411816023185,
+        1.0207007976677242e-09
+       ],
+       [
+        47196.9986702903,
+        3.371512287908023e-11
+       ]
+      ]
+     },
+     "F": {}
+    }
+   },
+   "pass": true
+  },
+  {
+   "name": "P6_outside_the_window_a_round_change_grows",
+   "value": {
+    "misses": {
+     "G": [
+      0.008454554880520262
+     ],
+     "H": [
+      0.02277843722962433,
+      0.022778456531910025
+     ]
+    },
+    "by_rule": {
+     "G": {
+      "0 0 1": [
+       [
+        0.06572276053062472,
+        -2.007952002046798e-09
+       ]
+      ]
+     },
+     "H": {
+      "0 0 1": [
+       [
+        -0.23220174881195582,
+        -0.19051346791093654
+       ],
+       [
+        -0.2322017451229034,
+        0.19051347295661364
+       ]
+      ]
+     }
+    }
+   },
+   "pass": true
+  }
+ ],
+ "failed_predictions": [],
+ "verdict_class": "UNRESOLVED_GATE_FAILURE",
+ "done": {
+  "rest | A": {
+   "found": true,
+   "Lambda": 2.2287217836509403,
+   "wound": 2.342389947971222,
+   "strength": 0.6467980225758452,
+   "circle": 0.09388657658158134,
+   "end": 1.6138450965261366,
+   "lapse": 0.5611711898211448,
+   "share": 0.6613567314034566,
+   "mass_times_circle": 4.694328829079066,
+   "equation": 1.1716062431332832e-11,
+   "relation": -7.506888444197557e-10,
+   "slow": {
+    "1": [
+     [
+      -0.07683557348102825,
+      0.0
+     ],
+     [
+      -0.3671833174567603,
+      0.0
+     ]
+    ],
+    "-1": [
+     [
+      0.5280307159585259,
+      0.0
+     ]
+    ]
+   },
+   "missed": 6.23785445611025e-05,
+   "wave": [
+    -0.8018502299040473,
+    -1.526348138394607e-14
+   ],
+   "expected": {
+    "Lambda": 2.2168632767301766,
+    "wound": 2.332177932026699,
+    "rates": [
+     [
+      -0.06682479142890316,
+      0.0
+     ],
+     [
+      -0.3866170224502953,
+      0.0
+     ]
+    ],
+    "shift": 0.5093676714811186,
+    "fall": 1.218892887862245,
+    "mass_times_circle": 4.666925147626242,
+    "wave": -0.7998036740644459
+   }
+  },
+  "rest | B": {
+   "found": true,
+   "Lambda": 2.3583288391691375,
+   "wound": 2.475158165219772,
+   "strength": 0.7475291067221489,
+   "circle": 0.19000476465386731,
+   "end": 1.6618923408557136,
+   "lapse": 0.5109376467143042,
+   "share": 0.5466839381409092,
+   "mass_times_circle": 7.916865193911139,
+   "equation": 8.460892786388285e-12,
+   "relation": -7.478009322881007e-10,
+   "slow": {
+    "1": [
+     [
+      -0.07669290753193214,
+      0.0
+     ],
+     [
+      -0.3805712461113142,
+      0.0
+     ]
+    ],
+    "-1": [
+     [
+      -0.3635073084636036,
+      0.0
+     ]
+    ]
+   },
+   "missed": 1.3922491690800504e-07,
+   "wave": [
+    -0.9343748040798525,
+    7.937085468506553e-14
+   ],
+   "expected": {
+    "Lambda": 2.3273905219985562,
+    "wound": 2.445815413828551,
+    "rates": [
+     [
+      -0.07128249002669974,
+      0.0
+     ],
+     [
+      -0.4098455928498155,
+      0.0
+     ]
+    ],
+    "shift": -0.40504496875153334,
+    "fall": 1.309709513431931,
+    "mass_times_circle": 7.799044288687958,
+    "wave": -0.932080226634902
+   }
+  },
+  "rest | C": {
+   "found": true,
+   "Lambda": 2.4742448003558084,
+   "wound": 2.58186319760054,
+   "strength": 0.7766104430959739,
+   "circle": 0.2765641658015069,
+   "end": 1.7059414239201967,
+   "lapse": 0.4727498452865989,
+   "share": 0.5525604048411622,
+   "mass_times_circle": 4.148462487022603,
+   "equation": 2.7856731321662666e-11,
+   "relation": -7.77120701123124e-10,
+   "slow": {
+    "1": [
+     [
+      -0.04542203662931235,
+      0.0
+     ],
+     [
+      -0.33849438138931087,
+      0.0
+     ]
+    ],
+    "-1": [
+     [
+      -0.48810833720962327,
+      0.0
+     ]
+    ]
+   },
+   "missed": 6.187534509218347e-08,
+   "wave": [
+    -0.7353213295137375,
+    -1.6194025496238022e-13
+   ],
+   "expected": {
+    "Lambda": 2.421398814706841,
+    "wound": 2.5293869250262606,
+    "rates": [
+     [
+      -0.06151848565422898,
+      0.0
+     ],
+     [
+      -0.35366572976697436,
+      0.0
+     ]
+    ],
+    "shift": -0.5526750585576401,
+    "fall": 1.3444160186539762,
+    "mass_times_circle": 4.049494376358919,
+    "wave": -0.7273542201789294
+   }
+  },
+  "rest | D": {
+   "found": true,
+   "Lambda": 2.2779176649309347,
+   "wound": 2.391627392492168,
+   "strength": 0.6733993146412354,
+   "circle": 0.14040280755302154,
+   "end": 1.6360645037917358,
+   "lapse": 0.5445465320238522,
+   "share": 0.6454798514131308,
+   "mass_times_circle": 4.212084226590646,
+   "equation": 1.0726921573223083e-11,
+   "relation": -7.378505584298978e-10,
+   "slow": {
+    "1": [
+     [
+      -0.07458139705531783,
+      0.0
+     ],
+     [
+      -0.3591367679941354,
+      0.0
+     ]
+    ],
+    "-1": [
+     [
+      0.2521718754904638,
+      0.0
+     ]
+    ]
+   },
+   "missed": 6.909369499834635e-07,
+   "wave": [
+    -0.7480389671014958,
+    4.607795743214417e-14
+   ],
+   "expected": {
+    "Lambda": 2.255136108672132,
+    "wound": 2.371268982965204,
+    "rates": [
+     [
+      -0.06768870772437281,
+      0.0
+     ],
+     [
+      -0.3821862059294244,
+      0.0
+     ]
+    ],
+    "shift": 0.22179473013579462,
+    "fall": 1.2465454357660233,
+    "mass_times_circle": 4.167805147713024,
+    "wave": -0.7440257852299341
+   }
+  },
+  "rest | E": {
+   "found": true,
+   "Lambda": 2.221927485463477,
+   "wound": 2.3155270487196233,
+   "strength": 0.5891854041075069,
+   "circle": 0.04760187330978848,
+   "end": 1.592179543174034,
+   "lapse": 0.574407098545952,
+   "share": 0.8267371356216854,
+   "mass_times_circle": 2.0230796156660107,
+   "equation": 1.4817669580224902e-11,
+   "relation": -7.475354779629129e-10,
+   "slow": {
+    "1": [
+     [
+      -0.03426858767460883,
+      0.0
+     ],
+     [
+      -0.22645109045836634,
+      0.0
+     ]
+    ],
+    "-1": [
+     [
+      1.935109638531605,
+      0.0
+     ]
+    ]
+   },
+   "missed": 0.0001023825727308769,
+   "wave": [
+    0.2120634734699497,
+    4.988339844017655e-15
+   ],
+   "expected": {
+    "Lambda": 2.216726990165363,
+    "wound": 2.3119286786009,
+    "rates": [
+     [
+      -0.06514749946722298,
+      0.0
+     ],
+     [
+      -0.19433212333315136,
+      0.0
+     ]
+    ],
+    "shift": 1.9249334420922974,
+    "fall": 1.137167949731784,
+    "mass_times_circle": 2.0187537120874017,
+    "wave": 0.21548928366782105
+   }
+  },
+  "rest | F": {
+   "found": true,
+   "Lambda": 2.2044609647791376,
+   "wound": 2.3068864900147035,
+   "strength": 0.601775934606619,
+   "circle": 0.04928338987003326,
+   "end": 1.592986480825402,
+   "lapse": 0.5754652831691373,
+   "share": 0.7609098157108609,
+   "mass_times_circle": 2.587377968176746,
+   "equation": 1.3829139788867907e-11,
+   "relation": -7.416114389258155e-10,
+   "slow": {
+    "1": [
+     [
+      -0.04946897838837522,
+      0.0
+     ],
+     [
+      -0.29854414592140355,
+      0.0
+     ]
+    ],
+    "-1": [
+     [
+      1.425244398439131,
+      0.0
+     ]
+    ]
+   },
+   "missed": 7.140656583294513e-05,
+   "wave": [
+    -0.262621586333292,
+    4.012142207303034e-15
+   ],
+   "expected": {
+    "Lambda": 2.1998360897496574,
+    "wound": 2.3033400935469626,
+    "rates": [
+     [
+      -0.05108611835204681,
+      0.0
+     ],
+     [
+      -0.29883125625162427,
+      0.0
+     ]
+    ],
+    "shift": 1.4156826597906942,
+    "fall": 1.1610636694402974,
+    "mass_times_circle": 2.5816975373492963,
+    "wave": -0.25997071027354623
+   }
+  },
+  "rest | G": {
+   "found": true,
+   "Lambda": 2.3785882116013664,
+   "wound": 2.483941336645853,
+   "strength": 0.7161403747664002,
+   "circle": 0.1251681925149753,
+   "end": 1.6327400067347266,
+   "lapse": 0.5062335197826188,
+   "share": 0.5874049617161388,
+   "mass_times_circle": 6.258409625748765,
+   "equation": 8.702954801265151e-12,
+   "relation": -7.648088828915434e-10,
+   "slow": {
+    "1": [
+     [
+      0.0657235522268557,
+      0.0
+     ],
+     [
+      -0.5152141578203643,
+      0.0
+     ]
+    ],
+    "-1": [
+     [
+      -0.27418494312725594,
+      0.0
+     ]
+    ]
+   },
+   "missed": 1.2290440977682244e-06,
+   "wave": [
+    -0.8926045348205319,
+    5.703622797662721e-14
+   ],
+   "expected": {
+    "Lambda": 2.3639248162387254,
+    "wound": 2.4703106170525464,
+    "rates": [
+     [
+      0.06628315510309427,
+      0.0
+     ],
+     [
+      -0.5277806401999728,
+      0.0
+     ]
+    ],
+    "shift": -0.2937501099061161,
+    "fall": 1.3083936267833074,
+    "mass_times_circle": 6.208886692249059,
+    "wave": -0.8908874266983915
+   }
+  },
+  "rest | H": {
+   "found": true,
+   "Lambda": 2.3502829301948633,
+   "wound": 2.4758231130789925,
+   "strength": 0.825710450085394,
+   "circle": 0.13201949827615178,
+   "end": 1.635339799340197,
+   "lapse": 0.5046534398353208,
+   "share": 0.4754306814211863,
+   "mass_times_circle": 6.600974913807589,
+   "equation": 7.812559488229453e-12,
+   "relation": -7.439879823323281e-10,
+   "slow": {
+    "1": [
+     [
+      -0.2322021292190851,
+      -0.19051530096962674
+     ],
+     [
+      -0.23220212921908506,
+      0.19051530096962674
+     ]
+    ],
+    "-1": [
+     [
+      -0.6082104777690593,
+      0.0
+     ]
+    ]
+   },
+   "missed": 1.8936067917819587e-06,
+   "wave": [
+    -0.9041284037638306,
+    -3.20904402150868e-14
+   ],
+   "expected": {
+    "Lambda": 2.3357123334453025,
+    "wound": 2.4623583075342945,
+    "rates": [
+     [
+      -0.2379854121985502,
+      0.18676719617201176
+     ],
+     [
+      -0.2379854121985502,
+      -0.18676719617201176
+     ]
+    ],
+    "shift": -0.6294389066481707,
+    "fall": 1.3310925505805828,
+    "mass_times_circle": 6.547234920363882,
+    "wave": -0.9023531236680711
+   }
+  },
+  "shapes | A | 0 | 0 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 0 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 0 | -1 | first": {
+   "grow": [
+    [
+     0,
+     0.0508659986770781,
+     -5.839652414488252e-10
+    ]
+   ],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 0 | -1 | second": {
+   "grow": [
+    [
+     0,
+     0.05086599579567141,
+     4.5322175716317566e-10
+    ]
+   ],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 2 | 1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 2 | 1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 2 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 2 | -1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 3 | 1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 3 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 3 | -1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 3 | -1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 4 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 4 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 4 | -1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | A | 0 | 4 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.0768621715425042,
+     -9.35720626060773e-11
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.07686208037386467,
+     1.4613312477332636e-10
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 2 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 2 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 2 | -1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 2 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 3 | 1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 3 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 3 | -1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 3 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 4 | 1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 4 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 4 | -1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 1 | 4 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 2 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 2 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 3 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 3 | 1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 3 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 3 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 4 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 4 | 1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 4 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | A | 2 | 4 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 3 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 4 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 5 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 6 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 7 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | A | 8 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 0 | 1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 0 | 1 | second": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 0 | -1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 0 | -1 | second": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 1 | -1 | second": {
+   "grow": [
+    [
+     0,
+     0.0010312956441447792,
+     12.964058643751057
+    ],
+    [
+     0,
+     0.0010010854451019918,
+     -12.963981016873987
+    ]
+   ],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 2 | 1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 2 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 2 | -1 | first": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 2 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 3 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 3 | 1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 3 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 3 | -1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 4 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 4 | 1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 4 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | B | 0 | 4 | -1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.1354986299029436,
+     7.47890876935267e-11
+    ]
+   ],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.13549862145697247,
+     2.644940239134501e-11
+    ]
+   ],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 2 | 1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 2 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 2 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 2 | -1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 3 | 1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 3 | 1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 3 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 3 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 4 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 4 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 4 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 1 | 4 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 2 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 2 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 2 | -1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 2 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 3 | 1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 3 | 1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 3 | -1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 3 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 4 | 1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 4 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 4 | -1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | B | 2 | 4 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 2 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 2 | 1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 3 | 1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 3 | 1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 3 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 3 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 4 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 4 | 1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 4 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | B | 3 | 4 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 4 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 5 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 6 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 7 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | B | 8 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 0 | 1 | first": {
+   "grow": [],
+   "false": 24,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 0 | 1 | second": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 0 | -1 | first": {
+   "grow": [],
+   "false": 24,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 0 | -1 | second": {
+   "grow": [],
+   "false": 24,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 26,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 24,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 2 | 1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 2 | 1 | second": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 2 | -1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 2 | -1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 3 | 1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 3 | 1 | second": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 3 | -1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 3 | -1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 4 | 1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 4 | 1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 4 | -1 | first": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | C | 0 | 4 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.1816343806741402,
+     3.6200408831316546e-11
+    ]
+   ],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.18163438116291478,
+     -3.014875537931549e-11
+    ]
+   ],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 24,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 22,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 2 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 2 | 1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 2 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 2 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 3 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 3 | 1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 3 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 3 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 4 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 4 | 1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 4 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | C | 1 | 4 | -1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 2 | 1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 2 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 2 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 2 | -1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 3 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 3 | 1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 3 | -1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 3 | -1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 4 | 1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 4 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 4 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | C | 2 | 4 | -1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 1 | 1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 1 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 2 | 1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 2 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 2 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 2 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 3 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 3 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 3 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 3 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 4 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 4 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 4 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | C | 3 | 4 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 3 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 3 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 4 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | C | 4 | 4 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 5 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 6 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 7 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | C | 8 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 0 | 1 | first": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 0 | 1 | second": {
+   "grow": [],
+   "false": 20,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 0 | -1 | first": {
+   "grow": [
+    [
+     0,
+     0.05021680466140621,
+     -5.701828853255881e-11
+    ]
+   ],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 0 | -1 | second": {
+   "grow": [
+    [
+     0,
+     0.0502168046622817,
+     -1.2107228834938086e-09
+    ]
+   ],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 2 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 2 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 2 | -1 | first": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 2 | -1 | second": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 3 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 3 | 1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 3 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 3 | -1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 4 | 1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 4 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 4 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | D | 0 | 4 | -1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.11059503634935523,
+     3.2358596047595044e-12
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.11059505352108027,
+     -1.2342664092369856e-10
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 2 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 2 | 1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 2 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 2 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 3 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 3 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 3 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 3 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 4 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 4 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 4 | -1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | D | 1 | 4 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 2 | 1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 2 | 1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 2 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 2 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 3 | 1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 3 | 1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 3 | -1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 3 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 4 | 1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 4 | 1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 4 | -1 | first": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 2 | 4 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 4 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 4 | 1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 3 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 4 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 5 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 6 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 7 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 3 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 3 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 3 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 3 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 4 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 4 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 4 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | D | 8 | 4 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 0 | 1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 0 | 1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 0 | -1 | first": {
+   "grow": [
+    [
+     0,
+     0.055644351660734344,
+     -2.580497383842379e-09
+    ]
+   ],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 0 | -1 | second": {
+   "grow": [
+    [
+     0,
+     0.05564434913617831,
+     -1.5582075221642688e-10
+    ]
+   ],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 1 | 1 | first": {
+   "grow": [
+    [
+     0,
+     9.67406255121849,
+     1.1378081969547803e-13
+    ],
+    [
+     0,
+     9.258669987409077,
+     -3.0167946047838086e-13
+    ],
+    [
+     0,
+     8.374599800154124,
+     8.027882437353746e-14
+    ],
+    [
+     0,
+     6.867667941075863,
+     -1.0222393759192515e-13
+    ],
+    [
+     0,
+     4.131376724886943,
+     4.373424175069419e-14
+    ]
+   ],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 1 | 1 | second": {
+   "grow": [
+    [
+     0,
+     8.374599800160718,
+     6.53791454921635e-13
+    ],
+    [
+     0,
+     4.131376724901411,
+     -1.936970596207786e-12
+    ],
+    [
+     0,
+     9.67406255121547,
+     1.4036799381242188e-13
+    ],
+    [
+     0,
+     9.258669987409933,
+     -5.900086301770749e-13
+    ],
+    [
+     0,
+     6.867667941076072,
+     -2.0670688954689203e-13
+    ]
+   ],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 1 | -1 | first": {
+   "grow": [
+    [
+     0,
+     9.52176534539739,
+     -5.641525393314276e-14
+    ],
+    [
+     0,
+     8.880691068222115,
+     1.7074970360578448e-13
+    ],
+    [
+     0,
+     7.717274580851151,
+     2.38904573075285e-13
+    ],
+    [
+     0,
+     5.743808938302022,
+     -7.58510892175302e-13
+    ]
+   ],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 1 | -1 | second": {
+   "grow": [
+    [
+     0,
+     8.88069106819906,
+     3.099806558641392e-13
+    ],
+    [
+     0,
+     7.717274580897497,
+     -1.4777070027712021e-12
+    ],
+    [
+     0,
+     5.7438089383075495,
+     1.3806784660975802e-12
+    ],
+    [
+     0,
+     9.521765345404537,
+     -3.267380289370948e-14
+    ]
+   ],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 2 | 1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 2 | 1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 2 | -1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | E | 0 | 2 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.04254516568690427,
+     -5.142352526756879e-10
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.04256391956493598,
+     -1.6682849077245028e-09
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 1 | 1 | first": {
+   "grow": [
+    [
+     1,
+     7.428709784891849,
+     -3.5422340266173693e-13
+    ],
+    [
+     1,
+     5.135773408488833,
+     6.921480409243838e-13
+    ],
+    [
+     1,
+     8.728949275277158,
+     -1.2310069961887771e-14
+    ],
+    [
+     1,
+     9.448137967122442,
+     6.60426154163788e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 1 | 1 | second": {
+   "grow": [
+    [
+     1,
+     9.44813796712219,
+     -8.790797550983292e-14
+    ],
+    [
+     1,
+     8.72894927527699,
+     3.7534407817483756e-13
+    ],
+    [
+     1,
+     7.4287097848923676,
+     -3.0529320765942775e-13
+    ],
+    [
+     1,
+     5.135773408490523,
+     1.7609057339019256e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 1 | -1 | first": {
+   "grow": [
+    [
+     1,
+     3.012566162472386,
+     1.6267519578793516e-13
+    ],
+    [
+     1,
+     9.150767376034288,
+     3.039735008132581e-14
+    ],
+    [
+     1,
+     8.165276444525684,
+     -9.145108544988848e-14
+    ],
+    [
+     1,
+     6.461419959081505,
+     7.689239820656108e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 1 | -1 | second": {
+   "grow": [
+    [
+     1,
+     9.150767376032723,
+     5.82502247009427e-14
+    ],
+    [
+     1,
+     8.165276444523922,
+     1.0281584229053294e-13
+    ],
+    [
+     1,
+     6.461419959084276,
+     -2.0076926243562392e-13
+    ],
+    [
+     1,
+     3.0125661624687843,
+     9.784769429093177e-13
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 2 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 2 | 1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 2 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | E | 1 | 2 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 1 | 1 | first": {
+   "grow": [
+    [
+     2,
+     2.7140031448161,
+     -1.5916816424993864e-13
+    ],
+    [
+     2,
+     6.366923844406249,
+     3.7012995455417424e-14
+    ],
+    [
+     2,
+     9.120862302925827,
+     -5.564951231688738e-15
+    ],
+    [
+     2,
+     8.11410871322953,
+     1.0085357228006074e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 1 | 1 | second": {
+   "grow": [
+    [
+     2,
+     2.714003144813472,
+     2.8174842378936543e-14
+    ],
+    [
+     2,
+     8.114108713228577,
+     3.841738886624984e-14
+    ],
+    [
+     2,
+     9.120862302924339,
+     -1.519020585535985e-14
+    ],
+    [
+     2,
+     6.366923844406637,
+     -3.4483967133033863e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 1 | -1 | first": {
+   "grow": [
+    [
+     2,
+     7.360443151509715,
+     -4.781708276890512e-14
+    ],
+    [
+     2,
+     4.993181241016302,
+     1.6353514898008755e-13
+    ],
+    [
+     2,
+     8.68994809377274,
+     3.103827320049532e-15
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 1 | -1 | second": {
+   "grow": [
+    [
+     2,
+     4.9931812410181395,
+     2.058980884743258e-13
+    ],
+    [
+     2,
+     8.689948093768624,
+     5.377216071853203e-15
+    ],
+    [
+     2,
+     7.360443151509205,
+     -2.155393832644326e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | E | 2 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 0 | 1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 0 | 1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 0 | -1 | first": {
+   "grow": [
+    [
+     0,
+     0.047750557113918894,
+     9.897273054841854e-10
+    ]
+   ],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 0 | -1 | second": {
+   "grow": [
+    [
+     0,
+     0.047750536903909846,
+     2.8827740887706965e-09
+    ]
+   ],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 2 | 1 | first": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 2 | 1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 2 | -1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | F | 0 | 2 | -1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.04299378119840961,
+     -3.1453809167383356e-09
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.04300726766077949,
+     4.728751529869643e-10
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 2 | 1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 2 | 1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 2 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | F | 1 | 2 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | F | 2 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | G | 0 | 0 | 1 | first": {
+   "grow": [
+    [
+     0,
+     0.020509160572680644,
+     -3.132964113172341e-10
+    ]
+   ],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | G | 0 | 0 | 1 | second": {
+   "grow": [
+    [
+     0,
+     0.020509159136757913,
+     -7.707135644337181e-10
+    ]
+   ],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | G | 0 | 0 | -1 | first": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | G | 0 | 0 | -1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | G | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | G | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | G | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 16,
+   "unmatched": 0
+  },
+  "shapes | G | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | G | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.0908147600115444,
+     -1.2895528602946776e-10
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | G | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.09081498491341591,
+     3.5730265415985136e-11
+    ]
+   ],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | G | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | G | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | G | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | G | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | G | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | G | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 4,
+   "unmatched": 0
+  },
+  "shapes | H | 0 | 0 | 1 | first": {
+   "grow": [
+    [
+     0,
+     0.014767867533500742,
+     -0.0412817284507752
+    ],
+    [
+     0,
+     0.014767867970939512,
+     0.04128172832130073
+    ]
+   ],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | H | 0 | 0 | 1 | second": {
+   "grow": [
+    [
+     0,
+     0.014767874191766034,
+     -0.041281729740937204
+    ],
+    [
+     0,
+     0.014767873522455373,
+     0.04128173043085944
+    ]
+   ],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | H | 0 | 0 | -1 | first": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | H | 0 | 0 | -1 | second": {
+   "grow": [],
+   "false": 18,
+   "unmatched": 0
+  },
+  "shapes | H | 0 | 1 | 1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | H | 0 | 1 | 1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | H | 0 | 1 | -1 | first": {
+   "grow": [],
+   "false": 14,
+   "unmatched": 0
+  },
+  "shapes | H | 0 | 1 | -1 | second": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | H | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     0.0915872429669913,
+     1.6574930369966613e-11
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | H | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     0.09158730672324049,
+     1.1009789547504153e-10
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | H | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | H | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | H | 1 | 1 | 1 | first": {
+   "grow": [],
+   "false": 12,
+   "unmatched": 0
+  },
+  "shapes | H | 1 | 1 | 1 | second": {
+   "grow": [],
+   "false": 10,
+   "unmatched": 0
+  },
+  "shapes | H | 1 | 1 | -1 | first": {
+   "grow": [],
+   "false": 8,
+   "unmatched": 0
+  },
+  "shapes | H | 1 | 1 | -1 | second": {
+   "grow": [],
+   "false": 6,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 0 | 1 | first": {
+   "grow": [
+    [
+     0,
+     7.245688373094314,
+     -1.6575878271953888e-14
+    ],
+    [
+     0,
+     7.245688373094656,
+     8.885145915860865e-15
+    ],
+    [
+     0,
+     2.466412203501624,
+     3.1187359043986246e-14
+    ],
+    [
+     0,
+     3.5355339059323057,
+     -2.4854563620967195e-14
+    ],
+    [
+     0,
+     3.535533905933114,
+     -4.283055831360381e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 0 | 1 | second": {
+   "grow": [
+    [
+     0,
+     7.24568837309435,
+     6.641602559044386e-14
+    ],
+    [
+     0,
+     7.245688373094449,
+     -3.1688914490567644e-15
+    ],
+    [
+     0,
+     2.4664122035012555,
+     1.9109604523758325e-14
+    ],
+    [
+     0,
+     3.5355339059328386,
+     5.179735021197626e-14
+    ],
+    [
+     0,
+     3.535533905932332,
+     4.3137453983619e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 0 | -1 | first": {
+   "grow": [
+    [
+     0,
+     6.041522986800655,
+     -1.2774453349831188e-13
+    ],
+    [
+     0,
+     6.041522986795218,
+     -2.8540029235995806e-13
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 0 | -1 | second": {
+   "grow": [
+    [
+     0,
+     6.041522986780234,
+     7.807273977838057e-14
+    ],
+    [
+     0,
+     6.041522986812359,
+     -4.1276001442800206e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 1 | 1 | first": {
+   "grow": [
+    [
+     0,
+     7.77817459305243,
+     -8.442170187145782e-15
+    ],
+    [
+     0,
+     6.041522986796722,
+     -2.8667828304523813e-15
+    ],
+    [
+     0,
+     6.041522986797133,
+     3.7117105825070625e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 1 | 1 | second": {
+   "grow": [
+    [
+     0,
+     7.778174593050829,
+     -1.2667579776395071e-14
+    ],
+    [
+     0,
+     6.041522986797631,
+     9.765232707420559e-14
+    ],
+    [
+     0,
+     6.0415229867974825,
+     9.892395203586282e-15
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 1 | -1 | first": {
+   "grow": [
+    [
+     0,
+     7.245688373117636,
+     2.31309570505813e-13
+    ],
+    [
+     0,
+     3.5355339059340762,
+     -2.0263269814039793e-13
+    ],
+    [
+     0,
+     3.5355339058764854,
+     -1.0822370359349565e-13
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 1 | -1 | second": {
+   "grow": [
+    [
+     0,
+     7.24568837303962,
+     -7.287605584522886e-14
+    ],
+    [
+     0,
+     3.5355339057356665,
+     -2.2568524564987996e-13
+    ],
+    [
+     0,
+     3.5355339059580766,
+     -1.7668099786216542e-13
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 2 | 1 | first": {
+   "grow": [
+    [
+     0,
+     7.245688373095053,
+     -8.646063699896497e-14
+    ],
+    [
+     0,
+     3.535533905932071,
+     7.078638384469078e-14
+    ],
+    [
+     0,
+     3.535533905932798,
+     -1.3486901025122895e-13
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 2 | 1 | second": {
+   "grow": [
+    [
+     0,
+     7.245688373094414,
+     7.269562696081357e-14
+    ],
+    [
+     0,
+     3.5355339059334505,
+     -1.1373749770702974e-13
+    ],
+    [
+     0,
+     3.535533905932652,
+     2.6818373725721964e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 2 | -1 | first": {
+   "grow": [
+    [
+     0,
+     6.041522986749338,
+     2.064319616892111e-14
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 0 | 2 | -1 | second": {
+   "grow": [
+    [
+     0,
+     6.041522986704355,
+     2.7164775943481053e-13
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 0 | 1 | first": {
+   "grow": [
+    [
+     1,
+     2.121320343559062,
+     1.7399291686614237e-13
+    ],
+    [
+     1,
+     2.121320343560265,
+     -1.7849316311654335e-14
+    ]
+   ],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 0 | 1 | second": {
+   "grow": [
+    [
+     1,
+     2.121320343560394,
+     -1.4921111999019526e-13
+    ],
+    [
+     1,
+     2.121320343559524,
+     -3.7158323313800306e-13
+    ]
+   ],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 0 | -1 | first": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 0 | -1 | second": {
+   "grow": [],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 1 | 1 | first": {
+   "grow": [
+    [
+     1,
+     3.5355339059334563,
+     5.6572358299014334e-14
+    ]
+   ],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 1 | 1 | second": {
+   "grow": [
+    [
+     1,
+     3.53553390592989,
+     -9.340767356581342e-14
+    ]
+   ],
+   "false": 2,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 1 | -1 | first": {
+   "grow": [
+    [
+     1,
+     2.1213203435425694,
+     7.768175022501108e-13
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 1 | -1 | second": {
+   "grow": [
+    [
+     1,
+     2.121320343477468,
+     -3.929077090820744e-12
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 2 | 1 | first": {
+   "grow": [
+    [
+     1,
+     2.1213203435604964,
+     -8.693503253522238e-13
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 2 | 1 | second": {
+   "grow": [
+    [
+     1,
+     2.1213203435656314,
+     1.4025699497368418e-12
+    ]
+   ],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 1 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 0 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 0 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 0 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 0 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 1 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 1 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 1 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 1 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 2 | 1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 2 | 1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 2 | -1 | first": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  },
+  "shapes | product | 2 | 2 | -1 | second": {
+   "grow": [],
+   "false": 0,
+   "unmatched": 0
+  }
+ }
+}

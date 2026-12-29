@@ -63,11 +63,11 @@ def failed(record):
 
 # ---- the judge -------------------------------------------------------------------------------------------------------
 
-def test_the_registered_run_passes_and_so_does_the_one_with_the_stricter_code():
+def test_the_registered_run_passes_and_so_does_the_one_with_the_stricter_code(about):
     assert [run["timestamp_utc"][:13] for run in archives("kept_action")] == ["2026-12-25T08", "2026-12-25T21"]
     for run in archives("kept_action"):
         again = json.loads(json.dumps(probe.judge(done(run))))
-        assert again == {name: run[name] for name in again}
+        assert again == about({name: run[name] for name in again})
         assert run["verdict_class"] == KEPT and not run["failed_predictions"] and all(t["pass"] for t in run["tests"])
         assert [t["name"][:2] for t in run["tests"]] == [f"G{i}" for i in range(1, 5)] + [f"P{i}" for i in range(1, 9)]
 
