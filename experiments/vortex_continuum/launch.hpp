@@ -15,9 +15,9 @@ struct Free {
     I kinetic,packet[2];
     I circle,wx,X1,X2,mag0,far,hu,radial_volume,radial_vortex;
     void bound(I& a,const Jet& v) {a=max(a.h,v.sum().h);}
-    template<class Extra=std::nullptr_t>
+    template<class Extra=std::nullptr_t,class Capture=std::nullptr_t>
     void cell(const Table& table,int j,I d,I omega,I step,I radius,
-              const array<Coeff,13>& rows,Extra extra=nullptr) {
+              const array<Coeff,13>& rows,Extra extra=nullptr,Capture capture=nullptr) {
         FourierJets t(table,j,d,omega);
         array<Jet,13> a,b,c;
         for(int i=0;i<13;i++) {
@@ -87,12 +87,17 @@ struct Free {
         Jet cw=.5*(V-H)+.75*sq(B)+angular;
         Jet cr=.5*(V+H)-.25*sq(B)+(.5*F0*(1+cos2)-2)*expj(-2*a[2]);
         Jet D=b[0]+b[1]+3*b[2];
-        bound(acc[0],sq(N)*(c[0]+sq(b[0])-3*(b[1]*b[2]+cot(2)+sq(b[2]))
+        std::array<Jet,6> bare;
+        auto record=[&](int i,const Jet& v) {
+            bound(acc[i],v);
+            if constexpr(!is_same_v<Capture,std::nullptr_t>) bare[i]=v;
+        };
+        record(0,sq(N)*(c[0]+sq(b[0])-3*(b[1]*b[2]+cot(2)+sq(b[2]))
              +.5*(V-H+.5*sq(B)+F0*sq(b[3])+sq(dg)-cw-3*cr)));
-        bound(acc[1],sq(N)*(c[1]+sq(b[1])-sq(omega)+2*cot(1)
+        record(1,sq(N)*(c[1]+sq(b[1])-sq(omega)+2*cot(1)
              +b[1]*(b[0]+3*b[2])+cot(0)+3*cot(2)+cw));
-        bound(acc[2],sq(N)*(c[2]+D*b[2]+cot(2)+cr));
-        bound(acc[3],sq(N)*(c[3]+D*b[3]+cot(3)
+        record(2,sq(N)*(c[2]+D*b[2]+cot(2)+cr));
+        record(3,sq(N)*(c[3]+D*b[3]+cot(3)
              +1.5*compose(2*a[3],true).first*expj(-2*a[2])));
         // w / sin^2(theta) from the finite squared sine ratios.
         Coeff reg{};
@@ -118,9 +123,11 @@ struct Free {
         bound(radial_volume,sq(N)*(c[1]+sq(b[1])-sq(omega)+2*cot(1)
              +b[0]*b[1]+cot(0))+6*hu0);
         bound(radial_vortex,sq(N)*(c[1]+b[0]*b[1]+cot(0)-sq(omega)*quotient)+3*hu0);
-        bound(acc[5],sq(N)*omega*expj(-a[1])*(c[4]+3*cot(4)+D*b[4]
+        record(5,sq(N)*omega*expj(-a[1])*(c[4]+3*cot(4)+D*b[4]
              +a[4]*(sq(omega)*(quotient-2)+cot(0)+cot(1)+3*cot(2)
              -4*alpha*(sq(S*a[4])-vev))));
+        if constexpr(!is_same_v<Capture,std::nullptr_t>)
+            capture(a,b,c,N,S,L,W,B,H,V,dg,base,defect,mom,bare,t,omega);
         bound(kinetic,a[5]*(a[6]+3*a[7])+3*a[7]*(a[6]+a[7])
               -.5*(F0*sq(a[8])+sq(W*a[9])+sq(W*a[10])));
         bound(packet[0],.09375*sq(N)*(sq(b[11])+(2.25+h2*expj(-6*a[2]))*sq(a[11])));
