@@ -100,6 +100,20 @@ def test_off_equilibrium_evolution():
     assert grid.energy(zero, zero) == pytest.approx(-2*grid.integral@grid.background_C, abs=1.e-22)
     with pytest.raises(ValueError):
         run.initial(a, 0, omit="unknown")
+    with pytest.raises(ValueError, match="require the Fourier launch"):
+        run.initial(a, 0, modes=object(), omit="momentum")
+
+
+@pytest.mark.parametrize("n", (96, 128))
+def test_grid_balance_on_fourier_background(n):
+    from experiments.vortex_launch.replay import projected_initial
+    from geometrodynamics.waves.vortex_packet import Packet
+
+    model = Packet(reference.space(), n)
+    y, v = projected_initial(model)
+    hamiltonian, momentum = model.residual(y, v)
+    assert hamiltonian < 1.e-16 and momentum < 1.e-13
+    assert abs(model.energy(y, v)) < 1.e-20
 
 
 def test_momentum_source_identity():

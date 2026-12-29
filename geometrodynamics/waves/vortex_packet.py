@@ -157,8 +157,8 @@ class Packet(Vortex):
         return K*np.array([weight@(pt**2+inv/self.m2*bt**2),
                            weight@(scalar+flux+px**2+inv/self.m2*bx**2)])
 
-    def energies(self, y, v):
-        result = super().energies(y[:6], v[:6])+self.packet_terms(y, v)
+    def _support_energies(self, y, v):
+        result = super().energies(y[:6], v[:6])
         if self.background_C is not None:
             # The integrated-by-parts formula omits the constant and first
             # variation. Restore both when the reference is off equilibrium.
@@ -166,6 +166,9 @@ class Packet(Vortex):
             linear = self.rhs(1.e-25j*y, np.zeros_like(v), True)[0].imag/1.e-25
             result[1] -= 2*self.integral@((1+j)*self.background_C+linear)
         return result
+
+    def energies(self, y, v):
+        return self._support_energies(y, v)+self.packet_terms(y, v)
 
     def detector(self, modes, y, v):
         # Static displacement and instantaneous canonical momenta, per #428.
@@ -196,7 +199,7 @@ class Packet(Vortex):
         slow = direction.copy()
         slow[0] -= self.axis(slow)
         zero = np.zeros_like(y)
-        norm = self.energy(zero, slow)
+        norm = self._support_energies(zero, slow)[0]
         if norm >= 0:
             raise ValueError("negative kinetic direction required")
         n = self.n
@@ -215,7 +218,7 @@ class Packet(Vortex):
             v[:3] -= lu_solve(p_inv, np.r_[M[:-1], 0])
             v[6:] = rates*np.exp([-y[1]-3*y[2], -y[1]+3*y[2]])
             # Rescale only the gravitational and support velocities.
-            kinetic, potential = super().energies(y[:6], v[:6])
+            kinetic, potential = self._support_energies(y, v)
             ratio = -(potential+self.packet_terms(y, v).sum())/kinetic
             if not ratio > 0:
                 raise ValueError("cannot balance the packet")

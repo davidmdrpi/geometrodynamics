@@ -14,6 +14,8 @@ from geometrodynamics.waves.vortex_energy import Galerkin, K, Packet, Samples, a
 
 
 def initial(solver, phase, modes=None, *, omit=None):
+    if modes is not None and omit is not None:
+        raise ValueError("omission controls require the Fourier launch")
     n = solver.n
     m = 4*n
     theta = (np.arange(m)+.5)*np.pi/(2*m)
