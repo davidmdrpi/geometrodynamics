@@ -12,10 +12,12 @@ struct Free {
     I Qmin=10,Q,Qx,Qxx,G,Gx,Gxx;
     array<I,13> f,fx,fxx;
     Fields acc;
-    I circle,wx,X1,X2,mag0,far;
+    I kinetic,packet[2];
+    I circle,wx,X1,X2,mag0,far,hu,radial_volume,radial_vortex;
     void bound(I& a,const Jet& v) {a=max(a.h,v.sum().h);}
+    template<class Extra=std::nullptr_t>
     void cell(const Table& table,int j,I d,I omega,I step,I radius,
-              const array<Coeff,13>& rows) {
+              const array<Coeff,13>& rows,Extra extra=nullptr) {
         FourierJets t(table,j,d,omega);
         array<Jet,13> a,b,c;
         for(int i=0;i<13;i++) {
@@ -34,7 +36,7 @@ struct Free {
         }
         auto cot=[&](int i) {
             auto b1=deriv(rows[i],omega);
-            if(i!=3) return omega*t.get(cot_product(b1,true));
+            if(i!=3 && i!=8) return omega*t.get(cot_product(b1,true));
             Coeff terms{};
             I tail;
             for(int k=degree-1;k>0;k-=2) {
@@ -110,9 +112,21 @@ struct Free {
             ex=sq(ex);
         }
         Jet quotient=2*t.get(reg)*ratio;
+        // Combinations regular at the real axis used in strip transport.
+        Jet hu0=sq(N)*(b[2]*b[1]+cot(2));
+        bound(hu,hu0);
+        bound(radial_volume,sq(N)*(c[1]+sq(b[1])-sq(omega)+2*cot(1)
+             +b[0]*b[1]+cot(0))+6*hu0);
+        bound(radial_vortex,sq(N)*(c[1]+b[0]*b[1]+cot(0)-sq(omega)*quotient)+3*hu0);
         bound(acc[5],sq(N)*omega*expj(-a[1])*(c[4]+3*cot(4)+D*b[4]
              +a[4]*(sq(omega)*(quotient-2)+cot(0)+cot(1)+3*cot(2)
              -4*alpha*(sq(S*a[4])-vev))));
+        bound(kinetic,a[5]*(a[6]+3*a[7])+3*a[7]*(a[6]+a[7])
+              -.5*(F0*sq(a[8])+sq(W*a[9])+sq(W*a[10])));
+        bound(packet[0],.09375*sq(N)*(sq(b[11])+(2.25+h2*expj(-6*a[2]))*sq(a[11])));
+        bound(packet[1],.09375*(sq(a[11])+expj(-6*a[2])*sq(a[12])*(I(1)/m2)));
+        if constexpr(!is_same_v<Extra,std::nullptr_t>)
+            extra(a,b,c,N,S,L,W,B,H,V,dg,cos2,quotient,omega,cot,t,sf);
         bound(n,N);
         bound(inv,expj(-6*a[2]));
         bound(curv,expj(2*(a[0]-a[2])));
@@ -139,7 +153,7 @@ struct Data {
     Fields dx, dxx, v, dv;
     I psi,psix,u,pp;
     I ang,rad;
-    Data(const Free& a,I r,I omega,int phase) {
+    Data(const Free& a,I r,I omega,int phase,bool tight=false) {
         auto& f=a.f;
         auto& b=a.fx;
         auto& c=a.fxx;
@@ -151,10 +165,10 @@ struct Data {
         I w=b[1]+a.n*d,ww=c[1]+sq(a.n)*dd+a.n*b[0]*d;
         // Solve inequalities for ||z'|| and ||u'||. Only constant
         // coefficients use the real-axis contraction.
-        I zp=wide(.001),up0=wide(.001),z;
+        I zp=wide(tight?.0001:.001),up0=wide(.001),z;
         for(int it=0;it<32;it++) {
-            z=wide(2e-6)+r*zp;
-            psi=a.n*(wide(3.5e-6)+r*z);
+            z=wide(tight?1.38e-6:2e-6)+r*zp;
+            psi=a.n*(wide(tight?2.415e-6:3.5e-6)+r*z);
             psix=a.n*z+b[0]*psi;
             u=wide(4e-5)+r*up0;
             I e=exponential(8*psi);
@@ -162,6 +176,12 @@ struct Data {
                        sq(b[11])+a.wind*e*(2.25+h2*a.inv)*sq(f[11]));
             I A=(f[5]+u)*(f[6]+3*f[7]+4*u)+3*(f[7]+u)*(f[6]+f[7]+2*u)
                 +.5*(F0*sq(f[8])+e*sq(a.circle*f[9])+sq(a.circle*f[10]));
+            if(tight) {
+                I change=phase?.09375*(sq(f[11])+a.inv*sq(f[12])/m2)
+                       :.09375*a.wind*(2.25+h2*a.inv)*sq(f[11]);
+                E=a.packet[phase]+(e-1)*change;
+                A=a.kinetic+4*(f[5]+f[6]+3*f[7])*u+10*sq(u)+psi*e*sq(a.circle*f[9]);
+            }
             I Y=a.C+a.linear*psi+6*sq(psix)+e*sq(psi)*(2*a.pot+4*a.flux+a.magnetic)+E;
             I rhs=wide(1.84)*exponential(r*b[0])*(Y+wide(4e-5)*A)/4+(w+3*b[2]+b[0])*z;
             I need_z=1.5*rhs;

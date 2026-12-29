@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Fixed-width characteristic transport for constrained packets](docs/vortex_strip.md).
+  Both continuum solutions are bounded through t = 1/8. Their axis
+  radii increase through 1/32. The error estimates fail before 1/4,
+  leaving the inward b/2 transfer open.
+
 - [Continuum propagation from the constrained packet launch](docs/vortex_continuum.md).
   Both Fourier launches start with increasing axis radius through
   t = 1/256. A mixed derivative bound controls all eight fields,
