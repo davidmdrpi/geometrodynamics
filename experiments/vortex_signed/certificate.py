@@ -13,10 +13,10 @@ MESHES = ((1024, 80), (1536, 120))
 TIMES = tuple(Q(1, n) for n in (32, 24, 16, 8, 4, 2))
 
 
-def build(tmp):
+def build(tmp, source=HERE):
     binary = Path(tmp)/"signed"
     subprocess.run(["g++", "-std=c++20", "-O3", "-march=native", "-ffp-contract=off",
-                    "-fno-math-errno", str(HERE/"verify.cpp"), "-o", str(binary)], check=True)
+                    "-fno-math-errno", str(source/"verify.cpp"), "-o", str(binary)], check=True)
     return binary
 
 
@@ -40,7 +40,7 @@ def report(data, phase, constants, time, linear, nonlinear):
     return bounds
 
 
-def parse(output, data, mesh, window):
+def parse(output, data, mesh, window, times=TIMES):
     lines = output.splitlines()
     constants = [numbers(line.split(), 17) for line in lines[:2]]
     keys = [(phase, signed) for signed in (1, 0) for phase in range(2)]
@@ -63,14 +63,14 @@ def parse(output, data, mesh, window):
         end, *norms = numbers(values, 31)
         if int(tick) != step+1 or end <= t:
             raise ValueError("incomplete characteristic history")
-        for target in TIMES:
+        for target in times:
             if t < target <= end:
                 row = report(data, k[0], constants[k[0]], target, norms[:15], norms[15:])
                 run["bounds"].append(row)
         prev[k] = int(tick), end
     for key, run in runs.items():
         if "stop" not in run:
-            if prev[key][1] < TIMES[-1]:
+            if prev[key][1] < times[-1]:
                 raise ValueError("missing endpoint")
             run.update(stop="complete", through=float(prev[key][1]))
     return dict(mesh=mesh, window=window, radius=float(WIDTH), runs=list(runs.values()))

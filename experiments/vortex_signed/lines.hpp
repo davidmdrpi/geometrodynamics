@@ -90,7 +90,8 @@ struct Line {
     C dv,dh,dm,dw;
     array<C,2> da,dc;
     C hc;
-    Line(const Chart& map,int index,double width=1) {
+    template<class Observer=std::nullptr_t>
+    Line(const Chart& map,int index,double width=1,Observer observe=nullptr) {
         I x=(index+.5)*map.dx;
         int j=0;
         while(j<map.cells && map.x[j+1].mid()<=x.mid()) j++;
@@ -149,16 +150,19 @@ struct Line {
         da[1]=val(T*F0*sin2);
         dc[0]=val(-3*T*sin2);
         dc[1]=val(-3*T*cos2);
+        if constexpr (!std::is_same_v<Observer,std::nullptr_t>)
+            observe(t,z,N,W,G,co,S,a,b);
     }
 };
 
 // Signed first-order operator for a left (+1) or right (-1) ray.
-// The two position copies agree for exact data. Use the same-side
-// copy in each reaction and the opposite derivative in its transport.
-Vec<C> apply_line(const Line& b,int sign,const Vec<C>& same,const Vec<C>& other) {
+// Only the reaction rows have an optional averaged extension away
+// from the subspace where the two position copies agree.
+Vec<C> apply_line(const Line& b,int sign,const Vec<C>& same,const Vec<C>& other,bool average=false) {
     Vec<C> out{};
     auto X=[&](int i){return (.5*sign)*(same[i]-other[i]);};
-    C Q=same[8],Z=same[9],r=same[10],c=same[11],j=same[12];
+    auto y=[&](int i){return average ? .5*(same[i]+other[i]) : same[i];};
+    C Q=y(8),Z=y(9),r=y(10),c=y(11),j=y(12);
     C s=Q-3*r,w=Z-3*r,rx=X(2),cx=X(3),m=X(4);
     C zx=X(1)-b.u*Z,jx=X(5)-b.u*j;
     C V=b.dv*s+b.Vg*j,H=b.dh*(s-3*r),mag=b.dm*w+2*b.B*m;
@@ -173,8 +177,8 @@ Vec<C> apply_line(const Line& b,int sign,const Vec<C>& same,const Vec<C>& other)
     out[4]=3*b.l*m+b.B*(6*rx-zx)+(.5*sign)*b.u*(same[4]+other[4]);
     out[5]=(.5*sign)*b.u*(same[5]+other[5])+3*b.l*X(5)-b.vortex*j
         +b.gx*zx-2*b.wind_g*(Q-Z)-2*b.Vg*s-b.Vgg*j;
-    C mix=same[14]-b.hc*same[13];
-    out[6]=D*X(6)-2.25*b.U*same[13]+b.hc*b.inverse*mix;
+    C mix=y(14)-b.hc*y(13);
+    out[6]=D*X(6)-2.25*b.U*y(13)+b.hc*b.inverse*mix;
     out[7]=(b.u-3*b.l)*X(7)-m2*b.U*mix;
     for(int i=8;i<M;i++) out[i]=other[i<12?i-8:i-7];
     for(int i:{9,12}) out[i]=out[i]+sign*b.u*same[i];

@@ -22,6 +22,11 @@ struct Transfers {
     vector<Sparse> cell;
     Bound full{};
     array<Region,zones> area;
+    static int parity(int k,int pole) {
+        k%=M;
+        bool odd=pole?(k==3 || k==11):(k==5 || k==12);
+        return k==4 || odd ? -1:1;
+    }
     int zone(int i) const {
         if(i<0) i=-1-i;
         if(i>=N) i=2*N-1-i;
@@ -29,7 +34,8 @@ struct Transfers {
         return zones-1;
     }
     explicit Transfers(int n):N(n),cell(3*n) {}
-    Transfers(const Chart& chart,int n):Transfers(n) {
+    template<class Observer=std::nullptr_t>
+    Transfers(const Chart& chart,int n,bool average=false,Observer observe=nullptr):Transfers(n) {
         for(int x=0;x<N;x++) {
             Line b(chart,x),inner(chart,x,.5);
             using Row=array<C,2*M>;
@@ -40,8 +46,8 @@ struct Transfers {
                 for(int k=0;k<2*M;k++) {
                     Vec<C> in[2]{};
                     in[k/M][k%M]=1;
-                    auto col=apply_line(b,1-2*side,in[side],in[1-side]);
-                    auto sub=apply_line(inner,1-2*side,in[side],in[1-side]);
+                    auto col=apply_line(b,1-2*side,in[side],in[1-side],average);
+                    auto sub=apply_line(inner,1-2*side,in[side],in[1-side],average);
                     int j=k%M;
                     for(int i=0;i<M;i++) {
                         int row=i+side*M;
@@ -50,6 +56,8 @@ struct Transfers {
                         if(m.size().h<1e-18) m=C(0);
                         L[row][k]=m;
                         I dev=(a-m).size();
+                        if constexpr (!std::is_same_v<Observer,std::nullptr_t>)
+                            observe(x,row,k,m,dev);
                         all[i][j]=all[i][j]+a.size();
                         err[i][j]=err[i][j]+dev;
                         I inner_error=(sub[i]*C(chart.dx)-m).size();
@@ -111,13 +119,8 @@ struct Transfers {
         // Outside [0,X] reflect the coefficients and conjugate. At
         // the axis j,e are odd and at the equator c,e are odd.
         for(int x=0;x<N;x++) for(int pole:{0,1}) {
-            auto parity=[&](int k) {
-                k%=M;
-                bool odd=pole?(k==3 || k==11):(k==5 || k==12);
-                return k==4 || odd ? -1:1;
-            };
             for(auto a:cell[N+x]) {
-                int s=parity(a.row)*parity(a.col);
+                int s=parity(a.row,pole)*parity(a.col,pole);
                 cell[(pole?3*N:N)-1-x].push_back(
                     {(a.row+M)%(2*M),(a.col+M)%(2*M),s*a.re,-s*a.im});
             }

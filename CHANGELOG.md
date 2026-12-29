@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Signed quadratic forcing of both constrained launches](docs/vortex_forcing.md).
+  Resolving the predictor source roughly halves the phase π/2 nonlinear
+  bound at t = 1/4. With a longer response window both meshes reach
+  0.3 and the finer one reaches 5/16. The proof still misses 3/8.
+  The optional packet balance now includes the Fourier background energy.
+
 - [Signed characteristic response for constrained packets](docs/vortex_signed.md).
   Both continuum bounds reach t = 1/4 on two meshes. The axis expands
   through 1/16 for phase 0 and 1/24 for phase π/2. The separate
