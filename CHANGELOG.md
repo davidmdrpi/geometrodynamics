@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Signed characteristic response for constrained packets](docs/vortex_signed.md).
+  Both continuum bounds reach t = 1/4 on two meshes. The axis expands
+  through 1/16 for phase 0 and 1/24 for phase π/2. The separate
+  nonlinear bounds still lose control before 1/2.
+
 - [Fixed-width characteristic transport for constrained packets](docs/vortex_strip.md).
   Both continuum solutions are bounded through t = 1/8. Their axis
   radii increase through 1/32. The error estimates fail before 1/4,
