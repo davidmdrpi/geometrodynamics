@@ -40,10 +40,11 @@ def failed(record):
 
 # ---- the judge -------------------------------------------------------------------------------------------------------
 
-def test_the_archived_run_is_the_registered_one_and_passes():
+def test_the_archived_run_is_the_registered_one_and_passes(about):
     run = archive()
     again = json.loads(json.dumps(probe.judge(done())))
-    assert again == {name: run[name] for name in again} and run["timestamp_utc"].startswith("2026-12-26T06:09")
+    assert again == about({name: run[name] for name in again})
+    assert run["timestamp_utc"].startswith("2026-12-26T06:09")
     assert run["verdict_class"] == HOLDS and not run["failed_predictions"] and all(t["pass"] for t in run["tests"])
     assert [t["name"][:2] for t in run["tests"]] == ["G1", "G2", "G3", "G4", "P1", "P2", "P3", "P4", "P5", "P6"]
 

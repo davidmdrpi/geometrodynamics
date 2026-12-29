@@ -58,19 +58,47 @@ class Anywhere:
         return n / np.sqrt(n @ n)
 
 
+class WithVortex(Anywhere):
+    """The same with a complex field phi = g(l) exp(i theta), as two real components"""
+    mass, v = 1.7, 0.9
+
+    @staticmethod
+    def strength(l):
+        """g with two derivatives"""
+        return 0.4 + 0.3 * l + 0.5 * l ** 2, 0.3 + l, 1.0
+
+    def potential(self, square):
+        """U(|phi|) and the number that multiplies phi in its gradient"""
+        return (self.mass ** 2 * (square - self.v ** 2) ** 2 / (8 * self.v ** 2),
+                self.mass ** 2 * (square - self.v ** 2) / (2 * self.v ** 2))
+
+    def fields(self, l):
+        g, dg, ddg = map(np.atleast_1d, self.strength(l))
+        U, pull = self.potential(g ** 2)
+        return dict(super().fields(l), g=g, dg=dg, ddg=ddg, U=U, dU=g * pull,
+                    ddU=(pull + (self.mass * g / self.v) ** 2, pull))
+
+    def phi(self, X, change=np.zeros(2)):
+        """The field, moved by ``change`` along phi and along its phase"""
+        along = np.array([np.cos(X[1]), np.sin(X[1])])
+        return (self.strength(X[2])[0] + change[0]) * along + change[1] * np.array([-along[1], along[0]])
+
+
 def disturbance(X, k, m, q, profile, basis):
-    """h_ab, B_ab, a_a and x in this frame, for a function of degree k and any profile along l"""
+    """h_ab, B_ab, a_a, x and y in this frame, for a function of degree k and any profile along l"""
     u, d = X[3:], X[2] - HERE[2]
     s = math.sqrt(u @ u)
     Y = expm(-2j * math.asin(s) / s * np.einsum("i,iab->ab", u, ns._spin(k / 2)))[0]
-    v = (basis @ (profile[0] + profile[1] * d + profile[2] * d * d / 2)).reshape(46, k + 1) @ Y
+    v = (basis @ (profile[0] + profile[1] * d + profile[2] * d * d / 2)).reshape(-1, k + 1) @ Y
     v = v * np.exp(1j * (q * X[0] + m * X[1]))
     t = np.einsum("p,pab->ab", v[:36], ns.TENSORS)
-    return (t + t.T) / 2, (t - t.T) / 2, v[36:42], v[42:]
+    return (t + t.T) / 2, (t - t.T) / 2, v[36:42], v[42:46], v[46:]
 
 
 def by_hand(background, k, m, q, gauge, profile, basis, size):
-    """All equations of the full theory with their gauge terms, for a disturbance of this size, as 46 components"""
+    """All equations of the full theory with their gauge terms, for a disturbance of this size, as 46 or 48 components"""
+    vortex = isinstance(background, WithVortex)
+
     def parts(X):
         return [size * part for part in disturbance(X, k, m, q, profile, basis)]
 
@@ -89,6 +117,9 @@ def by_hand(background, k, m, q, gauge, profile, basis, size):
     def n(X):
         return background.n(X, parts(X)[3] / math.sqrt(background.wound))
 
+    def phi(X):
+        return background.phi(X, parts(X)[4]) if vortex else np.zeros(2)
+
     def H(X):
         d = slopes(B, X)
         out = (d + np.einsum("abc->cab", d) + np.einsum("abc->bca", d)).astype(complex)
@@ -104,9 +135,10 @@ def by_hand(background, k, m, q, gauge, profile, basis, size):
         d = slopes(g, X)
         return np.einsum("ad,bdc->abc", np.linalg.inv(g(X)), d + d.transpose(2, 1, 0) - d.transpose(1, 0, 2)) / 2
 
-    def wanted(X):                                          # w_a = c x . d_a n
+    def wanted(X):                                          # w_a = c (x . d_a n + y . d_a phi)
         now = background.n(X, parts(X)[3] / math.sqrt(background.wound)) - background.n(X)
-        return gauge * background.wound * slopes(background.n, X) @ now
+        out = gauge * background.wound * slopes(background.n, X) @ now
+        return out + gauge * slopes(background.phi, X) @ (phi(X) - background.phi(X)) if vortex else out
 
     def W(X):
         return g(X) @ np.einsum("abc,bc->a", connection(X, g) - connection(X, rest), np.linalg.inv(g(X))) - wanted(X)
@@ -125,6 +157,9 @@ def by_hand(background, k, m, q, gauge, profile, basis, size):
     def n_up(X):
         return root(X) * np.linalg.inv(g(X)) @ slopes(n, X)
 
+    def phi_up(X):
+        return root(X) * np.linalg.inv(g(X)) @ slopes(phi, X)
+
     def divergence(X):
         G, d, b = connection(X, rest), slopes(B, X), B(X)
         d = d - np.einsum("dca,db->cab", G, b) - np.einsum("dcb,ad->cab", G, b)
@@ -142,6 +177,10 @@ def by_hand(background, k, m, q, gauge, profile, basis, size):
     maxwell = two @ up @ two.T
     fields = (background.Lambda * metric / 2 + (square - metric * np.sum(up * square) / 6) / 4
               + maxwell - metric * np.sum(up * maxwell) / 8 + background.wound * dn @ dn.T)
+    if vortex:
+        dphi = slopes(phi, HERE)
+        U, pull = background.potential(np.sum(phi(HERE) ** 2))
+        fields = fields + dphi @ dphi.T + metric * U / 2
     gauge_terms = slopes(W, HERE) - np.einsum("abc,a->bc", G, W(HERE))
     e = background.frame(HERE)
     back, volume, curl = np.linalg.inv(e), np.linalg.det(e), slopes(divergence, HERE)
@@ -155,23 +194,29 @@ def by_hand(background, k, m, q, gauge, profile, basis, size):
     step = 1e-6                                             # directions of the target at rest
     target = [(background.n(HERE, step * d) - background.n(HERE, -step * d)).real / (2 * step) for d in np.eye(4)]
     tensors = np.einsum("ab,pab->p", einstein, ns.TENSORS) + np.einsum("ab,pab->p", form, ns.TENSORS)
-    return np.concatenate([tensors, -back.T @ light / 2, -math.sqrt(background.wound) * np.array(target) @ wave / 2])
+    out = [tensors, -back.T @ light / 2, -math.sqrt(background.wound) * np.array(target) @ wave / 2]
+    if vortex:
+        wave = np.einsum("aai->i", slopes(phi_up, HERE)) / root(HERE) - pull * phi(HERE) + W(HERE) @ up @ dphi
+        along = background.phi(HERE) / background.strength(HERE[2])[0]
+        out.append(-np.array([along, [-along[1], along[0]]]) @ wave / 2)
+    return np.concatenate(out)
 
 
-@pytest.mark.parametrize("k, two_J, m, gauge", [
-    (0, 0, 1, 0.0), (1, 1, 0, 1.0), (2, 2, 1, 3.0), (3, 1, 2, 1.0), (4, 0, 1, 1.0)])
-def test_the_equations_are_those_of_the_full_theory(k, two_J, m, gauge):
+@pytest.mark.parametrize("k, two_J, m, gauge, vortex", [
+    (0, 0, 1, 0.0, False), (1, 1, 0, 1.0, False), (2, 2, 1, 3.0, False), (3, 1, 2, 1.0, False), (4, 0, 1, 1.0, False),
+    (0, 0, 1, 1.0, True), (1, 1, 2, 3.0, True), (2, 0, 1, 0.0, True)])
+def test_the_equations_are_those_of_the_full_theory(k, two_J, m, gauge, vortex):
     """For arbitrary fields in an arbitrary space, not only for solutions. The two sides share no algebra."""
-    q, rng, background = 0.7, np.random.default_rng(k), Anywhere()
+    q, rng, background = 0.7, np.random.default_rng(k), WithVortex() if vortex else Anywhere()
     g = background.fields(HERE[2])
-    for part in cs.sector(k, two_J):
+    for part in cs.sector(k, two_J, vortex=vortex):
         n = part["size"]
         f = rng.normal(size=(3, n)) + 1j * rng.normal(size=(3, n))
         scale = (1j * q) ** part["odd"]
         zero, first, second = (c[0] for c in cs.equations(part, g, m, q, gauge))
         value = scale * (zero @ f[0] + first @ f[1] + second @ f[2])
-        t, form, light, wave = disturbance(HERE, k, m, q, [value, 0 * value, 0 * value], part["basis"])
-        module = np.concatenate([np.einsum("ab,pab->p", t + form, ns.TENSORS), light, wave])
+        t, form, *others = disturbance(HERE, k, m, q, [value, 0 * value, 0 * value], part["basis"])
+        module = np.concatenate([np.einsum("ab,pab->p", t + form, ns.TENSORS), *others])
         up, down = (by_hand(background, k, m, q, gauge, scale * f, part["basis"], size) for size in (SIZE, -SIZE))
         assert np.abs((up - down) / (2 * SIZE) - module).max() < 1e-4 * np.abs(module).max()
 
