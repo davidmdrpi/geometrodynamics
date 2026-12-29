@@ -35,3 +35,23 @@ A failed continuation cannot exclude disconnected branches. Report any
 extra scans as exploratory. Only after identifying a viable second
 state should a wave be credited with switching between these equilibria.
 A persistent oscillating state is a separate possible mechanism.
+
+## Follow-up after the first scan
+
+The period returned near b = 0.09885705, only about 1.14% below the
+reference. The required F was about 4.4e-8 too large, with a growing
+radial mode near rate 0.02084. This fails the registered latch test.
+The following is a new exploratory question prompted by that miss.
+
+Reset F to its reference value at this second geometry. Keep q, the
+Maxwell period and the geometry fixed. Set all geometric rates to zero.
+Try two packet data sets with the same pointwise energy and zero
+momentum. Use a pure scalar rate, or replace a fraction of its tip
+energy by constant dual electric displacement Π with zero rate.
+Predict contraction in the former and expansion in the latter at
+fraction 0.9, if the remaining scalar rate is real throughout the
+slice. Test the predicted change of sign on intermediate fractions
+and check the constraints and radial acceleration independently.
+If feasible follow the short-time response at two resolutions.
+This is a comparison of initial data, not a transition from the
+original equilibrium. No retention or post-collapse claim is at issue.
