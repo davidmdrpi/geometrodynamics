@@ -4466,6 +4466,24 @@
    "flags": 1,
    "false": {}
   },
+  "vortex_shapes_limits_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "status: EXPLORATORY_NO_VERDICT"
+   ],
+   "flags": 3,
+   "false": {}
+  },
+  "vortex_shapes_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: NO_SMALL_CHANGE_THAT_BAMS_RULE_ALLOWS_GROWS_ON_THESE_SPACES"
+   ],
+   "flags": 19,
+   "false": {}
+  },
   "vortex_tail_probe": {
    "exit": 0,
    "basis": "flags",

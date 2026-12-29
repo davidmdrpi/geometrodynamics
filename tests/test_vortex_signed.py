@@ -119,6 +119,7 @@ def test_signed_paths_and_physical_variation(binaries):
 
 def test_small_replay_and_fail_closed(binaries):
     row = cert.verify(binaries[1], DATA, 256, 20)
+    assert row == json.loads((cert.HERE/"small.json").read_text())
     for run in row["runs"]:
         assert 0 < run["bounds"][0]["explicit_q"][2] < .001
     with pytest.raises(subprocess.CalledProcessError):

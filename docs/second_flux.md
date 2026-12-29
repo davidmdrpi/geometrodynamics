@@ -34,7 +34,8 @@ find nothing that grows ([what changed](#changed-after-the-review)).
 - **A lead.** A field whose phase runs once around the circle might hold it better. It has positive energy and fits
   BAM's rule. If such a field takes over a part of what the second flux does, the full equations have a window without
   growth ([below](#what-could-hold-the-circle)). But there I looked only at changes that keep the sphere and the
-  circle round.
+  circle round. *Added later:* a [registered test](vortex_shapes.md) finds
+  that bumps and waves do not grow there either, if BAM's rule holds and the field is not too light.
 
 *Not shown.* The fields are supplied, and I do not explain why the strengths of the two fluxes fit the other two
 constants. All results are about small changes, apart from one estimate. What a finite push does in the narrow range
@@ -79,7 +80,8 @@ n and of the second flux. This leaves the space at rest as it is. The rule allow
 are. The five changes that it excludes have the symmetry of the five shapes in which the wound field contracts to one
 point. One goes along the line between the two necks, and four go sideways. The last test found these five without
 gravity and without necks. With gravity they are slow. For q²/b⁴ = 0.65 their rates fall nearly in proportion to b, so
-without necks they should not grow at all.
+without necks they should not grow at all. *Added later:* [a simple picture](vortex_shapes.md) explains them. In four of
+them the necks fall towards each other, and in the fifth the second flux moves from one neck to the other.
 
 There are three versions of the map. It can be as above, or contain half a turn of the circle, or turn the circle
 round and leave the second flux as it is. The registered test covers the first two. For the third one I checked on
@@ -267,7 +269,9 @@ through the surface is again another one. The heavier the field, the closer the 
 simple theory, where the strength is the same everywhere.
 
 *This is a lead and not a result.* I have not looked at bumps, at waves around the circle, or at the field's phase.
-The new field is one more supplied field, and its strength has to lie in the window.
+The new field is one more supplied field, and its strength has to lie in the window. *Added later:* a [registered
+test](vortex_shapes.md) covers these changes. Nothing grows that BAM's rule allows, if the share of the
+second flux lies in the window and the field is heavy enough.
 
 ## Checks of the model
 
@@ -306,8 +310,9 @@ with the rule, and five changes without it.
   resonance. How large it may be elsewhere in the range still needs a registered map.
 - **The field around the circle.** *Added later:* its two slow changes also have opposite energies, but it bears a
   [much larger push](vortex_push.md) than the narrow range. The packet of a wave may push too hard for the narrow
-  range. Then this field is the next candidate. Does it hold the closed space against all small changes that BAM's rule allows? This needs its bumps
-  and its phase, and waves around the circle.
+  range. Then this field is the next candidate. Does it hold the closed space against all small changes that BAM's rule
+  allows? *Added later:* [yes](vortex_shapes.md), as far as I looked, if the share of the second flux lies in the
+  window and the field is heavy enough.
 - **Then a wave.** Does the detector on the neck still take the action of a wave in such a space? And can it keep the
   action? In the last test it could, because the volume grew.
 - **The strengths.** Why should the two fluxes fit Λ and the strength of the wound field?

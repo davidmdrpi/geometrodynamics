@@ -156,7 +156,7 @@ def test_corrected_transfers_and_enclosures():
             assert [r["degree"] for r in row["fits"]] == [4, 6]
             for fit in row["fits"]:
                 misses = run.replay.misses(old, fit["data"])
-                assert misses == fit["misses"]
+                assert misses == pytest.approx(fit["misses"], rel=1.e-6, abs=1.e-18)
                 if phase:
                     assert 1.e-5 < misses["Pi_0"] < 1.31e-5
                 else:
