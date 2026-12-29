@@ -9,7 +9,7 @@ from experiments.closure_ledger.vortex_packet_probe import setup, Packet
 from .certificate import HERE
 
 
-def profiles(data, phase, count=8192):
+def profiles(data, phase, count=8192, *, omit=None):
     """Static proper coordinate. Dots in the solution are conformal-time rates."""
     row = data["launches"][phase]
     ell = np.linspace(0., float(data["end"]), count+1)
@@ -46,6 +46,14 @@ def profiles(data, phase, count=8192):
     defect[0] -= 4*N[0]**2*ll[0]
     M = (N*(-dfw-3*dfr+dl*(fw+3*fr)+(cot+dw)*(fs-fw)+3*dr*(fs-fr)-F*dc*fc-B*W*fz)
          -gx*W*fg)
+
+    # Diagnostic launches only. Either omission changes the #447 data.
+    if omit == "momentum":
+        M = np.zeros_like(M)
+    elif omit == "hamiltonian":
+        C, defect = np.zeros_like(C), np.zeros_like(defect)
+    elif omit is not None:
+        raise ValueError("unknown launch control")
 
     def integral(f):
         return cumulative_simpson(f/N, x=ell, initial=0.)

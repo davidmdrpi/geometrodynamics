@@ -138,15 +138,15 @@ struct Enclosure {
             test(N0,dec(200000),"lapse"); test(T,dec(1)/1e13,"T"); test(X,15,"X");
             test(T/(N0*N0),dec(1)/1e6,"gauge");
             test(U,small?dec(150):I(7),"U"); test(J,small?dec(140000):dec(2000),"J");
-            test(dec(245000),-w,"wt min"); test(dec(245000),-r,"rt min");
+            test(dec(245000),-w,"wt_min"); test(dec(245000),-r,"rt_min");
             test(w,dec(365000),"wt"); test(r,dec(365000),"rt");
             test(dec(1100000),D,"D");
             for(int j=4;j<=6;++j) test(a[j][0],7,"position");
             const int vel[]={750000,30000,10000,1340000};
             for(int j=0;j<4;++j) test(a[11+j][0],dec(vel[j]),"velocity");
-            test(a[15][0],dec(1)/1e5,"Pi velocity");
-            test(a[7][1],16*dec(100),"Pi slope");
-            test(a[10][1],16*dec(160),"L slope");
+            test(a[15][0],dec(1)/1e5,"Pi_velocity");
+            test(a[7][1],16*dec(100),"Pi_slope");
+            test(a[10][1],16*dec(160),"L_slope");
         }
         const int initial[]={9000,4500,4500,4500,4500,4500,7000,1600};
         const int last[]={600,100,100,180,80,80,350,200};
@@ -157,10 +157,10 @@ struct Enclosure {
                 I q=dec(late?last[i]:initial[i]),v=q;
                 if(i==7) v=late?dec(1)/1e4:dec(100);
                 I vel=i==2?(a[10][n]-a[9][n])/3:a[8+i][n];
-                test(n*n*n*a[i][n],scale*q,"position coefficient");
-                test(n*n*vel,scale*v,"velocity coefficient");
+                test(n*n*n*a[i][n],scale*q,"position_coefficient");
+                test(n*n*vel,scale*v,"velocity_coefficient");
             }
-            if(late) test(n*n*a[10][n],scale*dec(220),"volume coefficient");
+            if(late) test(n*n*a[10][n],scale*dec(220),"volume_coefficient");
         }
         if(late) {
             worst=maxratio;
@@ -202,7 +202,8 @@ struct Enclosure {
 };
 int main(int argc,char** argv) {
     try {
-        require((argc==2 || argc==3) && fegetround()==FE_TONEAREST,"usage or rounding mode");
+        bool smooth=argc==4 && string(argv[3])=="smooth" && string(argv[2])=="1";
+        require((argc==2 || argc==3 || smooth) && fegetround()==FE_TONEAREST,"usage or rounding mode");
         cout<<setprecision(17);
         Enclosure proof;
         if(string(argv[1])=="rhs") {
@@ -213,8 +214,10 @@ int main(int argc,char** argv) {
         require(power==5 || power==6,"invalid time step");
         double h=ldexp(1.,-power);
         require(proof.x[9][0].l>0,"initial expansion");
-        require(argc==3 && (string(argv[2])=="0" || string(argv[2])=="1"),"phase");
+        require(smooth || (argc==3 && (string(argv[2])=="0" || string(argv[2])=="1")),"phase");
         double stop=string(argv[2])=="0" ? 19.6875 : 15.234375;
+        // The wider smooth-sample hull needs another 1/256 before the radius gate.
+        if(smooth) stop += 1./256;
         while(proof.time<stop) {
             // Refine at reversal to bound the radius more closely.
             double step=proof.x[9][0].mag()<.02 ? h/64 : h;

@@ -2,10 +2,16 @@
 
 ## Unreleased
 
+- [Restore the Fourier background terms in smooth packet evolution](docs/vortex_background.md).
+  The first momentum spike drops by over 6,000 times. Both smooth
+  launches reach b/2 numerically. The π/2 fits exceed the prior
+  intervals, and the combined enclosure passes at a slightly later
+  time. Continuum propagation from launch remains open.
+
 - [Weighted wave evolution and a propagated packet error bound](docs/vortex_energy.md).
   Both original grid launches reach b/2 numerically inside the existing
   fit bounds under time and viscosity checks. Direct Fourier samples
-  fail the incoming constraints. Interval propagation bounds the
+  failed under the old equilibrium subtraction. Interval propagation bounds the
   finite system through t = 1/32. Continuum transfer remains open.
 
 - [Continuum constraints at the packet launch](docs/vortex_launch.md).

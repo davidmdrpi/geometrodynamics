@@ -13,7 +13,7 @@ from experiments.vortex_launch import replay
 from geometrodynamics.waves.vortex_energy import Galerkin, K, Packet, Samples, apply, change
 
 
-def initial(solver, phase, modes=None):
+def initial(solver, phase, modes=None, *, omit=None):
     n = solver.n
     m = 4*n
     theta = (np.arange(m)+.5)*np.pi/(2*m)
@@ -30,7 +30,7 @@ def initial(solver, phase, modes=None):
         inverse = T.transpose(0, 2, 1)*2/m
         inverse[~np.array(g.odd), 0] *= .5
         return change(apply(inverse, data))
-    ell, y, v, _ = replay.profiles(json.loads((replay.HERE/"data.json").read_text()), phase)
+    ell, y, v, _ = replay.profiles(json.loads((replay.HERE/"data.json").read_text()), phase, omit=omit)
     data = CubicSpline(ell, np.array([y, v]), axis=-1)(points)
     out = []
     for j, odd in enumerate(solver.grid.odd):
