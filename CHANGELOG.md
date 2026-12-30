@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Induced null curvature at a neck](docs/induced_null.md).
+  Incoming phases change the strength of defocusing on a four-dimensional
+  section. Both signs remain defocusing. A scalar alone gives a larger peak
+  change at the same energy. The registered test includes one linear tensor
+  mode and a failed prediction about the later neck radius.
 - [Closed spaces whose two fluxes are set for their packet](docs/loaded_space.md).
   A first registered test failed: one of seven spaces ran away, because
   one of its own vibrations took the action. The corrected rule compares
