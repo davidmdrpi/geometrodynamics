@@ -4,7 +4,8 @@ The registered tests of docs/loaded_space.md call a packet kept if the circle of
 its logarithm for 100 exchange times. That is a statement about the space. Here I follow all 20 cases again and read
 the actions of the two swings that the packet started with, in units of J0, the action of the packet at rest. I also
 read the vibration of the space that the packet drives most, as in loaded_space_limits_probe.py. It counts twice,
-because it takes one unit from each swing, or two from one of them, for each unit of its own.
+because it takes one unit from each swing, or two from one of them, for each unit of its own. This is an estimate of
+the lowest order, with the shape and the frequency at rest. So its sum with the two swings need not be 1.
 
 The two swings are those of the space at rest with the packet. If their sum falls, the action is somewhere else. This
 does not say that it can never come back.

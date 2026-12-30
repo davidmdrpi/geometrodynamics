@@ -164,16 +164,19 @@ def jobs() -> dict:
     return work
 
 
-def complete(x: dict, periods: float) -> bool:
+def complete(x: dict, periods: float, rounding: float = 0.0) -> bool:
     """Does the record of one packet have both grids, a known end on each of them, and only finite numbers? A run that
-    held has to reach ``periods``. Numbers that belong to a gate may be anything, because then the gate fails"""
+    held has to end at ``periods`` with a circle that never reached the limit, and no run can end later. ``rounding``
+    is for runs whose length was rounded. Numbers that belong to a gate may be anything, because then the gate fails"""
     if any(len(x.get(key, ())) != len(GRIDS) for key in ("end", "why", "circle", "constraint")):
         return False
     if not {"full", "empty", "apart"} <= set(x) or set(x["apart"]) != {"circle", "detector"}:
         return False
+    room = rounding + 1e-9
     return (all(math.isfinite(a) for a in (*x["end"], *x["circle"], x["full"], x["empty"]))
-            and all(abs(end - periods) < 0.11 if why == "held" else why in ("gone", "not converged")
-                    and 0 <= end <= periods + 0.11 for end, why in zip(x["end"], x["why"])))
+            and all(abs(end - periods) <= room and circle < LOST if why == "held" else
+                    why in ("gone", "not converged") and 0 <= end <= periods + room
+                    for end, why, circle in zip(x["end"], x["why"], x["circle"])))
 
 
 def at_rest(plan: dict) -> bool:
@@ -186,8 +189,10 @@ def incomplete(done: dict) -> list:
     counts, bad = {"matched": 2, "offset": len(OFFSETS), "unchanged": 2}, []
     for name, x in done.items():
         if name[0] == "run":
-            periods = LONG if name[2] != "offset" else 1.5 * done["rest", name[1]].get("slow_period", math.nan)
-            good = len(x) == counts.get(name[2], 1) and all(complete(y, periods) for y in x)
+            length = (LONG,)
+            if name[2] == "offset":                  # rounded to 0.1, and calculated with the points of each grid
+                length = 1.5 * done["rest", name[1]].get("slow_period", math.nan), 0.051
+            good = len(x) == counts.get(name[2], 1) and all(complete(y, *length) for y in x)
         elif name[0] == "rest":
             good = at_rest(x)
         elif name[0] == "shapes":

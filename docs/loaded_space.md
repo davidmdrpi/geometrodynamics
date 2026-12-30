@@ -200,10 +200,10 @@ protocol here: the space survives.
 
 **A change after the run.** A review found that the code that gives the verdict did not notice if packets were missing
 from the record. Now both tests give no verdict if a packet, a grid or a number is missing, or if a run that survived
-ended too early. The review also found that the mass of the detector could belong to the wrong wave, if the spaces were
-asked for in another order. No archived run was affected. The records of both tests are complete, and with the corrected
-code they get the same scores. I also ran the second test again with it. All numbers agree with the archived run
-exactly.
+ended too early. A run that survived must end exactly at its last time, and its circle must have stayed below the limit.
+The review also found that the mass of the detector could belong to the wrong wave, if the spaces were asked for in
+another order. No archived run was affected. The records of both tests are complete, and with the corrected code they
+get the same scores. I also ran the second test again with it. All numbers agree with the archived run exactly.
 
 ## How much the packet keeps
 
@@ -215,9 +215,14 @@ their sum can also be a little larger than 1. On the 15 spaces that survived, th
 - **Without a strong resonance** the least value is 0.85, on F, and at least 0.90 on the other 11. The vibration that
   the packet drives most has nearly all of what is missing, except on K3, where it has about half. In the second test
   the detector gets at least 94% of J₀ in each exchange, and then it is empty up to 0.6%.
-- **R1, R2 and R3** go down to 0.47, 0.60 and 0.11. Then the strongest vibration has 0.55, 0.39 and 1.06 times J₀,
-  counted as for E. So the packet and this vibration pass the action to and fro. After the least value the packet gets
-  at least 0.99 again. On R3 this takes about 38 T for each round, and at 100 T the packet just has little.
+- **R1, R2 and R3** go down to 0.47, 0.60 and 0.11. After that the packet gets at least 0.99 again.
+  On R3 this takes about 38 T for each round, and at 100 T the packet just has little.
+- **Most of this action seems to go to one vibration and back,** the one that the packet drives most. When the mean of
+  the packet over one T is least, this vibration has 0.55, 0.39 and 1.06 times J₀, counted as for E. Together with the
+  packet this is 1.02, 1.01 and 1.17. So R1 and R2 are balanced within 2%, but on R3 there is about 17% too much, and
+  still 12% at 100 T. The estimate of the vibration has only the lowest order, with the shape and the frequency at rest.
+  So it supports an exchange, but on R3 it cannot say how much of the missing action the vibration has. And the excess
+  does not show that action is created.
 - **The detector still gets nearly all that the packet has.** On R3 it gets at least 99% of the packet's
   remaining action in every stretch of 2.2 T. But I measure the detector in units of J₀, and there it gets down to
   12%.
@@ -327,7 +332,8 @@ be there. Nothing here shows that, and the model has no ħ.
 
 - **Does the packet keep its action, and not only the space its size?** This needs a registered test with two separate
   criteria, one for the space and one for the action in the two swings of the packet. It should also have cases in the
-  gap, with S between 37 and 150.
+  gap, with S between 37 and 150. And it should record the packet, the vibration and their sum over the same times,
+  while the action goes away and comes back.
 - **Does the space keep its shape with the packet inside?** A round packet cannot push a single bump. But its pressure
   oscillates, and two bumps or waves together could take energy from it, even where none of them grows in the empty
   space. The two numbers x and t may again say when this matters.

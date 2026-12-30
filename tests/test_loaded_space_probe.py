@@ -23,7 +23,7 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 PROTOCOL, AGAIN, REPORT = [(DOCS / f"loaded_space{x}.md").read_text() for x in ("_prereg", "_second_prereg", "")]
 README, CHANGES = (DOCS.parent / "README.md").read_text(), (DOCS.parent / "CHANGELOG.md").read_text()
 NAN, RIGHT = math.nan, "THE_VIBRATIONS_OF_THE_SPACE_DECIDE_WHETHER_IT_KEEPS_ITS_PACKET"
-STAYED = dict(why=["held", "held"], end=[100.0, 100.0], apart={"circle": 0.0, "detector": 0.0})
+STAYED = dict(why=["held", "held"], end=[100.0, 100.0], circle=[0.01, 0.01], apart={"circle": 0.0, "detector": 0.0})
 LOST = dict(why=["gone", "gone"], end=[20.0, 20.0])
 
 
@@ -137,6 +137,10 @@ def test_a_partial_run_gets_no_verdict(lacks):
 SHORT = [(MATCHED, lambda x: x.pop()), (OFFSET, lambda x: x.pop()), (OVER, lambda x: x.clear()),
          (EMPTY, lambda x: x.append(x[0])), (OFFSET, lambda x: x[2].update(end=[100.0, 100.0])),
          (MATCHED, lambda x: x[0].update(why=["held"])), (OVER, lambda x: x[0].update(why=["gone", "stopped"])),
+         (MATCHED, lambda x: x[1].update(end=[99.9, 99.9])), (MATCHED, lambda x: x[1].update(circle=[0.01, 0.2])),
+         (OVER, lambda x: x[0].update(why=["gone", "gone"], end=[100.05, 100.05])),
+         (OFFSET, lambda x: x[2].update(end=[15.0, 15.0])), (OFFSET, lambda x: x[2].update(circle=[0.32, 0.32])),
+         (OFFSET, lambda x: x[0].update(end=[15.3, 15.3])),
          (("rest", "A"), lambda x: x.update(errors=[])), (("rest", "B"), lambda x: x["range"].pop()),
          (("shapes", "D", "0", "0", "1"), lambda x: x.pop("soft")), (("sign", "A", "metric"), lambda x: x.clear())]
 
@@ -194,6 +198,11 @@ BROKEN = {
     "no packets": ("L2", lambda x: x["packets"].clear()),
     "one grid": ("R1", lambda x: x["packets"][0].update(end=[100.0], why=["held"])),
     "held but too short": ("K1", lambda x: x["packets"][0].update(end=[0.2, 0.2])),
+    "held for 0.1 too little": ("K5", lambda x: x["packets"][0].update(end=[99.9, 99.9])),
+    "held for 0.05 too long": ("K5", lambda x: x["packets"][0].update(end=[100.0, 100.05])),
+    "lost just after the end": ("L1", lambda x: x["packets"][0].update(end=[100.05, 100.05])),
+    "held with a circle over the limit": ("R3", lambda x: x["packets"][0].update(circle=[0.32, 0.32])),
+    "held with a circle at the limit": ("K1", lambda x: x["packets"][1].update(circle=[0.01, 0.2])),
     "held on one grid only for 99": ("K2", lambda x: x["packets"][1].update(end=[100.0, 99.0])),
     "an end that is no number": ("L3", lambda x: x["packets"][0].update(end=[NAN, 16.5])),
     "lost after the end": ("L3", lambda x: x["packets"][0].update(end=[16.5, 101.0])),
@@ -497,7 +506,12 @@ def test_the_sentences_about_the_action_in_the_packet():
             f"{tables.up(100 * empty, 1)}%") in text and {x["exchanges"] for x in usual} == {50}
     assert f"go down to {three(map(least, RESONANT), 2)}." in text
     taken = [np.mean([x["when_the_mean_is_least"]["vibration"] for x in packets_of(case)]) for case in RESONANT]
-    assert f"the strongest vibration has {three(taken, 2)} times J₀" in text
+    assert f"this vibration has {three(taken, 2)} times J₀" in text
+    least_mean, end = ([np.mean([x[at]["swings"] + x[at]["vibration"] for x in packets_of(case)]) for case in RESONANT]
+                       for at in ("when_the_mean_is_least", "at_the_end"))
+    assert f"Together with the packet this is {three(least_mean, 2)}." in text
+    assert max(abs(x - 1) for x in least_mean[:2]) < 0.02 and "R1 and R2 are balanced within 2%" in text
+    assert f"about {100 * least_mean[2] - 100:.0f}% too much, and still {100 * end[2] - 100:.0f}% at 100 T" in text
     assert f"at least {tables.down(min(back(x) for case in RESONANT for x in packets_of(case)), 2)} again" in text
     pair = packets_of(("second", "R3"))
     for x in pair:
@@ -743,7 +757,8 @@ def test_readme_changelog_and_the_older_reports():
     calm = tables.down(min(map(least, CALM)), 2)
     assert f"always has at least `{calm}` of its action" in row
     assert f"always had at least {100 * float(calm):.0f}% of it" in paragraph
-    assert f"all but {100 * few:.0f}%" in paragraph and f"lost up to {100 - 100 * few:.0f}% of its action" in entry
+    assert f"on one of them only {100 * few:.0f}%" in paragraph
+    assert f"lost up to {100 - 100 * few:.0f}% of its action" in entry
     late = [x["end"] for x in (done("loaded_space_long")["first", "F"][0],
                                done("loaded_space_limits")["later", "D", "1.5", "0.106", "600", "0"])]
     (a, b), (c, d) = [[f"{t:.0f}" for t in sorted(x)] for x in late]

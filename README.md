@@ -331,8 +331,8 @@ tolerates. A second registered test on 13 new cases passed all gates and predict
 Nine spaces survived packets of 0.023 to 0.201 b³ for 100 exchange times, and four ran
 away, as the rule had said. Surviving means that the circle of the space changes by less
 than 0.2 in its logarithm. It does not mean that the packet keeps its action. Without a
-strong resonance it always had at least 85% of it. In three of the nine spaces a vibration
-took more, on one of them all but 11%, and later gave it back (exploratory). The rule does
+strong resonance it always had at least 85% of it. In three of the nine spaces it had
+less for a while, on one of them only 11%, and later got it back (exploratory). The rule does
 not cover longer times. One space ran away after 178 and 201 exchange times, and another
 one after 388 and more (exploratory). There two slow swings of the whole space amplify
 each other. Nothing keeps the action in the detector. I set the fluxes by hand, and it is
