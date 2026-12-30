@@ -1,29 +1,35 @@
-# Incoming waves change how far a quiet neck opens
+# The launch determines whether incoming phases can move a neck in opposite directions
 
-**Both phases open the neck.** Changing only the incoming electric
-velocity changes the log radius by up to 3.1764 × 10⁻⁶ between launches.
-The difference disappears when the scalar and electric fields decouple.
-Neither the total displacement nor its rate passes the test for sustained
-opposite signs. The test uses an existing vortex neck on a fixed
-topology. It gives no evidence for nucleation or a lasting second state.
+**With the registered magnetic adjustment, both phases open the neck.**
+With the same packet data and an adjustment to the radial metric
+instead, the two phases briefly give **opposite displacements**. This
+second launch was proposed and tested in the [#457 review](https://github.com/davidmdrpi/geometrodynamics/pull/457#pullrequestreview-6554629033).
+Our replay on D is exploratory. The registered negative sign test stands.
 
-**The larger static energy barrier did not reduce circle motion.**
-In a separate comparison suggested in the
-[#456 review](https://github.com/davidmdrpi/geometrodynamics/pull/456),
-the second background raises the estimated action scale by a factor of
-30.9. It reduces the neck excursion at the return, yet increases the
-peak equatorial circle excursion by 22–24% at the larger action.
-The two radii measure different things.
+The phase difference peaks near 3.177 × 10⁻⁶ in both launches and
+vanishes when the scalar and electric fields decouple. What changes
+most is the motion common to both phases. This test starts with an
+existing vortex neck and establishes neither retention nor topology change.
+
+**Through 2T the circle largely follows its initial slow velocity.**
+The higher-flux circle moves 22–24% more at the larger action, contrary
+to our prediction. The interval covers less than a quarter of a slow
+period on either space. It cannot tell us how much the larger static
+action scale protects against later escape.
 
 [Protocol](incoming_neck_protocol.md) ·
 [Shell results](../experiments/incoming_neck/results.json) ·
 [Exchange comparison](../experiments/incoming_neck/compare.json) ·
 [Code](../experiments/incoming_neck/)
 
-![The two total log radii nearly overlap. The phase difference is much smaller. Both radii lie below their launch values in the return window.](incoming_neck.svg)
+![First encounter with a magnetic adjustment and a metric adjustment, then the magnetic return averaged over both compensator signs. Only the middle panel shows an extended phase split.](incoming_neck.svg)
 
-The plot uses the 192-mode stabilized run. Each column starts its own
-clock. All displacements retain the **original** launch radius as zero.
+The upper panels use different scales. The lower panels show the phase
+difference on one scale. Both first encounters use 192 modes, with
+spectral damping for the magnetic trace and none for the metric trace.
+The right column averages the two stabilized magnetic returns over
+the compensator sign at fixed packet phase. It is a diagnostic average.
+All displacements retain the **original** launch radius as zero.
 
 ## A local launch with both supporting fluxes fixed
 
@@ -82,7 +88,7 @@ Recompute k and δA for the half-amplitude and decoupled controls.
 No field is driven after launch. In the continuum the exterior
 compensation cannot signal the tip before t = 0.95.
 
-## What reached the tip
+## What reached the tip with the registered magnetic adjustment
 
 On both primary grids through t = 0.12 the absolute log displacement
 and rate stayed below 1.6 × 10⁻¹⁴. The packet variables and their rates
@@ -113,6 +119,74 @@ are negative. The peak phase difference over 2X + [0.15, 0.80] is
 against five required. The return includes signals from the exterior
 compensation. A net negative value here cannot isolate packet trapping.
 
+### Exploratory comparison from the #457 review
+
+[Control data](../experiments/incoming_neck/controls.json) ·
+[Launch solver](../experiments/incoming_neck/launch.py) ·
+[Replay](../experiments/incoming_neck/controls.py)
+
+Keep φ, φ_t, Π and Π_t as functions of x. Keep the supporting
+Maxwell potential **unchanged** out to x = 0.76. Allow the radial log
+scale S to vary instead. This changes proper distance and the lapse,
+so the proper densities can differ across launches even at fixed
+coordinate packet data. Within each construction the
+two signs still have identical initial stress. The momentum solution
+survives because the new S_x term multiplies U_t + 3V_t, which vanishes
+where S_x is nonzero.
+
+The review gave the first-order Hamiltonian equation. We solve it by
+an integrating factor. Write
+
+    A = 3κ φ_x²/2,    B = κ N²(μ²+h²/R⁶)φ²/2,
+    P = N² [Λ + 2q²/R⁶ + 3F sin²χ/(2R²) + g²/(2W²) + U(g) − 3/R²].
+    Dₓ S_x = A + exp(2S) B + (exp(2S)−1) P.
+
+Here A and B denote energy terms local to this calculation. Set y = 1−exp(−2S). Then
+
+    y_x = 2(A+B)/Dₓ + 2(P−A)y/Dₓ,    y(0.15) = 0.
+
+Integrate this linear equation, reconstruct S = −log(1−y)/2 and
+multiply S by 1−I_z(10,10), z = clip((x−0.76)/0.19, 0, 1).
+In the magnetic root replace 2E by twice the residual
+A + exp(2S) B + (exp(2S)−1)P − Dₓ S_x after tapering. Solve again
+for total flux, giving k = 0.000154801. The taper cannot reach the
+tip in the sign window ending at 0.75.
+
+| Initial adjustment | σ = + range | σ = − range | Longest opposite runs, displacement / rate |
+|---|---:|---:|---:|
+| Magnetic, registered | +0.099 to +89.52 | +0.103 to +91.85 | 0 / 0 |
+| Metric, exploratory | −5.677 to −0.011 | −4.373 to +1.439 | **16 / 13** |
+
+Ranges are changes in log radius in millionths over [0.30, 0.75].
+On the metric launch σ = − opens during 0.390–0.465 and 0.550–0.600,
+while σ = + contracts throughout the window relative to launch.
+The grid comparison applies the same amplitude and refinement margins
+to each sign. At half amplitude the counts remain 16 / 13, with the
+peak difference reduced to 7.9421 × 10⁻⁷. With h = 0 both counts
+and the difference vanish. Both grids pass the quiet-tip and constraint
+checks. These windows show a transient sign choice on this background.
+Testing the metric launch on another space would require a fresh protocol.
+
+### Which part of the return belongs to the compensator?
+
+The registered magnetic launch takes k positive. Reversing k leaves
+the Hamiltonian and total flux unchanged and still satisfies momentum.
+On the 192-mode grid the ranges over both phases on 2X + [0.30, 0.75]
+are as follows, in millionths of log radius.
+
+| Magnetic launch | Minimum | Maximum |
+|---|---:|---:|
+| +k | −172.0 | −113.1 |
+| −k | +128.4 | +204.6 |
+| Half difference, odd in k | −166.8 | −150.2 |
+| Mean, even in k | −21.8 | +45.8 |
+
+The large contraction reverses with the compensator. The mean removes
+its leading odd contribution. Even powers and interactions can remain.
+Reversing k changes the first-encounter displacement by less than
+3.3 × 10⁻¹⁵ on both grids. The averaged return changes by at most
+2.01 × 10⁻¹¹ on refinement.
+
 ### Numerical controls
 
 The static solve has scaled unused-equation residual 1.09 × 10⁻¹¹ and
@@ -132,7 +206,9 @@ at the tip. The limit for the largest of the three is 10⁻⁷.
 | Cosine projection, spectral damping | 144/6, 192/8 | 3.53 × 10⁻¹⁰ | 3.09 × 10⁻⁹ / 8.12 × 10⁻¹⁰ |
 | Sine-weighted Galerkin | 128/4, 160/5 | 1.64 × 10⁻⁹ | 8.48 × 10⁻⁹ / 4.30 × 10⁻⁹ |
 
-These rows use the full coupled launch. **Both undamped returns fail.**
+These rows use the registered magnetic launch. **Both undamped cosine
+returns fail.** The reviewer reports successful undamped finite
+differences. The observed failure is specific to our discretization.
 For the repeat subtract 20 (k_j / (2n π/(2X)))²⁴ times each modal
 velocity from its acceleration. Doubling 20 to 40 at 144 modes changes
 the log radius by at most 2.85 × 10⁻¹³. The other repeat uses the
@@ -226,6 +302,27 @@ change of at most 6.53 × 10⁻⁷. The neck excursion at 2T falls by
 31–33%. At this size the packet energy at 2T is 99.54–100.70% of
 its launch value across the four fine runs.
 
+### Why 2T measures mostly the launch velocity
+
+As an exploratory check, [project the initial velocity](../experiments/incoming_neck/slow.py)
+onto the slowest mode with equatorial log circle component one.
+For phase zero the two signs have opposite velocities. Keep just the
+linear contribution v_s sin(Ω_s t)/Ω_s. It is monotone in magnitude
+through 2T on both spaces. This calculation uses no fitted quantities
+from the trajectory.
+
+| Space | 2T / slow period | Predicted absolute circle at 2T | Observed peaks | Predicted absolute tip at 2T |
+|---|---:|---:|---:|---:|
+| D | 0.174 | 0.06238 | 0.06198, 0.06307 | 0.01532 |
+| Higher flux | 0.222 | 0.07678 | 0.07570, 0.07801 | 0.01046 |
+
+The [velocity term alone](../experiments/incoming_neck/slow.json)
+predicts a 23% larger circle excursion and a 32% smaller neck excursion.
+This accounts for the direction and size of the registered discrepancy.
+The static estimate concerns a possible later turn or escape. The
+reviewer reports later turns on the higher-flux space and escape
+on D in longer exploratory runs. We have not replayed those long runs.
+
 **Exploratory interpretation.** The higher-flux circle has further to
 move before it reaches its static neighbor. Its peak is 0.275–0.283
 of that log gap, versus 1.197–1.218 on D. The peak uses an absolute
@@ -254,6 +351,9 @@ Both time-window averages also remain positive. This exploratory
 comparison suggests a response of order J underneath much larger
 opposite swings. Two sizes and one return cannot establish the
 scaling or distinguish a lasting offset from part of a slow oscillation.
+The #457 reviewer reports that the even change reverses near 3T and
+has a negative first-cycle average in longer exploratory runs at
+smaller actions. That observation is outside our archive.
 
 ### Static shape check on the higher-flux space
 
@@ -265,13 +365,15 @@ cover degrees 0–8, circle momenta 0–4 and both mirror signs. Use gauges
 circle harmonic. Both calculations match all gauge partners.
 
 Only (degree 1, circle momentum 0, even mirror, 2J = 1) grows.
+It is the relative approach of the two necks identified in #449.
 Its rate is 0.11580204 and 0.11580201 on the two grids. Both versions
 of the imposed antipodal rule exclude it. This clears a finite linear
 screen for the static support fields. Higher harmonics, slower growth
 and nonradial dynamics of a loaded neck are outside this screen.
 
 **Next test.** Track both radial projections on the higher-flux space
-and D for many slow periods, with a ladder of smaller packet actions.
+and D for many slow periods, comparing at matched J/J* and elapsed
+slow periods.
 Distinguish a first outward crossing from later joint growth after the
 wave returns. The positive even component should be measured at repeated
 returns and against a complete slow cycle before interpreting it as memory.
@@ -281,16 +383,18 @@ returns and against a complete slow cycle before interpreting it as memory.
 The [shell registration](https://github.com/davidmdrpi/geometrodynamics/commit/9a546c7b8e822a087283886f3d22478fcb6e5309)
 and [exchange addition](https://github.com/davidmdrpi/geometrodynamics/commit/90ed2b4c587492f541c9ffee4c33a1524d905ba5)
 precede their respective runs. The clock, time-even comparison,
-relative circle gap and shape checks are exploratory.
+relative circle gap, shape checks and #457 review controls are exploratory.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m experiments.incoming_neck.probe
 python -m experiments.incoming_neck.clock
+python -m experiments.incoming_neck.controls
+python -m experiments.incoming_neck.slow
 MPLBACKEND=Agg python -m experiments.incoming_neck.plot
 python -m experiments.incoming_neck.rim
 python -m experiments.incoming_neck.exchange
 python -m experiments.incoming_neck.compare
 python -m experiments.incoming_neck.shapes
-python -m pytest -q tests/test_incoming_neck.py tests/test_flux_activation.py
+python -m pytest -q tests/test_incoming_neck*.py tests/test_flux_activation.py
 ```
