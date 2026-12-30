@@ -2,10 +2,16 @@
 
 ## Unreleased
 
+- [Incoming waves at a quiet neck](docs/incoming_neck.md). Both phases
+  open the neck by different amounts. The higher-flux comparison space
+  has a much larger estimated first-pass action scale but greater
+  circle motion over two exchanges. Neither background has a proven
+  long-term packet threshold.
+
 - [Fixed-flux necks and equal-energy wave data](docs/flux_activation.md).
-  The static search found no second stable neck. Two explicit closed
-  data sets with the same initial stress move in opposite directions
-  at cubic order. The opening is transient in the numerical example.
+  The static search found no second stable neck. The explicit pair gives
+  two time directions at one inflection of the neck radius. The
+  opening is transient in the numerical example.
 
 - [Coupled evolution from the constrained launches](docs/vortex_trajectory.md).
   Both phases reach t = 1/2 on two meshes with longer signed response

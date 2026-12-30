@@ -19,7 +19,7 @@ def main():
                          'xtick.color': '#385268', 'ytick.color': '#385268'})
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.25))
     fig.subplots_adjust(top=.74, left=.073, right=.97, bottom=.18, wspace=.23)
-    fig.text(.032, .91, 'The same initial stress gives two directions of motion',
+    fig.text(.032, .91, 'One neck history viewed in both time directions',
              weight='bold', size=16)
     fig.text(.033, .837, 'Change in log neck radius, in millionths     /     Explicit closed slice, 48 modes',
              color='#476277', size=11)
