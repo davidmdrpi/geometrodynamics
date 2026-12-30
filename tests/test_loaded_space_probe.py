@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from experiments.closure_ledger import loaded_space_action_probe as action
 from experiments.closure_ledger import loaded_space_limits_probe as limits
 from experiments.closure_ledger import loaded_space_long_probe as longer
 from experiments.closure_ledger import loaded_space_probe as first
@@ -74,6 +75,8 @@ def passing():
         record["run", name, "over"][0].update(LOST)
     for name in "EF":
         record["run", name, "offset"] = copy.deepcopy(record["run", "D", "offset"])
+        for x in record["run", name, "offset"][2:]:                                  # held for 1.5 periods of its own
+            x["end"] = [1.5 * record["rest", name]["slow_period"]] * 2
     for name in "DE":
         del record["shapes", name, "0", "0", "1"]["soft"][2:]
     return record
@@ -114,6 +117,8 @@ def test_every_part_of_the_first_test_can_fail_alone(name, place, path, value):
 def test_a_packet_that_should_be_lost_but_stays(place, i, wrong):
     record = passing()
     record[place][i].update(STAYED)
+    if place == OFFSET:
+        record[place][i]["end"] = record[place][2]["end"]
     assert judged(record) == ("REGISTERED_PREDICTION_FAILED", [wrong])
     record[place][i].update(why=["held", "gone"])                                    # only on one of the two grids
     assert judged(record) == ("UNRESOLVED_GATE_FAILURE", ["G3", wrong])
@@ -127,6 +132,22 @@ def test_a_partial_run_gets_no_verdict(lacks):
     result = first.judge(record)
     assert result["verdict_class"] == "PARTIAL_RUN_WITHOUT_A_VERDICT" and not result["tests"]
     assert result["not_as_registered"] == [" ".join(lacks)]
+
+
+SHORT = [(MATCHED, lambda x: x.pop()), (OFFSET, lambda x: x.pop()), (OVER, lambda x: x.clear()),
+         (EMPTY, lambda x: x.append(x[0])), (OFFSET, lambda x: x[2].update(end=[100.0, 100.0])),
+         (MATCHED, lambda x: x[0].update(why=["held"])), (OVER, lambda x: x[0].update(why=["gone", "stopped"])),
+         (("rest", "A"), lambda x: x.update(errors=[])), (("rest", "B"), lambda x: x["range"].pop()),
+         (("shapes", "D", "0", "0", "1"), lambda x: x.pop("soft")), (("sign", "A", "metric"), lambda x: x.clear())]
+
+
+@pytest.mark.parametrize("place, spoil", SHORT)
+def test_a_record_that_lacks_something_gets_no_verdict_in_the_first_test(place, spoil):
+    record = passing()
+    spoil(record[place])
+    result = first.judge(record)
+    assert result["verdict_class"] == "PARTIAL_RUN_WITHOUT_A_VERDICT" and not result["tests"]
+    assert result["not_as_registered"] == [" ".join(place)]
 
 
 def test_a_forbidden_change_may_grow():
@@ -167,6 +188,45 @@ def test_every_part_of_the_second_test_can_fail_alone(names, place, path, value)
     assert judged(record) == (verdict, names.split())
 
 
+BROKEN = {
+    "one packet": ("K1", lambda x: x["packets"].pop()),
+    "a third packet": ("L1", lambda x: x["packets"].append(x["packets"][0])),
+    "no packets": ("L2", lambda x: x["packets"].clear()),
+    "one grid": ("R1", lambda x: x["packets"][0].update(end=[100.0], why=["held"])),
+    "held but too short": ("K1", lambda x: x["packets"][0].update(end=[0.2, 0.2])),
+    "held on one grid only for 99": ("K2", lambda x: x["packets"][1].update(end=[100.0, 99.0])),
+    "an end that is no number": ("L3", lambda x: x["packets"][0].update(end=[NAN, 16.5])),
+    "lost after the end": ("L3", lambda x: x["packets"][0].update(end=[16.5, 101.0])),
+    "an unknown reason": ("K5 heavier", lambda x: x["packets"][1].update(why=["gone", "lost"])),
+    "a circle that is no number": ("K3", lambda x: x["packets"][0].update(circle=[0.01, NAN])),
+    "no detector": ("R2", lambda x: x["packets"][1].pop("full")),
+    "no comparison of the grids": ("K4", lambda x: x["packets"][1].update(apart={})),
+    "no constraint": ("L1", lambda x: x["packets"][0].update(constraint=[])),
+    "no calculation at rest": ("K5", lambda x: x.pop("rest")),
+    "half of a range": ("K5", lambda x: x["rest"]["range"].pop())}
+
+
+@pytest.mark.parametrize("name", BROKEN)
+def test_a_record_that_lacks_something_gets_no_verdict_in_the_second_test(name):
+    record, (place, spoil) = done("loaded_space_vibrations"), BROKEN[name]
+    spoil(record[place])
+    result = second.judge(record)
+    assert result["verdict_class"] == "PARTIAL_RUN_WITHOUT_A_VERDICT" and not result["tests"]
+    assert result["not_as_registered"] == [place]
+
+
+def test_the_second_test_needs_all_of_its_cases_and_no_others():
+    """Without the packets that should be lost, nothing would speak against the rule"""
+    record = done("loaded_space_vibrations")
+    for name in second.LOSE:
+        record[name]["packets"] = []
+    assert second.judge(record)["not_as_registered"] == list(second.LOSE)
+    record = done("loaded_space_vibrations")
+    record["K6"] = record.pop("K1")
+    assert second.judge(record)["not_as_registered"] == ["K1", "K6"]
+    assert second.judge({})["verdict_class"] == "PARTIAL_RUN_WITHOUT_A_VERDICT"
+
+
 def test_a_packet_that_stays_on_a_space_that_should_lose_it():
     record = done("loaded_space_vibrations")
     record["K5 heavier"]["packets"][1].update(STAYED)
@@ -182,6 +242,17 @@ def test_the_other_mass_of_the_wave_does_not_stay_behind():
         1 / 0
     assert (second.vortex_packet.MU, second.loaded_space.MU) == usual == (9 / 4, 9 / 4)
     assert not set(second.SPACES) & set(first.SPACES)
+
+
+@pytest.mark.parametrize("name, tuned", [("K5 heavier", 3.0639636), ("L2 lighter", 2.6781623)])
+def test_the_detector_belongs_to_the_wave_in_whatever_order_they_are_asked_for(name, tuned):
+    for early in (True, False):
+        first.tuned.cache_clear()
+        usual = second.space(name)["mass_vector"] if early else None
+        with second.wave(second.SPACES[name][4]):
+            assert second.space(name)["mass_vector"] == pytest.approx(tuned, rel=1e-6)
+        again = second.space(name)["mass_vector"]
+        assert again == pytest.approx(usual or again) and abs(again / tuned - 1) > 0.01
 
 
 # ---- the code against the archives -----------------------------------------------------------------------------------
@@ -339,25 +410,104 @@ def test_the_tables_of_the_report():
         assert "\n" + lines + "\n" in REPORT
 
 
+CALM = [("first", name) for name in first.SPACES if name != "E"] + [("second", name) for name in second.KEEP]
+RESONANT = [("second", name) for name in second.KEEP_IN_RESONANCE]
+
+
+def packets_of(case, grid=1):
+    return done("loaded_space_action")[(*case, str(grid))]["packets"]
+
+
+def least(case):
+    return min(x["least"] for x in packets_of(case))
+
+
+def back(x):
+    """The largest action in the packet after the smallest one, both read once in each exchange time"""
+    return max(x["series"][int(np.argmin(x["series"])):])
+
+
+def three(values, digits):
+    return "{}, {} and {}".format(*(f"{x:.{digits}f}" for x in values))
+
+
 def test_the_result():
     head, record = words(REPORT.split("\n## ")[0]), done("loaded_space_vibrations")
     ends = [x["end"][-1] for name in second.LOSE for x in record[name]["packets"]]
     stay = [name for name in second.SPACES if name not in second.LOSE]
-    assert f"after {min(ends):.0f} to {max(ends):.0f} exchange times" in head and "Nine of the 13 cases" in head
-    assert (len(stay), len(second.LOSE)) == (9, 4)
+    assert f"after {min(ends):.0f} to {max(ends):.0f} exchange times" in head and "Nine of the 13 spaces" in head
+    assert (len(stay), len(second.LOSE), first.LOST, first.LONG) == (9, 4, 0.2, 100)
+    assert "circle at the equator changes by less than 0.2 for 100 exchange times" in head
     loads = [second.REST[name][2] for name in stay]
     assert f"the action {min(loads):.3f} to {max(loads):.3f} b³" in head
-    usual = [x for name in second.KEEP for x in record[name]["packets"]]
-    full, empty = min(x["full"] for x in usual), max(x["empty"] for x in usual)
-    assert "at least 94% of the action each time and then gives back all but 0.6%" in head
-    assert 0.94 < full < 0.95 and 0.005 < empty < 0.006 and {x["exchanges"] for x in usual} == {50}
-    worst = min(x["full"] for name in second.KEEP_IN_RESONANCE for x in record[name]["packets"])
-    assert f"at worst {100 * worst:.0f}%" in head
+    assert "it is 0.057 b³" in head and first.REST["old"][2] == 0.057 and 1100 <= 0.057 / 0.00005 < 1150
+    assert "about 1100 times as much" in head and len(CALM) == 12
+    assert f"always had at least {tables.down(100 * min(map(least, CALM)), 0)}% of it together" in head
+    assert f"went down to {three([100 * least(x) for x in RESONANT], 0)}% of the action" in head
+    returned = min(back(x) for case in RESONANT for x in packets_of(case))
+    assert f"came back later, to at least {tables.down(100 * returned, 0)}%" in head
+    last = [100 * min(x["last"] for x in packets_of(case)) for case in RESONANT]
+    assert f"At 100 exchange times they had {three(last, 0)}%" in head
     fluxes = [y for x in (*(done()["rest", name] for name in first.SPACES), *(x["rest"] for x in record.values()))
               for y in x["fluxes"]]
     assert 0.019 < max(map(abs, fluxes)) < 0.02 and "change by 2% at most" in head
     ends = [x["end"][-1] for name in ("old", "A", "D", "F") for x in done()["run", name, "unchanged"]]
-    assert max(ends) < 1 and "lost within one exchange time" in head
+    assert max(ends) < 1 and "runs away within one exchange time" in head
+
+
+def test_the_run_about_the_action_in_the_packet():
+    """It has all cases, and the space moves as in the registered runs"""
+    record, again = done("loaded_space_action"), done("loaded_space_vibrations")
+    assert archive("loaded_space_action")["verdict_class"] == "EXPLORATORY_RUNS_WITHOUT_A_VERDICT"
+    assert set(record) == {tuple(map(str, job)) for job in action.jobs()} and len(record) == 40
+    for (test, name, grid), x in record.items():
+        pair = done()["run", name, "matched"] if test == "first" else again[name]["packets"]
+        assert x["until"] == pytest.approx(min(y["end"][int(grid)] for y in pair), abs=0.03), name
+        for y in x["packets"]:
+            assert y["least"] <= min(y["series"]) + 1e-4 and y["most"] >= max(y["series"]) - 1e-4
+            assert y["series"][0] == pytest.approx(1, abs=2e-3) and len(y["series"]) == int(x["until"] + 1e-9) + 1
+
+
+def test_the_action_can_be_calculated_again(monkeypatch):
+    """The first three exchange times of R3"""
+    monkeypatch.setattr(first, "LONG", 3)
+    now, then = action.follow("second", "R3", 0), done("loaded_space_action")["second", "R3", "0"]
+    for x, y in zip(now["packets"], then["packets"]):
+        assert x["series"] == pytest.approx(y["series"][:4], abs=2e-4)
+    assert (now["exchange_time"], now["takes"]) == pytest.approx((then["exchange_time"], then["takes"]), rel=1e-3)
+
+
+def test_the_sentences_about_the_action_in_the_packet():
+    text, again = section("How much the packet keeps"), done("loaded_space_vibrations")
+    grids = [(x, y) for case in CALM + RESONANT for x, y in zip(packets_of(case), packets_of(case, 0))]
+    apart = max(np.abs(np.subtract([*x["series"], x["least"], x["last"]], [*y["series"], y["least"], y["last"]])).max()
+                for x, y in grids)
+    assert f"the two grids agree within {tables.up(apart, 4)}" in text and len(grids) == 30
+    calm = sorted(CALM, key=least)
+    assert calm[0] == ("first", "F") and f"least value is {least(calm[0]):.2f}, on F" in text
+    assert f"at least {tables.down(least(calm[1]), 2)} on the other 11" in text
+    parts = {case: [x["when_the_mean_is_least"] for x in packets_of(case)] for case in CALM}
+    parts = {case: [x["vibration"] / (1 - x["swings"]) for x in some if x["swings"] < 0.98]
+             for case, some in parts.items()}                                   # else there is little to compare
+    assert all(0.4 < x < 0.6 for x in parts.pop(("second", "K3"))) and "except on K3, where it has about half" in text
+    assert all(0.85 < x < 1.15 for some in parts.values() for x in some)
+    usual = [x for name in second.KEEP for x in again[name]["packets"]]
+    full, empty = min(x["full"] for x in usual), max(x["empty"] for x in usual)
+    assert (f"at least {tables.down(100 * full, 0)}% of J₀ in each exchange, and then it is empty up to "
+            f"{tables.up(100 * empty, 1)}%") in text and {x["exchanges"] for x in usual} == {50}
+    assert f"go down to {three(map(least, RESONANT), 2)}." in text
+    taken = [np.mean([x["when_the_mean_is_least"]["vibration"] for x in packets_of(case)]) for case in RESONANT]
+    assert f"the strongest vibration has {three(taken, 2)} times J₀" in text
+    assert f"at least {tables.down(min(back(x) for case in RESONANT for x in packets_of(case)), 2)} again" in text
+    pair = packets_of(("second", "R3"))
+    for x in pair:
+        lows = [int(np.argmin(x["series"][a:b])) + a for a, b in ((0, 40), (40, 85))]
+        assert abs(lows[1] - lows[0] - 38) <= 1 and "about 38 T for each round" in text
+    rest = min(x["detector_part_of_the_rest"] for x in pair)
+    assert f"at least {tables.down(100 * rest, 0)}% of the packet's remaining action in every stretch of 2.2 T" in text
+    assert f"down to {100 * min(x['full'] for x in again['R3']['packets']):.0f}%" in text
+    ran = packets_of(("second", "L1"))
+    assert f"at least {tables.down(min(x['least'] for x in ran), 1)}, and {min(x['last'] for x in ran):.2f}" in text
 
 
 def test_the_sentences_about_the_first_test():
@@ -384,7 +534,7 @@ def test_the_sentences_about_the_first_test():
 
 
 def test_the_sentences_about_the_space_that_lost_its_packet():
-    text, x = section("Why space E lost its packet"), done("loaded_space_limits")["trace", "E"]
+    text, x = section("Why space E ran away"), done("loaded_space_limits")["trace", "E"]
     assert f"has the frequency {x['vibration']:.4f}, and ω₁ + ω₂ is {sum(done()['rest', 'E']['tones']):.4f}" in text
     packet, taken = np.add(x["first"], x["second"]), x["vibration_from_0.5_T"]
     assert "this one vibration has taken {:.0f}% of the packet's action, and after five {:.0f}%".format(
@@ -405,8 +555,8 @@ def test_the_sentences_about_the_second_test():
     assert f"tolerate {min(some):.1f} to {max(some):.1f}%" in text and "tolerate less than 0.7%" in text
     assert max(tolerance[name] for name in ("L1", "L2", "L3")) < 0.7
     assert len(second.KEEP + second.LOSE) == 10 and "hold for both packets in all ten cases" in text
-    clock = [x["clock"] for x in record["R3"]["packets"]]
-    assert {f"{x:.1f}" for x in clock} == {"1.8"} and "takes 1.8 times as long" in text
+    most = max(x["detector_most"] for name in second.SPACES for x in packets_of(("second", name)))
+    assert f"The largest value of all is {most:.2f}." in text and "each stretch of 2.2 T" in text and action.SPAN == 2.2
     misses = {name: [(1 - x["full"]) / record[name]["rest"]["takes"] for x in record[name]["packets"]]
               for name in second.KEEP}
     usual = [x for name in second.KEEP[1:] for x in misses[name]]
@@ -414,7 +564,7 @@ def test_the_sentences_about_the_second_test():
     assert min(misses["K1"]) > 2 and 0.009 < 1 - max(x["full"] for x in record["K1"]["packets"]) < 0.012
     heavier, lighter = (second.SPACES[name][4] / 1.5 - 1 for name in ("K5 heavier", "L2 lighter"))
     assert (round(100 * heavier), round(100 * lighter)) == (2, -13)
-    assert "a wave that is 2% heavier is lost, and on that of L2 one that is 13% lighter stays" in text
+    assert "with a wave that is 2% heavier, and that of L2 survives one that is 13% lighter" in text
 
     assert max(abs(x) for values in checks["G1"].values() for x in values) < 4e-10 and "within 4·10⁻¹⁰" in text
     misses = list(zip(*checks["G2"].values()))
@@ -455,7 +605,7 @@ def test_the_sentences_about_the_limit():
     assert rises[0] < 0 and (len(rises) - 1, len(rises)) == (42, 43)
     assert f"by {rises[1]:.0f} to {rises[-1]:.0f}% in 42 of the 43 cases" in text
     below = [x for x in all_cases if x["lift"] < 1]
-    assert f"none of the {len(below)} cases with less than 1 lost a packet within 100 T" in text
+    assert f"all {len(below)} cases with less than 1 survived 100 T" in text
     assert {x["stayed"] for x in below} == {2}
     assert min(x["alike"] for x in all_cases) > 0.9                      # it is the same vibration at the rim
 
@@ -480,11 +630,11 @@ def test_the_sentences_about_what_happens_later():
     assert ends == {("first", "F"): [[178, 201]] * 2, "D": [[388, 436], [388, 504]]}
     assert all([x["points"] for x in runs] == both and "held" not in runs[-1]["why"] for runs in lost.values())
     assert all(runs[0]["end"] == [300.0, 300.0] for name, runs in record.items() if name not in lost)
-    assert "**After 300 T 14 of them still had both packets,**" in text and len(record) == 15
-    assert "**Space F lost both** after 178 and 201 T. The two grids agree" in text
-    assert "So I followed D for 600 T. It lost one packet after 388 T on both grids" in text
-    assert "the other one as well, but after 436 and 504 T on the two grids" in text
-    assert "one had lost them after 178 and 201. A second one, which I followed for longer, lost them after 388" in head
+    assert "**After 300 T 14 of them had still survived both,**" in text and len(record) == 15
+    assert "**Space F ran away** after 178 and 201 T. The two grids agree" in text
+    assert "So I followed D for 600 T. With one packet it ran away after 388 T on both grids" in text
+    assert "With the other one it did so as well, but after 436 and 504 T on the two grids" in text
+    assert "one had run away after 178 and 201. A second one, which I followed for longer, ran away after 388" in head
 
     sizes, grown = record["first", "D"][0]["swings"], {name: growth(runs[-1]) for name, runs in record.items()}
     times = [b / a for x in sizes for a, b in zip(x[0], x[-1])]
@@ -549,38 +699,60 @@ def test_the_sentences_about_the_limits_and_the_table_after_them():
     slow = [100 / periods(x)[0] for x in stayed]
     assert f"100 T are {min(slow):.0f} to {max(slow):.0f} periods of the slower swing" in text
     loads = [second.REST[name][2] for name in second.SPACES if name not in second.LOSE]
-    row, = [line for line in REPORT.splitlines() if line.startswith("| Largest packet that stays for 100 T |")]
-    assert f"0.00005 b³ (exploratory) | **{max(loads):.3f} b³** |" in row
+    row, = [line for line in REPORT.splitlines() if line.startswith("| A packet that a space survives for 100 T |")]
+    assert f"0.00005 b³ (exploratory) | **0.057 b³ on the same space, up to {max(loads):.3f} b³ on others** |" in row
     assert "0.00005" in (DOCS / "vortex_packet.md").read_text()
 
 
+def test_the_energy_that_two_fluxes_hold_is_a_range():
+    """The same two fluxes hold spaces at rest whose packets have different energies"""
+    text, record = section("What this means"), done("loaded_space_limits")
+    energies = [[x["energy"] for x in record["split", name]] for name in first.SPACES]
+    ranges = [100 * (max(x) / min(x) - 1) for x in energies]
+    assert f"the energy of the packet differs by {min(ranges):.2f} to {max(ranges):.2f}%" in text
+    b, load = first.SPACES["B"][0], first.REST["B"][2]
+    found = []
+    for part in (0.0, 1.0):
+        m = limits.Split(first.space("B"), 40).rest(load * b ** 3).with_the_same_fluxes(part)
+        found.append(float(np.array([part, 1 - part]) @ m.packet.tone[:2]) * m.load / b ** 3)
+    assert found == pytest.approx([energies[2][0], energies[2][-1]], rel=1e-5) and found[0] / found[1] - 1 > 0.002
+
+
 def test_readme_changelog_and_the_older_reports():
-    head = "[When does a closed space keep its wave packet?](docs/loaded_space.md)"
+    head = "[When does a closed space survive a wave packet inside it?](docs/loaded_space.md)"
     paragraph, entry = words(README.split(head)[1].split("\n## ")[0]), words(CHANGES.split("(docs/loaded_space.md)")[1]
                                                                             .split("\n- ")[0])
-    row, = [line for line in README.splitlines() if line.startswith("| A closed space keeps a wave packet |")]
+    start = "| A closed space survives a wave packet inside it |"
+    row, = [line for line in README.splitlines() if line.startswith(start)]
     record, again = done(), done("loaded_space_vibrations")
     loads = [second.REST[name][2] for name in second.SPACES if name not in second.LOSE]
-    assert f"Nine kept packets of {min(loads):.3f} to {max(loads):.3f} b³ for 100 exchange times" in paragraph
-    assert f"Nine kept packets of up to {max(loads):.3f} b³ for 100 exchange times" in entry
-    assert f"`{min(loads):.3f}` to `{max(loads):.3f} b³`" in row and "0.00005 b³ was the largest packet" in paragraph
+    sizes = f"{min(loads):.3f} to {max(loads):.3f} b³"
+    assert f"Nine spaces survived packets of {sizes} for 100 exchange times" in paragraph
+    assert f"Nine survived packets of up to {max(loads):.3f} b³ for 100 exchange times" in entry
+    assert f"`{min(loads):.3f}` to `{max(loads):.3f} b³`" in row
     usual = [first.REST[name][2] for name in first.SPACES if name != "E"]
-    assert f"kept `{min(usual):.3f}` to `{max(usual):.3f} b³` for 100 exchange times" in row
+    assert f"survived packets of `{min(usual):.3f}` to `{max(usual):.3f} b³`, but" in row
     assert f"after `{record['run', 'E', 'matched'][0]['end'][-1]:.1f}`" in row and "two of six gates failed" in row
     ends = [x["end"][-1] for name in second.LOSE for x in again[name]["packets"]]
     assert f"after `{min(ends):.1f}` to `{max(ends):.1f}`" in row
-    full = [min(x["full"] for name in names for x in again[name]["packets"])
-            for names in (second.KEEP, second.KEEP_IN_RESONANCE)]
-    assert f"at least `{tables.down(full[0], 3)}`" in row and f"down to `{tables.down(full[1], 3)}`" in row
+    full, few = min(x["full"] for name in second.KEEP for x in again[name]["packets"]), least(("second", "R3"))
+    assert f"at least `{tables.down(full, 3)}` of the initial action" in row
+    lasts = [min(x["last"] for x in packets_of(case)) for case in RESONANT]
+    for values, sentence in ((map(least, RESONANT), "gets down to {} of its action"), (lasts, "at the end it is {} (")):
+        assert sentence.format("`{:.2f}`, `{:.2f}` and `{:.2f}`".format(*values)) in row
+    calm = tables.down(min(map(least, CALM)), 2)
+    assert f"always has at least `{calm}` of its action" in row
+    assert f"always had at least {100 * float(calm):.0f}% of it" in paragraph
+    assert f"all but {100 * few:.0f}%" in paragraph and f"lost up to {100 - 100 * few:.0f}% of its action" in entry
     late = [x["end"] for x in (done("loaded_space_long")["first", "F"][0],
                                done("loaded_space_limits")["later", "D", "1.5", "0.106", "600", "0"])]
     (a, b), (c, d) = [[f"{t:.0f}" for t in sorted(x)] for x in late]
     assert f"after `{a}` and `{b}`, and another one after `{c}` and more than `{int(d) // 10 * 10}`" in row
-    assert "14 still have them after 300 exchange times" in row and f"the first one after {a}." in entry
+    assert "14 also survive 300 exchange times" in row and f"the first one after {a}." in entry
     assert f"after {a} and {b} exchange times, and another one after {c} and more" in paragraph
     for name in ("kept_action", "vortex_packet", "vortex_shapes"):
         assert "(loaded_space.md)" in (DOCS / f"{name}.md").read_text(), name
-    assert f"[hold {first.REST['old'][2]:.3f} b³](loaded_space.md) for" in (DOCS / "vortex_packet.md").read_text()
+    assert f"[survive {first.REST['old'][2]:.3f} b³](loaded_space.md) for" in (DOCS / "vortex_packet.md").read_text()
 
 
 def test_the_figure_is_drawn_from_the_archives(tmp_path):

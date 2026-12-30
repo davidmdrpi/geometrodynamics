@@ -10,7 +10,6 @@ Protocol, fixed before the run: docs/loaded_space_second_prereg.md. Results: doc
 from __future__ import annotations
 
 import contextlib
-import functools
 import json
 import math
 import os
@@ -56,9 +55,8 @@ def wave(mass: float):
         vortex_packet.MU = loaded_space.MU = usual
 
 
-@functools.lru_cache(None)
 def space(name: str) -> dict:
-    """Built like the spaces of the first test. The mass of the wave is that of ``wave``"""
+    """Built like the spaces of the first test, for the mass of the wave that ``wave`` has set"""
     first.SPACES[name] = SPACES[name][:4]
     try:
         return first.space(name)
@@ -140,8 +138,20 @@ def missing_part(x: dict, takes: float) -> bool:
     return low * takes <= 1 - x["full"] <= high * takes + room
 
 
+def complete(x: dict) -> bool:
+    """Does a case have its calculation at rest and both packets, each with a full record?"""
+    plan, packets = x.get("rest", {}), x.get("packets", ())
+    return (first.at_rest(plan) and "takes" in plan and len(packets) == 2
+            and all(first.complete(y, first.LONG) for y in packets))
+
+
 def judge(done: dict) -> dict:
-    """The gates, the predictions and the verdict, from the numbers in the archive"""
+    """The gates, the predictions and the verdict, from the numbers in the archive. Without the 13 cases, each with
+    both packets on both grids, there is no verdict"""
+    differs = sorted(set(SPACES) ^ set(done)) or [name for name in SPACES if not complete(done[name])]
+    if differs:
+        return {"tests": [], "failed_predictions": [], "verdict_class": "PARTIAL_RUN_WITHOUT_A_VERDICT",
+                "not_as_registered": differs}
     plans, packets = ({name: done[name][key] for name in SPACES} for key in ("rest", "packets"))
     misses = {name: [abs(a - b) for a, b in zip(plans[name]["range"], numbers)]
               + [abs(plans[name][key] / b - 1) if key == "takes" else abs(plans[name][key][1] / b - 1)

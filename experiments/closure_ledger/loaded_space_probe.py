@@ -22,6 +22,7 @@ from experiments.closure_ledger.second_flux_probe import HERE, MIRRORS, allowed,
 from experiments.closure_ledger.vortex_shapes_probe import REACH, WAYS, solve
 from experiments.incoming_neck import launch, probe as incoming
 from geometrodynamics.bulk import closed_shapes
+from geometrodynamics.waves import vortex_packet
 from geometrodynamics.waves.loaded_space import COLUMNS, Loaded, follow
 from geometrodynamics.waves.vortex_energy import Coordinate
 from geometrodynamics.waves.vortex_packet import Modes
@@ -51,9 +52,16 @@ def shape(name: str) -> dict:
     return solve(b, flux, mass, share)
 
 
-@functools.lru_cache(None)
 def space(name: str) -> dict:
-    """The empty space with the names that the evolution uses, and the mass of the packet's second field"""
+    """The empty space with the names that the evolution uses, and the mass of the packet's second field.
+
+    That mass is tuned to the mass of the wave, so the cache has to know the one that is in use now"""
+    return tuned(name, vortex_packet.MU)
+
+
+@functools.lru_cache(None)
+def tuned(name: str, square: float) -> dict:
+    """``space`` for a wave whose squared mass is ``square``, which has to be the one in use"""
     p, s = shape(name), shape(name)["solution"]
 
     def fields(l):
@@ -156,9 +164,46 @@ def jobs() -> dict:
     return work
 
 
+def complete(x: dict, periods: float) -> bool:
+    """Does the record of one packet have both grids, a known end on each of them, and only finite numbers? A run that
+    held has to reach ``periods``. Numbers that belong to a gate may be anything, because then the gate fails"""
+    if any(len(x.get(key, ())) != len(GRIDS) for key in ("end", "why", "circle", "constraint")):
+        return False
+    if not {"full", "empty", "apart"} <= set(x) or set(x["apart"]) != {"circle", "detector"}:
+        return False
+    return (all(math.isfinite(a) for a in (*x["end"], *x["circle"], x["full"], x["empty"]))
+            and all(abs(end - periods) < 0.11 if why == "held" else why in ("gone", "not converged")
+                    and 0 <= end <= periods + 0.11 for end, why in zip(x["end"], x["why"])))
+
+
+def at_rest(plan: dict) -> bool:
+    """Does the calculation at rest have all numbers that the first two gates compare?"""
+    return all(len(plan.get(key, ())) == 2 for key in ("errors", "range", "rim")) and "left" in plan
+
+
+def incomplete(done: dict) -> list:
+    """The records that lack something that the judge needs. All names have to be there"""
+    counts, bad = {"matched": 2, "offset": len(OFFSETS), "unchanged": 2}, []
+    for name, x in done.items():
+        if name[0] == "run":
+            periods = LONG if name[2] != "offset" else 1.5 * done["rest", name[1]].get("slow_period", math.nan)
+            good = len(x) == counts.get(name[2], 1) and all(complete(y, periods) for y in x)
+        elif name[0] == "rest":
+            good = at_rest(x)
+        elif name[0] == "shapes":
+            k, m, mirror = map(int, name[2:])
+            soft = k < SOFT[0] and m < SOFT[1] and by_rule(k, m, mirror)
+            good = {"grow", "unmatched", *(["soft"] if soft else [])} <= set(x)
+        else:
+            good = {"opposite", "quiet", "resolved"} <= set(x)
+        if not good:
+            bad.append(" ".join(name))
+    return sorted(bad)
+
+
 def judge(done: dict) -> dict:
     """The gates, the predictions and the verdict, from the numbers in the archive. A partial run gets no verdict."""
-    differs = sorted(" ".join(name) for name in set(jobs()) ^ set(done))
+    differs = sorted(" ".join(name) for name in set(jobs()) ^ set(done)) or incomplete(done)
     if differs:
         return {"tests": [], "failed_predictions": [], "verdict_class": "PARTIAL_RUN_WITHOUT_A_VERDICT",
                 "not_as_registered": differs}

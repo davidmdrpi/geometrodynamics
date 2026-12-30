@@ -100,7 +100,7 @@ unarchived. Even the 14 T runs reach a log change of 0.034, above the
 
 All of these runs start from a space that is at rest when it is empty. If the two
 fluxes are set so that the space is at rest with its packet instead, the same
-couplings [hold 0.057 b³](loaded_space.md) for at least 100 T.
+couplings [survive 0.057 b³](loaded_space.md) for at least 100 T.
 
 ## Coupled radial equations
 

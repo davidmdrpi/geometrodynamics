@@ -349,8 +349,8 @@ equations and from the packet's own energy.
   flux nothing keeps it on the three necks tested. It keeps its size against small changes only in a [very narrow
   range](second_flux.md#a-narrow-range-where-nothing-grows) of the first flux. There its [two slow
   modes](two_flux_krein.md) have opposite energies. The packet remains to be tested. *Added later:* with a vortex on
-  each neck, and with fluxes that are set for the packet, a space at rest [can keep it](loaded_space.md) for 100
-  exchange times. There the wave takes the action back after every exchange.
+  each neck, and with fluxes that are set for the packet, a space at rest [can survive it](loaded_space.md) for
+  100 exchange times. There the wave takes the action back after every exchange.
 - **A record.** Can something else read the action on the neck and leave it there?
 - **The next wave.** In a large volume the waves lie close together, and the detector gives its action to them like an
   antenna. Is there a swing on the neck that cannot do this? With BAM's map waves of odd degree have to run around the

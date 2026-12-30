@@ -16,13 +16,13 @@ from experiments.closure_ledger import loaded_space_vibrations_probe as second
 
 INK, GRAY, GRID, BLUE, ORANGE, AQUA = "#191919", "#666666", "#e4e4e4", "#257de0", "#f47230", "#00b894"
 UNTIL = 5.5                                   # later the space E is too far from rest to tell its vibrations apart
-BETWEEN = (56, 85)                            # the largest S that kept both packets, and the smallest that lost one
+BETWEEN = (56, 85)                            # the largest S that survived both packets, and the smallest that did not
 
 
 def run_of(name: str):
     """The registered runs are the first ones with their names. Of the exploratory ones the latest counts"""
     runs = sorted((first.HERE / "runs").glob(f"*_{name}_probe/probe.json"))
-    return runs[-1] if name.endswith(("limits", "long")) else runs[0]
+    return runs[-1] if name.endswith(("limits", "long", "action")) else runs[0]
 
 
 @functools.lru_cache(None)
@@ -75,6 +75,12 @@ def ends(pair: list, digits: int = 1) -> list:
     return [f"{x['end'][-1]:.{digits}f}" for x in pair]
 
 
+def left(test: str, name: str) -> list:
+    """How much of J0 is in the packet's two swings: the least within 100 T and that at 100 T, from both packets"""
+    pair = archive("loaded_space_action")[f"{test} | {name} | 1"]["packets"]
+    return [f"{min(x[key] for x in pair):.2f}" for key in ("least", "last")]
+
+
 def first_table() -> str:
     record, names = archive("loaded_space"), list(first.SPACES)
     matched, offset = ({name: record[f"run | {name} | {which}"] for name in names} for which in ("matched", "offset"))
@@ -87,7 +93,7 @@ def first_table() -> str:
     def lost(which, digits=1):
         def cell(name):
             pair = record.get(f"run | {name} | {which}", [])
-            return "stayed" if any(map(held, pair)) else ", ".join(ends(pair, digits)) + " T" if pair else "–"
+            return "survived" if any(map(held, pair)) else ", ".join(ends(pair, digits)) + " T" if pair else "–"
         return cell
 
     def signs(payer):
@@ -97,21 +103,24 @@ def first_table() -> str:
     add("Tolerance t", "", lambda name: f"{100 * first.REST[name][3] / first.REST[name][2]:.2f}%")
     add("**P1.** Largest change of the circle", "at most 5%",
         lambda name: percent(largest(matched[name])) if all(map(held, matched[name]))
-        else "lost after " + ", ".join(ends(matched[name])) + " T", lambda name: not all(map(held, matched[name])))
+        else "ran away after " + ", ".join(ends(matched[name])) + " T", lambda name: not all(map(held, matched[name])))
     add("— full detector, at least", "0.9", lambda name: down(min(x["full"] for x in matched[name]), 3)
         if all(map(held, matched[name])) else "–", lambda name: held(matched[name][0]) and min(
             x["full"] for x in matched[name]) < 0.9)
     add("— empty detector, at most", "0.1", lambda name: up(max(x["empty"] for x in matched[name]), 3)
         if all(map(held, matched[name])) else "–")
-    add("**P2.** Fluxes for 1.1 J_max, lost after", "100 T", lost("over"),
+    for i, title in enumerate(("least within 100 T", "at 100 T")):
+        add(f"— action in the packet, {title}, *exploratory*", "",
+            lambda name, i=i: left("first", name)[i] if all(map(held, matched[name])) else "–")
+    add("**P2.** Fluxes for 1.1 J_max, ran away after", "100 T", lost("over"),
         lambda name: held(record[f"run | {name} | over"][0]))
-    add("— for J_min/2, lost after", "100 T", lost("under"))
-    add("— unchanged fluxes, lost after", "1 T", lost("unchanged", 2))
-    add("**P3.** Too much by 1.5 (J₁ − J₀), lost after", "1.5 slow periods",
+    add("— for J_min/2, ran away after", "100 T", lost("under"))
+    add("— unchanged fluxes, ran away after", "1 T", lost("unchanged", 2))
+    add("**P3.** Too much by 1.5 (J₁ − J₀), ran away after", "1.5 slow periods",
         lambda name: ", ".join(ends(offset[name][:2])) + " T")
-    add("— too much or too little by 0.25 (J₁ − J₀), largest change of the circle", "stays",
+    add("— too much or too little by 0.25 (J₁ − J₀), largest change of the circle", "survives",
         lambda name: percent(largest(offset[name][2:])) if all(map(held, offset[name][2:]))
-        else "lost after {} to {} T".format(*sorted(ends(offset[name][2:]), key=float)[::3]),
+        else "ran away after {} to {} T".format(*sorted(ends(offset[name][2:]), key=float)[::3]),
         lambda name: not all(map(held, offset[name][2:])))
     add("**P4.** Rate of the round change that grows without a packet", "only B, C, E",
         lambda name: "–" if name == "old" else ", ".join(
@@ -124,7 +133,8 @@ def first_table() -> str:
 def second_table() -> str:
     record, more = archive("loaded_space_vibrations"), archive("loaded_space_limits")
     lines = [row("", "S", "x", "t", "Prediction", "What happened", "Circle, at most", "Full detector, at least",
-                 "(1 − full)/x"), "|---|---:|---:|---:|---|---|---:|---:|---:|"]
+                 "(1 − full)/x", "Action in the packet, least", "— at 100 T"),
+             "|---|---:|---:|---:|---|---|---:|---:|---:|---:|---:|"]
     for name in second.SPACES:
         pair, numbers = record[name]["packets"], more[f"known | second | {name}"]
         x, t, s = (numbers[key] for key in ("takes", "tolerance", "ratio"))
@@ -133,10 +143,11 @@ def second_table() -> str:
         lines.append(row(
             name.replace(" ", ", ") + " wave" * (" " in name), f"{s:.{int(s < 10)}f}",
             f"{x:.4f}" if x < 0.1 else f"{x:.{2 * (x < 10)}f}", f"{100 * t:.2f}%",
-            ("stays" + ", less in the detector" * (name in second.KEEP_IN_RESONANCE)) if keeps else "lost",
-            "stayed" if stayed else "lost after {} and {} T".format(*ends(pair)),
+            ("survives" + ", less in the detector" * (name in second.KEEP_IN_RESONANCE)) if keeps else "runs away",
+            "survived" if stayed else "ran away after {} and {} T".format(*ends(pair)),
             percent(largest(pair)) if stayed else "–", down(full, 3) if stayed else "–",
-            " and ".join(f"{(1 - y['full']) / x:.2f}" for y in pair) if name in second.KEEP else "–"))
+            " and ".join(f"{(1 - y['full']) / x:.2f}" for y in pair) if name in second.KEEP else "–",
+            *(left("second", name) if stayed else ("–", "–"))))
     return "\n".join(lines)
 
 
@@ -144,8 +155,9 @@ GROUPS = ((-math.inf, 1), (1, 1.5), (1.5, 1.9), (1.9, math.inf))
 
 
 def third_table() -> str:
-    """How many cases kept both packets, one or none, by the lift"""
-    lines = [row("Lift", "Cases", "Both packets stayed", "One was lost", "Both were lost"), "|---|---:|---:|---:|---:|"]
+    """How many spaces survived both packets, one or none, by the lift"""
+    lines = [row("Lift", "Cases", "Survived both packets", "Survived one", "Survived none"),
+             "|---|---:|---:|---:|---:|"]
     for low, high in GROUPS:
         some = [x for x in cases().values() if low <= x["lift"] < high]
         lifts = sorted(x["lift"] for x in some)
@@ -190,8 +202,8 @@ def plot(path):
     low, high = (np.minimum(x, 1) / s for s in BETWEEN[::-1])
     b.fill_between(x, low, high, color="#d9d9d9", lw=0)
     everything, labels = cases(), {"K2": (0, -17, "center"), "L1": (0, -17, "center"), "L2 lighter": (0, 10, "center")}
-    kinds = {2: (BLUE, "o", "Both packets stayed for 100 T"), 0: (ORANGE, "X", "Both were lost"),
-             1: (AQUA, "D", "One was lost after 91 T")}
+    kinds = {2: (BLUE, "o", "Survived both packets for 100 T"), 0: (ORANGE, "X", "Survived neither"),
+             1: (AQUA, "D", "Ran away once, after 91 T")}
     for stayed, (color, marker, text) in kinds.items():
         for registered, style in ((False, dict(ms=7, mec="white", mew=1, alpha=.7, label=text)),
                                   (True, dict(ms=11, mec=INK, mew=1.3))):
@@ -205,7 +217,7 @@ def plot(path):
         *shift, side = labels.get(name, (9, 5, "left"))
         b.annotate(name, (z["takes"], z["tolerance"]), shift, textcoords="offset points", ha=side, size=9, color=INK)
     b.set(xscale="log", yscale="log", xlim=(1.5e-3, 700), ylim=(1.2e-3, .5))
-    clean(b, "What decides if a space keeps its packet", "What its vibrations can take, x, as a share of the "
+    clean(b, "What decides if a space survives its packet", "What its vibrations can take, x, as a share of the "
           "packet's action", "What the space tolerates, t")
     b.set_xticks([.01, .1, 1, 10, 100], ["1%", "10%", "100%", "10 times", "100 times"])
     b.set_yticks([.002, .005, .01, .02, .05, .1], ["0.2%", "0.5%", "1%", "2%", "5%", "10%"])

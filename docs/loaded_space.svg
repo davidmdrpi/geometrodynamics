@@ -1628,7 +1628,7 @@ z
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #666666" x="428.257391" y="48.127256" transform="rotate(-0 428.257391 48.127256)">What the space tolerates, t</text>
    </g>
    <g id="text_44">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="428.257391" y="28.464" transform="rotate(-0 428.257391 28.464)">What decides if a space keeps its packet</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="428.257391" y="28.464" transform="rotate(-0 428.257391 28.464)">What decides if a space survives its packet</text>
    </g>
    <g id="line2d_53">
     <defs>
@@ -1683,19 +1683,19 @@ z
    <g id="legend_2">
     <g id="line2d_55">
      <g>
-      <use xlink:href="#m55202637a0" x="464.068125" y="68.562437" style="fill: #257de0; fill-opacity: 0.7; stroke: #ffffff; stroke-opacity: 0.7"/>
+      <use xlink:href="#m55202637a0" x="454.344687" y="68.562437" style="fill: #257de0; fill-opacity: 0.7; stroke: #ffffff; stroke-opacity: 0.7"/>
      </g>
     </g>
     <g id="text_45">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="482.068125" y="72.062437" transform="rotate(-0 482.068125 72.062437)">Both packets stayed for 100 T</text>
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="472.344687" y="72.062437" transform="rotate(-0 472.344687 72.062437)">Survived both packets for 100 T</text>
     </g>
     <g id="line2d_56">
      <g>
-      <use xlink:href="#m075d07d8f1" x="464.068125" y="83.563219" style="fill: #f47230; fill-opacity: 0.7; stroke: #ffffff; stroke-opacity: 0.7; stroke-linejoin: miter"/>
+      <use xlink:href="#m075d07d8f1" x="454.344687" y="83.563219" style="fill: #f47230; fill-opacity: 0.7; stroke: #ffffff; stroke-opacity: 0.7; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_46">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="482.068125" y="87.063219" transform="rotate(-0 482.068125 87.063219)">Both were lost</text>
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="472.344687" y="87.063219" transform="rotate(-0 472.344687 87.063219)">Survived neither</text>
     </g>
     <g id="line2d_57">
      <g>
@@ -1703,7 +1703,7 @@ z
      </g>
     </g>
     <g id="text_47">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="674.511875" y="72.062437" transform="rotate(-0 674.511875 72.062437)">One was lost after 91 T</text>
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="674.511875" y="72.062437" transform="rotate(-0 674.511875 72.062437)">Ran away once, after 91 T</text>
     </g>
     <g id="line2d_58">
      <defs>
