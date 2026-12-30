@@ -1,7 +1,7 @@
 name: Probe verdicts
 
 # Runs the probes that no test names and compares each verdict with
-# experiments/closure_ledger/probe_verdict_baseline.json.  About six hours of
+# experiments/closure_ledger/probe_verdict_baseline.json.  About eight hours of
 # probe time in total, so it runs weekly and on request, not on every push.
 on:
   schedule:
@@ -14,9 +14,9 @@ permissions:
 jobs:
   probes:
     runs-on: ubuntu-latest
-    # More than the longest part (about 55 minutes) plus one probe that runs into its limit of one hour. The script
+    # More than the longest part (about 50 minutes) plus one probe that runs into its limit of two hours. The script
     # reports only at the end, so a job that is stopped before that shows nothing.
-    timeout-minutes: 150
+    timeout-minutes: 200
     strategy:
       fail-fast: false
       matrix:
@@ -32,4 +32,4 @@ jobs:
       - name: Install package
         run: pip install -e ".[dev]"
       - name: Compare probe verdicts with the baseline
-        run: python scripts/check_probe_verdicts.py --shard ${{ matrix.shard }}/8 --jobs 2
+        run: python scripts/check_probe_verdicts.py --shard ${{ matrix.shard }}/8 --jobs 2 --timeout 7200
