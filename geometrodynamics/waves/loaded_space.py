@@ -199,6 +199,37 @@ class Loaded(Packet):
                 size /= 3
         self.change(*x[2:])
 
+    def vibrations(self, fastest=5.):
+        """The fast round vibrations of the empty space, and how much of the packet's action they can take.
+
+        The packet's stress also oscillates with 2 w1, w1 + w2 and 2 w2. A vibration close to one of these takes up
+        action, two units from the packet for each unit of its own. Returns the frequencies of the vibrations, and for
+        each of them the largest part of J that it takes at the three frequencies. This is the lowest order, for a
+        vibration that is quiet at the start. A mere change of the coordinates has no energy and takes nothing.
+        Solutions that break the constraints are left out, because no start contains them."""
+        empty, size, w = Loaded(self.p, self.n, self.basis), 6*self.n, self.packet.tone[:2]
+        values, vectors = np.linalg.eig(empty.matrix[:size, :size])
+        speed, zero = np.sqrt(-values.astype(complex)), np.zeros_like(self.still)
+        found = []
+        for i in np.argsort(speed.real):
+            if abs(speed[i].imag) < 1e-6 and .5 < speed[i].real < fastest:
+                wave = np.concatenate([vectors[:, i].real.reshape(6, -1), zero[:2]])
+                momentum = empty.rhs(zero, 1e-20j*wave, True)[1].imag/1e-20
+                if np.abs(momentum[1:-1]).max() < 1e-2*np.abs(wave).max():
+                    found.append((i, empty._support_energies(zero, wave)[0]))
+        pick, energy = np.array(found).T
+        pick = pick.astype(int)
+        speed = speed.real[pick]
+        action = energy*speed/(2*K*self.circle)                     # for the size 1, in the unit of the packet's J
+        part = []
+        for a, c in ((0, 0), (0, 1), (1, 1)):
+            place = self.load/2/np.sqrt(w[a]*w[c])*np.array([[a+c == 0, a+c == 1], [a+c == 1, a+c == 2]])
+            force = np.zeros((6, self.n))
+            force[:3] = self.stress(self.still, self.packet, place, -place*w[a]*w[c])[0]
+            reach = np.linalg.solve(vectors, force.ravel()).real[pick]/(speed**2-(w[a]+w[c])**2)
+            part.append(8*action*reach**2/self.load)
+        return speed, np.array(part).T
+
     def beat(self, J):
         """Answer of the geometry to the beat between wave and detector. A launch on it leaves no free swing"""
         w = self.packet.tone[:2]

@@ -10,6 +10,7 @@ from scipy.integrate import solve_ivp
 from experiments.closure_ledger import loaded_space_probe as probe
 from geometrodynamics.bulk.two_flux_evolution import Radial
 from geometrodynamics.waves import loaded_space as loaded
+from geometrodynamics.waves.vortex_energy import Coordinate
 
 # Neither is one of the registered spaces. The first one falls apart if it is empty, the second one is then at rest
 SPACES, LOAD = {"open": (0.10, 0.80, 3.0, 0.3862), "closed": (0.10, 0.70, 3.0, 0.5308)}, 0.2
@@ -110,6 +111,39 @@ def test_the_second_state_at_rest():
         u = u - np.linalg.solve(slope, left(u)[0][:3])
     y = left(u)[2]
     assert (m.eq[1] @ y[1], u[2] / 1000) == pytest.approx((circle, more), rel=1e-6)
+
+
+# ---- vibrations ------------------------------------------------------------------------------------------------------
+
+def test_only_true_vibrations_take_something():
+    """A mere change of the coordinates swings with whole numbers of half waves of light from the neck to the equator"""
+    speed, part = model(48).vibrations()
+    assert speed == pytest.approx([1.725066, 1.960241, 3.101615, 3.136524, 3.450131, 4.037374], abs=2e-6)
+    mere = np.array([1, 0, 0, 0, 1, 0], bool)
+    assert speed[mere] == pytest.approx(2 * Coordinate(space()).speed * np.array([1, 2]), abs=1e-6)
+    assert np.abs(part[mere]).max() < 1e-10 and part[~mere].min() > 5e-6
+    assert part.sum() == pytest.approx(0.0600, abs=2e-4)
+    assert part.sum() == pytest.approx(model(40).vibrations()[1].sum(), rel=1e-4)
+
+
+def test_the_motion_drives_a_vibration_about_as_much_as_expected():
+    """The full equations, projected on the vibration that should take most. The estimate leaves out that the three
+    frequencies of the packet act together"""
+    m = model()
+    speed, part = m.vibrations()
+    i, size, zero = np.argmax(part.sum(1)), 6 * m.n, np.zeros_like(m.still)
+    values, vectors = np.linalg.eig(m.matrix[:size, :size])
+    k = np.argmin(np.abs(np.sqrt(-values.astype(complex)) - speed[i]))
+    read, wave = np.linalg.inv(vectors)[k].real, np.concatenate([vectors[:, k].real.reshape(6, -1), zero[:2]])
+    action = m._support_energies(zero, wave)[0] * speed[i] / (2 * loaded.K * m.circle)            # for the size 1
+    y, v = [x[..., None] for x in m.solve(m.matched(), 0.0)[:2]]
+    s, taken = loaded.Stepper(m, 0.2), []
+    for _ in range(int(2.2 * m.packet.time / 0.2)):
+        y, v, good = s.step(y, v)
+        a, b = read @ (y[:6, :, 0] - m.still[:6]).ravel(), read @ v[:6, :, 0].ravel() / speed[i]
+        taken.append(2 * action * (a * a + b * b) / m.load)
+        assert good.all()
+    assert max(taken[:20]) < 2e-3 and max(taken) == pytest.approx(part[i].sum(), rel=0.4)
 
 
 # ---- starts ----------------------------------------------------------------------------------------------------------
