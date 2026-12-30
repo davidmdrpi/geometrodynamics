@@ -1,9 +1,12 @@
 {
- "note": "Verdict signatures for probes that no test names. Compared by scripts/check_probe_verdicts.py. 'verdicts' holds verdict text with measured numbers masked, 'flags' the number of booleans and 'false' the paths of those that are false. A false flag is not always a failure: many record a negative finding. Probes under 'exit_only' print no verdict or flag, so only their exit code is compared. Timed-out probes from the December 2026 audit are listed under 'not_covered'.",
+ "note": "Verdict signatures for probes that no test names. Compared by scripts/check_probe_verdicts.py. 'verdicts' holds verdict text with measured numbers masked, 'flags' the number of booleans and 'false' the paths of those that are false. A false flag is not always a failure: many record a negative finding. Probes under 'exit_only' print no verdict or flag, so only their exit code is compared. Timed-out probes from the December 2026 audit are listed under 'not_covered', and so are three exploratory probes, loaded_space_action_probe, loaded_space_limits_probe and loaded_space_long_probe. They have no verdict and take 1.5 to 2 hours of processor time each.",
  "not_covered": [
   "alice_exchange_probe",
   "backreaction_probe",
   "klein_splitting_law_probe",
+  "loaded_space_action_probe",
+  "loaded_space_limits_probe",
+  "loaded_space_long_probe",
   "mouth_kick_probe"
  ],
  "probes": {
@@ -2361,6 +2364,31 @@
     "verdict_class: LIGHT_BEAMS_TRANSFER_THE_ACTION_IN_THIS_MODEL"
    ],
    "flags": 10,
+   "false": {}
+  },
+  "loaded_space_probe": {
+   "exit": 1,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: UNRESOLVED_GATE_FAILURE"
+   ],
+   "flags": 31,
+   "false": {
+    "tests[G3_two_grids_tell_the_same_story].pass": 1,
+    "tests[G4_the_constraint_stays_small].pass": 1,
+    "tests[P1_the_matched_packet_stays_and_keeps_going_back_and_forth].pass": 1,
+    "tests[P2_a_packet_is_lost_outside_the_range_and_at_once_if_the_fluxes_stay].pass": 1,
+    "tests[P3_the_other_state_at_rest_limits_the_surplus].pass": 1,
+    "tests[P4_nothing_else_that_bams_rule_allows_grows_or_is_soft].pass": 1
+   }
+  },
+  "loaded_space_vibrations_probe": {
+   "exit": 0,
+   "basis": "verdict",
+   "verdicts": [
+    "verdict_class: THE_VIBRATIONS_OF_THE_SPACE_DECIDE_WHETHER_IT_KEEPS_ITS_PACKET"
+   ],
+   "flags": 8,
    "false": {}
   },
   "majorana_bounce_action_probe": {

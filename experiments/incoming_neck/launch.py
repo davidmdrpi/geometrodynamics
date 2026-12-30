@@ -80,8 +80,8 @@ def metric_shell(x, f, phi, px, h):
 
 
 class Launch:
-    def __init__(self, amplitude=.004, coupled=True, start=.95, cells=8192, *, metric=False, compensator=1):
-        self.p, self.coord = space()
+    def __init__(self, amplitude=.004, coupled=True, start=.95, cells=8192, *, metric=False, compensator=1, where=None):
+        self.p, self.coord = where or space()
         self.amplitude, self.start = amplitude, start
         self.h = pull(self.p) if coupled else 0.
         self.X = np.pi/(2*self.coord.speed)

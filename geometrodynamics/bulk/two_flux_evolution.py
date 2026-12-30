@@ -25,6 +25,7 @@ class Radial:
     """
 
     odd = (False, False, False, True, True)
+    steady = True                                   # refuse a space that grows by itself
 
     def __init__(self, space, n):
         self.p, self.n = space, n
@@ -67,10 +68,11 @@ class Radial:
         self.matrix = self.jacobian(lambda z: self.rhs(z, np.zeros_like(z)))
         values, left, right = eig(self.matrix, left=True)
         ix = np.argsort(abs(values))[:2]
-        if not (np.all(values[ix].real < 0) and np.max(abs(values[ix].imag)) < 1e-10):
+        real = np.max(abs(values[ix].imag)) < 1e-10
+        if not real or (self.steady and np.any(values[ix].real >= 0)):
             raise ValueError("unresolved or unstable slow pair")
         self.values = values
-        self.freq = np.sqrt(-values[ix].real)
+        self.freq = np.sqrt(np.abs(values[ix].real))
         modes = right[:, ix].real.T.reshape(2, -1, n)
         self.modes = modes / (modes[:, 1]@self.eq[1])[:, None, None]
         proj = left[:, ix].real.T
@@ -85,6 +87,8 @@ class Radial:
         return np.array([func(y).imag.ravel() for y in (1e-30j*np.eye(size*n)).reshape(-1, size, n)]).T/1e-30
 
     def derivatives(self, y):
+        if y.ndim == 3:                             # several states side by side
+            return self.D[:len(y)]@y, self.D2[:len(y)]@y
         return (self.D[:len(y)]@y[:, :, None])[:, :, 0], (self.D2[:len(y)]@y[:, :, None])[:, :, 0]
 
     def rhs(self, y, v, constraints=False):
@@ -111,7 +115,7 @@ class Radial:
         time = wt+3*rt
         back = u+3*h
         if constraints:
-            vx = (self.D[:len(v)]@v[:, :, None])[:, :, 0]
+            vx = self.derivatives(v)[0]
             energy = (-wxx-3*rxx - wx*(2*u+wx) - 6*rx*(2*h+rx) - 3*(u*rx+wx*(h+rx))
                       + a*vol + sx*(back+vol) + 3*curv + st*time + 3*rt*(rt+wt)
                       - lam - (H+mag+el+3*grad+F*(cx*(2*k+cx)+ct**2))/2)

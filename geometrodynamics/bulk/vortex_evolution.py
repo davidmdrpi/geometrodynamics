@@ -45,7 +45,7 @@ class Vortex(Radial):
         dz = (self.D2[5]@z+2*self.w*(self.D[5]@z)+self.wxx*z
               + ((self.w+3*self.r)*jx + vol*(gx+jx) - (v[1]+3*v[2])*jt
                  - self.wind*(f*g+(1+f)*j) - self.N**2*(e*self.dU+(1+e)*force))/self.W)
-        return np.vstack([base, dz])
+        return np.concatenate([base, dz[None]])
 
     def energies(self, y, v):
         kinetic, potential = super().energies(y[:5], v[:5])

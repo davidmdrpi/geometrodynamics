@@ -17,9 +17,13 @@ def pull(p):
 
 
 class Modes:
-    """Independent weak formulation in a regular Neumann basis. Pi is the electric flux."""
+    """Independent weak formulation in a regular Neumann basis. Pi is the electric flux.
 
-    def __init__(self, p, n, mass=None):
+    ``shift(u)`` gives static changes of log N, log W and log R at the Chebyshev points u. The
+    conformal coordinate stays, so N only changes where it multiplies a potential.
+    """
+
+    def __init__(self, p, n, mass=None, shift=None):
         self.p, self.n = p, n
         b, end = p["b"], p["end"]
         self.circle = p["fields"](np.array([end]))["W"][0]
@@ -34,7 +38,10 @@ class Modes:
         T = self.basis(u)
         D = cheb.chebval(u, cheb.chebder(self.coeff, axis=0)).T
         D *= (4*t/top**2*N/(b*np.cosh(t)))[:, None]
-        w = weight*top/2*b*np.cosh(t)*f["W"]*R**3/(N*self.circle)
+        s, x, r = np.zeros(3) if shift is None else shift(u)
+        R = R*np.exp(r)
+        w = weight*top/2*b*np.cosh(t)*f["W"]*np.exp(x)*R**3/(N*self.circle)
+        N = N*np.exp(s)
 
         def gram(m, a):
             return (m.T*a)@m
@@ -146,7 +153,7 @@ class Packet(Vortex):
                - lapse2*(MU*y[6]-self.aH*inv*electric))
         pi = (self.D2[7]@y[7]+(wx-3*rx)*bx-(v[1]-3*v[2])*bt
               - self.m2*lapse2*electric)
-        result = np.vstack([base, phi, pi])
+        result = np.concatenate([base, phi[None], pi[None]])
         if self.background_acc is not None:
             result += self.background_acc
         return result

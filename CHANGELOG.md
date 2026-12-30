@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- [Closed spaces whose two fluxes are set for their packet](docs/loaded_space.md).
+  A first registered test failed: one of seven spaces ran away, because
+  one of its own vibrations took the action. The corrected rule compares
+  what the vibrations can take with what the space tolerates. A second
+  registered test passed on 13 new cases. Nine survived packets of up to
+  0.201 b³ for 100 exchange times, and four ran away as predicted. This
+  is about the space. In three of the nine the packet lost up to 89% of
+  its action for a while. The rule does not cover longer times. Two
+  spaces ran away later, the first one after 178. The fluxes are set by
+  hand, and only round motion was followed.
+
 - [Incoming waves at a quiet neck](docs/incoming_neck.md). With a local
   magnetic adjustment both phases open the neck. An exploratory metric
   adjustment gives brief opposite motions. Initial slow velocities
