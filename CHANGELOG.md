@@ -2,10 +2,16 @@
 
 ## Unreleased
 
+- [Incoming waves at a quiet neck](docs/incoming_neck.md). With a local
+  magnetic adjustment both phases open the neck. An exploratory metric
+  adjustment gives brief opposite motions. Initial slow velocities
+  explain most of the circle excursion through two exchanges. The
+  long-term packet threshold remains open.
+
 - [Fixed-flux necks and equal-energy wave data](docs/flux_activation.md).
-  The static search found no second stable neck. Two explicit closed
-  data sets with the same initial stress move in opposite directions
-  at cubic order. The opening is transient in the numerical example.
+  The static search found no second stable neck. The explicit pair gives
+  two time directions at one inflection of the neck radius. The
+  opening is transient in the numerical example.
 
 - [Coupled evolution from the constrained launches](docs/vortex_trajectory.md).
   Both phases reach t = 1/2 on two meshes with longer signed response

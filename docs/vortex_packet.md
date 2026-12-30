@@ -91,9 +91,12 @@ they are not in the archive. T is the exchange time.
 
 The opening time of the negative launch at phase 0 is the same, 1.775 T, on 60 and
 96 nodes. The checks fail during the opening itself, so these runs give its start and
-not its end. The limit for repeated exchange lies between 0.0001 and 0.001 for these
-launches. The bounded runs reach a log change of 0.034, well above 0.00512, so that
-reference does not mark the limit for packets.
+not its end. The 14 T window does not establish a safe launch size.
+The [#456 review](https://github.com/davidmdrpi/geometrodynamics/pull/456)
+reports later escapes at 0.0001 for both velocities on two grids, and one
+0.00005 run bounded for 100 T. Those longer checks are exploratory and
+unarchived. Even the 14 T runs reach a log change of 0.034, above the
+0.00512 reference for a different perturbation.
 
 ## Coupled radial equations
 

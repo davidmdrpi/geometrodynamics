@@ -123,3 +123,30 @@ def test_live_equilibrium_period_and_first_variation():
     assert left["period"] < start["period"] < right["period"]
     slope = (right["F"]-left["F"])/(right["period"]-left["period"])
     assert slope == pytest.approx(start["slope"], rel=.001)
+
+
+@pytest.fixture(scope="module")
+def nearby_launch():
+    ref = branch.reference()
+    near = branch.Branch(ref, .0988570511, ref, 3e-9)
+    p = launch.geometry(ref, near, probe.setup()[1].mass)
+    assert p["fields"](np.array([.2]))["wound"] == ref.wound
+    return p
+
+
+@pytest.mark.parametrize("fraction, sign", [(0, 1), (.5, -1), (2/3, 1)])
+def test_live_launch_beside_the_reference(nearby_launch, fraction, sign):
+    p = nearby_launch
+    row = launch.check(p, 96, fraction, sign)
+    assert row["normalized_acceleration"] == pytest.approx(-1+1.5*fraction, abs=1e-6)
+    jerk = -sign*3*np.sqrt(fraction*(1-fraction))
+    assert row["normalized_jerk"] == pytest.approx(jerk, abs=1e-4)
+    assert max(row["relative_energy_error"], row["momentum"]) < 1e-10
+    late = launch.evolve(p, 48, fraction, sign, (.05,))["samples"][0]
+    assert max(late["C"], late["M"]) < .01*p["scale"]
+
+
+@pytest.mark.parametrize("wound", [2.969999, 2.980001])
+def test_closed_slice_respects_proved_interval(wound):
+    with pytest.raises(ValueError):
+        closed_slice(0., **dict(witness.PARAMS, wound=wound))

@@ -1,17 +1,18 @@
-# Equal energy can send a neck in opposite directions
+# Two time directions at a neck inflection
 
-**The static search did not find a second stable state.** It did produce
-a dynamical test. Two smooth closed initial data sets can have identical
-geometry, both supporting fluxes, pointwise energy, momentum, stresses,
-and even the same initial metric acceleration. Their necks start moving
-in opposite directions. The sign of the electric displacement relative
-to the scalar rate decides the sign of the third proper-time derivative
-of the log radius. The construction uses only the radial equations of
-[#435](vortex_packet.md). No externally switched contact is needed.
+**The explicit pair traces one metric history.** Time reversal together
+with a joint field sign flip exchanges the launches. At the balanced
+slice the neck is instantaneously at rest with zero acceleration.
+One direction initially opens and the other contracts. The opening
+reverses in the numerical example. This leaves retention and topology
+change open.
 
-**The opening is transient in the explicit example.** This is a
-phase-sensitive gravitational response. Retention, a particle spectrum
-and topology change remain open.
+At that slice the jerk is κ times the proper-time derivative of
+(Π−hφ)²/(2R⁶). The sign measures whether the local electric energy is
+rising or falling. Both launches have the same geometry, supporting
+fluxes, energy, momentum and stresses. The static search found no
+second stable state. See the [incoming packet test](incoming_neck.md)
+for two launches with the same inward scalar motion.
 
 [Protocol and follow-up](flux_activation_protocol.md) ·
 [Exact data](../geometrodynamics/bulk/flux_activation.py) ·
