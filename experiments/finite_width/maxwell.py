@@ -5,6 +5,7 @@ from math import comb
 import numpy as np
 from numpy.polynomial.legendre import Legendre
 from scipy.interpolate import CubicHermiteSpline
+from scipy.special import roots_jacobi
 from scipy.sparse import coo_matrix
 
 
@@ -35,7 +36,7 @@ class Pulse:
 def mesh(cells, edge=.30, degree=8):
     """Lumped mass and symmetric weak stiffness on shared Lobatto endpoints."""
     p = Legendre.basis(degree)
-    z = np.r_[-1., p.deriv().roots(), 1.]
+    z = np.r_[-1., roots_jacobi(degree-1, 1., 1.)[0], 1.]
     m = degree+1
     width = edge/cells
     w = width*2/(degree*m*p(z)**2)
@@ -112,8 +113,11 @@ def solve(grid, log_f, pulses, scale, steps):
 
         # Sample the independent state energy at each background output.
         if (j+1) % steps == 0:
+            # A free pulse can leave a constant offset. Remove the exact
+            # stiffness null mode before forming the nearly zero gradient energy.
+            grad = u-u[:1] if not barrier.any() else u
             twice = (np.einsum("i,ij,ij->j", mass, v, v)
-                     +np.einsum("ij,ij->j", u, stiffness@u)
+                     +np.einsum("ij,ij->j", grad, stiffness@grad)
                      +barrier*np.einsum("i,ij,ij->j", mass*f[2], u, u))
             left = .5*pair(twice)
             incident, through, reflected, work = pair(ledger)
