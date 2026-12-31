@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Phase and the destination of light](docs/neck_transmission.md).
+  At t = 2.4 phase changes angular destinations, with no confirmed
+  through-versus-return switches. A separately registered extension
+  with high-frequency damping finds 11 switches by t = 6. The same
+  neck remains open over that window. Long-term stability is unresolved.
+
 - [Light beams through a neck](docs/affine_neck.md).
   A strong pulse reproduces the local sign switch reported in review.
   Both phases give expanding beams on the section and contracting beams

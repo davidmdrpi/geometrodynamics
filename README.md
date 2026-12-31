@@ -320,6 +320,13 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[Can phase redirect light through an existing neck?](docs/neck_transmission.md)
+In a filtered geometric-optics calculation, changing the driving packet's
+phase changes the exit for 11 of 3,889 comparable launch directions by
+t = 6. Both rays in the central example cross the pole. One turns around
+near the far angular barrier. At t = 2.4 neither had exited. These are
+local rays on a prescribed meridian of a fixed-topology space.
+
 [What happens to light crossing the neck?](docs/affine_neck.md)
 At 175 times the weak packet energy, the two phases give opposite signs of
 local null curvature on the four-dimensional section. An initially parallel
