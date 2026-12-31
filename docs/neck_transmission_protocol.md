@@ -67,3 +67,15 @@ within 0.001 on log tip and equatorial circle. Stop on breakdown. No
 extrapolation to stability. A smooth positive-radius ansatz with prescribed
 topology cannot test a continuation across a topology change. All checks
 are numerical, not continuum bounds.
+
+## Additional refinement rule after the first background runs
+
+At 384 modes both strong backgrounds miss the constraint gate near the end
+of the window (peaks 1.61 and 1.14 × 10⁻⁶). No exit or caustic data have been
+evaluated. A 0.021 time unit smoke test of five rays checked initialization.
+Keep all original runs and scores. Where the background gate fails, additionally
+run both signs at 640 modes, six RK4 substeps per 0.001, ray step 0.0005.
+Report a separate 512/640 comparison at the original gates. If any case
+still fails, report its comparison through t = 2.0 separately with the same
+0.005 endpoint buffer. Never count late exits in this shorter comparison.
+For the radial caustics require the gates through the data used (t ≤ 1).
