@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Ray exits at equal initial stress](docs/equal_stress.md).
+  The first solver failed its constraint checks. A higher-order
+  follow-up finds seven changes of exit, including one change of first
+  passage through the pole. No five consecutive directions switch.
+  Removing the explicit filter leaves all coarse-grid exit labels unchanged.
+
 - [Phase and the destination of light](docs/neck_transmission.md).
   At t = 2.4 phase changes angular destinations, with no confirmed
   through-versus-return switches. A separately registered extension

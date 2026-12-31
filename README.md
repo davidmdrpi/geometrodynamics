@@ -320,6 +320,13 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[Can the same initial stress lead to opposite exits?](docs/equal_stress.md)
+Yes in the higher-order ray test. Reversing only the electric displacement
+rate changes the exit in 7 of 3,900 comparable directions. In one of them
+the phase decides whether the ray reaches the pole before exiting.
+The longest run is three sampled directions. The five-point test fails.
+Transmission of a finite wave packet remains open.
+
 [Can phase redirect light through an existing neck?](docs/neck_transmission.md)
 In a filtered geometric-optics calculation, changing the driving packet's
 phase changes the exit for 11 of 3,889 comparable launch directions by
