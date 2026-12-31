@@ -87,3 +87,36 @@ def test_sign_pair_and_launch_controls():
     assert not score.valid_launch("minus", meta)
     assert not score.valid_launch("raised", meta)
     assert not score.valid_launch("plus", dict(meta, errors=[0., 1e-6, 0.]))
+
+def archived():
+    import json
+    from pathlib import Path
+
+    root = Path(ex.__file__).parent
+    return {k: json.loads((root/f"{k}.json").read_text()) for k in ex.CASES}
+
+
+def test_archive_and_budget_vetoes():
+    data = archived()
+    out = score.summarize(data)
+    assert all(all(b) for b in out["gates"].values())
+    a = data["minus"]["fine"]["waves"][2]
+    a["peak"] = 5e-5
+    bad = score.summarize(data)
+    assert not bad["gates"]["minus"][2]
+    assert bad["comparisons"][2] is None and bad["P3"] is None
+    data["plus"]["log_difference"] = .001
+    with pytest.raises(ValueError):
+        score.summarize(data)
+
+
+def test_refinement_veto_and_ordering():
+    data = archived()
+    r = data["raised"]["coarse"]["waves"][2]
+    r["T"] += .0003
+    r["R"] -= .0003
+    r["S"] = r["T"]/(r["T"]+r["R"])
+    assert score.valid_wave(r)
+    out = score.summarize(data)
+    assert out["P3"] is None and out["comparisons"][2]["extra_T"] is None
+    assert out["comparisons"][2]["phase_T"] is not None

@@ -22,5 +22,5 @@ jobs:
       - run: pip install -e ".[dev]"
       - name: Verify ray controls and finite width transport
         run: python -m pytest -q tests/test_finite_width.py tests/test_neck_transmission.py tests/test_equal_stress.py
-      - name: Free line
-        run: python -c 'from experiments.finite_width.experiment import free, emit; print("FREE", emit(free()))'
+      - name: Score archived runs
+        run: python -m experiments.finite_width.score experiments/finite_width
