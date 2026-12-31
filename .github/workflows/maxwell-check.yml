@@ -6,10 +6,6 @@ permissions:
   contents: read
 jobs:
   replay:
-    strategy:
-      fail-fast: false
-      matrix:
-        background: [static, plus, minus, raised]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -24,5 +20,5 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e ".[dev]"
-      - name: Measure transmission
-        run: python -u -m experiments.finite_width.experiment ${{ matrix.background }}
+      - name: Verify ray controls and finite width transport
+        run: python -m pytest -q tests/test_finite_width.py tests/test_neck_transmission.py tests/test_equal_stress.py
