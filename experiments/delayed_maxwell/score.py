@@ -72,10 +72,16 @@ def fit(through):
     all_rows = np.arange(len(p))
     timing = np.gradient(p, .1)
     design = np.column_stack((np.ones(len(p)), symmetric, timing))
+    # Post-registration diagnostic. Allow even the evaluation data to
+    # choose the best possible coefficients in this fixed three-column span.
+    best, _, rank, _ = np.linalg.lstsq(design[1:-1], y[1:-1], rcond=None)
+    size = rms(y[1:-1])
+    floor = (rms(y[1:-1]-design[1:-1]@best)/size
+             if rank == 3 and size > .0001 else None)
     correlation = (float(np.corrcoef(y, e)[0, 1]) if min(y.std(), e.std()) > 0 else None)
     return dict(phase_mean=float(y.mean()), phase_rms=rms(y), energy_mean=float(e.mean()),
                 energy_rms=rms(e), correlation=correlation,
-                forward=predict(y, e[:, None], all_rows),
+                interior_floor=floor, forward=predict(y, e[:, None], all_rows),
                 centered=predict(y, symmetric[:, None], all_rows),
                 with_clock=predict(y, design, all_rows[1:-1]))
 

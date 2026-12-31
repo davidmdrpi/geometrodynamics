@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.integrate import cumulative_trapezoid
 from scipy.interpolate import CubicSpline
 from scipy.sparse import coo_matrix
 
@@ -14,6 +15,19 @@ from .kernel import evolve
 CENTERS = (.50, .85)
 TIMES = (4, 6, 8)
 NAMES = ("plus", "minus", "raised", "static")
+
+
+def static_travel(intervals=8192):
+    """Post hoc carrier group travel times. These are not causal bounds."""
+    p, coord = ex.space()
+    x = np.linspace(0, np.pi/(2*coord.speed), intervals+1)
+    fields = p["fields"](coord.ell(x*coord.speed))
+    ratio = ex.Q*(fields["N"]/fields["R"])/ex.reference()[2]
+    t = cumulative_trapezoid(1/np.sqrt(1-ratio**2), x, initial=0.)
+    period = 4*t[-1]
+    face = np.interp(.30, x, t)
+    return dict(period=float(period), exterior=float(period-2*face),
+                from_centers=(period-face-np.interp(CENTERS, x, t)).tolist())
 
 
 def periodic(cells, outer, length):
