@@ -116,30 +116,36 @@ def radial(root):
                 **score.circles(records))
 
 
-def measure(root):
+def measure(root, compact=False):
     out = {}
     controls = [compare(root, "free", FINE, 0, tag) for tag in ("fan", "receiver")]
     controls.append(compare(root, "free", BASE, 20, "late"))
     ok = all(c.get("symmetry") and c["passed"] is not None for c in controls)
     out["controls"] = dict(zip(("fan", "receiver", "late"), controls))
     out["extended"] = extended(root, ok)
-    for case, grids, damping in [
+    selections = [
             ("strong", BASE, 0), ("strong", FINE, 0), ("weak", BASE, 0),
             ("matched", BASE, 0), ("matched", FINE, 0), ("matched", (800, 960), 0),
-            ("matched", BASE, 20), ("matched", FINE, 20), ("strong", BASE, 20)]:
+            ("matched", BASE, 20), ("matched", FINE, 20), ("strong", BASE, 20)]
+    primary = [("strong", FINE, 0), ("weak", BASE, 0), ("matched", FINE, 20)]
+    for case, grids, damping in (primary if compact else selections):
         for tag in ("fan", "receiver"):
-            out[f"{case}_{grids[0]}_{grids[1]}_{damping}_{tag}"] = compare(
-                root, case, grids, damping, tag, ok)
-            if case in ("matched", "strong") and not damping:
+            label = f"{case}_{grids[0]}_{grids[1]}_{damping}_{tag}"
+            result = compare(root, case, grids, damping, tag, ok)
+            if not compact:
+                out[label] = result
+            if (case, grids, damping) in primary:
+                out[case+"_"+tag] = result
+            if not compact and case in ("matched", "strong") and not damping:
                 limit = 2.1 if grids == (800, 960) else 2.
                 out[f"{case}_{grids[0]}_{grids[1]}_{tag}_{limit}"] = compare(
                     root, case, grids, damping, tag, ok, cutoff=limit)
-    for case, grids, d in (("strong", FINE, 0), ("weak", BASE, 0), ("matched", FINE, 20)):
-        for tag in ("fan", "receiver"):
-            out[case+"_"+tag] = out[f"{case}_{grids[0]}_{grids[1]}_{d}_{tag}"]
-    for tag in ("early", "late"):
-        out["matched_"+tag] = compare(root, "matched", BASE, 20, tag, ok)
+    if not compact:
+        for tag in ("early", "late"):
+            out["matched_"+tag] = compare(root, "matched", BASE, 20, tag, ok)
     out["circle"] = radial(root)
+    if compact:
+        return out
     static = fan.trace(np.zeros((2401, 2, 2)), 2)
     if np.any(static[:, 0]*(fan.Q-1) < 0):
         raise ValueError("wrong static exit")
@@ -151,6 +157,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
     parser.add_argument("--cached", action="store_true")
+    parser.add_argument("--compact", action="store_true", help="write the primary archive only")
     parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
     root = args.directory
@@ -160,7 +167,7 @@ def main():
             tasks = [pool.submit(run_job, root, job) for job in bg.jobs()]
             for future in tasks:
                 future.result()
-    (root/"results.json").write_text(json.dumps(measure(root), allow_nan=False, indent=2)+"\n")
+    (root/"results.json").write_text(json.dumps(measure(root, args.compact), allow_nan=False, indent=2)+"\n")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,685 @@
 {
+  "controls": {
+    "fan": {
+      "monitors": [
+        [
+          {
+            "valid": true,
+            "errors": [
+              3.3669502101370094e-08,
+              3.792985706116994e-08,
+              1.85640770784944e-11
+            ],
+            "end": 2.4
+          },
+          {
+            "valid": true,
+            "errors": [
+              3.3669502101370094e-08,
+              3.792985706116994e-08,
+              1.85640770784944e-11
+            ],
+            "end": 2.4
+          }
+        ],
+        [
+          {
+            "valid": true,
+            "errors": [
+              5.018812466396455e-07,
+              4.946332938353966e-07,
+              5.7278828639203176e-11
+            ],
+            "end": 2.4
+          },
+          {
+            "valid": true,
+            "errors": [
+              5.018812466396455e-07,
+              4.946332938353966e-07,
+              5.7278828639203176e-11
+            ],
+            "end": 2.4
+          }
+        ]
+      ],
+      "continuation": [
+        {
+          "end": 2.4,
+          "max_log_difference": 1.2566961360427342e-11,
+          "max_log_excursion": [
+            0.018962123875871855,
+            0.0059199693483033295
+          ],
+          "values": [
+            [
+              -0.002923981842630451,
+              0.005919969348300818
+            ],
+            [
+              -0.0029239818390222106,
+              0.0059199693483033295
+            ]
+          ]
+        },
+        {
+          "end": 2.4,
+          "max_log_difference": 1.2566961360427342e-11,
+          "max_log_excursion": [
+            0.018962123875871855,
+            0.0059199693483033295
+          ],
+          "values": [
+            [
+              -0.002923981842630451,
+              0.005919969348300818
+            ],
+            [
+              -0.0029239818390222106,
+              0.0059199693483033295
+            ]
+          ]
+        }
+      ],
+      "count": 0,
+      "eligible": 2821,
+      "groups": [],
+      "maps": [
+        [
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97578,
+                "count": 790,
+                "sign": -1,
+                "middle": 394
+              },
+              {
+                "start": 0.99938,
+                "end": 1.04,
+                "count": 2032,
+                "sign": 1,
+                "middle": 2984
+              }
+            ],
+            "through": 790,
+            "returned": 2032,
+            "pending": 1179,
+            "crossed_then_returned": 0,
+            "crossed": 1966,
+            "max_energy_error": 8.864187162060944e-12
+          },
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97578,
+                "count": 790,
+                "sign": -1,
+                "middle": 394
+              },
+              {
+                "start": 0.99938,
+                "end": 1.04,
+                "count": 2032,
+                "sign": 1,
+                "middle": 2984
+              }
+            ],
+            "through": 790,
+            "returned": 2032,
+            "pending": 1179,
+            "crossed_then_returned": 0,
+            "crossed": 1966,
+            "max_energy_error": 8.864187162060944e-12
+          }
+        ],
+        [
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97578,
+                "count": 790,
+                "sign": -1,
+                "middle": 394
+              },
+              {
+                "start": 0.99938,
+                "end": 1.04,
+                "count": 2032,
+                "sign": 1,
+                "middle": 2984
+              }
+            ],
+            "through": 790,
+            "returned": 2032,
+            "pending": 1179,
+            "crossed_then_returned": 0,
+            "crossed": 1966,
+            "max_energy_error": 8.867843091786565e-12
+          },
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97578,
+                "count": 790,
+                "sign": -1,
+                "middle": 394
+              },
+              {
+                "start": 0.99938,
+                "end": 1.04,
+                "count": 2032,
+                "sign": 1,
+                "middle": 2984
+              }
+            ],
+            "through": 790,
+            "returned": 2032,
+            "pending": 1179,
+            "crossed_then_returned": 0,
+            "crossed": 1966,
+            "max_energy_error": 8.867843091786565e-12
+          }
+        ]
+      ],
+      "passed": false,
+      "symmetry": true
+    },
+    "receiver": {
+      "monitors": [
+        [
+          {
+            "valid": true,
+            "errors": [
+              3.3669502101370094e-08,
+              3.792985706116994e-08,
+              1.85640770784944e-11
+            ],
+            "end": 2.4
+          },
+          {
+            "valid": true,
+            "errors": [
+              3.3669502101370094e-08,
+              3.792985706116994e-08,
+              1.85640770784944e-11
+            ],
+            "end": 2.4
+          }
+        ],
+        [
+          {
+            "valid": true,
+            "errors": [
+              5.018812466396455e-07,
+              4.946332938353966e-07,
+              5.7278828639203176e-11
+            ],
+            "end": 2.4
+          },
+          {
+            "valid": true,
+            "errors": [
+              5.018812466396455e-07,
+              4.946332938353966e-07,
+              5.7278828639203176e-11
+            ],
+            "end": 2.4
+          }
+        ]
+      ],
+      "continuation": [
+        {
+          "end": 2.4,
+          "max_log_difference": 1.2566961360427342e-11,
+          "max_log_excursion": [
+            0.018962123875871855,
+            0.0059199693483033295
+          ],
+          "values": [
+            [
+              -0.002923981842630451,
+              0.005919969348300818
+            ],
+            [
+              -0.0029239818390222106,
+              0.0059199693483033295
+            ]
+          ]
+        },
+        {
+          "end": 2.4,
+          "max_log_difference": 1.2566961360427342e-11,
+          "max_log_excursion": [
+            0.018962123875871855,
+            0.0059199693483033295
+          ],
+          "values": [
+            [
+              -0.002923981842630451,
+              0.005919969348300818
+            ],
+            [
+              -0.0029239818390222106,
+              0.0059199693483033295
+            ]
+          ]
+        }
+      ],
+      "count": 0,
+      "eligible": 856,
+      "groups": [],
+      "maps": [
+        [
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97712,
+                "count": 857,
+                "sign": -1,
+                "middle": 428
+              },
+              {
+                "start": 0.99942,
+                "end": 1.04,
+                "count": 2030,
+                "sign": 1,
+                "middle": 2985
+              }
+            ],
+            "through": 857,
+            "returned": 2030,
+            "pending": 1114,
+            "crossed_then_returned": 0,
+            "crossed": 1969,
+            "max_energy_error": 9.081143172509631e-12
+          },
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97712,
+                "count": 857,
+                "sign": -1,
+                "middle": 428
+              },
+              {
+                "start": 0.99942,
+                "end": 1.04,
+                "count": 2030,
+                "sign": 1,
+                "middle": 2985
+              }
+            ],
+            "through": 857,
+            "returned": 2030,
+            "pending": 1114,
+            "crossed_then_returned": 0,
+            "crossed": 1969,
+            "max_energy_error": 9.081143172509631e-12
+          }
+        ],
+        [
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97712,
+                "count": 857,
+                "sign": -1,
+                "middle": 428
+              },
+              {
+                "start": 0.99942,
+                "end": 1.04,
+                "count": 2030,
+                "sign": 1,
+                "middle": 2985
+              }
+            ],
+            "through": 857,
+            "returned": 2030,
+            "pending": 1114,
+            "crossed_then_returned": 0,
+            "crossed": 1969,
+            "max_energy_error": 9.079922144022978e-12
+          },
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97712,
+                "count": 857,
+                "sign": -1,
+                "middle": 428
+              },
+              {
+                "start": 0.99942,
+                "end": 1.04,
+                "count": 2030,
+                "sign": 1,
+                "middle": 2985
+              }
+            ],
+            "through": 857,
+            "returned": 2030,
+            "pending": 1114,
+            "crossed_then_returned": 0,
+            "crossed": 1969,
+            "max_energy_error": 9.079922144022978e-12
+          }
+        ]
+      ],
+      "passed": false,
+      "symmetry": true
+    },
+    "late": {
+      "monitors": [
+        [
+          {
+            "valid": true,
+            "errors": [
+              1.525585186445966e-07,
+              3.931755424875506e-07,
+              4.1735645481610474e-10
+            ],
+            "end": 6.0
+          },
+          {
+            "valid": true,
+            "errors": [
+              1.525585186445966e-07,
+              3.931755424875506e-07,
+              4.1735645481610474e-10
+            ],
+            "end": 6.0
+          }
+        ],
+        [
+          {
+            "valid": true,
+            "errors": [
+              7.703925430924132e-09,
+              7.438568532853425e-08,
+              2.8896139564814907e-10
+            ],
+            "end": 6.0
+          },
+          {
+            "valid": true,
+            "errors": [
+              7.703925430924132e-09,
+              7.438568532853425e-08,
+              2.8896139564814907e-10
+            ],
+            "end": 6.0
+          }
+        ]
+      ],
+      "continuation": [
+        {
+          "end": 6.0,
+          "max_log_difference": 2.2850063681467692e-10,
+          "max_log_excursion": [
+            0.018962123877733775,
+            0.019019324563733644
+          ],
+          "values": [
+            [
+              -0.0010877623088123448,
+              0.019019324563733644
+            ],
+            [
+              -0.0010877623075885197,
+              0.019019324563647737
+            ]
+          ]
+        },
+        {
+          "end": 6.0,
+          "max_log_difference": 2.2850063681467692e-10,
+          "max_log_excursion": [
+            0.018962123877733775,
+            0.019019324563733644
+          ],
+          "values": [
+            [
+              -0.0010877623088123448,
+              0.019019324563733644
+            ],
+            [
+              -0.0010877623075885197,
+              0.019019324563647737
+            ]
+          ]
+        }
+      ],
+      "count": 0,
+      "eligible": 3907,
+      "groups": [],
+      "maps": [
+        [
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97706,
+                "count": 854,
+                "sign": -1,
+                "middle": 426
+              },
+              {
+                "start": 0.97708,
+                "end": 0.97712,
+                "count": 3,
+                "sign": 1,
+                "middle": 855
+              },
+              {
+                "start": 0.97772,
+                "end": 0.9932,
+                "count": 775,
+                "sign": 1,
+                "middle": 1273
+              },
+              {
+                "start": 0.9945,
+                "end": 0.99456,
+                "count": 4,
+                "sign": 1,
+                "middle": 1726
+              },
+              {
+                "start": 0.9946,
+                "end": 0.99934,
+                "count": 238,
+                "sign": -1,
+                "middle": 1848
+              },
+              {
+                "start": 0.99936,
+                "end": 1.04,
+                "count": 2033,
+                "sign": 1,
+                "middle": 2984
+              }
+            ],
+            "through": 1092,
+            "returned": 2815,
+            "pending": 94,
+            "crossed_then_returned": 782,
+            "crossed": 1968,
+            "max_energy_error": 7.999788331769508e-11
+          },
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97706,
+                "count": 854,
+                "sign": -1,
+                "middle": 426
+              },
+              {
+                "start": 0.97708,
+                "end": 0.97712,
+                "count": 3,
+                "sign": 1,
+                "middle": 855
+              },
+              {
+                "start": 0.97772,
+                "end": 0.9932,
+                "count": 775,
+                "sign": 1,
+                "middle": 1273
+              },
+              {
+                "start": 0.9945,
+                "end": 0.99456,
+                "count": 4,
+                "sign": 1,
+                "middle": 1726
+              },
+              {
+                "start": 0.9946,
+                "end": 0.99934,
+                "count": 238,
+                "sign": -1,
+                "middle": 1848
+              },
+              {
+                "start": 0.99936,
+                "end": 1.04,
+                "count": 2033,
+                "sign": 1,
+                "middle": 2984
+              }
+            ],
+            "through": 1092,
+            "returned": 2815,
+            "pending": 94,
+            "crossed_then_returned": 782,
+            "crossed": 1968,
+            "max_energy_error": 7.999788331769508e-11
+          }
+        ],
+        [
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97706,
+                "count": 854,
+                "sign": -1,
+                "middle": 426
+              },
+              {
+                "start": 0.97708,
+                "end": 0.97712,
+                "count": 3,
+                "sign": 1,
+                "middle": 855
+              },
+              {
+                "start": 0.97772,
+                "end": 0.9932,
+                "count": 775,
+                "sign": 1,
+                "middle": 1273
+              },
+              {
+                "start": 0.9945,
+                "end": 0.99456,
+                "count": 4,
+                "sign": 1,
+                "middle": 1726
+              },
+              {
+                "start": 0.9946,
+                "end": 0.99934,
+                "count": 238,
+                "sign": -1,
+                "middle": 1848
+              },
+              {
+                "start": 0.99936,
+                "end": 1.04,
+                "count": 2033,
+                "sign": 1,
+                "middle": 2984
+              }
+            ],
+            "through": 1092,
+            "returned": 2815,
+            "pending": 94,
+            "crossed_then_returned": 782,
+            "crossed": 1968,
+            "max_energy_error": 1.7043561006957475e-11
+          },
+          {
+            "exits": [
+              {
+                "start": 0.96,
+                "end": 0.97706,
+                "count": 854,
+                "sign": -1,
+                "middle": 426
+              },
+              {
+                "start": 0.97708,
+                "end": 0.97712,
+                "count": 3,
+                "sign": 1,
+                "middle": 855
+              },
+              {
+                "start": 0.97772,
+                "end": 0.9932,
+                "count": 775,
+                "sign": 1,
+                "middle": 1273
+              },
+              {
+                "start": 0.9945,
+                "end": 0.99456,
+                "count": 4,
+                "sign": 1,
+                "middle": 1726
+              },
+              {
+                "start": 0.9946,
+                "end": 0.99934,
+                "count": 238,
+                "sign": -1,
+                "middle": 1848
+              },
+              {
+                "start": 0.99936,
+                "end": 1.04,
+                "count": 2033,
+                "sign": 1,
+                "middle": 2984
+              }
+            ],
+            "through": 1092,
+            "returned": 2815,
+            "pending": 94,
+            "crossed_then_returned": 782,
+            "crossed": 1968,
+            "max_energy_error": 1.7043561006957475e-11
+          }
+        ]
+      ],
+      "passed": false,
+      "symmetry": true
+    }
+  },
   "extended": {
     "monitors": [
       [
@@ -2765,6 +3446,570 @@
       ]
     ]
   },
+  "weak_fan": {
+    "monitors": [
+      [
+        {
+          "valid": true,
+          "errors": [
+            2.310152234187357e-10,
+            2.840053458424908e-10,
+            7.38630195402227e-13
+          ],
+          "end": 2.4
+        },
+        {
+          "valid": true,
+          "errors": [
+            2.205351992565775e-10,
+            2.722838688079069e-10,
+            7.36720176027062e-13
+          ],
+          "end": 2.4
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "errors": [
+            1.7537596793052227e-10,
+            2.2408173712339348e-10,
+            7.360412357126845e-13
+          ],
+          "end": 2.4
+        },
+        {
+          "valid": true,
+          "errors": [
+            1.6897753411217136e-10,
+            2.1865585589791264e-10,
+            7.337685890300218e-13
+          ],
+          "end": 2.4
+        }
+      ]
+    ],
+    "continuation": [
+      {
+        "end": 2.4,
+        "max_log_difference": 1.953289960332505e-13,
+        "max_log_excursion": [
+          0.00019316685961318257,
+          0.0003149423168287566
+        ],
+        "values": [
+          [
+            -5.935534818597961e-05,
+            0.0003149423168287241
+          ],
+          [
+            -5.9355348266272236e-05,
+            0.0003149423168287566
+          ]
+        ]
+      },
+      {
+        "end": 2.4,
+        "max_log_difference": 1.9361324609529218e-13,
+        "max_log_excursion": [
+          0.00019374809935312004,
+          0.000314935573939512
+        ],
+        "values": [
+          [
+            -5.9443673547354894e-05,
+            0.00031493557393948716
+          ],
+          [
+            -5.944367362679621e-05,
+            0.000314935573939512
+          ]
+        ]
+      }
+    ],
+    "count": 0,
+    "eligible": 3648,
+    "groups": [],
+    "maps": [
+      [
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.99302,
+              "count": 1652,
+              "sign": -1,
+              "middle": 825
+            },
+            {
+              "start": 1.00002,
+              "end": 1.04,
+              "count": 2000,
+              "sign": 1,
+              "middle": 3000
+            }
+          ],
+          "through": 1652,
+          "returned": 2000,
+          "pending": 349,
+          "crossed_then_returned": 0,
+          "crossed": 1999,
+          "max_energy_error": 8.582273509482458e-12
+        },
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.99302,
+              "count": 1652,
+              "sign": -1,
+              "middle": 825
+            },
+            {
+              "start": 1.00002,
+              "end": 1.04,
+              "count": 2000,
+              "sign": 1,
+              "middle": 3000
+            }
+          ],
+          "through": 1652,
+          "returned": 2000,
+          "pending": 349,
+          "crossed_then_returned": 0,
+          "crossed": 1999,
+          "max_energy_error": 8.657584035526994e-12
+        }
+      ],
+      [
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.99302,
+              "count": 1652,
+              "sign": -1,
+              "middle": 825
+            },
+            {
+              "start": 1.00002,
+              "end": 1.04,
+              "count": 2000,
+              "sign": 1,
+              "middle": 3000
+            }
+          ],
+          "through": 1652,
+          "returned": 2000,
+          "pending": 349,
+          "crossed_then_returned": 0,
+          "crossed": 1999,
+          "max_energy_error": 5.121161917383439e-12
+        },
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.99302,
+              "count": 1652,
+              "sign": -1,
+              "middle": 825
+            },
+            {
+              "start": 1.00002,
+              "end": 1.04,
+              "count": 2000,
+              "sign": 1,
+              "middle": 3000
+            }
+          ],
+          "through": 1652,
+          "returned": 2000,
+          "pending": 349,
+          "crossed_then_returned": 0,
+          "crossed": 1999,
+          "max_energy_error": 5.181850801450278e-12
+        }
+      ]
+    ],
+    "passed": false
+  },
+  "weak_receiver": {
+    "monitors": [
+      [
+        {
+          "valid": true,
+          "errors": [
+            2.310152234187357e-10,
+            2.840053458424908e-10,
+            7.38630195402227e-13
+          ],
+          "end": 2.4
+        },
+        {
+          "valid": true,
+          "errors": [
+            2.205351992565775e-10,
+            2.722838688079069e-10,
+            7.36720176027062e-13
+          ],
+          "end": 2.4
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "errors": [
+            1.7537596793052227e-10,
+            2.2408173712339348e-10,
+            7.360412357126845e-13
+          ],
+          "end": 2.4
+        },
+        {
+          "valid": true,
+          "errors": [
+            1.6897753411217136e-10,
+            2.1865585589791264e-10,
+            7.337685890300218e-13
+          ],
+          "end": 2.4
+        }
+      ]
+    ],
+    "continuation": [
+      {
+        "end": 2.4,
+        "max_log_difference": 1.953289960332505e-13,
+        "max_log_excursion": [
+          0.00019316685961318257,
+          0.0003149423168287566
+        ],
+        "values": [
+          [
+            -5.935534818597961e-05,
+            0.0003149423168287241
+          ],
+          [
+            -5.9355348266272236e-05,
+            0.0003149423168287566
+          ]
+        ]
+      },
+      {
+        "end": 2.4,
+        "max_log_difference": 1.9361324609529218e-13,
+        "max_log_excursion": [
+          0.00019374809935312004,
+          0.000314935573939512
+        ],
+        "values": [
+          [
+            -5.9443673547354894e-05,
+            0.00031493557393948716
+          ],
+          [
+            -5.944367362679621e-05,
+            0.000314935573939512
+          ]
+        ]
+      }
+    ],
+    "count": 0,
+    "eligible": 1697,
+    "groups": [],
+    "maps": [
+      [
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.99398,
+              "count": 1700,
+              "sign": -1,
+              "middle": 849
+            },
+            {
+              "start": 1.00002,
+              "end": 1.04,
+              "count": 2000,
+              "sign": 1,
+              "middle": 3000
+            }
+          ],
+          "through": 1700,
+          "returned": 2000,
+          "pending": 301,
+          "crossed_then_returned": 0,
+          "crossed": 1999,
+          "max_energy_error": 8.845645868343563e-12
+        },
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.99398,
+              "count": 1700,
+              "sign": -1,
+              "middle": 849
+            },
+            {
+              "start": 1.00002,
+              "end": 1.04,
+              "count": 2000,
+              "sign": 1,
+              "middle": 3000
+            }
+          ],
+          "through": 1700,
+          "returned": 2000,
+          "pending": 301,
+          "crossed_then_returned": 0,
+          "crossed": 1999,
+          "max_energy_error": 8.78697083899014e-12
+        }
+      ],
+      [
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.99398,
+              "count": 1700,
+              "sign": -1,
+              "middle": 849
+            },
+            {
+              "start": 1.00002,
+              "end": 1.04,
+              "count": 2000,
+              "sign": 1,
+              "middle": 3000
+            }
+          ],
+          "through": 1700,
+          "returned": 2000,
+          "pending": 301,
+          "crossed_then_returned": 0,
+          "crossed": 1999,
+          "max_energy_error": 5.162287079673255e-12
+        },
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.99398,
+              "count": 1700,
+              "sign": -1,
+              "middle": 849
+            },
+            {
+              "start": 1.00002,
+              "end": 1.04,
+              "count": 2000,
+              "sign": 1,
+              "middle": 3000
+            }
+          ],
+          "through": 1700,
+          "returned": 2000,
+          "pending": 301,
+          "crossed_then_returned": 0,
+          "crossed": 1999,
+          "max_energy_error": 5.149010022878226e-12
+        }
+      ]
+    ],
+    "passed": false
+  },
+  "matched_fan": {
+    "monitors": [
+      [
+        {
+          "valid": true,
+          "errors": [
+            2.188115388657153e-08,
+            3.619364249685381e-08,
+            1.574494864407051e-11
+          ],
+          "end": 3.99
+        },
+        {
+          "valid": true,
+          "errors": [
+            2.186832166017894e-08,
+            3.615248344007033e-08,
+            1.5901589527596653e-11
+          ],
+          "end": 3.99
+        }
+      ],
+      [
+        {
+          "valid": true,
+          "errors": [
+            1.3272894949789563e-09,
+            9.887068099716063e-09,
+            1.5120248460344473e-11
+          ],
+          "end": 2.4
+        },
+        {
+          "valid": true,
+          "errors": [
+            1.3251634012334537e-09,
+            9.867505592715474e-09,
+            1.509707505047549e-11
+          ],
+          "end": 2.4
+        }
+      ]
+    ],
+    "continuation": [
+      {
+        "end": 2.4,
+        "max_log_difference": 2.0056623029063303e-10,
+        "max_log_excursion": [
+          0.018947101891585178,
+          0.005716226345888387
+        ],
+        "values": [
+          [
+            -0.002862161661134412,
+            0.00571622634587771
+          ],
+          [
+            -0.0028621616579397172,
+            0.005716226345888387
+          ]
+        ]
+      },
+      {
+        "end": 2.4,
+        "max_log_difference": 2.0046836066156537e-10,
+        "max_log_excursion": [
+          0.018999532532169457,
+          0.005721818516242939
+        ],
+        "values": [
+          [
+            -0.0028604790495963916,
+            0.005721818516231363
+          ],
+          [
+            -0.00286047904645128,
+            0.005721818516242939
+          ]
+        ]
+      }
+    ],
+    "count": 0,
+    "eligible": 2710,
+    "groups": [],
+    "maps": [
+      [
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.97342,
+              "count": 672,
+              "sign": -1,
+              "middle": 335
+            },
+            {
+              "start": 0.9991,
+              "end": 1.04,
+              "count": 2046,
+              "sign": 1,
+              "middle": 2977
+            }
+          ],
+          "through": 672,
+          "returned": 2046,
+          "pending": 1283,
+          "crossed_then_returned": 0,
+          "crossed": 1952,
+          "max_energy_error": 1.1171150809952124e-11
+        },
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.9733,
+              "count": 666,
+              "sign": -1,
+              "middle": 332
+            },
+            {
+              "start": 0.99908,
+              "end": 1.04,
+              "count": 2047,
+              "sign": 1,
+              "middle": 2977
+            }
+          ],
+          "through": 666,
+          "returned": 2047,
+          "pending": 1288,
+          "crossed_then_returned": 0,
+          "crossed": 1951,
+          "max_energy_error": 1.0190348564975693e-11
+        }
+      ],
+      [
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.97342,
+              "count": 672,
+              "sign": -1,
+              "middle": 335
+            },
+            {
+              "start": 0.9991,
+              "end": 1.04,
+              "count": 2046,
+              "sign": 1,
+              "middle": 2977
+            }
+          ],
+          "through": 672,
+          "returned": 2046,
+          "pending": 1283,
+          "crossed_then_returned": 0,
+          "crossed": 1952,
+          "max_energy_error": 1.1167958918756327e-11
+        },
+        {
+          "exits": [
+            {
+              "start": 0.96,
+              "end": 0.9733,
+              "count": 666,
+              "sign": -1,
+              "middle": 332
+            },
+            {
+              "start": 0.99908,
+              "end": 1.04,
+              "count": 2047,
+              "sign": 1,
+              "middle": 2977
+            }
+          ],
+          "through": 666,
+          "returned": 2047,
+          "pending": 1288,
+          "crossed_then_returned": 0,
+          "crossed": 1951,
+          "max_energy_error": 1.0193429433869028e-11
+        }
+      ]
+    ],
+    "passed": false
+  },
   "matched_receiver": {
     "monitors": [
       [
@@ -3243,570 +4488,6 @@
         11.237961332799639
       ]
     ]
-  },
-  "matched_fan": {
-    "monitors": [
-      [
-        {
-          "valid": true,
-          "errors": [
-            2.188115388657153e-08,
-            3.619364249685381e-08,
-            1.574494864407051e-11
-          ],
-          "end": 3.99
-        },
-        {
-          "valid": true,
-          "errors": [
-            2.186832166017894e-08,
-            3.615248344007033e-08,
-            1.5901589527596653e-11
-          ],
-          "end": 3.99
-        }
-      ],
-      [
-        {
-          "valid": true,
-          "errors": [
-            1.3272894949789563e-09,
-            9.887068099716063e-09,
-            1.5120248460344473e-11
-          ],
-          "end": 2.4
-        },
-        {
-          "valid": true,
-          "errors": [
-            1.3251634012334537e-09,
-            9.867505592715474e-09,
-            1.509707505047549e-11
-          ],
-          "end": 2.4
-        }
-      ]
-    ],
-    "continuation": [
-      {
-        "end": 2.4,
-        "max_log_difference": 2.0056623029063303e-10,
-        "max_log_excursion": [
-          0.018947101891585178,
-          0.005716226345888387
-        ],
-        "values": [
-          [
-            -0.002862161661134412,
-            0.00571622634587771
-          ],
-          [
-            -0.0028621616579397172,
-            0.005716226345888387
-          ]
-        ]
-      },
-      {
-        "end": 2.4,
-        "max_log_difference": 2.0046836066156537e-10,
-        "max_log_excursion": [
-          0.018999532532169457,
-          0.005721818516242939
-        ],
-        "values": [
-          [
-            -0.0028604790495963916,
-            0.005721818516231363
-          ],
-          [
-            -0.00286047904645128,
-            0.005721818516242939
-          ]
-        ]
-      }
-    ],
-    "count": 0,
-    "eligible": 2710,
-    "groups": [],
-    "maps": [
-      [
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.97342,
-              "count": 672,
-              "sign": -1,
-              "middle": 335
-            },
-            {
-              "start": 0.9991,
-              "end": 1.04,
-              "count": 2046,
-              "sign": 1,
-              "middle": 2977
-            }
-          ],
-          "through": 672,
-          "returned": 2046,
-          "pending": 1283,
-          "crossed_then_returned": 0,
-          "crossed": 1952,
-          "max_energy_error": 1.1171150809952124e-11
-        },
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.9733,
-              "count": 666,
-              "sign": -1,
-              "middle": 332
-            },
-            {
-              "start": 0.99908,
-              "end": 1.04,
-              "count": 2047,
-              "sign": 1,
-              "middle": 2977
-            }
-          ],
-          "through": 666,
-          "returned": 2047,
-          "pending": 1288,
-          "crossed_then_returned": 0,
-          "crossed": 1951,
-          "max_energy_error": 1.0190348564975693e-11
-        }
-      ],
-      [
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.97342,
-              "count": 672,
-              "sign": -1,
-              "middle": 335
-            },
-            {
-              "start": 0.9991,
-              "end": 1.04,
-              "count": 2046,
-              "sign": 1,
-              "middle": 2977
-            }
-          ],
-          "through": 672,
-          "returned": 2046,
-          "pending": 1283,
-          "crossed_then_returned": 0,
-          "crossed": 1952,
-          "max_energy_error": 1.1167958918756327e-11
-        },
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.9733,
-              "count": 666,
-              "sign": -1,
-              "middle": 332
-            },
-            {
-              "start": 0.99908,
-              "end": 1.04,
-              "count": 2047,
-              "sign": 1,
-              "middle": 2977
-            }
-          ],
-          "through": 666,
-          "returned": 2047,
-          "pending": 1288,
-          "crossed_then_returned": 0,
-          "crossed": 1951,
-          "max_energy_error": 1.0193429433869028e-11
-        }
-      ]
-    ],
-    "passed": false
-  },
-  "weak_fan": {
-    "monitors": [
-      [
-        {
-          "valid": true,
-          "errors": [
-            2.310152234187357e-10,
-            2.840053458424908e-10,
-            7.38630195402227e-13
-          ],
-          "end": 2.4
-        },
-        {
-          "valid": true,
-          "errors": [
-            2.205351992565775e-10,
-            2.722838688079069e-10,
-            7.36720176027062e-13
-          ],
-          "end": 2.4
-        }
-      ],
-      [
-        {
-          "valid": true,
-          "errors": [
-            1.7537596793052227e-10,
-            2.2408173712339348e-10,
-            7.360412357126845e-13
-          ],
-          "end": 2.4
-        },
-        {
-          "valid": true,
-          "errors": [
-            1.6897753411217136e-10,
-            2.1865585589791264e-10,
-            7.337685890300218e-13
-          ],
-          "end": 2.4
-        }
-      ]
-    ],
-    "continuation": [
-      {
-        "end": 2.4,
-        "max_log_difference": 1.953289960332505e-13,
-        "max_log_excursion": [
-          0.00019316685961318257,
-          0.0003149423168287566
-        ],
-        "values": [
-          [
-            -5.935534818597961e-05,
-            0.0003149423168287241
-          ],
-          [
-            -5.9355348266272236e-05,
-            0.0003149423168287566
-          ]
-        ]
-      },
-      {
-        "end": 2.4,
-        "max_log_difference": 1.9361324609529218e-13,
-        "max_log_excursion": [
-          0.00019374809935312004,
-          0.000314935573939512
-        ],
-        "values": [
-          [
-            -5.9443673547354894e-05,
-            0.00031493557393948716
-          ],
-          [
-            -5.944367362679621e-05,
-            0.000314935573939512
-          ]
-        ]
-      }
-    ],
-    "count": 0,
-    "eligible": 3648,
-    "groups": [],
-    "maps": [
-      [
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.99302,
-              "count": 1652,
-              "sign": -1,
-              "middle": 825
-            },
-            {
-              "start": 1.00002,
-              "end": 1.04,
-              "count": 2000,
-              "sign": 1,
-              "middle": 3000
-            }
-          ],
-          "through": 1652,
-          "returned": 2000,
-          "pending": 349,
-          "crossed_then_returned": 0,
-          "crossed": 1999,
-          "max_energy_error": 8.582273509482458e-12
-        },
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.99302,
-              "count": 1652,
-              "sign": -1,
-              "middle": 825
-            },
-            {
-              "start": 1.00002,
-              "end": 1.04,
-              "count": 2000,
-              "sign": 1,
-              "middle": 3000
-            }
-          ],
-          "through": 1652,
-          "returned": 2000,
-          "pending": 349,
-          "crossed_then_returned": 0,
-          "crossed": 1999,
-          "max_energy_error": 8.657584035526994e-12
-        }
-      ],
-      [
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.99302,
-              "count": 1652,
-              "sign": -1,
-              "middle": 825
-            },
-            {
-              "start": 1.00002,
-              "end": 1.04,
-              "count": 2000,
-              "sign": 1,
-              "middle": 3000
-            }
-          ],
-          "through": 1652,
-          "returned": 2000,
-          "pending": 349,
-          "crossed_then_returned": 0,
-          "crossed": 1999,
-          "max_energy_error": 5.121161917383439e-12
-        },
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.99302,
-              "count": 1652,
-              "sign": -1,
-              "middle": 825
-            },
-            {
-              "start": 1.00002,
-              "end": 1.04,
-              "count": 2000,
-              "sign": 1,
-              "middle": 3000
-            }
-          ],
-          "through": 1652,
-          "returned": 2000,
-          "pending": 349,
-          "crossed_then_returned": 0,
-          "crossed": 1999,
-          "max_energy_error": 5.181850801450278e-12
-        }
-      ]
-    ],
-    "passed": false
-  },
-  "weak_receiver": {
-    "monitors": [
-      [
-        {
-          "valid": true,
-          "errors": [
-            2.310152234187357e-10,
-            2.840053458424908e-10,
-            7.38630195402227e-13
-          ],
-          "end": 2.4
-        },
-        {
-          "valid": true,
-          "errors": [
-            2.205351992565775e-10,
-            2.722838688079069e-10,
-            7.36720176027062e-13
-          ],
-          "end": 2.4
-        }
-      ],
-      [
-        {
-          "valid": true,
-          "errors": [
-            1.7537596793052227e-10,
-            2.2408173712339348e-10,
-            7.360412357126845e-13
-          ],
-          "end": 2.4
-        },
-        {
-          "valid": true,
-          "errors": [
-            1.6897753411217136e-10,
-            2.1865585589791264e-10,
-            7.337685890300218e-13
-          ],
-          "end": 2.4
-        }
-      ]
-    ],
-    "continuation": [
-      {
-        "end": 2.4,
-        "max_log_difference": 1.953289960332505e-13,
-        "max_log_excursion": [
-          0.00019316685961318257,
-          0.0003149423168287566
-        ],
-        "values": [
-          [
-            -5.935534818597961e-05,
-            0.0003149423168287241
-          ],
-          [
-            -5.9355348266272236e-05,
-            0.0003149423168287566
-          ]
-        ]
-      },
-      {
-        "end": 2.4,
-        "max_log_difference": 1.9361324609529218e-13,
-        "max_log_excursion": [
-          0.00019374809935312004,
-          0.000314935573939512
-        ],
-        "values": [
-          [
-            -5.9443673547354894e-05,
-            0.00031493557393948716
-          ],
-          [
-            -5.944367362679621e-05,
-            0.000314935573939512
-          ]
-        ]
-      }
-    ],
-    "count": 0,
-    "eligible": 1697,
-    "groups": [],
-    "maps": [
-      [
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.99398,
-              "count": 1700,
-              "sign": -1,
-              "middle": 849
-            },
-            {
-              "start": 1.00002,
-              "end": 1.04,
-              "count": 2000,
-              "sign": 1,
-              "middle": 3000
-            }
-          ],
-          "through": 1700,
-          "returned": 2000,
-          "pending": 301,
-          "crossed_then_returned": 0,
-          "crossed": 1999,
-          "max_energy_error": 8.845645868343563e-12
-        },
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.99398,
-              "count": 1700,
-              "sign": -1,
-              "middle": 849
-            },
-            {
-              "start": 1.00002,
-              "end": 1.04,
-              "count": 2000,
-              "sign": 1,
-              "middle": 3000
-            }
-          ],
-          "through": 1700,
-          "returned": 2000,
-          "pending": 301,
-          "crossed_then_returned": 0,
-          "crossed": 1999,
-          "max_energy_error": 8.78697083899014e-12
-        }
-      ],
-      [
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.99398,
-              "count": 1700,
-              "sign": -1,
-              "middle": 849
-            },
-            {
-              "start": 1.00002,
-              "end": 1.04,
-              "count": 2000,
-              "sign": 1,
-              "middle": 3000
-            }
-          ],
-          "through": 1700,
-          "returned": 2000,
-          "pending": 301,
-          "crossed_then_returned": 0,
-          "crossed": 1999,
-          "max_energy_error": 5.162287079673255e-12
-        },
-        {
-          "exits": [
-            {
-              "start": 0.96,
-              "end": 0.99398,
-              "count": 1700,
-              "sign": -1,
-              "middle": 849
-            },
-            {
-              "start": 1.00002,
-              "end": 1.04,
-              "count": 2000,
-              "sign": 1,
-              "middle": 3000
-            }
-          ],
-          "through": 1700,
-          "returned": 2000,
-          "pending": 301,
-          "crossed_then_returned": 0,
-          "crossed": 1999,
-          "max_energy_error": 5.149010022878226e-12
-        }
-      ]
-    ],
-    "passed": false
   },
   "circle": {
     "times": [

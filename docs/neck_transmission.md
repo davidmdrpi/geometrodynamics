@@ -252,7 +252,7 @@ calculation. It retains the backgrounds and all individual rays.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python -m experiments.neck_transmission.probe /tmp/neck-replay --workers 4
-OPENBLAS_NUM_THREADS=1 python -m experiments.neck_transmission.probe /tmp/neck-replay --cached
+OPENBLAS_NUM_THREADS=1 python -m experiments.neck_transmission.probe /tmp/neck-replay --cached --compact
 python -m experiments.neck_transmission.plot
 python -m pytest -q tests/test_neck_transmission.py tests/test_affine_neck.py
 ```
