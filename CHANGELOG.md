@@ -4,8 +4,8 @@
 
 - [Finite-width Maxwell transmission](docs/finite_width.md). At equal
   initial stress the transmitted energy changes by 0.05002 percentage
-  points at ℓ = 128 by t = 6. The sign holds across two pulse durations
-  and two detector loads. Includes work and remaining energy, the 1%
+  points at ℓ = 128 by t = 6. Later starts can reverse the sign.
+  Includes work and remaining energy, the 1%
   driver control and additional ray checks from the review of #461.
 
 - [Ray exits at equal initial stress](docs/equal_stress.md).

@@ -1,7 +1,8 @@
 # Finite Maxwell pulses through the neck
 
 **The phase effect survives finite bandwidth as a small change in
-transmitted energy.** With the initial stress fixed, switching the driver
+transmitted energy. Its sign depends on launch time.** For the pulse
+starting at t = 0 with initial stress fixed, switching the driver
 from plus to minus increases the energy at the far detector by **0.05002
 percentage points** at ℓ = 128. At the same deadline the near detector
 receives 0.04595 points less. The effect also appears in the fraction
@@ -68,12 +69,28 @@ Both registered variations use ℓ = 128. Each changes just one setting.
 | 0.8 | 1 | 71.28757 | 71.39448 | +0.10691 | +0.02355 |
 | 0.4 | 0.59445 | 62.84745 | 62.89283 | +0.04539 | −0.06423 |
 
-The direction of the phase response survives both variations. **Which
+Both variations use the same zero start time. **Which
 perturbation has the larger effect depends on the load.** Matching the
 static radial impedance at the carrier makes the energy change larger.
 Doubling duration changes arrival timing as well as bandwidth. It
 cannot by itself identify spectral averaging as the explanation.
 
+### Timing caveat from independent review
+
+The [review of #463](https://github.com/davidmdrpi/geometrodynamics/pull/463#pullrequestreview-6576929999)
+reproduces the zero-start transmission with an independent solver.
+Its exploratory delay scan at t = 8 gives +0.240 points at start 0.4
+and **−0.235 points** at start 0.8. A separate calculation confirms
+the reversal at 0.8 even with the original t = 6 deadline. For the
+zero start the difference stays positive to t = 9. Increasing the
+duration to 2 can reverse the sign even for the zero start.
+
+In the review's carrier scan, the 1% energy effect is larger for
+q ≤ 0.9875 and the phase effect is larger for q ≥ 0.990. P3 therefore
+tests a particular setting. P1 and P2 were weak predictions given
+their thresholds. They serve mainly as checks of the calculation.
+
+Z = 1 already represents outgoing free lines with no potential.
 The next test should replace the local loads with explicitly evolved
 exterior regions. Measure flux through the same two surfaces before
 and after returns, separating outgoing and incoming energy. That would

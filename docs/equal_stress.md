@@ -77,6 +77,27 @@ ledger. The angular scale here is very small. Diffraction and averaging
 may erase the effect. This fixed-topology, round evolution does not test
 long-term stability, nonradial backreaction or creation of a handle.
 
+## Independent checks after registration
+
+The [review of #462](https://github.com/davidmdrpi/geometrodynamics/pull/462#pullrequestreview-6576929756)
+reports that at X = 100 the new 1280-point solver and 384-mode cosine
+solver give identical exit labels for all 8,002 rays through t = 6.
+Exit times agree within 4 × 10⁻⁷. This checks the late part of the
+evolution at a lower driving energy.
+
+In the reviewer's exploratory X = 150 scan, adding 1% energy at fixed
+plus phase also flips q = 0.99906. It flips four exits in total.
+Comparing several edges is more discriminating. At the last pole
+crossing the phase shift in q is about −0.000019, close to −0.000016
+from the energy increase. At the return edge near 0.994 the shifts are
+−0.000074 and −0.000004, respectively. A single flip cannot identify
+the cause.
+
+If we count first crossings alone, the review finds **19** adjacent
+differences at q = 0.999050–0.999068. The latest crossing is at 3.43
+and the noncrossing rays have returned by 3.28. The smaller number 12
+above additionally requires a confirmed through exit by the deadline.
+
 ## What was held fixed?
 
 [#461](neck_transmission.md) answered the exit question for an inward pair
