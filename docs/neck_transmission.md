@@ -240,10 +240,25 @@ the supporting flux. This test addresses neither handle creation nor
 destruction. Finite wavelengths, nonzero polar angular momentum,
 backreaction of the light and nonspherical stability remain open.
 
-The next discriminating calculation is a converged equal-stress return
-through t = 6 with an independent spatial discretization. A wave test
-would then need a finite angular spread small enough to resolve the
-measured band and separate detectors on the two azimuths.
+## Independent checks and follow-up
+
+The [review of #461](https://github.com/davidmdrpi/geometrodynamics/pull/461#pullrequestreview-6576053236)
+reproduced the archived results and found the same strong exits at
+640 modes. The review's finer scan puts the central switch width near
+0.000093 in q. This is 4.6 grid spacings, so success on the five-point
+test depends on grid alignment. The t = 6 deadline also sets one edge.
+
+These additional numbers are the reviewer's exploratory comparisons.
+At X = 175, 1% extra driver energy at fixed phase changed two late
+exits, against 11 for a sign reversal. At equal stress and X = 100,
+the review found three phase switches near q = 0.99350 over a width
+of roughly 0.000063. A 1% energy increase changed six exits there.
+Near a barrier, changing the exit alone need not distinguish phase
+from ordinary sensitivity to energy.
+
+The [independent spatial evolution](equal_stress.md) subsequently reached
+t = 6 at equal stress and X = 150. The [finite-pulse experiment](finite_width.md)
+uses X = 100 and a same-phase X = 101 control.
 
 ## Replay
 
