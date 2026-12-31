@@ -44,8 +44,12 @@ def rows(root, case, grids, damping):
     return keys, data
 
 
-def compare(root, case, grids, damping, tag, null_ok=True):
+def compare(root, case, grids, damping, tag, null_ok=True, cutoff=None):
     edge, end = TAGS[tag]
+    if cutoff is not None:
+        if not 0 < cutoff <= end:
+            raise ValueError("bad cutoff")
+        end = cutoff
     keys, data = rows(root, case, grids, damping)
     monitors = [[score.monitor(r, end) for r in pair] for pair in data]
     valid = all(m["valid"] for pair in monitors for m in pair)
@@ -53,6 +57,13 @@ def compare(root, case, grids, damping, tag, null_ok=True):
     if any(m["end"] < end for pair in monitors for m in pair):
         return dict(out, passed=None, reason="background stopped early")
     runs = np.array([[np.load(f"{key}_{tag}.npy") for key in pair] for pair in keys])
+    if cutoff is not None:
+        # Keep the full-window energy bound, conservatively. Only event
+        # labels and crossing times enter comparisons for unfinished rays.
+        late = runs[..., 1] > end
+        runs[..., 0][late] = 0
+        runs[..., 1][late] = -1
+        runs[..., 2][runs[..., 2] > end] = -1
     out.update(score.compare(runs, tag == "receiver", end, valid and null_ok))
     if case == "free":
         out["symmetry"] = all(score.control(pair) for pair in runs)
@@ -110,7 +121,7 @@ def measure(root):
     controls = [compare(root, "free", FINE, 0, tag) for tag in ("fan", "receiver")]
     controls.append(compare(root, "free", BASE, 20, "late"))
     ok = all(c.get("symmetry") and c["passed"] is not None for c in controls)
-    out["controls"] = controls
+    out["controls"] = dict(zip(("fan", "receiver", "late"), controls))
     out["extended"] = extended(root, ok)
     for case, grids, damping in [
             ("strong", BASE, 0), ("strong", FINE, 0), ("weak", BASE, 0),
@@ -119,6 +130,13 @@ def measure(root):
         for tag in ("fan", "receiver"):
             out[f"{case}_{grids[0]}_{grids[1]}_{damping}_{tag}"] = compare(
                 root, case, grids, damping, tag, ok)
+            if case in ("matched", "strong") and not damping:
+                limit = 2.1 if grids == (800, 960) else 2.
+                out[f"{case}_{grids[0]}_{grids[1]}_{tag}_{limit}"] = compare(
+                    root, case, grids, damping, tag, ok, cutoff=limit)
+    for case, grids, d in (("strong", FINE, 0), ("weak", BASE, 0), ("matched", FINE, 20)):
+        for tag in ("fan", "receiver"):
+            out[case+"_"+tag] = out[f"{case}_{grids[0]}_{grids[1]}_{d}_{tag}"]
     for tag in ("early", "late"):
         out["matched_"+tag] = compare(root, "matched", BASE, 20, tag, ok)
     out["circle"] = radial(root)
