@@ -5,6 +5,7 @@ from math import comb
 import numpy as np
 from numpy.polynomial.legendre import Legendre
 from scipy.interpolate import CubicHermiteSpline
+from scipy.special import roots_jacobi
 from scipy.sparse import coo_matrix
 
 
@@ -35,7 +36,7 @@ class Pulse:
 def mesh(cells, edge=.30, degree=8):
     """Lumped mass and symmetric weak stiffness on shared Lobatto endpoints."""
     p = Legendre.basis(degree)
-    z = np.r_[-1., p.deriv().roots(), 1.]
+    z = np.r_[-1., roots_jacobi(degree-1, 1., 1.)[0], 1.]
     m = degree+1
     width = edge/cells
     w = width*2/(degree*m*p(z)**2)
