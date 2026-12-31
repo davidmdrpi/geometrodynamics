@@ -320,6 +320,13 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[Does phase still redirect light without detectors?](docs/delayed_maxwell.md)
+On the closed meridian the far cut receives 0.0216 and 0.0568
+percentage points more by t = 4 for the two launches. Both changes
+have the same sign. At center 0.50 the 1% energy control is larger
+in magnitude (−0.0358 points). Delaying launch can reverse the phase
+response with or without detectors.
+
 [Does the phase effect survive a finite Maxwell pulse?](docs/finite_width.md)
 On the four-dimensional section the far detector receives 57.699% versus
 57.749% of the incident energy at ℓ = 128. Most of the difference is
@@ -332,7 +339,7 @@ rate changes the exit in 7 of 3,900 comparable directions. In one of them
 changing phase flips first passage through the pole. A 1% increase in
 driving energy at fixed phase also flips this particular example.
 The longest run is three sampled directions. The five-point test fails.
-Transmission of a finite wave packet remains open.
+The finite wave tests above use a different driver energy.
 
 [Can phase redirect light through an existing neck?](docs/neck_transmission.md)
 In a filtered geometric-optics calculation, changing the driving packet's

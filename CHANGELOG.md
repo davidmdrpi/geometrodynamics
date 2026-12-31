@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Maxwell flux on the closed meridian](docs/delayed_maxwell.md).
+  At equal initial stress the phase effect persists without loads.
+  The two predicted signs turn out to be the same and the expected
+  reverse flow at the far cut is absent through t = 8. A separate
+  25-delay scan distinguishes phase from a fixed energy adjustment.
+
 - [Finite-width Maxwell transmission](docs/finite_width.md). At equal
   initial stress the transmitted energy changes by 0.05002 percentage
   points at ℓ = 128 by t = 6. Later starts can reverse the sign.
