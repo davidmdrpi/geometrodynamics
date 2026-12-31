@@ -323,7 +323,8 @@ round. The fields are supplied, and the rule is imposed.
 [Can the same initial stress lead to opposite exits?](docs/equal_stress.md)
 Yes in the higher-order ray test. Reversing only the electric displacement
 rate changes the exit in 7 of 3,900 comparable directions. In one of them
-the phase decides whether the ray reaches the pole before exiting.
+changing phase flips first passage through the pole. A 1% increase in
+driving energy at fixed phase also flips this particular example.
 The longest run is three sampled directions. The five-point test fails.
 Transmission of a finite wave packet remains open.
 
