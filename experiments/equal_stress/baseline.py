@@ -18,6 +18,33 @@ def failed(root):
     return out
 
 
+def temporal():
+    """Probe just the returning pulse without damping, at fixed spatial order."""
+    from .grid import Compensated, Eighth
+    from .run import Recorder, launch, Stop
+    import numpy as np
+
+    class FourthOrder(Recorder, Compensated):
+        pass
+
+    class EighthOrder(Recorder, Eighth):
+        pass
+
+    out = {}
+    for method, steps in ((FourthOrder, 4), (EighthOrder, 2)):
+        model = method(launch("matched", 1), 1536, radius=12, rate=0)
+        model.trace = []
+        model.optical = np.empty((6001, 2, model.n))
+        try:
+            model.integrate(1, 6001, steps)
+        except Stop:
+            pass
+        trace = np.array(model.trace)
+        out[method.__name__] = dict(end=trace[-1, 0], at_four=max(trace[800, 3:]),
+                                    maximum=trace[:, 3:].max())
+    return out
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)

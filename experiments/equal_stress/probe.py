@@ -74,6 +74,10 @@ def decision(runs, controls, verify):
         result["direct"] = checks
         if any(abs(c[0]-r[1]) >= .0001 for c, r in zip(checks, result["example"])):
             result["passed"] = None
+    if result["passed"] is not None:
+        result["switches"] = [dict(q=q, rays=runs[:, :, i].tolist())
+                              for g in result["groups"] for i, q in enumerate(fan.Q)
+                              if g["start"] <= q <= g["end"]]
     result["any_switch"] = None if result["passed"] is None else bool(result["count"])
     return result
 

@@ -103,3 +103,46 @@ def test_ignore_nonfinite_or_mismatched_cache(tmp_path):
     np.save(key, np.full((1, 2, 16), np.nan))
     with pytest.raises(ValueError, match="invalid optical"):
         probe.read(tmp_path, "matched", 16, 1)
+
+
+def test_access_requires_confirmed_through_and_never_crossed_return():
+    from experiments.equal_stress.access import Q, classify
+
+    a = np.tile([-1., 3., 2., 15., 1., 1e-12], (2, 2, len(Q), 1))
+    a[:, 1, :, 0] = 1
+    assert not classify(a).any()
+    a[:, 1, :, 2] = -1
+    assert classify(a).all()
+    a[0, 0, 0, 2] += .003
+    a[0, 0, 1, :2] = 0, -1
+    assert not classify(a)[:2].any()
+    a[:, 0, 1, 5] = np.nan
+    with pytest.raises(ValueError):
+        classify(a)
+
+
+def test_recheck_both_archived_scores():
+    from pathlib import Path
+    import json
+    from experiments.equal_stress.access import classify
+
+    here = Path(probe.__file__).parent
+    data = json.loads((here/"results.json").read_text())
+    assert data["valid"] and data["any_switch"] and not data["passed"]
+    assert data["off_difference"] == 0
+    assert data["undamped"]["changed_sides"] == [0, 0]
+    assert data["count"] == len(data["switches"]) == 7
+    for s in data["switches"]:
+        a = np.array(s["rays"])
+        assert np.all(a[:, 0, 0]*a[:, 1, 0] == -1)
+        np.testing.assert_array_equal(a[0, :, 0], a[1, :, 0])
+        assert np.max(abs(a[0, :, 1]-a[1, :, 1])) <= .002
+    extra = json.loads((here/"access.json").read_text())
+    a = np.zeros((2, 2, len(extra["q"]), 6))
+    a[..., :3] = extra["events"]
+    a[..., 5] = extra["peak_balance"]
+    np.testing.assert_array_equal(classify(a), extra["access"])
+    assert extra["sampled_run"] == [.99905, .999061, 12]
+    for side, c in zip([-1, 1], extra["checks"]):
+        assert c["path"][-1][1] == pytest.approx(side*.30)
+        assert c["exit"][0] == pytest.approx(a[1, (side+1)//2, 50, 1], abs=.0001)
