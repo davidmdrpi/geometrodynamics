@@ -82,6 +82,11 @@ def decision(runs, controls, verify):
     return result
 
 
+def controls_pass(difference, strong):
+    return (0 <= difference < 1e-10 and len(strong) == 2
+            and all(abs(x[0]-t) < .002 for x, t in zip(strong, (4.57479, 3.15708))))
+
+
 def measure(root, other, workers):
     out = history(root)
     if not out["valid"]:
@@ -92,8 +97,7 @@ def measure(root, other, workers):
     strong = [direct(read(root, "strong", min(STEPS), s)[1], .99448, .30, s)[0]
               for s in bg.SIGNS]
     out["positive"] = strong
-    controls = (out["off_difference"] < 1e-10
-                and max(abs(x[0]-t) for x, t in zip(strong, (4.57479, 3.15708))) < .002)
+    controls = controls_pass(out["off_difference"], strong)
     extra = root/"undamped"
     coarse = min(STEPS)
     check = [monitor(read(extra, "matched", coarse, s, 0)[0]) for s in bg.SIGNS]

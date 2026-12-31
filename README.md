@@ -323,13 +323,14 @@ round. The fields are supplied, and the rule is imposed.
 [Does the phase effect survive a finite Maxwell pulse?](docs/finite_width.md)
 On the four-dimensional section the far detector receives 57.699% versus
 57.749% of the incident energy at ℓ = 128. Most of the difference is
-offset by reflection. The effect is small, and its size relative to a
-1% change of driver energy depends on the detector load.
+offset by reflection. Delaying the light can reverse the sign. The size
+relative to a 1% driver change depends on the carrier and load.
 
 [Can the same initial stress lead to opposite exits?](docs/equal_stress.md)
 Yes in the higher-order ray test. Reversing only the electric displacement
 rate changes the exit in 7 of 3,900 comparable directions. In one of them
-the phase decides whether the ray reaches the pole before exiting.
+changing phase flips first passage through the pole. A 1% increase in
+driving energy at fixed phase also flips this particular example.
 The longest run is three sampled directions. The five-point test fails.
 Transmission of a finite wave packet remains open.
 
