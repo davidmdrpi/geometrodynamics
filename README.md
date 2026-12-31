@@ -320,6 +320,13 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[What happens to light crossing the neck?](docs/affine_neck.md)
+At 175 times the weak packet energy, the two phases give opposite signs of
+local null curvature on the four-dimensional section. An initially parallel
+beam expands on that section and contracts in the full six-dimensional space
+for either phase. The phase that gives the wider section beam gives the
+narrower bulk beam. The shrinking circle direction reverses the ordering.
+
 [Can incoming waves switch the sign of null curvature at a neck?](docs/induced_null.md)
 On a four-dimensional section of the six-dimensional space, radial light sees a
 negative Ricci contraction at the neck while the full contraction stays positive.
