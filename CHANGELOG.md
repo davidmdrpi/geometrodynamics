@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Finite-width Maxwell transmission](docs/finite_width.md). At equal
+  initial stress the transmitted energy changes by 0.05002 percentage
+  points at ℓ = 128 by t = 6. Later starts can reverse the sign.
+  Includes work and remaining energy, the 1%
+  driver control and additional ray checks from the review of #461.
+
 - [Ray exits at equal initial stress](docs/equal_stress.md).
   The first solver failed its constraint checks. A higher-order
   follow-up finds seven changes of exit, including one change of first

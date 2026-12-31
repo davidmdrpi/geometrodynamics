@@ -320,6 +320,12 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[Does the phase effect survive a finite Maxwell pulse?](docs/finite_width.md)
+On the four-dimensional section the far detector receives 57.699% versus
+57.749% of the incident energy at ℓ = 128. Most of the difference is
+offset by reflection. Delaying the light can reverse the sign. The size
+relative to a 1% driver change depends on the carrier and load.
+
 [Can the same initial stress lead to opposite exits?](docs/equal_stress.md)
 Yes in the higher-order ray test. Reversing only the electric displacement
 rate changes the exit in 7 of 3,900 comparable directions. In one of them
