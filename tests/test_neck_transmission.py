@@ -171,3 +171,99 @@ def test_archived_late_switch():
     for path, row in zip(late["paths"], late["example"]):
         assert abs(path[-1][0]-row[1]) < 1e-4 and min(z[1] for z in path) < -.15
     assert all(row["changed_sides"] == 0 for row in late["double_filter"])
+
+
+# Additional mutation checks suggested in the review of #461.
+def monitor_row():
+    t = np.zeros((481, 6))
+    t[:, 0] = np.arange(481)/200
+    return dict(trace=t, case="weak", reserve=.8, energy=bg.WEAK, flux=0.)
+
+
+@pytest.mark.parametrize("key,value", [("reserve", -.01), ("flux", 1e-9), ("energy", bg.WEAK*(1+1e-7))])
+def test_each_launch_gate(key, value):
+    assert score.monitor(monitor_row(), 2.4)["valid"]
+    assert not score.monitor(dict(monitor_row(), **{key: value}), 2.4)["valid"]
+
+
+def test_continuation_needs_agreement():
+    a, b = monitor_row(), monitor_row()
+    b["trace"][300:, 1] = .002
+    assert score.continuation([a, b])["end"] == pytest.approx(1.495)
+
+
+def test_one_bad_ray_leaves_the_score_open():
+    a = mock()
+    a[0, 0, 100, 5] = 2e-5
+    result = score.compare(a, True, 2.4)
+    assert result["passed"] is None and result["eligible"] == len(fan.Q)-1
+
+
+def test_both_grids_have_to_agree():
+    a = mock()
+    a[:, 1, 3:8, 0] = 1
+    a[0, 1, 5, 0] = -1
+    assert score.compare(a, False, 2.4)["count"] == 4
+
+
+@pytest.mark.parametrize("column", [0, 1, 3])
+def test_control_checks_side_time_and_angle(column):
+    pair = mock()[0]
+    pair[1] = pair[0]
+    assert score.control(pair)
+    pair[1, 7, column] += 2 if column == 0 else 1e-6
+    assert not score.control(pair)
+
+
+def test_circle_gates():
+    good = np.zeros((2, 2, 2, 31, 3))
+    good[..., 2], good[..., 0] = 1, .6
+    good[0, :, 1, :, 0] += .00175
+    good[1, :, 1, :, 0] += .00001
+    a = good.copy()
+    a[0, 0, 0, 0, 1] = 2e-4
+    assert score.circles(a)["P4"] is None and score.circles(a)["P5"] is None
+    a = good.copy()
+    a[0, 0, :, :, 0] += 2e-4
+    assert score.circles(a)["P4"] is None
+    a = good.copy()
+    a[1, 0, 1, :, 0] += .0000003
+    assert score.circles(a)["P5"] is None
+
+
+def test_registered_fan_and_windows():
+    assert bg.ENERGY == dict(strong=175, weak=1, matched=150, free=175)
+    assert (len(fan.Q), fan.Q[0], fan.Q[-1]) == (4001, .96, 1.04)
+    assert (probe.TAGS["fan"], probe.TAGS["receiver"], probe.TAGS["late"]) == ((.3, 2.4), (.28, 2.4), (.3, 6.))
+
+
+def test_static_barrier_height():
+    p, coord = fan.space()
+    x = np.linspace(.1, .25, 3001)
+    f = p["fields"](coord.ell(x*coord.speed))
+    _, where, peak = fan.reference()
+    assert peak == pytest.approx(np.max(f["N"]/f["R"]), rel=1e-6)
+    assert where == pytest.approx(x[np.argmax(f["N"]/f["R"])], abs=1e-4)
+
+
+def test_captured_modes_are_log_n_over_r(monkeypatch, tmp_path):
+    seen = {}
+
+    def evolve(m, sign, times, steps):
+        rng = np.random.default_rng(3)
+        state = 1e-6*rng.normal(size=(2, 8, m.n))
+        seen["state"], seen["drag"] = state, m.drag.max()
+        for t in times:
+            m.observe(state, t)
+
+    monkeypatch.setitem(bg.STEPS, 32, 1)
+    monkeypatch.setattr(bg.Capture, "evolve", evolve)
+    monkeypatch.setattr(bg.Waves, "observe", lambda m, z, t: (0., 0., 0.))
+    bg.run(tmp_path, "matched", 32, 1, 20)
+    q, v = bg.change(seen["state"], -1)
+    got = np.load(tmp_path/"matched_32_1_20.npy")
+    np.testing.assert_allclose(got[7], [q[0]-q[2], v[0]-v[2]], atol=1e-18)
+    assert seen["drag"] > 1
+    row = probe.json.loads((tmp_path/"matched_32_1_20.json").read_text())
+    assert len(row["trace"]) == 1201
+    assert row["trace"][3][2] == pytest.approx(q[1]@(-1.)**np.arange(32))
