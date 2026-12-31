@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- [Light beams through a neck](docs/affine_neck.md).
+  A strong pulse reproduces the local sign switch reported in review.
+  Both phases give expanding beams on the section and contracting beams
+  in six dimensions. The prediction for which phase gives more section
+  area fails at all three crossing times. Includes the shear budget,
+  a no-packet comparison and a short evolution after the encounter.
+
 - [Induced null curvature at a neck](docs/induced_null.md).
   At the registered weak energy, incoming phases change the strength of defocusing on a four-dimensional
   section. Both signs remain defocusing. A scalar alone gives a larger peak
