@@ -135,6 +135,28 @@ all 23 interior points and scoring on those same points still leaves
 a minimum relative error of **67.62%** and **69.25%** respectively.
 The difference in shape persists even with that advantage.
 
+## Independent checks after registration
+
+The [review](https://github.com/davidmdrpi/geometrodynamics/pull/464#pullrequestreview-6579086890)
+recovered both closed phase shifts to the precision shown using a
+Fourier solver. It also found **reversals without detectors**. Launching
+at 0.8 and reading four time units later gave −0.051 points at center
+0.50 and +0.014 at 0.85, confirmed by both solvers. At launch 2.4
+the much larger −0.454 at 0.85 still had 31% of the energy inside
+the collar at readout. These exploratory delays change the geometry
+at launch. They leave the failed prediction for zero delay intact.
+
+How well can the fits recover a known change? Substituting the X = 99
+curve for the minus response in the deadline fit gives just **1.11%**
+error with the X = 101 predictor alone. The three-term error is 0.54%,
+although its centered predictor already uses X = 99. Both are replayed
+in [the review controls](../tests/test_delayed_maxwell_controls.py).
+The timing column is less reliable. The reviewer found **39.6%**
+error for a genuine start shift of 0.002 using our coarse derivative,
+almost the 40% decision threshold. Using starts spaced ±0.002 to
+estimate the derivative still gave 76% error on phase. These timing
+checks are the reviewer's exploratory results.
+
 ## How the comparisons work
 
 [Delay protocol](delayed_maxwell_protocol.md) · [Closed protocol](meridian_protocol.md)

@@ -323,8 +323,9 @@ round. The fields are supplied, and the rule is imposed.
 [Does phase still redirect light without detectors?](docs/delayed_maxwell.md)
 On the closed meridian the far cut receives 0.0216 and 0.0568
 percentage points more by t = 4 for the two launches. Both changes
-have the same sign. In a separate test with detectors, the sign
-reverses with delay and one energy adjustment fits the curve poorly.
+have the same sign. At center 0.50 the 1% energy control is larger
+in magnitude (−0.0358 points). Delaying launch can reverse the phase
+response with or without detectors.
 
 [Does the phase effect survive a finite Maxwell pulse?](docs/finite_width.md)
 On the four-dimensional section the far detector receives 57.699% versus
