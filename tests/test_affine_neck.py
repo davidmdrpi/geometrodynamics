@@ -63,6 +63,7 @@ def test_live_pulse_and_ray(tmp_path):
     row = scan.simulate(tmp_path, 175, 1, 160, 2)
     actual = rays.beam(tmp_path, 160, 1, 0.)
     assert row["peak"] == pytest.approx(.01613, abs=.002)
+    assert actual["orbit_error"] < 1e-6
     assert actual["axis_C"] == pytest.approx(actual["centre_C"], abs=.0001)
     assert actual["section"]["log_area"] == pytest.approx(.33283, abs=.0005)
     assert actual["bulk"]["log_area"] == pytest.approx(-1.01349, abs=.002)
@@ -137,3 +138,115 @@ def test_quiet_space_and_shear_budget():
     assert baseline["bulk"]["log_area"] < plus["bulk"]["log_area"] < 0
     a, b = plus["bulk"], minus["bulk"]
     assert (a["shear"]-b["shear"])/(b["expansion"]-a["expansion"]) == pytest.approx(.7965, abs=.0001)
+
+
+def pulse(data, X=175, n=512, sign=1):
+    return next(x for x in data["pulses"] if (x["X"], x["n"], x["sign"]) == (X, n, sign))
+
+
+def beams(data, sign=1, shift=0.):
+    return [x for x in data["beams"] if x["sign"] == sign and x["shift"] == shift]
+
+
+def lift(row, amount):
+    """Move a peak together with its samples"""
+    row["peak"] += amount
+    row["peak_trace"] = [[t, c+amount] for t, c in row["peak_trace"]]
+
+
+@pytest.mark.parametrize("change", [
+    lambda x: x["errors"].__setitem__(0, 2e-7), lambda x: x["errors"].__setitem__(1, 2e-7),
+    lambda x: x["errors"].__setitem__(2, 2e-7), lambda x: x["errors"].__setitem__(3, 2e-5),
+    lambda x: x.update(energy=x["energy"]*(1+1e-7)), lambda x: x.update(reserve=-.01),
+    lambda x: x.update(flux_error=1e-9)])
+def test_each_pulse_gate(change):
+    data = probe.read()
+    change(data["pulses"][0])
+    assert all(probe.judge(data)[f"P{i}"] is None for i in range(1, 6))
+
+
+def test_p1_needs_converged_and_resolved_signs():
+    data = probe.read()
+    lift(pulse(data, 172, 384), 2e-4)
+    assert probe.judge(data)["P1"] is None
+    data = probe.read()
+    for n in (384, 512):
+        row = pulse(data, 174, n)
+        lift(row, 5e-6-row["peak"])
+    assert probe.judge(data)["P1"] is None
+    data = probe.read()
+    for x in beams(data):
+        x["axis_C"] = x["centre_C"] = 5e-6
+    assert probe.judge(data)["P1"] is None
+
+
+def test_p1_needs_opposite_signs():
+    data = probe.read()
+    for x in beams(data):
+        x["axis_C"] = x["centre_C"] = -.01
+    assert probe.judge(data)["P1"] is False
+
+
+@pytest.mark.parametrize("key", ["log_area", "ricci"])
+def test_p2_needs_every_sign(key):
+    data = probe.read()
+    for x in beams(data):
+        m = x["section"]
+        if key == "ricci":
+            m["dilution"] += 2*m["ricci"]
+            m["ricci"] *= -1
+        else:
+            x["history"][-1][1] = .9
+            m["log_area"] = 2*np.log(.9)
+            x["bulk"]["log_area"] = float(np.log(.9**3*x["history"][-1][2]))
+    assert probe.judge(data)["P2"] is False
+
+
+def test_p3_needs_enough_shear():
+    data = probe.read()
+    for x in beams(data):
+        m = x["bulk"]
+        m["dilution"] += m["shear"]-.1
+        m["shear"] = .1
+    assert probe.judge(data)["P3"] is False
+
+
+def test_optical_residual_and_convergence():
+    data = probe.read()
+    m = data["beams"][0]["section"]
+    m["dilution"] += 2e-5
+    m["residual"] = abs(m["expansion"]+m["ricci"]+m["shear"]+m["dilution"])
+    assert probe.judge(data)["P2"] is None
+    data = probe.read()
+    x = next(x for x in beams(data) if x["n"] == 384)
+    x["history"][-1][2] *= 1+2e-4
+    x["bulk"]["log_area"] += float(np.log(1+2e-4))
+    assert probe.judge(data)["P2"] is None
+
+
+def test_p4_needs_a_resolved_gap():
+    data = probe.read()
+    plus, minus = [{x["n"]: x for x in beams(data, s)} for s in (1, -1)]
+    for n, gap in ((384, 0.), (512, 1e-6)):
+        for k in ("history", "section", "bulk"):
+            minus[n][k] = [list(z) for z in plus[n][k]] if k == "history" else dict(plus[n][k])
+        minus[n]["history"][-1][1] *= np.exp(gap/2)
+        minus[n]["section"]["log_area"] += gap
+        minus[n]["bulk"]["log_area"] += 1.5*gap
+    assert probe.judge(data)["P4"] is None
+
+
+@pytest.mark.parametrize("key, both, answer", [("tip", True, False), ("circle", True, False),
+                                               ("tip", False, None), ("circle", False, None)])
+def test_p5_limits(key, both, answer):
+    data = probe.read()
+    for n in (384, 512) if both else (512,):
+        x = pulse(data, n=n)
+        move = (.2 if both else .002)
+        if key == "tip":
+            x["history"][-1][0] += move
+            x["tip"] = float(np.exp(x["history"][-1][0]))
+        else:
+            x["history"][-1][1] += move
+            x["circle"] = x["history"][-1][1]-x["history"][0][1]
+    assert probe.judge(data)["P5"] is answer

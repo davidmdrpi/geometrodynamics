@@ -3,7 +3,7 @@
 [Registration](affine_neck_protocol.md) · [Jacobi solver](../geometrodynamics/bulk/null_beam.py) ·
 [Runs and records](../experiments/affine_neck/) · [Tests](../tests/test_affine_neck.py)
 
-**Both phases expand an initially parallel beam on the four-dimensional section
+**For the registered crossings and affine length b, both phases expand an initially parallel beam on the four-dimensional section
 and contract it in the full six-dimensional geometry.** At 175 times the weak
 packet energy, the two phases give opposite signs of the section's null Ricci
 contraction at the same axis clock reading. The phase with the locally focusing
@@ -15,8 +15,26 @@ area ordering. Only the central crossing was chosen for opposite signs.
 
 The dotted curves use the same static space D without the packet or its
 compensator, an extra control. Most of the expansion and contraction is
-already there. Both pulses reduce the amount of each. The middle panel
+already there. At this central crossing both pulses reduce the amount of each. The middle panel
 overlays the two phases. The right panel resolves their difference.
+
+## How far the result extends
+
+The [independent review of #460](https://github.com/davidmdrpi/geometrodynamics/pull/460#pullrequestreview-6570981535)
+explored other lengths and times after registration. For the same length b
+at u = 0.30 the minus phase gave more area on **both** screens. At the
+central crossing shortening the symmetric half-length below roughly 0.4b
+also reversed the section ordering. Very short pencils can even resolve
+the local convergence of the plus phase. At earlier crossings both packets
+can enhance the background expansion and contraction.
+
+The review also found a section log area difference near −0.00079 at the
+central crossing after multiplying the weak difference by 175, close to
+−0.00080 here. The weak case has no sign switch. The observations give
+no evidence that switching the local sign causes the area contrast. P2
+and P3 already hold on the quiet control. The new information is the size
+and timing of the changes. The threshold ordering in P1 follows from the
+signs and brackets for this scan.
 
 ## Where the local sign changes
 
