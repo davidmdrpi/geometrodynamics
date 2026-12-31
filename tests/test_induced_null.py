@@ -4,7 +4,7 @@ import json
 import numpy as np
 import pytest
 
-from experiments.induced_null import check, incoming, probe
+from experiments.induced_null import check, incoming, loaded, probe
 from geometrodynamics.bulk.induced_null import Axis, sections
 from geometrodynamics.waves.vortex_packet import K
 
@@ -121,3 +121,84 @@ def test_sigma_velocity_contributes_at_the_pole():
     v = z.copy()
     v[3] = .2
     assert a.read(z, v, z, z)[-1] == pytest.approx(.03)
+
+
+def test_fresh_loaded_run():
+    row = loaded.run("R3", 40, .10)
+    ref = next(x for x in archive() if x["name"] == "R3" and x["n"] == 40)
+    for new, old in zip(row["phases"], ref["phases"], strict=True):
+        for key in ("C", "log_radius", "early", "control", "later"):
+            np.testing.assert_allclose(new[key], old[key], atol=1e-9, rtol=0)
+    assert row["errors"][2] < 1e-4
+
+
+@pytest.mark.parametrize("i", range(4))
+def test_each_incoming_error_has_its_own_limit(i):
+    rows = archive()
+    rows[0]["errors"][i] = [2e-7, 2e-7, 2e-7, 2e-5][i]
+    assert "unresolved" in probe.judge(rows)["incoming"]
+
+
+@pytest.mark.parametrize("i", range(3))
+def test_each_loaded_error_has_its_own_limit(i):
+    rows = archive()
+    for row in rows:
+        if row["name"] == "R3":
+            row["errors"][i] = [2e-5, 2e-4, 2e-4][i]
+    assert probe.judge(rows)["original"]["R3"]["agrees"] is None
+
+
+def test_energy_has_to_match():
+    rows = archive()
+    rows[0]["energy"] *= 1+1e-7
+    assert "unresolved" in probe.judge(rows)["incoming"]
+
+
+def shift(rows, names, change, n=None):
+    """Change H and C together, so that the projections stay consistent"""
+    for row in rows:
+        if row["name"] in names and n in (None, row["n"]):
+            h = np.array(row["H"])
+            new = change(h, np.arange(len(h)))
+            row["C"] = (np.array(row["C"])+(new-h)/2).tolist()
+            row["H"] = new.tolist()
+
+
+def test_negative_bulk_contraction_fails_p1():
+    rows = archive()
+    shift(rows, ["scalar"], lambda h, i: np.where(i == 100, -1e-6, h))
+    assert probe.judge(rows)["incoming"]["P1"] is False
+
+
+@pytest.mark.parametrize("count, passes", [(4, False), (5, True)])
+def test_p2_needs_five_samples(count, passes):
+    rows = archive()
+    shift(rows, ["pair+"], lambda h, i: np.where((i >= 100) & (i < 100+count), h+2, h))
+    assert probe.judge(rows)["incoming"]["P2"] is passes
+
+
+def test_p4_needs_a_quiet_control_and_a_resolved_contrast():
+    rows = archive()
+    shift(rows, ["free+"], lambda h, i: h+1e-6)
+    assert probe.judge(rows)["incoming"]["P4"] is False
+    rows = archive()
+    shift(rows, ["pair+"], lambda h, i: h+1e-3, 144)
+    assert probe.judge(rows)["incoming"]["P4"] is False
+
+
+def test_p6_needs_a_small_tensor():
+    rows = archive()
+    rows[0]["maximum"] = .06
+    assert probe.judge(rows)["incoming"]["P6"] is False
+
+
+def test_p5_needs_a_resolved_gap():
+    rows = archive()
+    for row in rows:
+        if row["name"] == "R3" and row["n"] == 40:
+            p = row["phases"][0]
+            r = np.array(p["log_radius"])
+            r[150:] += 1e-6
+            p["log_radius"] = r.tolist()
+            p["later"] = float(4*probe.simpson(r[150:], x=loaded.CLOCK[150:]))
+    assert probe.judge(rows)["original"]["R3"]["agrees"] is None

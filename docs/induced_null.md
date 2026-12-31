@@ -3,7 +3,7 @@
 [Registration](induced_null_protocol.md) · [Geometry](../geometrodynamics/bulk/induced_null.py) ·
 [Probe and records](../experiments/induced_null/) · [Tests](../tests/test_induced_null.py)
 
-**The two phases change the strength of defocusing. Both remain defocusing throughout
+**At the registered weak energy, the two phases change the strength of defocusing. Both remain defocusing throughout
 the incoming test.** At the same packet energy a scalar pulse alone makes a larger
 peak change than either combination. In a separate experiment on four loaded spaces,
 the early defocusing integral gives the wrong ordering of later neck radii on three
@@ -16,6 +16,13 @@ We did not establish a throat for the full null congruence, confinement to this 
 or creation or capture of a handle.
 
 ![Phase difference of the induced curvature and its two terms. At equal energy the scalar alone gives the largest change.](../experiments/induced_null/phase.svg)
+
+P1 checks consistency with the nonnegative matter sum. At this small amplitude
+the leading stress is quadratic, so splitting the budget between channels also
+dilutes each single-channel response. The signed changes at the largest absolute
+peaks are +0.004384 for the scalar and −0.002079 for the electric channel, versus
++0.002809 and +0.002795 for the pairs. P3 tests whether interference overcomes
+that dilution in this example.
 
 The left plot subtracts two negative contractions. A zero of this difference means
 that the two phases agree. The right plot measures departure from each launch value.
@@ -103,12 +110,14 @@ subtracting negative electric phase from positive,
 
 Thus 87.6% of this particular difference comes from the Weyl term in this
 decomposition. This fraction is exploratory. The two terms follow from the
-same metric. It gives no separate source of energy. On refinement the maximum
+same metric. The fraction varies with time. Neither phase defocuses more throughout.
+Simpson integration of ΔC over the encounter gives −0.182 times the integral of
+|ΔC|. The split gives no separate source of energy. On refinement the maximum
 change of the phase difference is 3.83·10⁻¹¹. The #457 original velocity-only
 electric starts have peak contrasts 0.00020144 and 0.00020147 under magnetic
 and metric compensation. Those starts have equal stress between signs.
 
-**Why the earlier sign switch does not generalize.** The [#456 pair](flux_activation.md)
+**Two different initial geometries.** The [#456 pair](flux_activation.md)
 already excites a shallow neck. Both time directions start at an inflection in
 the tip radius. Let j = ∂³τ log R there. Initially the geometry is stationary,
 so ∂τ A = b² j. The scalar equation gives ∂τ H = −2 b² j, hence
@@ -121,9 +130,15 @@ proper time τ = 0.01. Zero crossings are interpolated on the axis clock.
 | + | 336.430 | 249.112 | 2.140 | 0.007956 |
 | − | 329.526 | 254.240 | −4.731 | 0.017044 |
 
-The signs are time reversals up to joint field reversal. The new pulses reach
+The signs are time reversals up to joint field reversal. The registered weak pulses reach
 an initially quiet neck where C starts near −0.833. The measured shifts are too
-small to cross zero. No change of topology is involved in either calculation.
+small to cross zero. The peak contrast is 0.0404% of the magnitude at rest. No change of topology is involved.
+
+**Strength matters.** The [review](https://github.com/davidmdrpi/geometrodynamics/pull/459#pullrequestreview-6568559391)
+found a sign switch on D with the same profile at 175 times the registered energy.
+It reports maxima of about +0.016 and −0.012 and a positive interval of about
+0.006 for the plus phase. This exploratory interval is shorter than P2 requires.
+The weak test gives no upper bound on stronger launches.
 
 ## A prediction about a later radius
 
@@ -148,7 +163,10 @@ grids the checks pass. The original K4 discrepancies in H were 7.44·10⁻⁴ an
 1.05·10⁻⁴, falling to 8.07·10⁻⁵ and 1.08·10⁻⁵ on refinement. K5 went from
 1.89·10⁻⁴ and 7.19·10⁻⁵ to 2.28·10⁻⁵ and 9.39·10⁻⁶. All four spaces reverse the early radius ordering. That
 observation is exploratory. These short runs test phase ordering within a space.
-They do not predict the known long-time survival labels.
+They do not predict the known long-time survival labels. The window matters.
+For example, on K4 at 64 nodes, moving the early endpoint from 0.20 through 0.25
+to 0.30 changes the integral gap from −4.93 to +3.26 to −6.03 in units of 10⁻⁷.
+Only the middle endpoint was registered.
 
 ## One gravitational shape mode
 
@@ -179,7 +197,10 @@ giving the following correction at the axis.
 
 Launch h=1 and h_t=0. The maximum sampled |εh| is 0.001132. At the round peak
 the contrasts for ε = −0.001 and +0.001 are −0.000335989 and −0.000336102.
-This is linear response in one harmonic at a specified direction. No bound on
+The common shift of C is much larger than the change in contrast. The tensor
+correction on an individual trace reaches 0.01664, nearly six times the peak
+change due to the round packet. Cancellation between phases protects the
+contrast here. This is linear response in one harmonic at a specified direction. No bound on
 second-order feedback, scalar shape modes or long-term stability follows.
 
 ## Numerical record
@@ -206,6 +227,9 @@ python -m pytest -q tests/test_induced_null.py
 python -m experiments.induced_null.plot
 ```
 
-The next question is what a light bundle actually does. Follow it through
-the encounter along affine null rays, accumulating shear and expansion.
+For a radial angular bundle the round four-dimensional section has zero shear
+and area proportional to R². The full six-dimensional angular bundle has area
+proportional to WR³ and a caustic at the pole. A bundle launched with parallel
+rays has different initial optical data. Its Jacobi fields can be propagated
+through the encounter to measure both shear and expansion.
 The integral here samples successive rays at one worldline.

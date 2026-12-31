@@ -323,7 +323,7 @@ round. The fields are supplied, and the rule is imposed.
 [Can incoming waves switch the sign of null curvature at a neck?](docs/induced_null.md)
 On a four-dimensional section of the six-dimensional space, radial light sees a
 negative Ricci contraction at the neck while the full contraction stays positive.
-The relative phase of two incoming fields changes its magnitude. Both phases
+At the registered weak energy the relative phase changes its magnitude. Both phases
 remain defocusing, and at equal packet energy the scalar alone makes a larger
 change. The phase difference survives one linear tensor distortion. Early
 defocusing fails to identify which phase leaves a wider neck later.
