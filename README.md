@@ -333,7 +333,7 @@ continues the inner metric at its pre-turn log rates.
 [What flows outward when the tip turns?](docs/turnaround.md)
 Nearby observers see the reversal. In the first 0.25 retarded time
 units the packet fields and Maxwell field carry net energy inward
-at all four cuts. A separate measurement finds outward matter flow
+at all four cuts. Observers at fixed x measure outward matter flow
 carried by the sigma field, already present before reversal.
 At distance 0.20 metric work accounts for about 72% of the outgoing
 sigma energy in the chosen slicing.
