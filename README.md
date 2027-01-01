@@ -320,6 +320,16 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[Can a Gauss–Bonnet core bounce?](docs/core_screen.md)
+In two homogeneous models of the collapsing axis, all ten runs
+with nonzero coupling encounter a vanishing wave speed
+before the sphere turns. The first failing mode travels around the
+sphere in one model. For positive coupling, radial null defocusing
+would require a gravitational cone wider than the light cone, even
+with radial structure. Separately, in the original Einstein histories,
+about 91% of the outward sigma flow at 0.20 survives a control that
+continues the inner metric at its pre-turn log rates.
+
 [What flows outward when the tip turns?](docs/turnaround.md)
 Nearby observers see the reversal. In the first 0.25 retarded time
 units the packet fields and Maxwell field carry net energy inward
