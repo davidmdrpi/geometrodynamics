@@ -320,6 +320,14 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[Can a different Ricci action undo the focusing?](docs/auxiliary_focusing.md)
+On the regular branches considered here, ordinary null stress still
+focuses the auxiliary rays. In homogeneous cores the plane flux also
+bounds a weighted physical light distance. Five Born–Infeld runs
+end at finite radius where the physical rate equations lose invertibility.
+A simple fold predicts an inverse cube of remaining time for physical
+curvature squared, consistent with the measured approach.
+
 [Does the sphere reopen in Palatini Born–Infeld gravity?](docs/palatini.md)
 In two runs with positive coupling the physical sphere reaches a
 minimum, grows by 22–25% and turns back toward contraction. Deeper
