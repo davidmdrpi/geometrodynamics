@@ -4,7 +4,8 @@
 
 - [Two Maxwell returns](docs/maxwell_returns.md). At the second
   return the phase contrast in net energy has grown for one launch
-  and reversed for the other. The conserved quadrature current
+  and reversed for the other. Both ±1% driver energy controls
+  give the same final classes. The conserved quadrature current
   distinguishes transport from charge remaining in the far half.
 
 - [Curvature and local trapping](docs/vortex_tip.md). Derive the

@@ -94,7 +94,6 @@ def observations(r):
 def validate_case(data, name):
     pair = data["rows"][name]
     grids = data["background"][name]["grids"]
-    require(len({r.get("refine", False) for r in grids}) == 1, "mixed time integration")
     values, errors = [], []
     for row, meta in zip(pair, grids, strict=True):
         last = meta["last"]

@@ -324,15 +324,15 @@ round. The fields are supplied, and the rule is imposed.
 After two returns at equal initial stress, the phase contrast in net
 energy at the far cut grows from +0.02162 to +0.84274 percentage
 points for one launch and reverses from +0.05679 to −0.19396 for
-the other. The returning wave has changed on the way around the
-closed space. These numbers describe the whole circuit.
+the other. Either 1% driver energy change gives the same final
+classes, with an earlier reversal. This measures the whole circuit.
 
 [How fast does curvature grow, and what does nearby light see?](docs/vortex_tip.md)
 For two constructed round collapse solutions, the curvature invariant
 grows with the same inverse fourth power of remaining proper time
-but distinct coefficients. Late outgoing radial light reaches a
-marginal orbit halfway through the remaining conformal time in the
-limit. Reception at a distant observer remains open.
+with coefficients about 0.1% apart. Late outgoing radial light
+reaches a marginal orbit halfway through the remaining conformal
+time in the limit, with local blueshifts of about 25% and 15%. Reception at a distant observer remains open.
 
 [Does phase still redirect light without detectors?](docs/delayed_maxwell.md)
 On the closed meridian the far cut receives 0.0216 and 0.0568

@@ -1,7 +1,9 @@
-# A phase advantage can grow or reverse when the light returns
+# Phase and 1% energy changes give the same final classes
 
 **A nearer launch amplifies the first difference. The farther launch
-preserves it on the first return and reverses it on the second.** Both
+preserves it on the first return and reverses it on the second.**
+Both 1% changes of driver energy also amplify at 0.50 and reverse
+at 0.85, where they reverse one return earlier. Both
 registered predictions pass. One contrast reverses, and there is no
 common sustained amplification. These are results at specified times
 on the closed meridian, with no intervening injection or detector.
@@ -23,7 +25,8 @@ the first return has ratio 1.11, followed by −3.42. Neither launch
 shows a universal gain per circuit. The signs also hold at 25.134.
 The intermediate classification for 0.85 is timing sensitive. At
 14.067 and 16.067 its phase differences are +0.18987 and +0.10846
-points, both larger than the +0.06320 between them.
+points, both larger than the +0.06320 between them. At 0.85
+all plotted samples after 21.85 through the endpoint are negative.
 
 ![Time evolution of net energy, charge in the far half and inward flow](../experiments/maxwell_returns/returns.svg)
 
@@ -80,6 +83,21 @@ as the primary measurement.
 | 0.50 | −1% | +0.03462 | +0.63222 | +1.22841 |
 | 0.85 | +1% | +0.01153 | −0.24703 | −0.56511 |
 | 0.85 | −1% | −0.01153 | +0.24503 | +1.54588 |
+
+Following the [review](https://github.com/davidmdrpi/geometrodynamics/pull/465#pullrequestreview-6580449522),
+apply the same thresholds to each control relative to its own signed
+first contrast. This additional comparison is exploratory.
+
+| Change | 0.50 at returns 1 / 2 | 0.85 at returns 1 / 2 | Sustained at 0.50 |
+|---|---|---|---|
+| Phase flip | amplified / amplified | preserved / reversed | no |
+| +1% energy | amplified / amplified | reversed / reversed | yes |
+| −1% energy | amplified / amplified | reversed / reversed | yes |
+
+Both energy controls would pass both predictions too. At 0.50 they
+grow by factors of 1.98 and 1.94 on the second return. A final class
+alone cannot identify the cause. At 0.85 the intermediate readout
+distinguishes the changes at the specified time.
 
 At 0.50, lowering the driver energy imitates a substantial part of
 the phase effect. At 0.85 the last response is asymmetric even for
