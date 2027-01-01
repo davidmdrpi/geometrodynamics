@@ -1,4 +1,4 @@
-"""Checks independent of the registered return outcomes."""
+"""Solver checks and regression tests for the registered returns."""
 import json
 
 import numpy as np
@@ -129,3 +129,20 @@ def test_archive_rejects_corrupt_returns():
     case["peaks"][1][-1][0] = .00016
     with pytest.raises(ValueError, match="conservation"):
         score.summarize(data)
+
+
+def test_two_completed_returns_and_distinct_inventory():
+    from experiments.maxwell_returns import score
+    data = json.loads((score.HERE/"returns.json").read_text())
+    result = score.summarize(data)
+    assert result["reversal"] and result["no_common_growth"]
+    assert result["energy_control"]["times"][-1] == score.END
+    for case, expected in zip(result["results"], (["amplified", "amplified"],
+                                                  ["preserved", "reversed"]), strict=True):
+        windows = case["windows"]
+        assert all(w["encounter"] for w in windows)
+        assert [w["transport"]["cut_energy"]["outcome"] for w in windows] == expected
+        assert not case["sustained"]
+    far = result["results"][1]["windows"][1]["transport"]
+    assert far["cut_charge"]["cumulative"] < 0
+    assert far["pole_charge"]["cumulative"] < 0 < far["left_inventory"]["cumulative"]

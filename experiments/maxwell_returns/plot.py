@@ -38,11 +38,11 @@ def render(data, result):
     fig.subplots_adjust(left=.11, right=.97, top=.89, bottom=.09, hspace=.38)
     titles = ("Net energy across the far cut", "Conserved charge in the far half",
               "Cumulative energy returning through both cuts from t = 4")
-    fig.text(.11, .953, "Driver phase change across successive encounters",
+    fig.text(.11, .953, "Phase effects over two returns",
              size=16, weight="bold", color=ink)
     for j, ax in enumerate(axes):
         ax.set_title(titles[j], loc="left", weight="bold", color=ink, pad=8, fontsize=11)
-        ax.set_ylabel("Points" if j < 2 else "% of launch", color=ink)
+        ax.set_ylabel("Percentage points" if j < 2 else "% of launch", color=ink)
         ax.spines[:].set_visible(False)
         ax.tick_params(length=0, pad=6, colors=ink)
         ax.grid(axis="y", color="#dfe6ea")
@@ -63,7 +63,8 @@ def render(data, result):
                        zorder=4, clip_on=False)
         ax.set_xlim(0, t[-1])
     axes[-1].set_xlabel("Conformal time", color=ink, labelpad=8)
-    axes[-1].set_xticks([0, 4, 8, 12, 15.067, 19]+([23, 26.134] if t[-1] > 26 else []))
+    ticks = [0, 4, 8, 12, 15.067, 19]+([23, 26.134] if t[-1] > 26 else [])
+    axes[-1].set_xticks(ticks, labels=[str(x) for x in ticks])
     axes[0].legend(loc="lower right", bbox_to_anchor=(1.02, 1.2), frameon=False, ncol=2)
     return fig
 
