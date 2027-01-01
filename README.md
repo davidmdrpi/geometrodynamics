@@ -327,6 +327,8 @@ bounds a weighted physical light distance. Five Born–Infeld runs
 end at finite radius where the physical rate equations lose invertibility.
 A simple fold predicts an inverse cube of remaining time for physical
 curvature squared, consistent with the measured approach.
+This leaves room for a closed space to bounce with negative pressure.
+Such a turn can follow trapping of its equator.
 
 [Does the sphere reopen in Palatini Born–Infeld gravity?](docs/palatini.md)
 In two runs with positive coupling the physical sphere reaches a

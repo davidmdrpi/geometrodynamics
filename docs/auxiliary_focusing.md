@@ -244,6 +244,36 @@ by eight-point Gauss quadrature. At parameter gaps 0.01, 0.001 and
 in all ten integrations. The largest discrepancy at the closest
 sample is below 0.0032%. These checks share the same equations.
 
+## What the closed geometry changes
+
+Even without magnetic flux, $d\lambda=a\,d\tau$ gives
+$dJ/d\lambda\ge J^2/4$ in the plane core. At positive entry $J_0$,
+the regular positive-area description lasts at most $4/J_0$ in this
+affine normalization. In a closed geometry a shrinking congruence
+can instead reach an ordinary axis. The scale of the spatial slice
+can have a minimum while null convergence holds.
+
+The [review of this calculation](https://github.com/davidmdrpi/geometrodynamics/pull/470#pullrequestreview-6586138924)
+gives a useful example. On the closed five-sphere with positive
+Born–Infeld parameter $e$, a formal fluid with $p=-\rho/2$ and
+$e\rho=1$ at radius $5\sqrt e$ turns near $0.832\sqrt e$ where
+the corresponding Einstein solution keeps contracting. As a barotrope
+it has negative sound speed squared. And the auxiliary equatorial
+four-sphere already has two negative future expansions during auxiliary
+contraction. A later timelike bounce cannot establish prevention.
+
+The review also resolves a separate warning at the velocity fold.
+In its three 128 projections the smallest radial matter kinetic
+coefficient tends to zero approximately linearly in $\Delta$, while
+the gradient coefficient remains positive. The inferred characteristic
+speed grows like $\Delta^{-1/2}$ and passes physical light very close
+to the fold. This is exploratory. The crossing in the 96 projections
+was unresolved. The [additional controls supplied in review](../tests/test_auxiliary_focusing_controls.py)
+check one such crossing, the closed fluid example, order-one source
+terms, moving frames and corrupted archives. Even an integrable double
+time integral of the leading $\delta^{-3/2}$ tidal term would give
+no smooth continuation rule.
+
 ## Checks and limits
 
 Use DOP853 with maximum steps 0.06 and 0.025, relative tolerances
