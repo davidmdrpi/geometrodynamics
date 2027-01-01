@@ -320,13 +320,13 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
-[Can the surrounding universe see the collapsing tip?](docs/vortex_visibility.md)
-In the twelve constructed closed examples the equator runs out of
-proper time before light from the tip can arrive from the new slice.
-The original launches have a different exterior. As the equatorial
-orbit area falls to 1% of its handoff value, the arriving light
-still shows the tip expanding at a radius of about 11.88b.
-Later reception in those launches remains open.
+[Can the equator see the collapsing tip?](docs/vortex_visibility.md)
+The twelve constructed examples have exteriors chosen to contract.
+Their equators reach divergent curvature before any new signal can
+arrive from the tip. For the original launches the computed equatorial
+arrivals still show expansion at 1% of the handoff orbit area.
+Closer observers already see contraction. The reversal has reached
+about 29% of the way to the equator by the end of the whole-space runs.
 
 [What happens when the light returns?](docs/maxwell_returns.md)
 After two returns at equal initial stress, the phase contrast in net

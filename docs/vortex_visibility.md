@@ -395,3 +395,18 @@ identities, the homogeneous lapse equation, the static background,
 a manufactured time-dependent slice and corrupted archives. They
 do not formalize the geometric argument. The archived emission
 history and the new computation use the same parent model.
+
+### Why the receiver matters
+
+As the [review](https://github.com/davidmdrpi/geometrodynamics/pull/466#pullrequestreview-6580559084)
+pointed out, the whole-space runs already resolve the reversal for
+nearby observers. Take the penultimate sample of each #434 replay,
+excluding the failing last row. Subtract the interpolated turnaround
+time. Light has traveled 0.4985 to 0.4999, or 28.5–28.6% of the way
+to the equator. At distance 0.20 the retarded tip is contracting.
+At 1.00 it is expanding. These are causal comparisons. The amount
+of energy passing either observer is a separate measurement.
+
+The review also reports an independent shrinking-domain calculation
+to much smaller areas and a change in the late equatorial rates.
+The 1% cutoff here remains the endpoint of this registered experiment.
