@@ -320,6 +320,14 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[Does the sphere reopen in Palatini Born–Infeld gravity?](docs/palatini.md)
+In two runs with positive coupling the physical sphere reaches a
+minimum and begins growing again. The auxiliary metric that governs
+gravitational waves keeps contracting. A bound on the remaining
+lifetime and signal range excludes a complete regular bounce within
+these homogeneous projections. The other input turns in the plane
+directions. Negative coupling approaches a singular metric response.
+
 [Can a Gauss–Bonnet core bounce?](docs/core_screen.md)
 In two homogeneous models of the collapsing axis, all ten runs
 with nonzero coupling encounter a vanishing wave speed
