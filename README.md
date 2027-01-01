@@ -320,6 +320,14 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[What flows outward when the tip turns?](docs/turnaround.md)
+Nearby observers see the reversal. In the first 0.25 retarded time
+units the packet fields and Maxwell field carry net energy inward
+at all four cuts. A separate measurement finds outward matter flow
+carried by the sigma field, already present before reversal.
+At distance 0.20 metric work accounts for about 72% of the outgoing
+sigma energy in the chosen slicing.
+
 [Can the equator see the collapsing tip?](docs/vortex_visibility.md)
 The twelve constructed examples have exteriors chosen to contract.
 Their equators reach divergent curvature before any new signal can
