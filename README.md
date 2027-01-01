@@ -320,6 +320,20 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[What happens when the light returns?](docs/maxwell_returns.md)
+After two returns at equal initial stress, the phase contrast in net
+energy at the far cut grows from +0.02162 to +0.84274 percentage
+points for one launch and reverses from +0.05679 to −0.19396 for
+the other. Either 1% driver energy change gives the same final
+classes, with an earlier reversal. This measures the whole circuit.
+
+[How fast does curvature grow, and what does nearby light see?](docs/vortex_tip.md)
+For two constructed round collapse solutions, the curvature invariant
+grows with the same inverse fourth power of remaining proper time
+with coefficients about 0.1% apart. Late outgoing radial light
+reaches a marginal orbit halfway through the remaining conformal
+time in the limit, with local blueshifts of about 25% and 15%. Reception at a distant observer remains open.
+
 [Does phase still redirect light without detectors?](docs/delayed_maxwell.md)
 On the closed meridian the far cut receives 0.0216 and 0.0568
 percentage points more by t = 4 for the two launches. Both changes

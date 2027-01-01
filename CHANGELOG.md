@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- [Two Maxwell returns](docs/maxwell_returns.md). At the second
+  return the phase contrast in net energy has grown for one launch
+  and reversed for the other. Both ±1% driver energy controls
+  give the same final classes. The conserved quadrature current
+  distinguishes transport from charge remaining in the far half.
+
+- [Curvature and local trapping](docs/vortex_tip.md). Derive the
+  proper-time curvature coefficient and limiting blueshift at the
+  first marginal orbit for two analytic round entries. Include
+  rational bounds and a comparison with vacuum collapse family 390.
+
 - [Maxwell flux on the closed meridian](docs/delayed_maxwell.md).
   At equal initial stress the phase effect persists without loads.
   The two predicted signs turn out to be the same and the expected
