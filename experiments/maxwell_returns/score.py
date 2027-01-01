@@ -54,15 +54,11 @@ def read(root, name, m):
     return row, good, out
 
 
-def collect(root, refined=None):
+def collect(root):
     data = dict(times=TIMES, columns=list(COLUMNS), centers=list(ring.CENTERS),
                 rows={}, background={})
     for name in bg.CASES:
-        phase = name in ("plus", "minus")
-        folder = refined if phase and refined else root
-        grids, traces, pair = zip(*(read(folder, name, m) for m in GRIDS))
-        require(all(g.get("refine", False) == bool(phase and refined) for g in grids),
-                "wrong time integrator")
+        grids, traces, pair = zip(*(read(root, name, m) for m in GRIDS))
         count = min(map(len, traces))
         diff = abs(traces[0][:count, 1:3]-traces[1][:count, 1:3]).max()
         data["rows"][name] = list(pair)
@@ -104,6 +100,12 @@ def validate_case(data, name):
         last = meta["last"]
         require(isinstance(last, int) and 8000 <= last <= END
                 and row["mesh"] == list(GRIDS[row["n"]]), "coverage")
+        if last < END:
+            fail = array(meta["failed_sample"], (6,))
+            require(abs(1000*fail[0]-last-1) < 1e-8 and fail[3:].max() >= 1e-6,
+                    "missing failed sample")
+        else:
+            require(meta["failed_sample"] is None, "unexpected failed sample")
         size = sum(t <= last for t in TIMES)
         r = quantities(array(row["samples"], (2, size, 12)))
         peak = array(row["peaks"], (2, size, 3))
@@ -127,8 +129,8 @@ def validate_case(data, name):
         replay = abs(observations(r)[:, :, [TIMES.index(k) for k in (4000, 8000)], 0]
                      -(reference[..., 0]-reference[..., 4])).max()
         require(replay < .0001, "first crossing replay")
-    return r, errors[1][:, :size], dict(change=float(change),
-                                      replay=None if replay is None else float(replay))
+    checks = dict(change=float(change), replay=None if replay is None else float(replay))
+    return r, errors[1][:, :size], checks
 
 
 def encounter(inward, err):
@@ -144,7 +146,7 @@ def summarize(data):
             and data["columns"] == list(COLUMNS) and set(data["rows"]) == set(bg.CASES),
             "wrong experiment")
     validate(data)
-    require(len({g.get("refine", False) for k in ("plus", "minus")
+    require(len({g.get("refine", False) for k in bg.CASES
                  for g in data["background"][k]["grids"]}) == 1, "unmatched histories")
     runs, errors, checks = {}, {}, {}
     for name in bg.CASES:
@@ -198,11 +200,10 @@ def summarize(data):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path)
-    parser.add_argument("--refined", type=Path, help="replace both phase runs with DOP853")
     parser.add_argument("--archive", default="returns.json")
     args = parser.parse_args()
     archive = args.archive
-    data = collect(args.root, args.refined) if args.root else json.loads((HERE/archive).read_text())
+    data = collect(args.root) if args.root else json.loads((HERE/archive).read_text())
     result = summarize(data)
     if args.root:
         (args.root/archive).write_text(json.dumps(data, allow_nan=False, indent=2)+"\n")

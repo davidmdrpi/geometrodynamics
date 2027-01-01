@@ -100,3 +100,32 @@ def test_plane_wave_near_the_actual_frequency():
     np.testing.assert_allclose(rec[-1, 0, [4, 7, 8]], w*k*.3, rtol=2e-9)
     np.testing.assert_allclose(rec[-1, 0, 9:], k*.3, rtol=2e-9)
     assert not rec[:, 1].any()
+
+
+def test_no_conclusion_across_a_failed_history():
+    from experiments.maxwell_returns import score
+    data = json.loads((score.HERE/"rk4.json").read_text())
+    result = score.summarize(data)
+    assert result["times"][-1] == 16067
+    assert result["reversal"] is None
+    assert all(len(r["windows"]) == 1 for r in result["results"])
+    data["background"]["plus"]["grids"][0]["failed_sample"] = None
+    with pytest.raises(ValueError, match="invalid shape"):
+        score.summarize(data)
+
+
+def test_archive_rejects_corrupt_returns():
+    from experiments.maxwell_returns import score
+    data = json.loads((score.HERE/"returns.json").read_text())
+    case = data["rows"]["plus"][1]
+    case["samples"][0][6][2] += 1e-6
+    with pytest.raises(ValueError, match="conservation"):
+        score.summarize(data)
+    case["samples"][0][6][2] -= 1e-6
+    case["samples"][0][6][8] += .002
+    with pytest.raises(ValueError, match="wave refinement"):
+        score.summarize(data)
+    case["samples"][0][6][8] -= .002
+    case["peaks"][1][-1][0] = .00016
+    with pytest.raises(ValueError, match="conservation"):
+        score.summarize(data)

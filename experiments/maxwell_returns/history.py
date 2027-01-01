@@ -72,7 +72,7 @@ if __name__ == "__main__":
     args.root.mkdir(exist_ok=True, parents=True)
     with ProcessPoolExecutor(args.workers) as pool:
         jobs = [pool.submit(generate, args.root, name, n, args.refine)
-                for name in (("plus", "minus") if args.refine else bg.CASES)
+                for name in bg.CASES
                 for n in bg.GRIDS]
         for job in jobs:
             job.result()

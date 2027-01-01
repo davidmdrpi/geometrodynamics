@@ -48,10 +48,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
     parser.add_argument("--workers", type=int, default=3)
-    parser.add_argument("--refine", action="store_true", help="run just the refined phase pair")
     args = parser.parse_args()
-    names = ("plus", "minus") if args.refine else history.bg.CASES
     with ProcessPoolExecutor(args.workers) as pool:
-        jobs = [pool.submit(run, args.root, name, n) for name in names for n in GRIDS]
+        jobs = [pool.submit(run, args.root, name, n) for name in history.bg.CASES for n in GRIDS]
         for job in jobs:
             job.result()
