@@ -320,6 +320,14 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[Can the equator see the collapsing tip?](docs/vortex_visibility.md)
+The twelve constructed examples have exteriors chosen to contract.
+Their equators reach divergent curvature before any new signal can
+arrive from the tip. For the original launches the computed equatorial
+arrivals still show expansion at 1% of the handoff orbit area.
+Closer observers already see contraction. The reversal has reached
+about 29% of the way to the equator by the end of the whole-space runs.
+
 [What happens when the light returns?](docs/maxwell_returns.md)
 After two returns at equal initial stress, the phase contrast in net
 energy at the far cut grows from +0.02162 to +0.84274 percentage

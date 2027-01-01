@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Visibility of a collapsing tip](docs/vortex_visibility.md).
+  The equator reaches its own curvature singularity before light
+  from the tip can arrive in twelve constructed closed examples.
+  For the original launches, the latest resolved arrivals still
+  show an expanding tip after a hundredfold fall in receiver area.
+
 - [Two Maxwell returns](docs/maxwell_returns.md). At the second
   return the phase contrast in net energy has grown for one launch
   and reversed for the other. Both ±1% driver energy controls

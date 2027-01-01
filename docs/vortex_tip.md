@@ -203,3 +203,7 @@ of late signals to a fixed receiver is closed here. For the latter,
 one must control a region wider than $x=O(T)$, check the receiver's
 lifetime and record first arrivals in its proper time as emission
 curvature increases. A local trapped orbit alone cannot decide that test.
+
+The [visibility follow-up](vortex_visibility.md) propagates a necessary
+area bound along outgoing rays, bounds the lifetime in the constructed
+equatorial belts and evolves the original receiver patch separately.
