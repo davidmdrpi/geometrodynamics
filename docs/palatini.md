@@ -1,8 +1,9 @@
-# A physical sphere reopens while the auxiliary geometry keeps collapsing
+# A physical sphere reopens briefly and then contracts again
 
 **Two physical radius minima, no complete regular bounce.** In core 96
 with positive coupling the physical sphere and then its transverse area
-turn outward. The radial matter equations tested here still have real
+turn outward. The extended runs below find a second sphere turn
+back toward collapse. The radial matter equations tested here still have real
 speeds at those turns. But by the sphere minimum the auxiliary metric,
 which carries gravitational waves, is already contracting fast enough
 to force a finite limit on its regular homogeneous evolution.
@@ -71,6 +72,36 @@ All four registered predictions pass on the sampled histories.
 The Einstein controls reach a five-volume reduction of $10^8$ with
 both metrics identical. No integration crosses a degenerate metric.
 The stops are finite safety margins, not measured singularities.
+
+## After the registered stops
+
+The [review of #469](https://github.com/davidmdrpi/geometrodynamics/pull/469#pullrequestreview-6585508718)
+carried the logarithms of the two pressure factors as independent
+variables. This avoids subtracting nearly equal numbers to recover
+$1-e p_i$. The [additional tests](../tests/test_palatini_controls.py)
+reproduce the second turn on both 96 inputs using this method.
+The figure and registered archive still end at their original margins.
+
+| $e$ | First minimum | Next maximum | Increase from minimum |
+|---|---:|---:|---:|
+| 1e−4 | 0.466945 | 0.56903 | 21.9% |
+| 1e−6 | 0.316194 | 0.3944 | 24.7% |
+
+These are fractions of the entry radius. Beyond those maxima the
+sphere shrinks while the plane expands. The review's deeper runs
+point to a singular metric response in finite physical time at a
+nonzero radius in all five positive cases. The observed ratio of
+pressure factors approaches about 2.67. This is a numerical inference,
+not a proof of divergence. Both factors can still be positive while
+their derivative map becomes singular.
+
+The kinetic terms dominate at entry. In the flat stiff limit the
+auxiliary shear scales as inverse auxiliary volume. This explains
+why the slower contracting direction turns first, and why P2–P4
+mostly test the stiff limit. At much smaller pressure margins the
+initially tiny sphere flux can compete with the margin itself.
+These couplings act at the late entry scale, far below the original
+neck scale. The runs cannot decide an order-one correction there.
 
 ## Why the auxiliary contraction matters
 

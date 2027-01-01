@@ -1,6 +1,6 @@
 # Can a Gauss–Bonnet core bounce while its waves remain causal?
 
-**No candidate survived in the ten runs.** Each homogeneous core was
+**The ten runs identify failing waves in nearly stiff cores.** Each homogeneous core was
 still contracting when a gravitational wave speed reached zero. Which
 wave failed depended on the core. In one case a disturbance traveling
 around the sphere failed while every radial squared speed was positive.
@@ -14,7 +14,8 @@ requirement is propagation at most as fast as metric light.
 
 The [second experiment](#what-drives-the-outward-sigma-current) stays
 in Einstein gravity. About 91% of the outward sigma current survives
-a matched continuation of the pre-turn metric rates.
+a matched continuation of the pre-turn log rates inside 0.05,
+blended out by 0.10. The fraction depends on the region chosen.
 
 [Registration](core_screen_protocol.md) · [Gravity model](../geometrodynamics/bulk/lovelock_core.py)
 · [Measurements and archives](../experiments/core_screen/) ·
@@ -103,6 +104,38 @@ on Lovelock characteristics and [Maeda and Nozawa](https://arxiv.org/abs/0803.17
 on branch restrictions for symmetric static throats. The static
 maximally symmetric orbit assumptions in the latter paper differ
 from the circle times sphere used here.
+
+## A stronger restriction for either sign
+
+The [review of #468](https://github.com/davidmdrpi/geometrodynamics/pull/468#pullrequestreview-6585260451)
+identified a condition that applies even where curvature is strong.
+At a nondegenerate homogeneous sphere minimum $j=0$, $V>0$, so
+$M=Y=0$, $e=-V<0$ and $3B-A=2$. For positive coupling $P_V>0$.
+For negative coupling, $T_{kk}\ge0$ and $A>0$ imply $d+e>0$
+and hence $P_T>0$. With positive kinetic coefficients and real
+speeds this places a gravitational characteristic outside metric light.
+Requiring both waves inside metric light already excludes such a turn.
+
+The same calculation holds at a regular axis stationary in both
+directions with nonnegative spatial and time Hessians of $R$ and
+strictly positive sum. In orthonormal base components the mixed
+Hessian vanishes by symmetry, $M=-R_{;11}/R\le0$ by elementary
+flatness and $e=-(R_{;00}+R_{;11})/R<0$. For negative coupling
+$3B-A\ge2$. This covers a static neck with strictly positive spatial
+second derivative. A wider cone alone does not imply loss of
+hyperbolicity.
+
+In the two inputs more than 99.89% of the density is kinetic.
+In the flat stiff limit $j=0$ gives $Y=Z=0$, $p_a=p_R=\rho=X$,
+$U=-X$ and $V=0$ whenever the pressure solve is invertible.
+Uniqueness makes this line invariant. Thus G1 is a weak discriminator
+for these entries. The small nonzero flux and curvature prevent using
+that limiting argument as an exact invariant of the full runs.
+The [review controls](../tests/test_core_screen_controls.py) also
+include a flux-driven sphere turn with positive coefficients and a
+speed above light, and direct sigma evolutions on modified metrics.
+The review's exploratory variation of the outer blend radius from
+0.05 to 0.20 changed the retained fraction from about 97% to 72%.
 
 ## What was evolved
 
