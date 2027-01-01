@@ -36,6 +36,10 @@ The first two rows use the sum of absolute coefficients weighted by
 The pole is a property of the limiting formula. We prove convergence
 of the evolution on |y| < 1 only.
 
+[A later deduction](vortex_tip.md) gives the limiting fourth-power
+curvature coefficient and the frequency shift of a late radial ray
+at its first marginally trapped orbit for these two entries.
+
 ## 1. An initial-data criterion
 
 Use the full [round equations](../geometrodynamics/bulk/vortex_regularity.py)
