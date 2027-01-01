@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- [Turnaround, energy currents and nearby receivers](docs/turnaround.md).
+  The scalar and dual packet carries energy inward in both launches.
+  An additional calculation finds net outward matter flow carried by
+  the sigma field. Follow ten receiving orbits to a millionth of their
+  initial area and the equator to a trillionth of its handoff area.
+
 - [Visibility of a collapsing tip](docs/vortex_visibility.md).
   The equator reaches its own curvature singularity before light
   from the tip can arrive in twelve constructed closed examples.
