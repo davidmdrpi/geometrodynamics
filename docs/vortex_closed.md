@@ -343,7 +343,8 @@ From 2T to the equator, L/T is constant at approximately −1.1086/T
 and −1.3145/T respectively. Only the tiny core and inner collar
 variations are exceptions. A kinetic approximation would put the
 exterior on roughly the same T/D coordinate timescale as the tip.
-This is an initial-rate comparison. We have no exterior lifetime bound.
+This is an initial-rate comparison. The [later lifetime calculation](vortex_visibility.md) now bounds
+the equator using the homogeneous region.
 
 ### What is inherited
 
