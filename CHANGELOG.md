@@ -5,7 +5,7 @@
 - [Gauss–Bonnet core and sigma controls](docs/core_screen.md).
   Derive a radial cone identity and evolve two homogeneous projections
   with either sign of the coupling. A gravitational wave speed reaches
-  zero before a bounce in every nonzero run. In the original Einstein
+  zero in every nonzero run from nearly stiff data. In the original Einstein
   histories the direct sigma response is dominated by interference.
 
 - [Turnaround, energy currents and nearby receivers](docs/turnaround.md).
