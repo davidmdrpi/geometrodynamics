@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Palatini Born–Infeld cores](docs/palatini.md). Resolve two physical
+  sphere minima, verify both second turns and bound the lifetime and range in
+  the auxiliary geometry. Include radial matter characteristics and
+  short-solution controls from the [turnaround review](docs/turnaround.md).
+
 - [Gauss–Bonnet core and sigma controls](docs/core_screen.md).
   Derive a radial cone identity and evolve two homogeneous projections
   with either sign of the coupling. A gravitational wave speed reaches

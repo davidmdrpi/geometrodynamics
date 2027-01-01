@@ -39,7 +39,18 @@ Each observer has its own reception event.
 | P3. Turn visible at 0.50 and still ahead at 0.60 | Pass | Pass |
 | P4. Redshift at the equator | Pass | Pass |
 
-P2 fails as a joint prediction. P4 replicates the review. The
+P2 fails as a joint prediction. The [independent review](https://github.com/davidmdrpi/geometrodynamics/pull/467#pullrequestreview-6582365248)
+also found that **both phases** have more inflow after the turn in
+windows of length 0.10 and 0.15. The split at 0.25 depends on the
+window. In the review's extended histories the sigma current at fixed
+$x$ first turns outward about 0.67 to 0.70 conformal units **before**
+reversal, slightly earlier farther out. Its onset cannot come from
+the turning tip. A radially moving observer can even reverse the sign
+of the measured current. These exploratory checks leave the registered
+decisions unchanged. The [additional controls](../tests/test_turnaround_controls.py)
+exercise the underlying solvers on short evolutions as proposed in that review.
+
+P4 replicates the review. The
 [earlier output](vortex_visibility.md) already constrained P3.
 The [registration](turnaround_protocol.md) was pushed while rebuilding
 the existing parent histories, before measuring new fluxes or evolving

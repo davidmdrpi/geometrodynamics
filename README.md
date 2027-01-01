@@ -320,6 +320,16 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[Does the sphere reopen in Palatini Born–Infeld gravity?](docs/palatini.md)
+In two runs with positive coupling the physical sphere reaches a
+minimum, grows by 22–25% and turns back toward contraction. Deeper
+numerics suggest physical curvature blowup at finite radius.
+The auxiliary metric that governs
+gravitational waves keeps contracting. A bound on the remaining
+lifetime and signal range excludes a complete regular bounce within
+these homogeneous projections. The other input turns in the plane
+directions. Negative coupling approaches a singular metric response.
+
 [Can a Gauss–Bonnet core bounce?](docs/core_screen.md)
 A gravitational wave speed reaches zero in all ten nonzero runs.
 The entries are nearly stiff fluids. In the flat stiff limit the sphere
@@ -332,7 +342,7 @@ region inside 0.10 is changed to continue the pre-turn log rates.
 [What flows outward when the tip turns?](docs/turnaround.md)
 Nearby observers see the reversal. In the first 0.25 retarded time
 units the packet fields and Maxwell field carry net energy inward
-at all four cuts. A separate measurement finds outward matter flow
+at all four cuts. Observers at fixed x measure outward matter flow
 carried by the sigma field, already present before reversal.
 At distance 0.20 metric work accounts for about 72% of the outgoing
 sigma energy in the chosen slicing.
