@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Preventing the first trapped orbit](docs/prevent_trapping.md).
+  Derive the radial pressure criterion, compare nine matched pairs in
+  a closed magnetic product model and bound a short-time barrier for
+  general trapped surfaces. Keep the original vortex question open.
+
 - [Auxiliary focusing across Ricci actions](docs/auxiliary_focusing.md).
   Derive the null sign identity and weighted signal bounds. Follow
   five positive Born–Infeld runs to the first detected velocity fold

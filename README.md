@@ -320,6 +320,14 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[Can wave placement prevent trapping?](docs/prevent_trapping.md)
+In a closed comparison model with a fixed internal sphere and a new
+matter coupling, seven of nine matched pairs separate. Polar peaks
+stay clear through first light arrival while equatorial peaks trap.
+A separate short-time argument excludes all compact future-trapped
+surfaces for one polar family at sufficiently small initial expansion.
+The original vortex launches remain open.
+
 [Can a different Ricci action undo the focusing?](docs/auxiliary_focusing.md)
 On the regular branches considered here, ordinary null stress still
 focuses the auxiliary rays. In homogeneous cores the plane flux also
