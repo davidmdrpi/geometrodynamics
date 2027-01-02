@@ -302,6 +302,31 @@ enclosure of these slice inequalities would extend the minimum
 argument through the full numerical interval. Sampling alone does
 not prove that extension.
 
+## What the review continuation changed
+
+The [independent review](https://github.com/davidmdrpi/geometrodynamics/pull/471#pullrequestreview-6586468539)
+reproduced the nine classifications. Its exploratory continuations
+followed all eight equatorial zero crossings, including the unresolved
+case, to large lapse. **All eight expanded again** with expansion
+approaching one. The separation concerns the first trapped orbit.
+It does not show that placement prevented collapse. In a closed
+geometry the focused rays can reach a regular axis.
+
+The same review perturbed the internal radius. The homogeneous
+log-radius mass squared is about −1.36 at this coupling. The fixed
+sphere is an unstable equilibrium. In the review a one percent
+increase of its initial radius removed the crossing in the illustrated
+pair. The [review controls](../tests/test_prevent_trapping_controls.py)
+check the mass, an independent spectral evolution and re-expansion
+of two cases, among other checks.
+
+Finally, all seven decisive zeros precede polar light arrival by a
+wide margin. The two placements already differ in local scalar pressure
+at launch, and their constraint geometries differ. The data do not
+isolate a rescue by transport. That requires identical initial data
+in a neighborhood of the endangered orbit and a pressure comparison
+after their domains of dependence diverge.
+
 ## Reproduction and next test
 
 Run from the repository root.

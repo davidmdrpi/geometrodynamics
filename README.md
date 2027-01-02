@@ -326,6 +326,8 @@ matter coupling, seven of nine matched pairs separate. Polar peaks
 stay clear through first light arrival while equatorial peaks trap.
 A separate short-time argument excludes all compact future-trapped
 surfaces for one polar family at sufficiently small initial expansion.
+In the review continuation, every equator that trapped expanded
+again. The internal sphere is unstable if freed at this coupling.
 The original vortex launches remain open.
 
 [Can a different Ricci action undo the focusing?](docs/auxiliary_focusing.md)
