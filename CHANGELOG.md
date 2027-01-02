@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Causal release before first trapping](docs/causal_release.md).
+  Match an open band, evolve both fluxes and the internal sphere and
+  measure outward scalar energy. Exhibit a tilted trapped meridian
+  missed by every round latitude in a scaled family.
+
 - [Preventing the first trapped orbit](docs/prevent_trapping.md).
   Derive the radial pressure criterion, compare nine matched pairs in
   a closed magnetic product model and bound a short-time barrier for
