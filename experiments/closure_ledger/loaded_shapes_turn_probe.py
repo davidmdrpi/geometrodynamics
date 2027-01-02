@@ -68,15 +68,24 @@ def norm(x) -> float:
     return float(np.linalg.norm(x, 2))
 
 
-def lines(states, dt: float, near: float, most: int = 6) -> list:
+def lines(states, dt: float, near: float, most: int = 6, pad: int = 8) -> list:
     """The strongest frequencies of the round motion close to ``near``, with their sizes"""
     y = states[0].reshape(-1, states[0].shape[-1])
     window = np.hanning(y.shape[1])
-    size = np.linalg.norm(np.fft.rfft((y - y.mean(1)[:, None]) * window, 8 * y.shape[1]), axis=0) * 2 / window.sum()
+    size = np.linalg.norm(np.fft.rfft((y - y.mean(1)[:, None]) * window, pad * y.shape[1]), axis=0) * 2 / window.sum()
     size /= np.sqrt(len(y))
-    omega = 2 * np.pi * np.fft.rfftfreq(8 * y.shape[1], dt)
+    omega = 2 * np.pi * np.fft.rfftfreq(pad * y.shape[1], dt)
     top = [i for i in np.flatnonzero(abs(omega - near) < .05) if size[i] > max(size[i - 1], size[i + 1])]
     return [[float(f"{omega[i]:.5f}"), float(f"{size[i]:.3g}")] for i in sorted(top, key=lambda i: -size[i])[:most]]
+
+
+def push(name: str = "K5") -> dict:
+    """Frequencies of the round motion alone: slow swings, ω₁ + ω₂, 2ω₂ and those close to twice 3.1437"""
+    way = probe.way_of(name, probe.WAY)
+    with probe.second.wave(probe.mass(name)):
+        _, dt, _, states = probe.history(name, 0.0, LONG, way["points"], way["step"])
+    return {key: lines([states[0][:, ::way["points"] // 3]], dt, near, pad=64) for key, near in (
+        ("slow", .07), ("sum", 3.02), ("double", 3.2), ("push", 6.29))}
 
 
 def watched(omega: float, time: float, own: list, partner: list, states, dt: float) -> dict:
@@ -139,7 +148,7 @@ def call(job) -> dict:
     file = folder and folder / (name.replace(" ", "-") + ".json")
     if file and file.exists():
         return json.loads(file.read_text())
-    done = follow(name.removesuffix(" again"), **CASES[name])
+    done = push() if name == "push" else follow(name.removesuffix(" again"), **CASES[name])
     if file:
         file.write_text(json.dumps(done))
     return done
@@ -150,11 +159,13 @@ def main() -> int:
     if kept:
         kept.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(os.cpu_count()) as pool:
-        done = dict(zip(CASES, pool.map(call, [(kept, name) for name in CASES])))
+        *done, source = pool.map(call, [(kept, name) for name in (*CASES, "push")])
+    done = dict(zip(CASES, done))
     now = datetime.now(timezone.utc)
     folder = probe.first.HERE / "runs" / (now.strftime("%Y%m%dT%H%M%SZ") + "_loaded_shapes_turn_probe")
     folder.mkdir(parents=True)
-    result = {"timestamp_utc": now.isoformat(), "verdict_class": "EXPLORATORY_RUNS_WITHOUT_A_VERDICT", "done": done}
+    result = {"timestamp_utc": now.isoformat(), "verdict_class": "EXPLORATORY_RUNS_WITHOUT_A_VERDICT", "done": done,
+              "push": source}
     text = re.sub(r"\[[^][{}]*\]", lambda x: " ".join(x[0].split()), json.dumps(result, indent=1))
     (folder / "probe.json").write_text(text + "\n")
     for name, x in done.items():

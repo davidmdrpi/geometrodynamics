@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- [Bumps and waves with a packet inside](docs/loaded_shapes.md). Follow
+  small changes of all fields on 15 closed spaces that move with their
+  packets. Within 100 exchange times nothing grows beyond the registered
+  limits, because the packet is too slow for two of the slowest bumps. The
+  registered verdict is a failed prediction: on one space at rest a false
+  change of the calculation grew. Longer exploratory runs find one real and
+  very slow growth, on the space K5.
+
 - [Auxiliary focusing across Ricci actions](docs/auxiliary_focusing.md).
   Derive the null sign identity and weighted signal bounds. Follow
   five positive Born–Infeld runs to the first detected velocity fold

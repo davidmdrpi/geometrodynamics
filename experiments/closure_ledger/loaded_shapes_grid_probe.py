@@ -82,7 +82,7 @@ def main() -> int:
     folder = probe.first.HERE / "runs" / (now.strftime("%Y%m%dT%H%M%SZ") + "_loaded_shapes_grid_probe")
     folder.mkdir(parents=True)
     result = {"timestamp_utc": now.isoformat(), "verdict_class": "EXPLORATORY_RUNS_WITHOUT_A_VERDICT", "done": done}
-    text = re.sub(r"\[[^][{}]*\]", lambda x: " ".join(x[0].split()), json.dumps(result, indent=1))
+    text = re.sub(r"\[[^{}]*\]", lambda x: " ".join(x[0].split()), json.dumps(result, indent=1))
     (folder / "probe.json").write_text(text + "\n")
     for name, grids in done.items():
         for kind in map(probe.label, KINDS):
