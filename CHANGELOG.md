@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- [Auxiliary focusing across Ricci actions](docs/auxiliary_focusing.md).
+  Derive the null sign identity and weighted signal bounds. Follow
+  five positive Born–Infeld runs to the first detected velocity fold
+  and check the predicted inverse-cube growth of curvature squared.
+
 - [Palatini Born–Infeld cores](docs/palatini.md). Resolve two physical
   sphere minima, verify both second turns and bound the lifetime and range in
   the auxiliary geometry. Include radial matter characteristics and
