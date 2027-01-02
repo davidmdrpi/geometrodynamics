@@ -4,7 +4,8 @@ Written after the registered run of ``loaded_shapes_probe``. Its prediction P1 f
 change with two waves around the circle grew with the rate 42. Here four spaces at rest are calculated on three grids:
 K1, K2 with a similar change that the registered test did not count, and A and R3 for comparison. A growth of the space
 has the same rate on each grid. A growth of the grid has not. Some fast changes do have nearly the same rate on all
-three grids. So the fourth column has twice the damping of the time steps on the first grid. True changes do not feel it.
+three grids. So the fourth column has eight times the damping of the time steps, on the first grid. True changes do not
+feel it.
 
 Run as ``python -m experiments.closure_ledger.loaded_shapes_grid_probe FOLDER``. It takes about half an hour on four
 cores. The folder keeps finished parts."""
@@ -28,7 +29,7 @@ from geometrodynamics.waves import loaded_space
 
 SPACES = ("K1", "K2", "A", "R3")
 KINDS = probe.KINDS + probe.FASTER
-GRIDS = ({}, {"points": 60}, {"count": 22}, {"damping": 2 * probe.WAY["damping"]})     # the first is the registered one
+GRIDS = ({}, {"points": 60}, {"count": 22}, {"damping": 8 * probe.WAY["damping"]})     # the first is the registered one
 
 
 def spectrum(name: str, kind, way) -> dict:
@@ -61,7 +62,7 @@ def call(job) -> dict:
 
 def shared(grids) -> list:
     """Growing changes of the first grid that the two others also have, within half the rate: the frequency, the rate
-    on all three grids, and that of the nearest growing change with twice the damping"""
+    on all three grids, and that of the nearest growing change with eight times the damping"""
     first, *others = [[complex(*w) for w in grid["growing"]] for grid in grids]
     near = [[min(other, key=lambda v: abs(v - w), default=math.inf) for other in others] for w in first]
     return [[w.real, w.imag, *(complex(v).imag for v in found)] for w, found in zip(first, near)
