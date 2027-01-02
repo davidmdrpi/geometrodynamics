@@ -1,11 +1,12 @@
 """Do the growing changes at rest belong to the space or to the grid? (exploratory)
 
 Written after the registered run of ``loaded_shapes_probe``. Its prediction P1 failed: on the space K1 at rest one
-change with two waves around the circle grew with the rate 42. Here all 15 spaces at rest are calculated on three grids. A
-growth of the space has the same rate on each of them. A growth of the grid has not.
+change with two waves around the circle grew with the rate 42. Here four spaces at rest are calculated on three grids:
+K1, K2 with a similar change that the registered test did not count, and A and R3 for comparison. A growth of the space
+has the same rate on each grid. A growth of the grid has not.
 
 Run as ``python -m experiments.closure_ledger.loaded_shapes_grid_probe FOLDER``. It takes about half an hour on four
-cores. The folder keeps finished spaces."""
+cores. The folder keeps finished parts."""
 
 from __future__ import annotations
 
@@ -20,9 +21,10 @@ from pathlib import Path
 import numpy as np
 
 from experiments.closure_ledger import loaded_shapes_probe as probe
-from geometrodynamics.bulk.loaded_shapes import Net, Shapes, _modes, numbers
+from geometrodynamics.bulk.loaded_shapes import Net, Shapes, _flow, numbers
 from geometrodynamics.waves import loaded_space
 
+SPACES = ("K1", "K2", "A", "R3")
 KINDS = probe.KINDS + probe.FASTER
 GRIDS = ({}, {"points": 60}, {"count": 22})                                 # the first is that of the registered test
 
@@ -33,7 +35,8 @@ def spectrum(name: str, kind, way) -> dict:
     net = Net(Shapes(*kind, (loaded_space.MU, m.m2, 1 / m.F), way["gauge"]), m, way["count"])
     g = numbers(m, m.still, np.zeros_like(m.still), way["damping"])
     reach, limit = way["reach"], probe.LIMITS["growing"]
-    omega, _, _ = _modes(net.matrices(g), lambda w: (w.imag > limit) | (w.imag > -limit) & (np.abs(w.real) < reach))
+    omega = 1j * np.linalg.eigvals(_flow(*net.matrices(g)))
+    omega = omega[(omega.imag > limit) | (omega.imag > -limit) & (np.abs(omega.real) < reach)]
     if net.shapes.turns:
         omega = np.delete(omega, np.argsort(np.abs(omega))[:2])
     grows = omega.imag > limit
@@ -42,14 +45,13 @@ def spectrum(name: str, kind, way) -> dict:
     return {"slow": slow.tolist(), "growing": [[float(f"{x:.5g}") for x in (w.real, w.imag)] for w in growing]}
 
 
-def call(job) -> list:
-    folder, name = job
-    file = folder and folder / (name.replace(" ", "-") + ".json")
+def call(job) -> dict:
+    folder, name, kind, grid = job
+    file = folder and folder / f"{name}-{probe.label(kind).replace(' ', '-')}-{grid}.json"
     if file and file.exists():
         return json.loads(file.read_text())
     with probe.second.wave(probe.mass(name)):
-        ways = [probe.way_of(name, {**probe.WAY, **grid}) for grid in GRIDS]
-        done = [{probe.label(kind): spectrum(name, kind, way) for kind in KINDS} for way in ways]
+        done = spectrum(name, kind, probe.way_of(name, {**probe.WAY, **GRIDS[grid]}))
     if file:
         file.write_text(json.dumps(done))
     return done
@@ -66,8 +68,11 @@ def main() -> int:
     kept = Path(sys.argv[1]) if len(sys.argv) > 1 else None
     if kept:
         kept.mkdir(parents=True, exist_ok=True)
+    jobs = [(kept, name, kind, grid) for name in SPACES for grid in range(len(GRIDS)) for kind in KINDS]
+    done = {name: [{} for _ in GRIDS] for name in SPACES}
     with ProcessPoolExecutor(os.cpu_count()) as pool:
-        done = dict(zip(probe.SPACES, pool.map(call, [(kept, name) for name in probe.SPACES])))
+        for (_, name, kind, grid), result in zip(jobs, pool.map(call, jobs)):
+            done[name][grid][probe.label(kind)] = result
     now = datetime.now(timezone.utc)
     folder = probe.first.HERE / "runs" / (now.strftime("%Y%m%dT%H%M%SZ") + "_loaded_shapes_grid_probe")
     folder.mkdir(parents=True)

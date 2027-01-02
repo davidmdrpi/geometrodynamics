@@ -10,8 +10,14 @@ slowly on several spaces. This probe follows four of them for 300 exchange times
   conjugate part, and both can add up. ``full`` starts with both. It is at most the sum of the registered factor
   (``true``) and of the partner part.
 
-Run as ``python -m experiments.closure_ledger.loaded_shapes_turn_probe FOLDER``. It takes about two hours on four
-cores. The folder keeps finished spaces."""
+- **What is left on K5.** Without the turn one part still rises on K5: a vibration that grows together with itself. It
+  was found in the first run of this probe. "K5 again" follows it with other numbers. It measures the frequency of this
+  vibration on the moving space and looks for twice this frequency in the round motion.
+
+C has a smaller time step, because the round motion needs too many iterations there after 175 exchange times.
+
+Run as ``python -m experiments.closure_ledger.loaded_shapes_turn_probe FOLDER``. It takes about four hours on four
+cores. The folder keeps finished cases."""
 
 from __future__ import annotations
 
@@ -29,8 +35,10 @@ from experiments.closure_ledger import loaded_shapes_probe as probe
 from geometrodynamics.bulk.loaded_shapes import GAUSS, Moving, Net, Shapes, numbers, product
 from geometrodynamics.waves import loaded_space
 
-SPACES = ("B", "K5", "C", "K4")                            # the largest partner parts for this kind in the long runs
-KIND, LONG, WINDOW = (1, 1, 0, -1), 300, 5
+KIND, LONG = (1, 1, 0, -1), 300
+# the largest partner parts for this kind in the long runs, and the case that was added later
+CASES = {"B": {}, "K5": {}, "C": {"periods": 200, "step": .3}, "K4": {},
+         "K5 again": {"periods": 200, "step": .3, "points": 60, "gauge": .5, "watch": 3.1404}}
 PARTS = ("true", "partner", "full", "clean partner", "clean full", "overlap", "turn", "picture", "defect", "circle")
 
 
@@ -60,7 +68,27 @@ def norm(x) -> float:
     return float(np.linalg.norm(x, 2))
 
 
-def follow(name: str, periods: int = LONG, **way) -> dict:
+def lines(states, dt: float, near: float, most: int = 6) -> list:
+    """The strongest frequencies of the round motion close to ``near``, with their sizes"""
+    y = states[0].reshape(-1, states[0].shape[-1])
+    window = np.hanning(y.shape[1])
+    size = np.linalg.norm(np.fft.rfft((y - y.mean(1)[:, None]) * window, 8 * y.shape[1]), axis=0) * 2 / window.sum()
+    size /= np.sqrt(len(y))
+    omega = 2 * np.pi * np.fft.rfftfreq(8 * y.shape[1], dt)
+    top = [i for i in np.flatnonzero(abs(omega - near) < .05) if size[i] > max(size[i - 1], size[i + 1])]
+    return [[float(f"{omega[i]:.5f}"), float(f"{size[i]:.3g}")] for i in sorted(top, key=lambda i: -size[i])[:most]]
+
+
+def watched(omega: float, time: float, own: list, partner: list, states, dt: float) -> dict:
+    """The frequency that one vibration has on the moving space, and the part of it that comes with the opposite sign"""
+    t = time * np.arange(1, len(own) + 1)
+    moving = omega - np.polyfit(t, np.unwrap(np.angle(own * np.exp(1j * omega * t))), 1)[0]   # it swings as exp(-iωt)
+    return {"at_rest": float(omega), "moving": float(f"{moving:.6f}"), "lines": lines(states, dt, 2 * moving),
+            "partner": [float(f"{abs(x):.4g}") for x in partner],
+            "angle": [float(f"{x:.4g}") for x in np.angle(partner * np.exp(-1j * moving * t))]}
+
+
+def follow(name: str, periods: int = LONG, watch: float = 0.0, **way) -> dict:
     way = {**probe.way_of(name, probe.WAY), **way}
     with probe.second.wave(probe.mass(name)):
         m, dt, parts, states = probe.history(name, 0.0, periods, way["points"], way["step"])
@@ -73,6 +101,8 @@ def follow(name: str, periods: int = LONG, **way) -> dict:
         state = start = moving.modes[:, waves]
         kept, inside = product(start, start), [probe.between(states, dt, x) for x in GAUSS]
         out, pairs = {key: [] for key in PARTS}, np.zeros((periods // 50, sum(~up), sum(up)))
+        alone = [np.argmin(abs(moving.omega[waves].real - x) + 9. * (up != (x > 0))) for x in (watch, -watch)]
+        own, partner = [], []
         for i in range(periods * parts):
             state = moving.step(state, [(y[..., i], v[..., i]) for y, v in inside])
             if (i + 1) % parts:
@@ -84,6 +114,8 @@ def follow(name: str, periods: int = LONG, **way) -> dict:
                 amount[starts] = np.linalg.lstsq(seen[rows, None], T[np.ix_(rows, starts)], rcond=None)[0][0]
             left = T - np.outer(seen, amount)
             other, rest = (x[np.ix_(~up, up)] for x in (T, left))
+            own.append(T[alone[0], alone[0]])
+            partner.append(left[alone[1], alone[0]])
             if len(pairs):
                 late = min(i // parts // 50, len(pairs) - 1)
                 pairs[late] = np.maximum(pairs[late], np.abs(rest))
@@ -97,7 +129,9 @@ def follow(name: str, periods: int = LONG, **way) -> dict:
         best = [np.unravel_index(np.argsort(-x, axis=None)[:3], x.shape) for x in pairs]
     return {"exchange_time": float(m.packet.time), "tones": m.packet.tone[:2].tolist(), "modes": omega.tolist(), **out,
             "pairs": [[[float(minus[i]), float(omega[j]), float(f"{x[i, j]:.3g}")] for i, j in zip(*at)]
-                      for x, at in zip(pairs, best)]}
+                      for x, at in zip(pairs, best)],
+            **({"watched": watched(moving.omega[waves][alone[0]].real, m.packet.time, np.array(own), np.array(partner),
+                                   states, dt)} if watch else {})}
 
 
 def call(job) -> dict:
@@ -105,7 +139,7 @@ def call(job) -> dict:
     file = folder and folder / (name.replace(" ", "-") + ".json")
     if file and file.exists():
         return json.loads(file.read_text())
-    done = follow(name)
+    done = follow(name.removesuffix(" again"), **CASES[name])
     if file:
         file.write_text(json.dumps(done))
     return done
@@ -116,7 +150,7 @@ def main() -> int:
     if kept:
         kept.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(os.cpu_count()) as pool:
-        done = dict(zip(SPACES, pool.map(call, [(kept, name) for name in SPACES])))
+        done = dict(zip(CASES, pool.map(call, [(kept, name) for name in CASES])))
     now = datetime.now(timezone.utc)
     folder = probe.first.HERE / "runs" / (now.strftime("%Y%m%dT%H%M%SZ") + "_loaded_shapes_turn_probe")
     folder.mkdir(parents=True)
