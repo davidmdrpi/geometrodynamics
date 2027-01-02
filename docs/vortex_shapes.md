@@ -208,8 +208,8 @@ grow on its three necks. The simple theory gives the squared rate of the fall wi
 - **Near rest, yes.** Small bumps of the space and waves around its circle do not grow. So the runs with a wave could
   leave them out, as long as the space stays near its state at rest. With a packet of 0.0001 b³ it did so for 14
   exchanges, and with 0.001 b³ it did not ([longer runs](vortex_packet.md#after-the-first-exchange)). *Added later:*
-  a round space [can survive much larger packets](loaded_space.md) if the two fluxes are set for them. What such a
-  packet does to bumps and waves is open.
+  a round space [can survive much larger packets](loaded_space.md) if the two fluxes are set for them. Small bumps
+  and waves [hardly grow there](loaded_shapes.md) within 100 exchange times.
 - **While the neck opens and collapses, I do not know.** In [that run](vortex_opening.md) the circle at the equator
   becomes much shorter, and M W falls from 4.21 to 0.89. Then the wave around the circle could grow, and BAM's rule
   allows it.

@@ -1,9 +1,12 @@
 {
- "note": "Verdict signatures for probes that no test names. Compared by scripts/check_probe_verdicts.py. 'verdicts' holds verdict text with measured numbers masked, 'flags' the number of booleans and 'false' the paths of those that are false. A false flag is not always a failure: many record a negative finding. Probes under 'exit_only' print no verdict or flag, so only their exit code is compared. Timed-out probes from the December 2026 audit are listed under 'not_covered', and so are three exploratory probes, loaded_space_action_probe, loaded_space_limits_probe and loaded_space_long_probe. They have no verdict and take 1.5 to 2 hours of processor time each.",
+ "note": "Verdict signatures for probes that no test names. Compared by scripts/check_probe_verdicts.py. 'verdicts' holds verdict text with measured numbers masked, 'flags' the number of booleans and 'false' the paths of those that are false. A false flag is not always a failure: many record a negative finding. Probes under 'exit_only' print no verdict or flag, so only their exit code is compared. Timed-out probes from the December 2026 audit are listed under 'not_covered', and so are three exploratory probes, loaded_space_action_probe, loaded_space_limits_probe and loaded_space_long_probe. They have no verdict and take 1.5 to 2 hours of processor time each. loaded_shapes_probe (about 20 hours) and its exploratory checks loaded_shapes_turn_probe (about 6 hours) and loaded_shapes_grid_probe (about 2 hours) are listed there too. tests/test_loaded_shapes_probe.py checks the judge of the first one.",
  "not_covered": [
   "alice_exchange_probe",
   "backreaction_probe",
   "klein_splitting_law_probe",
+  "loaded_shapes_grid_probe",
+  "loaded_shapes_probe",
+  "loaded_shapes_turn_probe",
   "loaded_space_action_probe",
   "loaded_space_limits_probe",
   "loaded_space_long_probe",

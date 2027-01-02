@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- [Bumps and waves with a packet inside](docs/loaded_shapes.md). Follow
+  small changes of all fields on 15 closed spaces that move with their
+  packets. Within 100 exchange times nothing grows beyond the registered
+  limits, because the packet is too slow for two of the slowest bumps. The
+  registered verdict is a failed prediction: on one space at rest a false
+  change of the calculation grew. Longer exploratory runs find one real and
+  very slow growth, on the space K5.
+
 - [Preventing the first trapped orbit](docs/prevent_trapping.md).
   Derive the radial pressure criterion, compare nine matched pairs in
   a closed magnetic product model and bound a short-time barrier for

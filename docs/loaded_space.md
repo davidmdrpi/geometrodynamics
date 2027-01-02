@@ -39,7 +39,9 @@ different question, and I only measured it [afterwards](#how-much-the-packet-kee
   fluxes the space runs away within one exchange time.
 
 *Not shown.* I set the fluxes by hand for each packet, and nothing here chooses them. With a packet inside I only
-followed round motion, so bumps and waves could still grow. The packet is there from the start. Nothing is caught, and
+followed round motion. *Added later:* small bumps and waves [stay within the limits of a later
+test](loaded_shapes.md) for 100 exchange times, but on one space a pair of them grows very slowly. The packet is there
+from the start. Nothing is caught, and
 nothing stays in the detector. There are no records, discrete events, probabilities or ħ.
 
 ![Left: on space E one vibration takes about half of the packet's action within five exchange times. Right: spaces that
@@ -336,7 +338,8 @@ be there. Nothing here shows that, and the model has no ħ.
   while the action goes away and comes back.
 - **Does the space keep its shape with the packet inside?** A round packet cannot push a single bump. But its pressure
   oscillates, and two bumps or waves together could take energy from it, even where none of them grows in the empty
-  space. The two numbers x and t may again say when this matters.
+  space. The two numbers x and t may again say when this matters. *Added later:* [that test](loaded_shapes.md)
+  found no growth beyond its limits in 100 exchange times, and the reason is a gap between two frequencies.
 - **What decides after 100 T?** How close the two slow swings are to the ratio 2:1, and how large they are, should give
   a third number. It should again follow from the space at rest.
 - **What sets the fluxes?** Here I do. They cannot change by themselves in this model, so a space that is made with
