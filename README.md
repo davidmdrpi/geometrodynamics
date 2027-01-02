@@ -320,6 +320,13 @@ wave around the circle grows, and the rule allows it. While the neck opens and c
 in a later test, the circle gets shorter than that. So it is open if this collapse stays
 round. The fields are supplied, and the rule is imposed.
 
+[Can a wave leave before trapping?](docs/causal_release.md)
+With both fluxes and a moving internal sphere, two of four matched
+central bands export energy in time to avoid the round trapping seen
+in their controls. In a narrower family all latitudes can stay clear
+while a tilted surface through the poles traps. The model uses the
+Einstein limit and different vacuum parameters.
+
 [Can wave placement prevent trapping?](docs/prevent_trapping.md)
 In a closed comparison model with a fixed internal sphere and a new
 matter coupling, seven of nine matched pairs separate. Polar peaks
